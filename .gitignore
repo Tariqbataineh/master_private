@@ -1,0 +1,15 @@
+
+# Local secrets and generated files
+**/qa-accounts.local.json
+**/appsettings.*.local.json
+**/.env
+**/.env.*
+**/.vs/
+**/.packages/
+**/.runtime/
+**/bin/
+**/obj/
+**/artifacts/
+**/publish/
+**/node_modules/
+**/wusool-backups/
