@@ -1,0 +1,250 @@
+/* Wusool sign-in driveway: a night scene beside the real login form. Everything is scoped under .wls. */
+.wls-host{position:relative!important;overflow:hidden!important;padding:0!important;background:#0b2027!important;min-height:620px}
+.wls-host > :not(.wls){display:none!important}
+.wls{position:absolute;inset:0;color:#fff}
+.wls-frame{position:absolute;inset:0;overflow:hidden;container-type:size}
+/* the square scene covers the panel, anchored to the right where the barrier is */
+.wls-scene{position:absolute;right:0;top:50%;width:max(100cqw,100cqh);aspect-ratio:1;direction:ltr;isolation:isolate;overflow:hidden;container-type:inline-size;
+  background:url("/migration/accounts/login-scene/driveway.webp") center/100% 100%;transform-origin:100% 65%;transform:translateY(-50%) scale(1)}
+.wls-scene[data-view="tracking"]{transform-origin:70% 78%;transform:translateY(-50%) scale(1.35)}
+.wls-scene[data-view="gate"]{transform:translateY(-50%) scale(2.15)}
+.wls-scene[data-view="passage"]{transform-origin:94% 59%;transform:translateY(-50%) scale(1.7)}
+.wls-scene[data-fade]{opacity:0}
+.wls-scene::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,#07191d66,transparent 20%,transparent 62%,#081923c8)}
+.wls-scene .car{position:absolute;z-index:1;isolation:isolate;left:46%;top:90%;width:34%;aspect-ratio:700/428;transform:translate(-50%,-94%) scale(var(--car-scale,1));transform-origin:50% 94%;opacity:var(--car-opacity,1);filter:brightness(var(--car-brightness,1))}
+.wls-scene .vehicle-stage{display:none}
+.wls-scene.three-ready .vehicle-stage{display:block;position:absolute;z-index:1;inset:0;width:100%;height:100%;pointer-events:none}
+.wls-scene.three-ready .car{display:none}
+.wls-scene .car .car-photo{position:absolute;inset:0;background:url("/migration/accounts/login-scene/car-driveway.webp") center/contain no-repeat}
+.wls-scene .car::after{content:"";position:absolute;inset:0;opacity:.12;background:radial-gradient(ellipse 10% 4% at 11% 45%,#ff491fde,transparent),radial-gradient(ellipse 13% 5% at 45% 51%,#ff3b1ade,transparent);filter:blur(3px);mix-blend-mode:screen}
+.wls-scene:is([data-phase="ready"],[data-phase="approach"]) .car::after{opacity:.4}
+.wls-scene[data-phase="checking"] .car::after{opacity:var(--brake-glow,.24)}
+.wls-scene:is([data-phase="waiting"],[data-phase="scanning"],[data-phase="code"],[data-phase="opening"],[data-phase="error"]) .car::after{opacity:.9}
+.wls-scene .gate{--signal:#ff6252;position:absolute;z-index:2;left:93.1%;top:53.6%;width:0;height:0}
+.wls-scene:is([data-phase="scanning"],[data-phase="code"],[data-phase="closing"]) .gate{--signal:#ffd27b}
+.wls-scene:is([data-phase="opening"],[data-phase="entering"]){--access-light:31 255 138}
+.wls-scene[data-phase="error"]{--access-light:255 52 49}
+.wls-scene:is([data-phase="opening"],[data-phase="entering"],[data-phase="error"]) .gate{--signal:rgb(var(--access-light))}
+.wls-scene .access-glow{pointer-events:none;position:absolute;inset:0;z-index:0;opacity:0;mix-blend-mode:screen;
+  background:radial-gradient(ellipse 13% 2.6% at 84% 57.6%,rgb(var(--access-light,31 255 138)/.43),transparent),radial-gradient(ellipse 2% 4% at 93.1% 55%,rgb(var(--access-light,31 255 138)/.4),transparent),radial-gradient(ellipse 14% 5% at 84% 60%,rgb(var(--access-light,31 255 138)/.16),transparent)}
+.wls-scene:is([data-phase="opening"],[data-phase="entering"],[data-phase="error"]) .access-glow{opacity:1}
+.wls-scene:is([data-phase="opening"],[data-phase="entering"],[data-phase="error"]) .gate-arm::after{content:"";position:absolute;inset:0 0 auto;height:38%;border-radius:inherit;background:var(--signal);box-shadow:0 0 .45cqw var(--signal),0 0 1.1cqw var(--signal)}
+.wls-scene .gate::before{content:"";position:absolute;left:-1.9cqw;top:2.8cqw;width:4.2cqw;height:1.6cqw;border-radius:50%;background:#120d08e0;filter:blur(1.8px);transform:skewX(-35deg)}
+.wls-scene .gate-post{position:absolute;top:-.7cqw;left:-.72cqw;width:1.65cqw;height:4.1cqw;border-radius:.24cqw .24cqw .1cqw .1cqw;background:linear-gradient(90deg,#32281e,#997a50 17%,#b8a887 33%,#73776d 69%,#292b25 72%,#171c19);border-bottom:.38cqw solid #29251d;box-shadow:0 1px 2px #17100b99}
+.wls-scene .gate-post::before{content:"";position:absolute;inset:37% 31% 10% 14%;border:1px solid #463f32a6;border-radius:.1cqw}
+.wls-scene .gate-post::after{content:"";position:absolute;top:14%;left:24%;width:33%;aspect-ratio:1;border-radius:50%;background:var(--signal);box-shadow:0 0 .9cqw var(--signal)}
+.wls-scene .reader{position:absolute;inset:39% 32% 16% 13%;overflow:hidden;background:linear-gradient(135deg,#584e40,#212a28 55%);border-radius:.1cqw}
+.wls-scene:is([data-phase="scanning"],[data-phase="code"]) .reader::after{content:"";position:absolute;inset-inline:0;top:calc(var(--read-progress,0)*80%);height:20%;background:#ffe7a8;box-shadow:0 0 .4cqw #ffbf60}
+.wls-scene[data-phase="code"] .reader::after{top:0;height:100%;animation:wls-blink 1.1s ease-in-out infinite}
+.wls-scene .gate-arm{position:absolute;top:-.25cqw;right:0;width:20.5cqw;height:max(2px,.49cqw);border-radius:.15cqw .24cqw .24cqw .15cqw;transform-origin:right center;transform:rotate(var(--bar-angle,-4deg));
+  background:linear-gradient(180deg,#fff4cf70,transparent 38%,#3024186b),repeating-linear-gradient(90deg,#d4c9ac 0 12%,#a34336 12% 24%);box-shadow:0 .15cqw .3cqw #1e130daf,inset .3cqw 0 #2f2921}
+.wls-scene .gate-hinge{position:absolute;width:.86cqw;aspect-ratio:1;top:-.43cqw;right:-.43cqw;border-radius:50%;background:radial-gradient(circle at 40% 35%,#252321 0 16%,#b79363 26%,#656255 46%,#302c23 68%)}
+
+/* overlay: brand, tagline, status and camera button */
+.wls-top{position:absolute;z-index:3;top:28px;inset-inline:32px;display:flex;justify-content:space-between;align-items:center}
+.wls-brand{font-family:Sora,Alexandria,sans-serif;font-size:1.9rem;font-weight:800;letter-spacing:-.02em;color:#fff!important;text-decoration:none;text-shadow:0 2px 16px #0009}
+.wls-brand span{color:#5eead4}
+.wls-badge{padding:6px 12px;border-radius:999px;font-size:.7rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#99f6e4;background:rgba(10,30,36,.55);border:1px solid rgba(94,234,212,.35);backdrop-filter:blur(8px)}
+.wls-tagline{position:absolute;z-index:3;top:96px;inset-inline:32px;max-width:20ch;margin:0;font-size:clamp(1.5rem,2.2vw,2.4rem);font-weight:800;line-height:1.3;color:#fff;text-shadow:0 2px 14px #081923cc;transition:opacity .25s}
+.wls[data-view-close] .wls-tagline{opacity:0}
+.wls-tools{position:absolute;z-index:3;bottom:24px;inset-inline:24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.wls-status,.wls-cam{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:10px;color:#fff;font-size:.84rem;font-weight:700;background:#0b1d25e6;border:1px solid #ffffff22;backdrop-filter:blur(8px)}
+.wls-status::before{content:"";flex:0 0 8px;height:8px;border-radius:50%;background:#edc07c;box-shadow:0 0 0 3px #edc07c33}
+.wls[data-phase="error"] .wls-status::before{background:#ff6b63;box-shadow:0 0 0 3px #ff6b6340}
+.wls:is([data-phase="opening"],[data-phase="entering"],[data-phase="closing"],[data-phase="complete"]) .wls-status::before{background:#34d399;box-shadow:0 0 0 3px #34d39940}
+.wls-cam{min-height:42px;cursor:pointer;border-color:#a9c0b480}
+.wls-cam:hover{background:#1b3c3b}
+.wls-cam:focus-visible{outline:3px solid #fff;outline-offset:2px}
+:lang(ar) .wls-status,:lang(ar) .wls-cam,:lang(ar) .wls-tagline{direction:rtl}
+:lang(ar) .wls-tagline{left:auto;right:32px}
+
+/* the submit button mirrors the scene */
+body.wls-on :is(#loginForm,#organizationLoginForm) [type=submit][aria-busy="true"]{position:relative;cursor:progress}
+body.wls-on :is(#loginForm,#organizationLoginForm) [type=submit][aria-busy="true"]::before{content:"";display:inline-block;width:16px;height:16px;margin-inline-end:10px;vertical-align:-3px;border:2px solid #ffffff55;border-top-color:#fff;border-radius:50%;animation:wls-spin .65s linear infinite}
+body.wls-on :is(#loginForm,#organizationLoginForm)[data-wls="error"] :is(#email,#password){border-color:#ef4444!important;box-shadow:0 0 0 3px rgba(239,68,68,.15)!important}
+body.wls-on :is(#loginForm,#organizationLoginForm)[data-wls="success"] [type=submit]{background:linear-gradient(135deg,#10b981,#059669)!important;border-color:transparent!important}
+
+@media (prefers-reduced-motion:no-preference){
+  .wls-scene{transition:transform 1.55s cubic-bezier(.32,.02,.18,1),transform-origin 1.55s cubic-bezier(.32,.02,.18,1),opacity .38s ease-in-out}
+  .wls-scene .car::after{transition:opacity .25s ease}
+  .wls-scene .access-glow{transition:opacity .26s ease-out}
+}
+@keyframes wls-spin{to{transform:rotate(1turn)}}
+@keyframes wls-blink{50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.wls-scene[data-phase="code"] .reader::after{animation:none}}
+/* phones: the scene becomes a banner above the form */
+@media (max-width:991.98px){
+  .wls-host{display:block!important;min-height:0;height:min(62vw,340px);border-radius:22px 22px 0 0!important}
+  .wls-tagline{top:70px;font-size:1.25rem}
+  .wls-top{top:18px;inset-inline:20px}
+  .wls-tools{bottom:14px;inset-inline:14px}
+  .wls-cam{display:none}
+}
+
+/* ======================= Glass surfaces (login page only) ======================= */
+body.wls-on{
+  --glass:rgba(255,255,255,.58);--glass-strong:rgba(255,255,255,.72);--glass-line:rgba(255,255,255,.75);--glass-edge:rgba(13,148,136,.16);
+  --glass-shadow:0 30px 80px rgba(8,52,60,.16),0 2px 0 rgba(255,255,255,.7) inset;--aurora-a:rgba(20,184,166,.38);--aurora-b:rgba(14,165,233,.30);--aurora-c:rgba(167,139,250,.22);--base:#eef6f5;
+  background:var(--base)!important;
+}
+html[data-wusool-color-mode="dark"] body.wls-on{
+  --glass:rgba(10,32,40,.55);--glass-strong:rgba(10,32,40,.7);--glass-line:rgba(94,234,212,.16);--glass-edge:rgba(94,234,212,.18);
+  --glass-shadow:0 30px 80px rgba(0,0,0,.45),0 1px 0 rgba(255,255,255,.06) inset;--aurora-a:rgba(20,184,166,.30);--aurora-b:rgba(14,165,233,.22);--aurora-c:rgba(139,92,246,.20);--base:#06171c;
+}
+/* soft moving light behind everything */
+body.wls-on::before{content:"";position:fixed;inset:-20vmax;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(38vmax 30vmax at 12% 18%,var(--aurora-a),transparent 62%),
+    radial-gradient(34vmax 28vmax at 88% 12%,var(--aurora-b),transparent 60%),
+    radial-gradient(40vmax 32vmax at 70% 92%,var(--aurora-c),transparent 62%),
+    radial-gradient(30vmax 26vmax at 20% 88%,var(--aurora-b),transparent 60%);
+  filter:blur(8px) saturate(1.1)}
+body.wls-on::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.35;
+  background-image:linear-gradient(rgba(13,148,136,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(13,148,136,.06) 1px,transparent 1px);background-size:44px 44px;
+  -webkit-mask:radial-gradient(ellipse at 50% 40%,#000 30%,transparent 75%);mask:radial-gradient(ellipse at 50% 40%,#000 30%,transparent 75%)}
+@media (prefers-reduced-motion:no-preference){body.wls-on::before{animation:wls-aurora 22s ease-in-out infinite alternate}}
+@keyframes wls-aurora{0%{transform:translate3d(0,0,0) rotate(0)}50%{transform:translate3d(3vmax,-2vmax,0) rotate(6deg)}100%{transform:translate3d(-3vmax,2vmax,0) rotate(-4deg)}}
+
+/* frosted glass: navbar, tools bar, card and form panel */
+body.wls-on :is(nav.navbar:not(.main-navbar),.accessibility-toolbar){background:var(--glass)!important;-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);border-color:var(--glass-line)!important;box-shadow:0 10px 30px rgba(8,52,60,.08)!important}
+body.wls-on main.login-page{background:transparent!important}
+body.wls-on .login-container{background:var(--glass)!important;-webkit-backdrop-filter:blur(26px) saturate(1.7);backdrop-filter:blur(26px) saturate(1.7);border:1px solid var(--glass-line)!important;box-shadow:var(--glass-shadow)!important;border-radius:30px!important;overflow:hidden}
+body.wls-on .login-form-section{position:relative;background:linear-gradient(160deg,rgba(255,255,255,.55),rgba(255,255,255,.2))!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+html[data-wusool-color-mode="dark"] body.wls-on .login-form-section{background:linear-gradient(160deg,rgba(14,42,52,.6),rgba(8,24,30,.35))!important}
+/* a light sheen across the top edge of the glass */
+body.wls-on .login-form-section::before{content:"";position:absolute;inset:0 0 auto 0;height:140px;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.55),transparent);opacity:.7}
+html[data-wusool-color-mode="dark"] body.wls-on .login-form-section::before{opacity:.06}
+body.wls-on .login-form-wrapper{position:relative}
+/* inputs and switch: glass pills */
+body.wls-on :is(#loginForm,#organizationLoginForm) .input-group{background:var(--glass-strong)!important;border:1px solid var(--glass-edge)!important;border-radius:16px!important;box-shadow:0 6px 18px rgba(8,52,60,.06),inset 0 1px 0 rgba(255,255,255,.8)!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);overflow:hidden;transition:box-shadow .2s,border-color .2s}
+body.wls-on :is(#loginForm,#organizationLoginForm) .input-group:focus-within{border-color:#14b8a6!important;box-shadow:0 0 0 4px rgba(20,184,166,.16),0 10px 26px rgba(8,52,60,.10)!important}
+body.wls-on :is(#loginForm,#organizationLoginForm) .input-group :is(.form-control,.input-group-text,.btn){background:transparent!important;border:0!important;box-shadow:none!important}
+body.wls-on .auth-account-switch{background:var(--glass)!important;border:1px solid var(--glass-line)!important;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:inset 0 1px 0 rgba(255,255,255,.7)}
+body.wls-on :is(#loginForm,#organizationLoginForm) [type=submit]{border-radius:16px!important;background:linear-gradient(135deg,#14b8a6,#0e7490)!important;border:0!important;box-shadow:0 14px 30px rgba(14,116,144,.3),inset 0 1px 0 rgba(255,255,255,.35)!important}
+body.wls-on :is(#loginForm,#organizationLoginForm) [type=submit]:hover:not(:disabled){filter:brightness(1.07);transform:translateY(-1px)}
+body.wls-on :is(#loginForm,#organizationLoginForm) [type=submit]:disabled{opacity:.75}
+html[data-wusool-color-mode="dark"] body.wls-on :is(#loginForm,#organizationLoginForm) .input-group{box-shadow:0 6px 18px rgba(0,0,0,.25)!important}
+/* fallback where blur is unsupported */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){body.wls-on{--glass:rgba(255,255,255,.92);--glass-strong:#fff}}
+/* stronger light so the frosted glass reads clearly */
+body.wls-on{--aurora-a:rgba(20,184,166,.62);--aurora-b:rgba(14,165,233,.5);--aurora-c:rgba(167,139,250,.42);--base:#e8f3f2}
+html[data-wusool-color-mode="dark"] body.wls-on{--aurora-a:rgba(20,184,166,.45);--aurora-b:rgba(14,165,233,.32);--aurora-c:rgba(139,92,246,.32);--base:#05141a}
+body.wls-on::before{filter:blur(4px) saturate(1.25)}
+body.wls-on .login-container{background:linear-gradient(140deg,rgba(255,255,255,.62),rgba(255,255,255,.34))!important}
+html[data-wusool-color-mode="dark"] body.wls-on .login-container{background:linear-gradient(140deg,rgba(12,38,46,.66),rgba(8,24,30,.42))!important}
+body.wls-on .login-form-section{background:transparent!important}
+body.wls-on :is(nav.navbar:not(.main-navbar),.accessibility-toolbar){background:rgba(255,255,255,.46)!important}
+html[data-wusool-color-mode="dark"] body.wls-on :is(nav.navbar:not(.main-navbar),.accessibility-toolbar){background:rgba(8,28,34,.5)!important}
+/* the scene text always stays white on the night photo */
+body.wls-on .wls :is(.wls-tagline,.wls-brand,.wls-status,.wls-cam){color:#fff!important;-webkit-text-fill-color:#fff!important}
+body.wls-on .wls .wls-badge{color:#99f6e4!important;-webkit-text-fill-color:#99f6e4!important}
+/* wusool-motion.css draws a 420px ring on body::before/::after for auth pages; the full-page light replaces it */
+body.wls-on.wusool-auth-mode::before{top:-20vmax!important;right:-20vmax!important;bottom:-20vmax!important;left:-20vmax!important;width:auto!important;height:auto!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+body.wls-on.wusool-auth-mode::after{top:0!important;right:0!important;bottom:0!important;left:0!important;width:auto!important;height:auto!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+html[data-wusool-color-mode="dark"] body.wls-on{--aurora-a:rgba(20,184,166,.55);--aurora-b:rgba(14,165,233,.42);--aurora-c:rgba(139,92,246,.42);--base:#04121a}
+
+/* ===== One-screen sign-in (desktop): no page scroll, compact and identical on the user and organization pages ===== */
+/* links that only matter in special cases stay one tap away but take no room */
+body.wls-on :is(#loginForm,#organizationLoginForm) .wxi-password{display:none!important}
+body.wls-on :is(.privacy-message,footer.site-footer,footer.page-footer,.login-form-section>.navbar-logo){display:none!important}
+/* organization heading = the same plain title block as the user page */
+body.wls-on .login-form-section>header.wu-primary-heading{padding:0!important;margin:0 0 18px!important;background:none!important;border:0!important;box-shadow:none!important;min-height:0!important}
+body.wls-on .login-form-section>header.wu-primary-heading::before,body.wls-on .login-form-section>header.wu-primary-heading::after{display:none!important}
+body.wls-on .login-form-section>header .section-label{padding:0!important;margin:0 0 6px!important;background:none!important;border:0!important;font-size:.78rem!important;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#0f766e!important}
+body.wls-on .login-form-section>header .login-title{font-size:clamp(1.7rem,2.3vw,2.15rem)!important;line-height:1.15!important;margin:0 0 6px!important;max-width:none!important}
+body.wls-on .login-form-section>header .login-description{font-size:.95rem!important;margin:0!important;max-width:none!important}
+html[data-wusool-color-mode="dark"] body.wls-on .login-form-section>header .section-label{color:#5eead4!important}
+/* invite note -> one short muted line */
+body.wls-on #organizationLoginForm>p.small.text-secondary{font-size:.8rem!important;line-height:1.35;margin:0 0 12px!important;opacity:.85}
+/* organization footer links -> one compact row */
+body.wls-on footer.login-footer{margin-top:14px!important;padding-top:12px!important;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 14px;font-size:.86rem}
+body.wls-on footer.login-footer :is(p){margin:0!important;font-size:.86rem}
+body.wls-on footer.login-footer .visitor-link-text{flex-basis:100%;text-align:center}
+/* same scene side on both pages: picture first, form second */
+body.wls-org .login-card>.login-visual-section{order:-1}
+/* compact rhythm shared by both forms */
+body.wls-on .auth-account-switch{margin-bottom:16px!important}
+body.wls-on .login-form-wrapper>h2{font-size:clamp(1.7rem,2.3vw,2.15rem)!important;margin:4px 0 6px!important;line-height:1.15!important}
+body.wls-on .login-form-wrapper>.form-description{margin-bottom:16px!important}
+body.wls-on :is(#loginForm,#organizationLoginForm)>div.mb-3,body.wls-on :is(#loginForm,#organizationLoginForm)>div.mb-4{margin-bottom:12px!important}
+body.wls-on :is(#loginForm,#organizationLoginForm) .form-label{margin-bottom:5px!important}
+body.wls-on :is(#loginForm,#organizationLoginForm) .input-group{min-height:50px}
+body.wls-on :is(#loginForm,#organizationLoginForm) :is(.login-options,.d-flex.justify-content-between){margin:4px 0 14px!important}
+body.wls-on :is(#loginForm,#organizationLoginForm) #loginButton{margin-top:0!important;min-height:50px}
+body.wls-on :is(#loginForm,#organizationLoginForm)>.d-flex.gap-2.mt-2{margin-top:6px!important;justify-content:center;gap:2px 10px!important;flex-wrap:wrap}
+body.wls-on :is(#loginForm,#organizationLoginForm)>.d-flex.gap-2.mt-2 .btn-link{padding:2px 6px!important;min-height:0!important;font-size:.8rem!important;opacity:.8;white-space:normal}
+body.wls-on .register-link{margin-top:12px!important}
+/* thinner bars on top */
+body.wls-on nav.navbar:not(.main-navbar){margin:6px 8px!important;padding-top:4px!important;padding-bottom:4px!important}
+body.wls-on .accessibility-toolbar{padding:5px 0!important}
+body.wls-on .accessibility-toolbar .accessibility-button{padding:5px 12px!important;min-height:34px!important;font-size:.85rem}
+body.wls-on .wusool-public-preferences-bar{padding-top:4px!important;padding-bottom:4px!important}
+body.wls-on .organization-login-navbar{padding-top:4px!important;padding-bottom:4px!important}
+
+@media (min-width:992px) and (min-height:600px){
+  body.wls-on{height:100dvh;min-height:0!important;display:flex;flex-direction:column;overflow:hidden}
+  body.wls-on>:is(nav,header,section.accessibility-toolbar){flex:0 0 auto}
+  body.wls-on>main.login-page{flex:1 1 auto;min-height:0!important;height:auto!important;padding:12px 16px 16px!important;display:flex!important;align-items:stretch!important;justify-content:center!important}
+  body.wls-on>main.login-page>.container{display:flex;max-width:1240px;padding:0}
+  body.wls-on>main.login-page .login-container{width:100%;max-width:1240px;height:100%;min-height:0!important;margin:0 auto!important}
+  body.wls-on>main.login-page>.login-container{display:flex;flex-direction:column;padding:0!important}
+  body.wls-on .login-container:has(>.login-hero){grid-template-rows:minmax(0,1fr)}
+  body.wls-on .login-card{grid-template-rows:minmax(0,1fr)}
+  body.wls-on .login-card{flex:1 1 auto;min-height:0;height:100%;width:100%;margin:0!important;flex-wrap:nowrap!important}
+  body.wls-on :is(.login-hero,.login-visual-section){min-height:0!important;height:auto!important}
+  body.wls-on .login-card>section,body.wls-on .login-container>.login-form-section{min-height:0;overflow:auto;scrollbar-width:thin}
+  body.wls-on .login-form-section{display:flex!important;flex-direction:column;justify-content:center;padding:28px 44px!important;min-height:100%}
+  body.wls-on .login-form-wrapper{margin:auto 0;width:100%}
+  body.wls-on .login-card>section>.login-form-section{height:100%}
+}
+/* keep the scene layer pinned to its panel (an older org rule makes direct children position:relative) */
+body.wls-on .wls-host>.wls{position:absolute!important;inset:0!important}
+/* the organization page banner style must not reach the sign-in title */
+html body.wls-on main .login-form-section>header.wu-primary-heading.wu-primary-heading.wu-primary-heading{background:none!important;border:0!important;box-shadow:none!important;min-height:0!important;padding:0!important;margin:0 0 18px!important;border-radius:0!important;overflow:visible}
+html body.wls-on main .login-form-section>header.wu-primary-heading.wu-primary-heading.wu-primary-heading :is(.login-title,h1){color:#0b2f2c!important;-webkit-text-fill-color:#0b2f2c!important;text-shadow:none!important}
+html body.wls-on main .login-form-section>header.wu-primary-heading.wu-primary-heading.wu-primary-heading .login-description{color:#4b6663!important;-webkit-text-fill-color:#4b6663!important}
+html body.wls-on main .login-form-section>header.wu-primary-heading.wu-primary-heading.wu-primary-heading .section-label{color:#0f766e!important;-webkit-text-fill-color:#0f766e!important;background:none!important;border:0!important;padding:0!important}
+html body.wls-on main .login-form-section>header.wu-primary-heading.wu-primary-heading.wu-primary-heading .section-label::before{display:none!important}
+html[data-wusool-color-mode="dark"] body.wls-on main .login-form-section>header.wu-primary-heading.wu-primary-heading.wu-primary-heading :is(.login-title,h1){color:#f1fffd!important;-webkit-text-fill-color:#f1fffd!important}
+html[data-wusool-color-mode="dark"] body.wls-on main .login-form-section>header.wu-primary-heading.wu-primary-heading.wu-primary-heading .login-description{color:#a7c4c0!important;-webkit-text-fill-color:#a7c4c0!important}
+html[data-wusool-color-mode="dark"] body.wls-on main .login-form-section>header.wu-primary-heading.wu-primary-heading.wu-primary-heading .section-label{color:#5eead4!important;-webkit-text-fill-color:#5eead4!important}
+@media (min-width:992px) and (min-height:600px){
+  html body.wls-on{height:100dvh!important;max-height:100dvh!important;min-height:0!important;overflow:hidden!important}
+  html body.wls-on>main.login-page{flex:1 1 0!important;min-height:0!important;max-height:none!important}
+}
+/* identical account switch on both pages */
+html body.wls-on main .auth-account-switch{background:rgba(255,255,255,.58)!important;border:1px solid var(--glass-line)!important}
+html body.wls-on main .auth-account-switch a{color:#64796e!important;-webkit-text-fill-color:#64796e!important;background:transparent!important;box-shadow:none!important;font-size:.86rem!important;padding:11px 8px!important;line-height:1.2!important;border-radius:12px!important}
+html body.wls-on main .auth-account-switch a:is([aria-current="page"],.active){color:#153d36!important;-webkit-text-fill-color:#153d36!important;background:#fff!important;box-shadow:0 4px 14px rgba(8,52,60,.10)!important;font-weight:800}
+html[data-wusool-color-mode="dark"] body.wls-on main .auth-account-switch{background:rgba(8,28,34,.55)!important}
+html[data-wusool-color-mode="dark"] body.wls-on main .auth-account-switch a{color:#9fb8b4!important;-webkit-text-fill-color:#9fb8b4!important}
+html[data-wusool-color-mode="dark"] body.wls-on main .auth-account-switch a:is([aria-current="page"],.active){color:#04121a!important;-webkit-text-fill-color:#04121a!important;background:#5eead4!important}
+/* ---- organization page: beat org-portal.css / organization-login.css (":not(#wls-x)" adds id weight) ---- */
+@media (min-width:992px) and (min-height:600px){
+  html body.wls-on:not(#wls-x)>main.login-page.login-page{min-height:0!important;height:auto!important}
+}
+html body.wls-on:not(#wls-x) main .auth-account-switch{background:rgba(255,255,255,.58)!important;border:1px solid var(--glass-line)!important;width:100%}
+html body.wls-on:not(#wls-x) main .auth-account-switch a{color:#64796e!important;-webkit-text-fill-color:#64796e!important;background:transparent!important;box-shadow:none!important;opacity:1!important}
+html body.wls-on:not(#wls-x) main .auth-account-switch a[aria-current="page"]{color:#153d36!important;-webkit-text-fill-color:#153d36!important;background:#fff!important;box-shadow:0 4px 14px rgba(8,52,60,.10)!important}
+html[data-wusool-color-mode="dark"] body.wls-on:not(#wls-x) main .auth-account-switch{background:rgba(8,28,34,.55)!important}
+html[data-wusool-color-mode="dark"] body.wls-on:not(#wls-x) main .auth-account-switch a{color:#9fb8b4!important;-webkit-text-fill-color:#9fb8b4!important}
+html[data-wusool-color-mode="dark"] body.wls-on:not(#wls-x) main .auth-account-switch a[aria-current="page"]{color:#04121a!important;-webkit-text-fill-color:#04121a!important;background:#5eead4!important}
+html body.wls-on:not(#wls-x) main .login-form-section>header .login-description{color:#4b6663!important;-webkit-text-fill-color:#4b6663!important;opacity:1!important}
+html body.wls-on:not(#wls-x) main .login-form-section>header .section-label{color:#0f766e!important;-webkit-text-fill-color:#0f766e!important;background:none!important;border:0!important;padding:0!important;box-shadow:none!important}
+html[data-wusool-color-mode="dark"] body.wls-on:not(#wls-x) main .login-form-section>header .login-description{color:#a7c4c0!important;-webkit-text-fill-color:#a7c4c0!important}
+html[data-wusool-color-mode="dark"] body.wls-on:not(#wls-x) main .login-form-section>header .section-label{color:#5eead4!important;-webkit-text-fill-color:#5eead4!important}
+/* org footer: two short lines */
+html body.wls-on:not(#wls-x) footer.login-footer{margin-top:12px!important;padding-top:10px!important;gap:2px 8px}
+html body.wls-on:not(#wls-x) footer.login-footer .visitor-link-text{margin-top:2px!important}
+/* organization: the glass sits on the card itself (one frame, like the user page) */
+html body.wls-org:not(#wls-x) main>.login-container{background:none!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-radius:0!important;overflow:visible!important}
+html body.wls-org:not(#wls-x) main .login-card{width:100%;max-width:none;background:linear-gradient(140deg,rgba(255,255,255,.62),rgba(255,255,255,.34))!important;-webkit-backdrop-filter:blur(26px) saturate(1.7);backdrop-filter:blur(26px) saturate(1.7);border:1px solid var(--glass-line)!important;box-shadow:var(--glass-shadow)!important;border-radius:30px!important;overflow:hidden!important}
+html[data-wusool-color-mode="dark"] body.wls-org:not(#wls-x) main .login-card{background:linear-gradient(140deg,rgba(12,38,46,.66),rgba(8,24,30,.42))!important}
+html body.wls-org:not(#wls-x) main .login-card>section{background:transparent!important}
+html body.wls-org:not(#wls-x) main .login-card>.wx-card-orbit{display:none!important}
+html body.wls-on:not(#wls-x) :is(#loginForm,#organizationLoginForm) #loginButton{color:#fff!important;-webkit-text-fill-color:#fff!important;background:linear-gradient(135deg,#14b8a6,#0e7490)!important}
+/* organization sign-in: no description line and no invite note under the title */
+html body.wls-org:not(#wls-x) main .login-form-section>header .login-description,
+html body.wls-org:not(#wls-x) #organizationLoginForm>p.small.text-secondary{display:none!important}
+/* the "Personal account" tab already links to the user sign-in */
+html body.wls-org:not(#wls-x) footer.login-footer .visitor-link-text{display:none!important}

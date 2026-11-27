@@ -1,0 +1,334 @@
+@model Wusool.Web.Models.PublicPages.PublicPageViewModel
+@{ Layout="~/Views/Shared/_PublicLayout.cshtml"; }
+@section Head {
+<script src="/migration/public/visitor/boundary.js"></script>
+<script src="../../assets/interaction-theme.js"></script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Place Details | Wusool</title>
+
+    <link
+      href="../../assets/vendor/bootstrap-5.3.3/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <link
+      href="../../assets/vendor/bootstrap-icons/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="../../assets/site.css" />
+    <link rel="stylesheet" href="../css/place-details.css" />
+      <!-- Dynamic Platform Runtime -->
+    <link rel="stylesheet" href="../../assets/platform-runtime.css">
+<script src="../../assets/api-config.js"></script>
+<script src="../../assets/interaction-policy.js"></script>
+
+
+<script src="../../assets/service-registry.js"></script><script src="/migration/public/visitor/runtime.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+<link rel="stylesheet" href="../../assets/interactions.css"/>
+<script src="../../assets/interaction-i18n.js"></script>
+<script defer src="../../assets/interactions.js"></script>
+<link rel="stylesheet" href="../../assets/form-surfaces.css"/>
+<link rel="stylesheet" href="../../assets/theme-surfaces.css"/>
+<link rel="stylesheet" href="../../assets/location-ui.css">
+
+
+<link rel="stylesheet" href="../../assets/preferences.css">
+<script defer src="../../assets/preferences.js"></script>
+<link rel="stylesheet" href="../../assets/presentation.css">
+<link rel="stylesheet" href="../../assets/portal-refinement.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@@500;600;700&amp;family=Inter:wght@@400;500;600;700&amp;family=Sora:wght@@500;600;700&amp;family=Tajawal:wght@@400;500;700&amp;display=swap" data-wusool-fonts="online-with-fallback">
+<link rel="stylesheet" href="../../assets/wusool-unified-design.css" data-wusool-design="unified-v1">
+<link rel="stylesheet" href="../../assets/wusool-dark-fix-v3.css" data-wusool-dark-fix="v3">
+
+<link rel="stylesheet" href="/visitor/css/visitor-navigation.css" />
+}
+
+    <!-- Navbar -->
+@await Html.PartialAsync("_VisitorNavigation", "place-details")
+    <main id="mainContent">
+      <!-- Page heading -->
+      <section class="page-heading">
+        <div class="container">
+          <a href="./accessibility-map.html" class="back-link">
+            <i class="bi bi-arrow-left"></i>
+            Back to Accessibility Map
+          </a>
+
+          <h1>Place Details</h1>
+
+        </div>
+      </section>
+
+      <!-- Main place information -->
+      <section class="pb-5">
+        <div class="container">
+          <div class="row g-4">
+            <!-- Gallery -->
+            <div class="col-lg-7">
+              <div class="main-place-image">
+                <img
+                  id="placeImage"
+                  src="../../assets/images/wusool-login-campus.png"
+                  alt="Accessible place"
+                />
+              </div>
+
+              <div class="row g-3 mt-1" aria-live="polite"></div>
+            </div>
+
+            <!-- Place summary -->
+            <div class="col-lg-5">
+              <article class="place-summary h-100">
+                <span class="verified-label">
+                  <i class="bi bi-patch-check-fill"></i>
+                  Published information
+                </span>
+
+                <h2 id="placeName">—</h2>
+
+                <p class="place-category" id="placeCategory">—</p>
+
+                <p class="place-address">
+                  <i class="bi bi-geo-alt-fill"></i>
+                  <span id="placeAddress">—</span>
+                </p>
+
+                <div class="score-box">
+                  <div>
+                    <small>Accessibility Score</small>
+                    <strong id="placeScore">—</strong>
+                    <span>Published information is shown when available.</span>
+                  </div>
+
+                  <div class="score-circle" id="scoreCircle">—</div>
+                </div>
+
+                <a
+                  id="directionsButton"
+                  href="https://www.google.com/maps/search/?api=1&query=Amman+City+Hall"
+                  target="_blank"
+                  class="btn btn-wusool w-100 mt-4"
+                >
+                  <i class="bi bi-sign-turn-right me-2"></i>
+                  Get Directions
+                </a>
+                <a
+                  href="./community-reviews.html"
+                  class="btn place-secondary-action w-100 mt-3"
+                >
+                  <i class="bi bi-star me-2"></i>
+                  View Community Reviews
+                </a>
+
+                <a
+                  href="./booking-information.html"
+                  class="btn place-secondary-action w-100 mt-3"
+                >
+                  <i class="bi bi-calendar-check me-2"></i>
+                  View Booking Information
+                </a>
+
+                <div class="visitor-message mt-3">
+                  <i class="bi bi-info-circle-fill"></i>
+
+                  <span>
+                    You can view the place information without creating an
+                    account.
+                  </span>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Accessibility features -->
+      <section class="features-section">
+        <div class="container">
+          <div class="section-heading">
+            <span>Recorded Features</span>
+            <h2>Accessibility Features</h2>
+            <p>Only independently verified fields are marked available.</p>
+          </div>
+
+          <div class="row g-3"><div id="publicFacilities" class="col-12"></div></div>
+        </div>
+      <div id="publicServices" class="container py-3"></div><div id="publicServices" class="container py-3"></div></section>
+
+      <!-- AI report -->
+      <section class="container py-5">
+        <article class="ai-report">
+          <div class="ai-icon">
+            <i class="bi bi-stars"></i>
+          </div>
+
+          <div class="flex-grow-1">
+            <span>Wusool AI</span>
+            <h2>AI Image Analysis</h2>
+            <p>
+              No published AI evidence is asserted for potential
+              accessibility barriers.
+            </p>
+          </div>
+
+          <a
+            href="./ai-accessibility-report.html?id=1"
+            class="btn btn-outline-wusool"
+            id="aiReportLink"
+          >
+            View AI Report
+          </a>
+        </article>
+      </section>
+
+      <!-- Working hours and location -->
+      <section class="container pb-5">
+        <div class="row g-4">
+          <div class="col-lg-6">
+            <article class="information-card h-100">
+              <h2>
+                <i class="bi bi-clock me-2"></i>
+                Working Hours
+              </h2>
+
+              <div id="publicHours" aria-live="polite"></div>
+
+              
+            </article>
+          </div>
+
+          <div class="col-lg-6">
+            <article class="information-card h-100">
+              <h2>
+                <i class="bi bi-geo-alt me-2"></i>
+                Location
+              </h2>
+
+              <div class="location-map">
+                <div class="map-road road-one"></div>
+                <div class="map-road road-two"></div>
+
+                <div class="location-pin">
+                  <i class="bi bi-geo-alt-fill"></i>
+                </div>
+
+                <span>Published branch</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Report modal -->
+    <div class="modal fade" id="reportModal" tabindex="-1">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0">
+          <div class="modal-header">
+            <h2 class="modal-title fs-5">AI Accessibility Summary</h2>
+
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+
+          <div class="modal-body">
+            <div class="report-result">
+              <i class="bi bi-check-circle-fill"></i>
+
+              <div>
+                <strong>No major entrance barriers detected</strong>
+                <p>
+                  The entrance appears wide, level and suitable for wheelchair
+                  access.
+                </p>
+              </div>
+            </div>
+
+            <div class="report-result">
+              <i class="bi bi-check-circle-fill"></i>
+
+              <div>
+                <strong>Accessible pathway detected</strong>
+                <p>The main pathway has sufficient movement space.</p>
+              </div>
+            </div>
+
+            <small class="text-secondary">
+              AI results are reviewed before being published.
+            </small>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="row align-items-center g-4">
+          <div class="col-md-4">
+            <h2>Wusool</h2>
+            <p>Accessibility for everyone.</p>
+          </div>
+
+          <div class="col-md-4 text-md-center">
+            <a href="./home.html">Home</a>
+            <a href="./accessibility-map.html">Map</a>
+            <a href="./home.html#contact">Contact</a>
+          </div>
+
+          <div class="col-md-4 text-md-end">
+            <p>© 2026 Wusool</p>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="../../assets/vendor/bootstrap-5.3.3/bootstrap.bundle.min.js"></script>
+
+    <script src="../../assets/site.js"></script>
+    
+      <!-- Dynamic Platform Runtime -->
+    
+    
+    
+    
+    
+    
+    
+    
+    
+
+<script defer src="/migration/public/visitor/start.js"></script>

@@ -1,0 +1,62 @@
+@model Wusool.Web.Models.UserPages.UserPageViewModel
+@{ Layout = "~/Views/Shared/_UserLayout.cshtml"; }
+@section Head {
+
+<meta charset="UTF-8">
+<script src="../../assets/interaction-theme.js"></script>
+<script src="../../assets/preferences.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Wusool User Portal — View notifications, booking updates, and important alerts.">
+<meta name="theme-color" content="#006653">
+<title>Notifications | Wusool</title>
+
+<link rel="preload" href="../../assets/wusool/cairo.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../../assets/vendor/bootstrap-icons/bootstrap-icons.css">
+<link rel="stylesheet" href="../../assets/vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="../../assets/wusool/styles.css">
+<link rel="stylesheet" href="../../assets/preferences.css">
+
+<script src="../../assets/api-config.js"></script>
+
+
+
+<script src="../../assets/service-registry.js"></script>
+
+<script src="/migration/frontend/portal/mvc-http.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script type="module" src="/migration/notifications/app.js"></script>
+
+<link rel="stylesheet" href="../../assets/theme-surfaces.css">
+<link rel="stylesheet" href="../../assets/wusool/user-portal-repair.css">
+  <link rel="stylesheet" href="../../assets/wusool/unified-ui.css">
+@await Html.PartialAsync("~/Views/Shared/_Context.cshtml", Model)
+
+}
+
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+<div id="app"></div>
+
+<noscript>
+  Please enable JavaScript to use the Wusool User Portal.
+</noscript>

@@ -1,0 +1,593 @@
+@model Wusool.Web.Models.OrganizationPages.OrganizationPageViewModel
+@{ Layout = "~/Views/Shared/_OrganizationLayout.cshtml"; }
+@section Head {
+<meta name="wusool-server-portal" content="Organization">
+<script src="../../assets/interaction-theme.js"></script>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="Manage Wusool organization branches."
+    >
+
+    <title>Branches | Wusool</title>
+
+    <!-- Bootstrap CSS -->
+    <link
+        href="../../assets/vendor/bootstrap-5.3.8/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <!-- Bootstrap Icons -->
+    <link
+        href="../../assets/vendor/bootstrap-icons/bootstrap-icons.css"
+        rel="stylesheet"
+    >
+
+    <!-- Page CSS -->
+    <link
+        rel="stylesheet"
+        href="../css/branches.css"
+    >
+    <!-- Shared Organization Sidebar CSS -->
+    <link rel="stylesheet" href="../css/organization-sidebar.css">
+    <!-- Dynamic Platform Runtime -->
+    <link rel="stylesheet" href="../../assets/platform-runtime.css">
+<script src="../../assets/api-config.js"></script>
+<script src="../../assets/interaction-policy.js"></script>
+<script src="../../assets/location-service.js"></script>
+<script src="../../assets/branch-workflow.js"></script>
+<script src="../../assets/service-registry.js"></script>
+
+<script src="/migration/organization/mvc-http.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+<script src="/migration/management/validation.js"></script><script src="/migration/management/boundary.js"></script><script src="/migration/organization/boundary.js"></script><script src="/migration/management/page-runtime.js"></script><script src="/migration/management/live.js"></script>
+
+
+
+
+
+<link rel="stylesheet" href="../../assets/interactions.css"/>
+<script src="../../assets/interaction-i18n.js"></script>
+<script defer src="../../assets/interactions.js"></script>
+<link rel="stylesheet" href="../../assets/form-surfaces.css"/>
+<link rel="stylesheet" href="../../assets/theme-surfaces.css"/>
+<link rel="stylesheet" href="../../assets/location-ui.css">
+<script src="../../assets/google-maps-loader.js"></script>
+<script src="../../assets/location-ui.js"></script>
+<link rel="stylesheet" href="../../assets/preferences.css">
+<script defer src="../../assets/preferences.js"></script>
+<link rel="stylesheet" href="../../assets/presentation.css">
+<link rel="stylesheet" href="../../assets/portal-refinement.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@@500;600;700&amp;family=Inter:wght@@400;500;600;700&amp;family=Sora:wght@@500;600;700&amp;family=Tajawal:wght@@400;500;700&amp;display=swap" data-wusool-fonts="online-with-fallback">
+<link rel="stylesheet" href="../../assets/wusool-unified-design.css" data-wusool-design="unified-v1">
+<link rel="stylesheet" href="../../assets/wusool-dark-fix-v3.css" data-wusool-dark-fix="v3">
+
+<meta name="wusool-renderer" content="organization-razor-mvc">
+<meta name="wusool-host-identity" content="@Model.IdentityJson">
+
+}
+
+
+    <a
+        href="#mainContent"
+        class="visually-hidden-focusable skip-link"
+    >
+        Skip to main content
+    </a>
+
+    <div class="d-flex min-vh-100">
+
+        <!-- Shared Organization Sidebar -->
+        <div id="organizationSidebarContainer"></div>
+
+        <!-- Page Content -->
+        <div class="page-content flex-grow-1">
+
+            <!-- Mobile Header -->
+            <header class="mobile-header d-lg-none">
+                <div
+                    class="container-fluid py-3 d-flex
+                           align-items-center
+                           justify-content-between"
+                >
+                    <button
+                        type="button"
+                        id="openSidebarButton"
+                        class="btn btn-light"
+                        aria-label="Open sidebar"
+                    >
+                        <i class="bi bi-list fs-4"></i>
+                    </button>
+
+                    <strong>Wusool Organization</strong>
+
+                    <span class="header-avatar">
+                        <i class="bi bi-building"></i>
+                    </span>
+                </div>
+            </header>
+
+            <main id="mainContent">
+
+                <!-- Page Header -->
+                <section class="page-heading">
+                    <div class="container-fluid p-4 p-xl-5">
+
+                        <div
+                            class="d-flex flex-column
+                                   flex-md-row
+                                   justify-content-between
+                                   align-items-md-center gap-3"
+                        >
+                            <div>
+                                <nav
+                                    aria-label="breadcrumb"
+                                    class="mb-2"
+                                >
+                                    <ol class="breadcrumb mb-0">
+                                        <li class="breadcrumb-item">
+                                            <a
+                                                href="./organization-dashboard.html"
+                                            >
+                                                Dashboard
+                                            </a>
+                                        </li>
+
+                                        <li
+                                            class="breadcrumb-item active"
+                                            aria-current="page"
+                                        >
+                                            Branches
+                                        </li>
+                                    </ol>
+                                </nav>
+
+                                <p class="section-label mb-2">
+                                    BRANCH MANAGEMENT
+                                </p>
+
+                                <h1 class="mb-2">
+                                    Your Branches
+                                </h1>
+
+                                <p id="branchesHeroSubtitle" class="text-secondary mb-0" data-no-translate>
+                                    Manage branches and track accessibility reviews
+                                </p>
+                            </div>
+
+                            <button
+                                type="button"
+                                id="addBranchButton"
+                                class="btn btn-wusool btn-lg"
+                            >
+                                <i class="bi bi-plus-lg me-2"></i>
+                                Add New Branch
+                            </button>
+                        </div>
+
+                    </div>
+                </section>
+
+                <div class="container-fluid p-4 p-xl-5">
+
+                    <!-- Statistics -->
+                    <section
+                        class="row g-3 mb-4"
+                        aria-label="Branch statistics"
+                    >
+
+                        <div class="col-6 col-xl-3">
+                            <article class="stat-card">
+                                <span class="stat-icon">
+                                    <i class="bi bi-buildings"></i>
+                                </span>
+
+                                <div>
+                                    <p>Total Branches</p>
+                                    <strong id="totalBranches">0</strong>
+                                </div>
+                            </article>
+                        </div>
+
+                        <div class="col-6 col-xl-3">
+                            <article class="stat-card">
+                                <span class="stat-icon approved">
+                                    <i class="bi bi-check-circle"></i>
+                                </span>
+
+                                <div>
+                                    <p>Active</p>
+                                    <strong id="approvedBranches">0</strong>
+                                </div>
+                            </article>
+                        </div>
+
+                        <div class="col-6 col-xl-3">
+                            <article class="stat-card">
+                                <span class="stat-icon pending">
+                                    <i class="bi bi-hourglass-split"></i>
+                                </span>
+
+                                <div>
+                                    <p>Pending Review</p>
+                                    <strong id="pendingBranches">0</strong>
+                                </div>
+                            </article>
+                        </div>
+
+                        <div class="col-6 col-xl-3">
+                            <article class="stat-card">
+                                <span class="stat-icon attention">
+                                    <i class="bi bi-exclamation-circle"></i>
+                                </span>
+
+                                <div>
+                                    <p>Needs Attention</p>
+                                    <strong id="attentionBranches">0</strong>
+                                </div>
+                            </article>
+                        </div>
+
+                    </section>
+
+                    <!-- Branch Capacity -->
+                    <section class="subscription-usage mb-4 p-4" aria-labelledby="branchCapacityTitle">
+                        <div class="wo-capacity-head">
+                            <i class="bi bi-layers" aria-hidden="true"></i>
+                            <h2 id="branchCapacityTitle" data-no-translate>Branch Capacity</h2>
+                            <strong id="branchUsageText">0 of 0 branches used</strong>
+                        </div>
+                        <div class="progress">
+                            <div
+                                id="branchUsageProgress"
+                                class="progress-bar"
+                                style="width: 0%"
+                                role="progressbar"
+                                aria-label="Branch subscription usage"
+                            ><span id="branchUsagePercent" class="wo-capacity-pct" aria-hidden="true">0%</span></div>
+                        </div>
+                        <div class="wo-capacity-foot">
+                            <span id="currentPlanName">Subscription</span>
+                            <span aria-hidden="true">·</span>
+                            <span id="branchCapacityStatus" role="status" aria-live="polite"></span>
+                            <a href="./subscription-management.html" class="btn btn-sm btn-outline-wusool">View Plan</a>
+                        </div>
+                    </section>
+                    <!-- Filters -->
+                    <section class="filter-card mb-4">
+
+                        <div class="row g-3 align-items-end">
+
+                            <div class="col-12 col-lg-5">
+                                <label
+                                    for="branchSearch"
+                                    class="form-label"
+                                >
+                                    Search
+                                </label>
+
+                                <div class="input-group">
+                                    <span class="input-group-text">
+                                        <i class="bi bi-search"></i>
+                                    </span>
+
+                                    <input
+                                        type="search"
+                                        id="branchSearch"
+                                        class="form-control"
+                                        placeholder="Branch name or city"
+                                    >
+                                </div>
+                            </div>
+
+                            <div class="col-12 col-md-4 col-lg-3">
+                                <label
+                                    for="cityFilter"
+                                    class="form-label"
+                                >
+                                    City
+                                </label>
+
+                                <select
+                                    id="cityFilter"
+                                    class="form-select"
+                                >
+                                    <option value="all">
+                                        All Cities
+                                    </option>
+                                </select>
+                            </div>
+
+                            <div class="col-12 col-md-4 col-lg-2">
+                                <label
+                                    for="statusFilter"
+                                    class="form-label"
+                                >
+                                    Status
+                                </label>
+
+                                <select
+                                    id="statusFilter"
+                                    class="form-select"
+                                >
+                                    <option value="all">
+                                        All Statuses
+                                    </option>
+
+                                    <option value="approved">
+                                        Active
+                                    </option>
+
+                                    <option value="pending-review">
+                                        Pending Review
+                                    </option>
+
+                                    <option value="changes-required">
+                                        Changes Required
+                                    </option>
+
+                                    <option value="draft">
+                                        Draft
+                                    </option>
+                                </select>
+                            </div>
+
+                            <div class="col-12 col-md-4 col-lg-2">
+                                <label
+                                    for="sortBranches"
+                                    class="form-label"
+                                >
+                                    Sort by
+                                </label>
+
+                                <select
+                                    id="sortBranches"
+                                    class="form-select"
+                                >
+                                    <option value="newest">
+                                        Newest
+                                    </option>
+
+                                    <option value="name">
+                                        Name
+                                    </option>
+
+                                    <option value="score-high">
+                                        Highest Score
+                                    </option>
+
+                                    <option value="score-low">
+                                        Lowest Score
+                                    </option>
+                                </select>
+                            </div>
+
+                        </div>
+
+                    </section>
+
+                    <!-- Branches Table -->
+                    <section class="branches-card" aria-labelledby="branchListTitle">
+                        <header class="d-flex align-items-center gap-3 p-4 pb-3">
+                            <i class="bi bi-buildings fs-3" aria-hidden="true"></i>
+                            <h2 id="branchListTitle" class="h4 fw-bold mb-0" data-no-translate>Branch List</h2>
+                        </header>
+                        <div class="table-responsive">
+                            <table
+                                class="table branches-table
+                                       align-middle mb-0"
+                            >
+                                <thead>
+                                    <tr>
+                                        <th scope="col">
+                                            Branch
+                                        </th>
+
+                                        <th scope="col">
+                                            City
+                                        </th>
+
+                                        <th scope="col">
+                                            Score
+                                        </th>
+
+                                        <th scope="col">
+                                            Status
+                                        </th>
+
+                                        <th scope="col">
+                                            Last Updated
+                                        </th>
+
+                                        <th scope="col">
+                                            Actions
+                                        </th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="branchesTableBody"></tbody>
+                            </table>
+                        </div>
+
+                        <footer class="wo-list-foot">
+                            <span id="resultsCount" role="status" aria-live="polite">Showing 0 branches</span>
+                            <span id="branchesLiveChip" class="wo-chip" data-no-translate>Live data</span>
+                        </footer>
+                        <!-- Empty State -->
+                        <section
+                            id="emptyBranchesState"
+                            class="empty-state d-none"
+                        >
+                            <span>
+                                <i class="bi bi-building-x"></i>
+                            </span>
+
+                            <h2>No branches found</h2>
+
+                            <p id="emptyStateMessage">
+                                Add your first branch to start
+                                managing accessibility information.
+                            </p>
+
+                            <button
+                                type="button"
+                                id="emptyStateAddButton"
+                                class="btn btn-wusool"
+                            >
+                                <i class="bi bi-plus-lg me-2"></i>
+                                Add New Branch
+                            </button>
+                        </section>
+
+                    </section>
+
+                </div>
+
+            </main>
+
+        </div>
+
+    </div>
+
+    <!-- Delete Modal -->
+    <div
+        class="modal fade"
+        id="deleteBranchModal"
+        tabindex="-1"
+        aria-labelledby="deleteBranchTitle"
+        aria-hidden="true"
+    >
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+
+                <div class="modal-header border-0">
+                    <h2
+                        id="deleteBranchTitle"
+                        class="modal-title fs-5"
+                    >
+                        Delete Branch Draft
+                    </h2>
+
+                    <button
+                        type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal"
+                        aria-label="Close"
+                    ></button>
+                </div>
+
+                <div class="modal-body">
+                    <div class="delete-warning">
+                        <i class="bi bi-exclamation-triangle-fill"></i>
+
+                        <p class="mb-0">
+                            Are you sure you want to delete
+                            <strong id="deleteBranchName">
+                                this branch
+                            </strong>?
+                            This action cannot be undone.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="modal-footer border-0">
+                    <button
+                        type="button"
+                        class="btn btn-light"
+                        data-bs-dismiss="modal"
+                    >
+                        Cancel
+                    </button>
+
+                    <button
+                        type="button"
+                        id="confirmDeleteButton"
+                        class="btn btn-danger"
+                    >
+                        Delete Branch
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+        <div
+            id="branchesToast"
+            class="toast"
+            role="status"
+            aria-live="polite"
+            aria-atomic="true"
+        >
+            <div class="toast-header">
+                <i
+                    id="toastIcon"
+                    class="bi bi-check-circle-fill
+                           text-success me-2"
+                ></i>
+
+                <strong class="me-auto">
+                    Wusool
+                </strong>
+
+                <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="toast"
+                    aria-label="Close"
+                ></button>
+            </div>
+
+            <div
+                id="toastMessage"
+                class="toast-body"
+            ></div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JavaScript -->
+    <script
+        src="../../assets/vendor/bootstrap-5.3.8/bootstrap.bundle.min.js"
+    ></script>
+
+    <!-- Page JavaScript -->
+    <script src="/migration/management/branches.js"></script>
+
+    <!-- Shared Organization Sidebar JavaScript -->
+    <script src="/migration/management/organization-sidebar.js"></script>
+    <!-- Dynamic Platform Runtime -->
+    
+    
+    
+    
+    
+    
+    
+    
+    
+<script src="/migration/management/location-runtime.js"></script>

@@ -1,0 +1,97 @@
+/* User visit-details only: existing portal tracker, scoped against Bootstrap modal defaults. */
+.wusool-server-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: #0d272559;
+  backdrop-filter: blur(5px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+.wusool-server-dialog {
+  background: var(--surface);
+  border-radius: 24px;
+  width: min(600px, 92vw);
+  max-height: 92dvh;
+  overflow: auto;
+  box-shadow: 0 30px 100px #042f3e40;
+  padding: 24px 28px;
+}
+.wusool-server-dialog.landscape {
+  width: min(1100px, 92vw);
+}
+.wusool-server-dialog .modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 22px;
+}
+.wusool-server-dialog .modal-header .icon-btn {
+  background: var(--primary-softer);
+}
+.wusool-server-dialog .modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  border-top: 1px solid var(--border);
+  gap: 12px;
+  margin-top: 22px;
+  padding-top: 16px;
+}
+.wusool-server-dialog .modal-footer .btn {
+  min-width: 130px;
+}
+.wusool-server-dialog .tracking-columns {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 32px;
+}
+.wusool-server-dialog .timeline {
+  padding-inline-start: 8px;
+}
+.wusool-server-dialog .timeline-step {
+  display: flex;
+  gap: 20px;
+  position: relative;
+  min-height: 86px;
+}
+.wusool-server-dialog .timeline-step:not(:last-child):before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 20px;
+  top: 40px;
+  bottom: 0;
+  width: 2px;
+  background: #bdd8cf;
+}
+.wusool-server-dialog .timeline-step > span {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #e6f1ed;
+  color: #55776b;
+}
+.wusool-server-dialog .timeline-step.done > span,
+.wusool-server-dialog .timeline-step.current > span {
+  background: #00856b;
+  color: white;
+  box-shadow: 0 0 0 4px #f0faf5;
+}
+.wusool-server-dialog .timeline-step.current > span {
+  outline: 2px solid #a8e1ce;
+  outline-offset: 3px;
+}
+.wusool-server-dialog .timeline-step h3 {
+  font-size: 0.95rem;
+}
+.wusool-server-dialog .timeline-step p {
+  font-size: 0.79rem;
+}
+.wusool-server-backdrop{z-index:2100;opacity:1;}
+.wusool-server-dialog{display:block;position:relative;inset:auto;height:auto;margin:0;background:var(--wt-surface,var(--surface,#fff));color:var(--wt-text,#183d35);}
+@media(max-width:767px){.wusool-server-backdrop{padding:12px}.wusool-server-dialog,.wusool-server-dialog.landscape{width:100%;padding:18px;border-radius:20px}.wusool-server-dialog .tracking-columns{grid-template-columns:1fr;gap:12px}}

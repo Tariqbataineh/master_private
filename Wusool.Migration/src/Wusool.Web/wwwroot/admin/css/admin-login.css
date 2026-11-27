@@ -1,0 +1,173 @@
+:root {
+    --wusool-primary: #087f75;
+    --wusool-primary-dark: #075f59;
+    --wusool-navy: #0b2545;
+    --wusool-light: #eef8f7;
+    --wusool-border: #d4e5e3;
+    --wusool-sidebar: #0b2a43;
+    --wusool-white: #ffffff;
+    --wusool-text-muted: #667085;
+}
+
+body {
+    margin: 0;
+    color: var(--wusool-navy);
+    background-color: #f8fbfb;
+}
+
+.admin-login-page {
+    display: flex;
+    min-height: 100vh;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background:
+        radial-gradient(
+            circle at top right,
+            rgba(8, 127, 117, 0.16),
+            transparent 35%
+        ),
+        #f8fbfb;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 440px;
+    padding: 36px;
+    background-color: var(--wusool-white);
+    border: 1px solid var(--wusool-border);
+    border-radius: 18px;
+    box-shadow: 0 18px 45px rgba(11, 37, 69, 0.08);
+}
+
+.brand-icon {
+    display: inline-flex;
+    width: 58px;
+    height: 58px;
+    align-items: center;
+    justify-content: center;
+    color: var(--wusool-white);
+    background: linear-gradient(135deg, #18b7a5, #168bea);
+    border-radius: 14px;
+    font-size: 1.6rem;
+}
+
+.page-label {
+    color: var(--wusool-primary);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.08rem;
+}
+
+.form-control {
+    min-height: 48px;
+    border-color: var(--wusool-border);
+    border-radius: 10px;
+}
+
+.form-control:focus {
+    border-color: var(--wusool-primary);
+    box-shadow: 0 0 0 0.25rem rgba(8, 127, 117, 0.15);
+}
+
+.input-group .form-control {
+    border-radius: 10px 0 0 10px;
+}
+
+.password-toggle {
+    min-width: 48px;
+    color: var(--wusool-text-muted);
+    background-color: var(--wusool-white);
+    border: 1px solid var(--wusool-border);
+    border-left: 0;
+    border-radius: 0 10px 10px 0;
+}
+
+.btn-wusool {
+    min-height: 48px;
+    color: var(--wusool-white);
+    background-color: var(--wusool-primary);
+    border-color: var(--wusool-primary);
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+.btn-wusool:hover,
+.btn-wusool:focus {
+    color: var(--wusool-white);
+    background-color: var(--wusool-primary-dark);
+    border-color: var(--wusool-primary-dark);
+}
+
+@media (max-width: 575.98px) {
+    .admin-login-page {
+        padding: 16px;
+    }
+
+    .login-card {
+        padding: 24px;
+    }
+}
+
+/* ===== Professional split layout (brand showcase + sign-in form) ===== */
+html body .wusool-public-preferences-bar{position:fixed!important;top:16px;inset-inline-end:20px;inset-inline-start:auto;z-index:20;width:auto!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important;min-height:0!important}
+html body .wusool-public-preferences-bar > a{display:none!important}
+html body .wusool-public-preferences-bar .wusool-preferences{padding:6px!important;border-radius:999px!important;background:rgba(255,255,255,.85)!important;backdrop-filter:blur(10px);border:1px solid rgba(8,127,117,.18)!important;box-shadow:0 8px 24px rgba(11,37,69,.1)!important}
+html[data-wusool-color-mode=dark] body .wusool-public-preferences-bar .wusool-preferences{background:rgba(9,30,36,.8)!important;border-color:rgba(45,212,191,.25)!important}
+html body .admin-login-page.has-showcase{display:grid!important;grid-template-columns:minmax(0,1.1fr) minmax(420px,.9fr);min-height:100vh;padding:0!important;align-items:stretch;background:#f6fafa!important}
+html[data-wusool-color-mode=dark] body .admin-login-page.has-showcase{background:#071a1f!important}
+/* Showcase panel */
+html body .login-showcase{position:relative;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;gap:32px;padding:44px 56px;color:#fff;background:linear-gradient(160deg,rgba(4,22,28,.92) 0%,rgba(5,30,36,.72) 45%,rgba(5,30,36,.35) 100%),url("/org/images/dashboard-hero.webp") center/cover no-repeat,#061c22}
+html body .login-showcase::after{content:"";position:absolute;inset:auto -20% -30% auto;width:70%;height:70%;z-index:-1;background:radial-gradient(circle,rgba(45,212,191,.28),transparent 65%)}
+html body .showcase-brand{display:flex;align-items:center;gap:14px}
+html body .showcase-logo{width:52px;height:52px;border-radius:15px;display:grid;place-items:center;font-size:1.5rem;color:#06201b;background:linear-gradient(135deg,#5eead4,#14b8a6);box-shadow:0 10px 30px rgba(20,184,166,.45)}
+html body .showcase-brand strong{display:block;font-size:1.35rem;font-weight:800;color:#fff!important;letter-spacing:-.01em}
+html body .showcase-brand small{display:block;font-size:.74rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#5eead4!important}
+html body .showcase-copy{max-width:520px}
+html body .showcase-eyebrow{display:inline-block;margin:0 0 14px;padding:5px 12px;border-radius:999px;border:1px solid rgba(94,234,212,.45);background:rgba(45,212,191,.12);font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#99f6e4!important}
+html body .showcase-copy h2{margin:0 0 26px;font-size:clamp(1.9rem,3vw,2.7rem);line-height:1.15;font-weight:800;letter-spacing:-.02em;color:#fff!important;-webkit-text-fill-color:#fff!important;text-shadow:0 2px 24px rgba(0,0,0,.35)}
+html body .showcase-points{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+html body .showcase-points li{display:flex;align-items:center;gap:14px;font-size:1rem;font-weight:600;color:#e2f3f0!important}
+html body .showcase-points i{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:1.1rem;color:#5eead4!important;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(6px)}
+html body .showcase-foot{margin:0;font-size:.82rem;color:#a7c7c1!important}
+html body .showcase-foot i{color:#5eead4!important;margin-inline-end:6px}
+/* Form side */
+html body .has-showcase > .login-card{align-self:center;justify-self:center;width:100%;max-width:440px!important;margin:48px 32px;padding:40px 36px!important;border-radius:22px!important;border:1px solid #dfeceb!important;background:#fff!important;box-shadow:0 24px 60px rgba(11,37,69,.10)!important}
+html[data-wusool-color-mode=dark] body .has-showcase > .login-card{background:#0d2a31!important;border-color:rgba(45,212,191,.2)!important;box-shadow:0 24px 60px rgba(0,0,0,.4)!important}
+/* Branding lives in the showcase; the card keeps only the greeting. */
+html body .has-showcase > .login-card :is(.brand-icon,.wu-primary-heading){display:none!important}
+html body .has-showcase > .login-card > .text-center{text-align:start!important;margin-bottom:28px!important}
+html body .has-showcase > .login-card h2{margin:0 0 6px!important;font-size:1.75rem!important;font-weight:800!important;color:#0b2545!important;-webkit-text-fill-color:#0b2545!important}
+html body .has-showcase > .login-card .text-center > p{font-size:.95rem;color:#5b7380!important}
+html[data-wusool-color-mode=dark] body .has-showcase > .login-card h2{color:#e6f2ef!important;-webkit-text-fill-color:#e6f2ef!important}
+html[data-wusool-color-mode=dark] body .has-showcase > .login-card .text-center > p{color:#9db3ae!important}
+html body .has-showcase .form-label{font-size:.86rem;font-weight:700!important;margin-bottom:6px}
+html body .has-showcase .form-control{min-height:50px!important;border-radius:12px!important;font-size:.95rem}
+/* A strength meter belongs on sign-up, not sign-in. */
+html body .admin-login-page .wxi-password{display:none!important}
+html body .has-showcase #loginButton{min-height:52px!important;margin-top:8px;border-radius:12px!important;font-size:1rem;font-weight:800!important;background:linear-gradient(110deg,#0d9488,#14b8a6)!important;border:0!important;box-shadow:0 12px 28px rgba(20,184,166,.3)!important}
+html body .has-showcase #loginButton:hover{filter:brightness(1.05);transform:translateY(-1px)}
+/* Secondary actions: small, quiet, one line */
+html body .has-showcase #adminLoginForm > .d-flex.gap-2{justify-content:space-between;flex-wrap:wrap;margin-top:18px!important;padding-top:16px;border-top:1px solid #e6efee}
+html[data-wusool-color-mode=dark] body .has-showcase #adminLoginForm > .d-flex.gap-2{border-top-color:rgba(45,212,191,.15)}
+html body .has-showcase #adminLoginForm > .d-flex.gap-2 .btn-link{padding:0!important;font-size:.8rem!important;font-weight:700;text-decoration:none!important;color:#0b7d6d!important}
+html body .has-showcase #adminLoginForm > .d-flex.gap-2 .btn-link:hover{text-decoration:underline!important}
+html[data-wusool-color-mode=dark] body .has-showcase #adminLoginForm > .d-flex.gap-2 .btn-link{color:#5eead4!important}
+@media (max-width:991.98px){
+  html body .admin-login-page.has-showcase{grid-template-columns:minmax(0,1fr)}
+  html body .login-showcase{padding:28px 24px;gap:18px;min-height:0}
+  html body .showcase-copy h2{font-size:1.5rem;margin-bottom:14px}
+  html body .showcase-points,html body .showcase-foot{display:none}
+  html body .has-showcase > .login-card{margin:-28px auto 32px;max-width:calc(100% - 32px)!important;padding:28px 22px!important}
+}
+/* Showcase text is always light on the dark photo (global text colors were winning). */
+html body main.admin-login-page aside.login-showcase :is(strong,span,p,li,h2){color:#e2f3f0!important;-webkit-text-fill-color:#e2f3f0!important}
+html body main.admin-login-page aside.login-showcase .showcase-brand strong,html body main.admin-login-page aside.login-showcase h2{color:#fff!important;-webkit-text-fill-color:#fff!important}
+html body main.admin-login-page aside.login-showcase .showcase-brand small,html body main.admin-login-page aside.login-showcase .showcase-eyebrow{color:#5eead4!important;-webkit-text-fill-color:#5eead4!important}
+html body main.admin-login-page aside.login-showcase .showcase-foot,html body main.admin-login-page aside.login-showcase .showcase-foot span{color:#a7c7c1!important;-webkit-text-fill-color:#a7c7c1!important}
+html body main.admin-login-page aside.login-showcase .showcase-logo i{color:#06201b!important;-webkit-text-fill-color:#06201b!important}
+html body nav#wusoolPublicPreferencesBar.wusool-public-preferences-bar{background:transparent!important;background-image:none!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important}
+html body main.admin-login-page aside.login-showcase{background:linear-gradient(90deg,rgba(4,20,26,.96) 0%,rgba(4,20,26,.88) 48%,rgba(4,20,26,.45) 100%),url("/org/images/dashboard-hero.webp") 70% center/cover no-repeat,#061c22!important}
+
+/* Showcase language: one language at a time, no script (CSP allows only self-hosted scripts). */
+html:not([lang="ar"]) .login-showcase .l-ar,html[lang="ar"] .login-showcase .l-en{display:none!important}

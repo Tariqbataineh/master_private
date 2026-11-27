@@ -1,0 +1,18 @@
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.Hosting;
+using Wusool.Application.Catalog;
+namespace Wusool.Infrastructure.Payments;
+public sealed class StripeSandboxSettings(IConfiguration config,IHostEnvironment env)
+{
+ public bool Ready=>config.GetValue<bool>("Stripe:Enabled")&&config["Stripe:Mode"]=="Sandbox"&&env.IsDevelopment()&&config["Stripe:SecretKey"]?.StartsWith("sk_test_",StringComparison.Ordinal)==true&&config["Stripe:PublishableKey"]?.StartsWith("pk_test_",StringComparison.Ordinal)==true&&config["Stripe:WebhookSecret"]?.StartsWith("whsec_",StringComparison.Ordinal)==true&&config["Stripe:AccountId"]?.StartsWith("acct_",StringComparison.Ordinal)==true&&Uri.TryCreate(config["Stripe:PublicOrigin"],UriKind.Absolute,out var origin)&&origin.Scheme=="https"&&origin.AbsolutePath=="/"&&origin.UserInfo==""&&origin.Query==""&&origin.Fragment=="";
+ public void Require(){if(!Ready)throw new ResourceFailure(503,"STRIPE_SANDBOX_UNCONFIGURED","Configure Development-only Stripe Sandbox credentials, AccountId and HTTPS PublicOrigin. No payment was confirmed.");}
+ public string SecretKey{get{Require();return config["Stripe:SecretKey"]!;}}
+ public string WebhookSecret{get{Require();return config["Stripe:WebhookSecret"]!;}}
+ public string AccountId{get{Require();return config["Stripe:AccountId"]!;}}
+ public string Origin{get{Require();return config["Stripe:PublicOrigin"]!.TrimEnd('/');}}
+}
+public interface IStripeBillingDatabaseGuard{void Require();}
+public sealed class StripeBillingDatabaseGuard(Wusool.Infrastructure.Persistence.WusoolDbContext db,IConfiguration config):IStripeBillingDatabaseGuard
+{
+ public void Require(){var expected=config["Stripe:IsolatedDatabase"];var cs=new Microsoft.Data.SqlClient.SqlConnectionStringBuilder(Microsoft.EntityFrameworkCore.RelationalDatabaseFacadeExtensions.GetConnectionString(db.Database));if(string.IsNullOrWhiteSpace(expected)||cs.InitialCatalog!=expected||!System.Text.RegularExpressions.Regex.IsMatch(expected,@"^Wusool_StripeSandbox_[a-f0-9]{32}$")||!cs.IntegratedSecurity||!new[]{".","DESKTOP-D59CRII","localhost","(local)"}.Contains(cs.DataSource,StringComparer.OrdinalIgnoreCase))throw new ResourceFailure(503,"STRIPE_ISOLATED_DATABASE_REQUIRED","Stripe Sandbox operations require the explicitly configured isolated test database; Wusool_Dev is prohibited."); }
+}

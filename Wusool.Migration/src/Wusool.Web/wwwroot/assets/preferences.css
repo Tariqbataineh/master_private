@@ -1,0 +1,75 @@
+.wusool-preferences{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:6px;position:static!important;z-index:auto;max-width:100%;font-family:inherit;font-size:12px;direction:inherit}
+/* The shared Light / Dark / System selector replaces the visible contrast shortcut. */
+button#highContrast,button#contrastButton {display:none}
+.wusool-preferences button,.wusool-preferences select{min-height:40px;border:1px solid #b4d7d4;border-radius:10px;background:#f5fbfa;color:#134840;padding:7px 10px;font:inherit;cursor:pointer;max-width:100%}.wusool-preferences label{margin:0;color:inherit;font-size:11px}.wusool-preferences :is(button,select):focus-visible{outline:3px solid #ffb648;outline-offset:3px}
+.wusool-preferences[data-location=navbar]{margin-inline-start:auto;order:2}.wusool-preferences[data-location=sidebar]{margin:0 0 9px;padding:10px 3px;border-bottom:1px solid #90c1c533;color:#eefbfa}.wusool-preferences[data-location=sidebar] button,.wusool-preferences[data-location=sidebar] select{background:#163e51;color:#fff;border-color:#51848c}.wusool-public-preferences-bar{display:flex;justify-content:space-between;align-items:center;padding:10px 5%;background:var(--bs-body-bg,#f5fbfa);border-bottom:1px solid #c6dedc}.wusool-public-preferences-bar>a{order:-1;text-decoration:none;font-size:22px;font-weight:800;color:#0b6470}
+html[data-wusool-color-mode=dark] .wusool-preferences button,html[data-wusool-color-mode=dark] .wusool-preferences select{background:#152e3c;color:#ecf7f6;border-color:#52757c}body.high-contrast .wusool-preferences :is(button,select){background:#000!important;color:#fff!important;border:2px solid #fff!important}
+@media(max-width:991px){.navbar>.container>.wusool-preferences{margin-inline-start:0;order:1}.wusool-preferences[data-location=navbar]{font-size:11px;gap:5px}.wusool-preferences label{display:none}.wusool-preferences button,.wusool-preferences select{min-height:38px;padding:6px 8px}.navbar>.container>.navbar-collapse{order:3;width:100%}}
+.wusool-preferences[data-location=navbar]{flex-wrap:nowrap;flex-shrink:0}.wusool-preferences[data-location=navbar] label{display:none}.wusool-preferences[data-location=navbar] select{width:86px}.wusool-preferences[data-location=navbar] button{white-space:nowrap}
+
+:root {
+  --wu-title-size: 1.875rem;
+  --wu-section-size: 1.5rem;
+  --wu-card-size: 1.125rem;
+  --wu-body-size: 1rem;
+  --wu-control-size: .875rem;
+  --wu-helper-size: .8125rem;
+}
+/* Portal typography stays outside the cinematic visitor homepage. */
+:is(.app-shell, .admin-layout, .organization-main, #recruitmentRoot) {
+  font-family: Inter, system-ui, sans-serif;
+  font-size: var(--wu-body-size);
+  line-height: 1.5;
+}
+html[lang='ar'] :is(.app-shell, .admin-layout, .organization-main, #recruitmentRoot) {
+  font-family: Tajawal, system-ui, sans-serif;
+  line-height: 1.65;
+}
+:is(.app-shell, .admin-layout, .organization-main) h1 { font-size: var(--wu-title-size); font-weight: 700; }
+:is(.app-shell, .admin-layout, .organization-main) h2 { font-size: var(--wu-section-size); font-weight: 700; }
+:is(.app-shell, .admin-layout, .organization-main) h3 { font-size: var(--wu-card-size); font-weight: 600; }
+:is(.app-shell, .admin-layout, .organization-main) :is(button, .btn, label, th, td) { font-size: var(--wu-control-size); }
+:is(.app-shell, .admin-layout, .organization-main) :is(input, textarea, select) { font: inherit; font-size: var(--wu-body-size); }
+:is(.app-shell, .admin-layout, .organization-main) small { font-size: var(--wu-helper-size); }
+
+/* Floating language/theme bar for private pages that render no header or sidebar. */
+.wusool-floating-preferences {
+  position: fixed;
+  z-index: 2500;
+  top: 12px;
+  inset-inline-end: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 14px;
+  color: #eefbfc;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .08), rgba(255, 255, 255, 0) 55%), #04303a;
+  border: 1px solid rgba(96, 196, 206, .62);
+  border-top-color: rgba(170, 245, 252, .95);
+  box-shadow: inset 0 1px 0 rgba(190, 255, 255, .5), 0 0 18px rgba(55, 238, 244, .25), 0 10px 24px rgba(0, 0, 0, .35);
+}
+.wusool-floating-preferences .wusool-preferences { display: flex; align-items: center; gap: 8px; margin: 0; }
+.wusool-floating-preferences :is(button, select) { min-height: 38px; border-radius: 10px; color: #eefbfc; background: #05313b; border: 1px solid #3b878d; padding: 0 10px; }
+.wusool-floating-preferences select option { color: #0b2a31; background: #fff; }
+@media print { .wusool-floating-preferences { display: none; } }
+
+/* ===== Language pill + light/dark/auto switch ===== */
+.wusool-sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important;min-height:0!important}
+.wusool-preferences .wusool-lang-pill{display:inline-flex!important;align-items:center;gap:8px;min-height:40px;padding:0 14px!important;border-radius:999px!important;border:1px solid rgba(20,184,166,.45)!important;background:linear-gradient(135deg,rgba(20,184,166,.14),rgba(20,184,166,.04))!important;color:#0b5f57!important;font-weight:800!important;cursor:pointer;transition:transform .15s ease,background .2s ease,box-shadow .2s ease}
+.wusool-preferences .wusool-lang-pill svg{color:#0d9488}
+.wusool-preferences .wusool-lang-pill:hover{background:rgba(20,184,166,.2)!important;box-shadow:0 6px 18px rgba(20,184,166,.25);transform:translateY(-1px)}
+html[data-wusool-color-mode=dark] .wusool-preferences .wusool-lang-pill{color:#ccfbf1!important;border-color:rgba(45,212,191,.45)!important;background:linear-gradient(135deg,rgba(45,212,191,.16),rgba(45,212,191,.04))!important}
+html[data-wusool-color-mode=dark] .wusool-preferences .wusool-lang-pill svg{color:#5eead4}
+.wusool-theme-seg{position:relative;display:inline-grid;grid-template-columns:repeat(3,36px);gap:2px;padding:3px;border-radius:999px;border:1px solid rgba(20,184,166,.35);background:rgba(255,255,255,.7);box-shadow:inset 0 1px 3px rgba(0,0,0,.08)}
+html[data-wusool-color-mode=dark] .wusool-theme-seg{background:rgba(255,255,255,.06);border-color:rgba(45,212,191,.35)}
+.wusool-theme-seg::before{content:"";position:absolute;top:3px;bottom:3px;left:3px;width:36px;border-radius:999px;background:linear-gradient(135deg,#fde68a,#f59e0b);box-shadow:0 0 14px rgba(245,158,11,.55);transition:transform .3s cubic-bezier(.2,.8,.2,1),background .3s ease,box-shadow .3s ease}
+.wusool-theme-seg[data-value=dark]::before{transform:translateX(38px);background:linear-gradient(135deg,#c7d2fe,#6366f1);box-shadow:0 0 14px rgba(99,102,241,.6)}
+.wusool-theme-seg[data-value=system]::before{transform:translateX(76px);background:linear-gradient(135deg,#5eead4,#0d9488);box-shadow:0 0 14px rgba(20,184,166,.55)}
+html[dir=rtl] .wusool-theme-seg{direction:ltr}
+.wusool-theme-seg button{position:relative;z-index:1;width:36px!important;height:32px!important;min-height:0!important;padding:0!important;border:0!important;border-radius:999px!important;background:transparent!important;display:grid;place-items:center;color:#5b7380!important;cursor:pointer;transition:color .2s ease,transform .15s ease}
+html[data-wusool-color-mode=dark] .wusool-theme-seg button{color:#9db3ae!important}
+.wusool-theme-seg button:hover{transform:scale(1.08)}
+.wusool-theme-seg button.is-on{color:#1f2937!important}
+.wusool-theme-seg[data-value=dark] button.is-on{color:#0b1020!important}
+.wusool-theme-seg button:focus-visible{outline:2px solid #0d9488;outline-offset:2px}

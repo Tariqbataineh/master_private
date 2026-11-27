@@ -1,0 +1,29 @@
+{
+  "model": "YOLOX-Nano",
+  "license": "Apache-2.0 (see YOLOX-LICENSE)",
+  "source": "https://github.com/Megvii-BaseDetection/YOLOX/releases/download/0.1.1rc0/yolox_nano.onnx",
+  "sha256": "c789161ed43c8269fcd4e67c67eeeb4e80c622da2eb296a20bc6007bd18a0b7d",
+  "input": {
+    "name": "images",
+    "type": "float32",
+    "dimensions": [
+      1,
+      3,
+      416,
+      416
+    ],
+    "preprocessing": "BGR unnormalized top-left 114 letterbox"
+  },
+  "expectedOutput": [
+    1,
+    3549,
+    85
+  ],
+  "runtime": {
+    "package": "onnxruntime-web",
+    "version": "1.23.2",
+    "license": "MIT",
+    "npmIntegrityVerified": true
+  },
+  "safety": "Assistive object labels only. No location, distance, compliance or safe-movement inference."
+}

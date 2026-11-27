@@ -1,0 +1,205 @@
+/* Wusool dialogs — one look for every popup, modal, confirmation and preview in all roles
+   (visitor, Organization, Admin, public). Visual reference: the Track Visit modal
+   (/assets/track-visit.css): midnight-teal glass, bright cyan rim + top highlight, clear text.
+   Targets:  native <dialog> (all role scripts) · the portal modal component (.modal-backdrop > .modal)
+             · Bootstrap modals (.modal .modal-content).  Track Visit keeps its own file.
+   The :is(html.wo, html) prefix keeps these rules ahead of the role themes without !important wars. */
+
+:root {
+  --wdlg-text: #eefbfc;
+  --wdlg-muted: #c3dfe4;
+  --wdlg-accent: #37eef4;
+  --wdlg-rim: rgba(96, 196, 206, .62);
+  --wdlg-rim-top: rgba(170, 245, 252, .95);
+  --wdlg-field: #05313b;
+  --wdlg-field-rim: #3b878d;
+  --wdlg-surface:
+    radial-gradient(40% 12px at 50% 0, rgba(190, 255, 255, .85), rgba(190, 255, 255, 0) 100%),
+    radial-gradient(700px 320px at 85% -10%, rgba(2, 95, 109, .42), transparent 65%),
+    linear-gradient(180deg, rgba(255, 255, 255, .06) 0, rgba(255, 255, 255, 0) 24%),
+    linear-gradient(0deg, rgba(116, 197, 202, .08) 0, rgba(116, 197, 202, 0) 20%),
+    linear-gradient(180deg, #073d48 0%, #042b35 60%, #032631 100%);
+  --wdlg-glow:
+    inset 0 1px 0 rgba(190, 255, 255, .6),
+    inset 0 -1px 0 rgba(116, 197, 202, .45),
+    0 0 0 1px rgba(0, 10, 14, .6),
+    0 0 40px rgba(55, 238, 244, .26),
+    0 26px 60px rgba(0, 0, 0, .55);
+}
+
+/* ---------- Containers ---------- */
+:is(html.wo, html) body dialog[open]:not(.tv-modal),
+:is(html.wo, html) body .modal-backdrop > .modal:not(.tv-modal),
+:is(html.wo, html) body .modal.show .modal-content,
+:is(html.wo, html) body .modal[style*="display: block"] .modal-content {
+  box-sizing: border-box;
+  max-width: calc(100vw - 24px) !important;
+  max-height: calc(100dvh - 24px) !important;
+  overflow: auto;
+  color: var(--wdlg-text) !important;
+  background: var(--wdlg-surface) !important;
+  border: 1px solid var(--wdlg-rim) !important;
+  border-top-color: var(--wdlg-rim-top) !important;
+  border-radius: 22px !important;
+  box-shadow: var(--wdlg-glow) !important;
+  color-scheme: dark;
+  scrollbar-color: rgba(55, 238, 244, .55) transparent;
+}
+:is(html.wo, html) body dialog[open]:not(.tv-modal) { padding: clamp(18px, 2.4vw, 26px) !important; }
+:is(html.wo, html) body dialog:not(.tv-modal)::backdrop { background: rgba(0, 14, 20, .72); backdrop-filter: blur(5px); }
+:is(html.wo, html) body .modal-backdrop:has(> .modal:not(.tv-modal)) { background: rgba(0, 14, 20, .72) !important; backdrop-filter: blur(5px); }
+:is(html.wo, html) body .modal-backdrop.show { background: #000c10; }
+:is(html.wo, html) body .modal-backdrop.show.fade { opacity: .72; }
+
+/* Every inner block shares the glass — no stray white cards inside a dialog. */
+:is(html.wo, html) body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) :is(form, .modal-header, .modal-body, .modal-footer, section, article, header, footer, fieldset, .card, .content-card, .card-body, .panel, .bg-white, .bg-light, .bg-body, .bg-body-tertiary, .list-group-item, .table, .table > :not(caption) > * > *, details, .accordion-item, .accordion-button) {
+  background-color: transparent !important;
+  color: inherit !important;
+}
+:is(html.wo, html) body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) :is(.card, .content-card, .panel, fieldset, details, .list-group-item, .visit-pass, .notice) {
+  background: linear-gradient(180deg, rgba(255, 255, 255, .06), rgba(255, 255, 255, 0) 55%), rgba(3, 47, 58, .75) !important;
+  border: 1px solid rgba(96, 196, 206, .45) !important;
+  border-top-color: rgba(150, 236, 248, .7) !important;
+  border-radius: 14px !important;
+}
+:is(html.wo, html) body :is(.modal-header, .modal-footer) { border-color: rgba(96, 196, 206, .28) !important; }
+
+/* ---------- Text ---------- */
+:is(html.wo, html) body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) :is(h1, h2, h3, h4, h5, h6, strong, b, legend, .modal-title, summary, th) { color: #fff !important; }
+:is(html.wo, html) body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) :is(h2, .modal-title):first-of-type {
+  margin-top: 0;
+  padding-inline-start: 14px;
+  border-inline-start: 4px solid var(--wdlg-accent);
+  font-weight: 800;
+  line-height: 1.2;
+}
+:is(html.wo, html) body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) :is(p, li, dd, dt, span, td, label, small, .form-text, .text-muted, .text-secondary, .muted, time, div) { color: inherit !important; }
+:is(html.wo, html) body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) :is(small, .form-text, .text-muted, .text-secondary, .muted, .text-body-secondary) { color: var(--wdlg-muted) !important; }
+:is(html.wo, html) body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) :is(.text-dark, .text-black, .text-body) { color: var(--wdlg-text) !important; }
+:is(html.wo, html) body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) a:not(.btn) { color: #7ff3f8 !important; }
+:is(html.wo, html) body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) :is(.text-danger, .validation, [data-error], [role="alert"], .invalid-feedback, .error) { color: #ffb4bf !important; }
+:is(html.wo, html) body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) :is(.text-success, .valid-feedback) { color: #8ff5c9 !important; }
+:is(html.wo, html) body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) .text-warning { color: #ffd36b !important; }
+:is(html.wo, html) body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) :is(p, li, label, td, th, dd, small) { overflow-wrap: anywhere; }
+:is(html.wo, html) body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) :is(p, li, label, h2, h3, h4, td, th, small, span):empty { display: none; }
+
+/* Arabic: no Latin letter-spacing/caps tricks (they break joined letters), Arabic-capable font. */
+html[lang="ar"] body :is(dialog[open], .modal-backdrop > .modal, .modal-content),
+html[lang="ar"] body :is(dialog[open], .modal-backdrop > .modal, .modal-content) * {
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  font-family: "Tajawal", "Cairo", "Noto Kufi Arabic", "Segoe UI", system-ui, sans-serif;
+}
+html[lang="ar"] body :is(dialog[open], .modal-backdrop > .modal, .modal-content) :is(.bi, [class^="bi-"], [class*=" bi-"]) { font-family: bootstrap-icons !important; }
+html[lang="ar"] body :is(dialog[open], .modal-backdrop > .modal, .modal-content) { line-height: 1.6; }
+
+/* ---------- Fields ---------- */
+:is(html.wo, html) body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="color"]), select, textarea, .form-control, .form-select) {
+  color: #fff !important;
+  background-color: var(--wdlg-field) !important;
+  background-image: none;
+  border: 1px solid var(--wdlg-field-rim) !important;
+  border-bottom-color: #5da0a7 !important;
+  border-radius: 12px !important;
+  box-shadow: inset 0 1px 0 rgba(176, 255, 255, .2) !important;
+  min-height: 44px;
+}
+:is(html.wo, html) body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) select:is(.form-select, :not([multiple])) {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23c3dfe4' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e") !important;
+  background-repeat: no-repeat !important;
+  background-position: right 12px center !important;
+  background-size: 14px 10px !important;
+  padding-inline-end: 34px !important;
+}
+html[dir="rtl"] body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) select:is(.form-select, :not([multiple])) { background-position: left 12px center !important; }
+:is(html.wo, html) body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) :is(input, select, textarea, .form-control, .form-select)::placeholder { color: #9fc3c8 !important; opacity: 1; }
+:is(html.wo, html) body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) :is(input, select, textarea, .form-control, .form-select):focus {
+  outline: none !important;
+  border-color: var(--wdlg-accent) !important;
+  box-shadow: 0 0 0 3px rgba(55, 238, 244, .3), 0 0 16px rgba(55, 238, 244, .3) !important;
+}
+:is(html.wo, html) body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) :is(input, select, textarea):disabled,
+:is(html.wo, html) body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) :is(input, textarea)[readonly] { opacity: .75; }
+:is(html.wo, html) body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) select option { color: #0b2a31; background: #fff; }
+:is(html.wo, html) body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) :is(input[type="checkbox"], input[type="radio"]) { accent-color: #22c3cd; width: 18px; height: 18px; }
+:is(html.wo, html) body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) input[type="file"] { color: var(--wdlg-muted); }
+:is(html.wo, html) body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) input[type="file"]::file-selector-button {
+  margin-inline-end: 10px; padding: 8px 14px; border-radius: 10px; color: #eafdff; cursor: pointer;
+  background: linear-gradient(180deg, #005961, #00494f 50%, #00767d); border: 1px solid #1d8d93; border-top-color: #68eef0;
+}
+
+/* ---------- Buttons ---------- */
+:is(html.wo, html) body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) :is(.btn, button.primary, button.outline) {
+  min-height: 44px;
+  border-radius: 12px !important;
+  font-weight: 700 !important;
+}
+/* primary: cyan glass with focused top highlight */
+:is(html.wo, html) body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) :is(.btn-primary, .btn-wusool, .btn-success, .btn.primary, button[type="submit"].btn:not([class*="outline"]):not([class*="danger"]):not(.soft)) {
+  color: #022a30 !important;
+  background:
+    radial-gradient(50% 7px at 50% 0, rgba(255, 255, 255, .85), rgba(255, 255, 255, 0) 100%),
+    linear-gradient(180deg, #6ff0f5 0%, #2ccdd6 46%, #18b4be 78%, #2fd3dc 100%) !important;
+  border: 1px solid #8ff8fb !important;
+  border-bottom-color: #109ba4 !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .75), 0 0 16px rgba(55, 238, 244, .5) !important;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, .35);
+}
+/* secondary / outline / close: dark teal glass with cyan rim */
+:is(html.wo, html) body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) :is(.btn-secondary, .btn-light, .btn-outline-secondary, .btn-outline-primary, .btn-outline-wusool, .btn-outline-success, .btn-outline-dark, .btn-outline-light, .btn-link, .btn.outline, .btn.soft, .btn.white) {
+  color: #f2fdff !important;
+  background:
+    radial-gradient(50% 6px at 50% 0, rgba(190, 255, 255, .6), rgba(190, 255, 255, 0) 100%),
+    linear-gradient(180deg, #005961 0%, #00494f 48%, #00545c 82%, #00767d 100%) !important;
+  border: 1px solid #1d8d93 !important;
+  border-top-color: #68eef0 !important;
+  box-shadow: inset 0 1px 0 rgba(200, 255, 255, .45), 0 0 12px rgba(55, 238, 244, .25) !important;
+  text-decoration: none !important;
+}
+:is(html.wo, html) body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) :is(.btn-danger, .btn-outline-danger, .btn.danger) {
+  color: #fff !important;
+  background: radial-gradient(50% 6px at 50% 0, rgba(255, 220, 225, .7), transparent 100%), linear-gradient(180deg, #c93f55, #9e2537) !important;
+  border: 1px solid rgba(255, 170, 180, .8) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), 0 0 14px rgba(230, 100, 120, .35) !important;
+}
+:is(html.wo, html) body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) :is(.btn-warning, .btn-outline-warning) {
+  color: #2b1d00 !important; background: linear-gradient(180deg, #ffe08a, #f2b33d) !important; border: 1px solid #ffe7a8 !important;
+}
+:is(html.wo, html) body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) :is(.btn, button):is(:disabled, [disabled], [aria-disabled="true"]) { opacity: .55 !important; cursor: not-allowed; filter: saturate(.6); }
+:is(html.wo, html) body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) :is(.btn, button):focus-visible { outline: 3px solid var(--wdlg-accent) !important; outline-offset: 2px; }
+:is(html.wo, html) body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) :is(.btn-close) { filter: invert(1) grayscale(1) brightness(1.6); opacity: .9; }
+:is(html.wo, html) body .modal-backdrop > .modal:not(.tv-modal) .modal-header .icon-btn {
+  width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50% !important; color: #fff !important;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .12), rgba(255, 255, 255, .02)), #04303a !important;
+  border: 1.5px solid rgba(220, 250, 255, .7) !important;
+}
+:is(html.wo, html) body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) :is(.initial-actions, .form-actions, .modal-footer, .dialog-actions, .wusool-confirm-actions) {
+  display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end; align-items: center;
+}
+
+/* ---------- Tables, badges, alerts, previews ---------- */
+:is(html.wo, html) body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) table { --bs-table-bg: transparent; --bs-table-color: var(--wdlg-text); border-color: rgba(96, 196, 206, .3) !important; }
+:is(html.wo, html) body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) :is(th, td) { border-color: rgba(96, 196, 206, .25) !important; }
+:is(html.wo, html) body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) .badge {
+  color: #dffcfe !important; background: rgba(55, 238, 244, .12) !important; border: 1px solid rgba(104, 238, 240, .55); border-radius: 999px;
+}
+:is(html.wo, html) body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) .alert {
+  color: var(--wdlg-text) !important; background: rgba(55, 238, 244, .08) !important; border: 1px solid rgba(104, 238, 240, .4) !important; border-radius: 12px;
+}
+:is(html.wo, html) body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) :is(.alert-danger) { background: rgba(255, 100, 120, .1) !important; border-color: rgba(255, 140, 155, .6) !important; color: #ffc2cb !important; }
+:is(html.wo, html) body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) :is(.alert-warning, .notice) { background: rgba(255, 201, 77, .1) !important; border-color: rgba(242, 179, 61, .55) !important; color: #ffe7ad !important; }
+:is(html.wo, html) body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) :is(.alert-success) { background: rgba(80, 220, 170, .1) !important; border-color: rgba(120, 240, 200, .5) !important; color: #b8fbe0 !important; }
+:is(html.wo, html) body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) :is(img, video, canvas, iframe):not(.bi) { max-width: 100%; border-radius: 12px; }
+:is(html.wo, html) body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) :is(pre, code) { color: #dffcfe; background: rgba(0, 0, 0, .25); border-radius: 8px; }
+:is(html.wo, html) body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) hr { border-color: rgba(96, 196, 206, .3); opacity: 1; }
+:is(html.wo, html) body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) :is(.leaflet-container) { border-radius: 14px; border: 1px solid rgba(150, 236, 248, .6); }
+
+/* ---------- Phones ---------- */
+@media (max-width: 600px) {
+  :is(html.wo, html) body dialog[open]:not(.tv-modal),
+  :is(html.wo, html) body .modal-backdrop > .modal:not(.tv-modal) { width: calc(100vw - 16px) !important; max-height: calc(100dvh - 16px) !important; padding: 16px !important; border-radius: 18px !important; }
+  :is(html.wo, html) body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) :is(.initial-actions, .form-actions, .modal-footer, .dialog-actions) > :is(.btn, button) { flex: 1 1 140px; }
+}
+@media (forced-colors: active) {
+  :is(dialog[open], .modal-backdrop > .modal, .modal-content) { border: 1px solid CanvasText !important; }
+}

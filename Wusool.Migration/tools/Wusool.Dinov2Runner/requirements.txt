@@ -1,0 +1,7 @@
+# Pinned runtime; CUDA 11.8 wheels use the existing driver (no driver installation).
+# Install torch from https://download.pytorch.org/whl/cu118, remaining packages from PyPI.
+torch==2.7.1+cu118
+transformers==4.51.3
+safetensors==0.5.3
+pillow==11.2.1
+numpy==2.2.6

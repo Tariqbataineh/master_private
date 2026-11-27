@@ -1,0 +1,229 @@
+/* ==========================================================================
+   Wusool rail sidebar (Admin + Organization) — GENERATED from rail.src.css; html body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail is the high-specificity prefix.
+   Desktop: a slim icon rail that expands over the page on hover/keyboard focus.
+   Phone/tablet (< 992px): the existing slide-in menu, always expanded.
+   ========================================================================== */
+:root {
+  --wr-collapsed: 76px;
+  --wr-expanded: 268px;
+  --wr-bg-1: #0b2236;
+  --wr-bg-2: #06192a;
+  --wr-line: rgba(148, 230, 220, .10);
+  --wr-text: #e6f4f2;
+  --wr-muted: #8fb0ad;
+  --wr-accent: #2dd4bf;
+  --wr-accent-2: #14b8a6;
+  --wr-hover: rgba(255, 255, 255, .06);
+  --wr-ease: cubic-bezier(.2, .8, .2, 1);
+}
+
+/* ---------- surface ---------- */
+html body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail {
+  display: flex !important;
+  flex-direction: column !important;
+  color: var(--wr-text) !important;
+  background: radial-gradient(120% 60% at 0% 0%, rgba(45, 212, 191, .10), transparent 60%),
+              linear-gradient(180deg, var(--wr-bg-1), var(--wr-bg-2)) !important;
+  border: 0 !important;
+  border-inline-end: 1px solid var(--wr-line) !important;
+  box-shadow: none !important;
+  overflow: hidden !important;
+}
+html body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail .offcanvas-header, html body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail .offcanvas-body { background: transparent !important; color: inherit !important; }
+html body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail .offcanvas-body { display: flex !important; flex-direction: column !important; min-height: 0; height: 100%; padding: 0 !important; }
+
+/* ---------- brand ---------- */
+html body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail .sidebar-brand, html body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail .sidebar-header {
+  display: flex !important; align-items: center !important; gap: 12px !important;
+  min-height: 72px; padding: 14px 17px !important; margin: 0 !important;
+  border-bottom: 1px solid var(--wr-line) !important; background: transparent !important;
+}
+html body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail .sidebar-header .sidebar-brand { padding: 0 !important; min-height: 0; border: 0 !important; }
+html body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail .brand-link, html body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail .sidebar-header .sidebar-brand { display: flex !important; align-items: center !important; gap: 12px !important; color: #fff !important; text-decoration: none !important; min-width: 0; }
+html body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail .brand-icon, html body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail .sidebar-brand-icon {
+  display: inline-grid !important; place-items: center; flex: 0 0 42px !important;
+  width: 42px !important; height: 42px !important; border-radius: 13px !important;
+  color: #04201d !important; font-size: 1.2rem !important;
+  background: linear-gradient(135deg, #5eead4, var(--wr-accent-2)) !important;
+  box-shadow: 0 8px 22px rgba(20, 184, 166, .35), inset 0 1px 0 rgba(255, 255, 255, .45) !important;
+}
+html body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail .brand-link > div, html body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail .sidebar-brand > span:not(.sidebar-brand-icon) { display: flex; flex-direction: column; line-height: 1.15; white-space: nowrap; }
+html body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail .brand-link .fs-4, html body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail .sidebar-brand strong { font-size: 1.12rem !important; font-weight: 800 !important; color: #fff !important; letter-spacing: .01em; }
+html body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail .brand-link small, html body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail .sidebar-brand small { font-size: .68rem !important; font-weight: 700 !important; letter-spacing: .14em; text-transform: uppercase; color: var(--wr-accent) !important; }
+
+/* the old profile card at the top (organization) moves to the footer; never shown up here */
+html body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail > .sidebar-organization { display: none !important; }
+
+/* ---------- navigation ---------- */
+html body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail .sidebar-navigation {
+  flex: 1 1 auto !important; min-height: 0; overflow-y: auto !important; overflow-x: hidden !important;
+  padding: 10px 12px 14px !important; margin: 0 !important;
+  scrollbar-width: thin; scrollbar-color: rgba(148, 230, 220, .25) transparent;
+}
+html body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail .sidebar-navigation::-webkit-scrollbar { width: 6px; }
+html body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail .sidebar-navigation::-webkit-scrollbar-thumb { background: rgba(148, 230, 220, .22); border-radius: 6px; }
+
+html body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail .sidebar-section-title, html body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail .sidebar-label {
+  position: relative; display: block !important; height: 26px; line-height: 26px !important;
+  margin: 12px 4px 4px !important; padding: 0 12px !important;
+  font-size: .66rem !important; font-weight: 800 !important; letter-spacing: .14em !important; text-transform: uppercase;
+  color: var(--wr-muted) !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+html body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail .sidebar-section-title:first-child, html body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail .sidebar-label:first-child { margin-top: 2px !important; }
+html body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail .sidebar-section-title::after, html body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail .sidebar-label::after { content: none !important; }
+html body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail .sidebar-section-title::before, html body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail .sidebar-label::before {
+  content: ""; position: absolute; inset-inline: 14px; top: 50%; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(148, 230, 220, .28), transparent); opacity: 0; transition: opacity .18s;
+}
+
+html body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail .nav-link, html body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail .sidebar-link {
+  position: relative; display: flex !important; align-items: center !important; gap: 14px !important;
+  height: 44px; margin: 2px 0 !important; padding: 0 16px !important;
+  border-radius: 12px !important; border: 0 !important;
+  color: rgba(230, 244, 242, .78) !important; background: transparent !important;
+  font-size: .9rem !important; font-weight: 600 !important; text-decoration: none !important;
+  white-space: nowrap; overflow: hidden;
+  transition: background-color .16s, color .16s, transform .16s var(--wr-ease);
+}
+html body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail .nav-link > i, html body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail .sidebar-link > i {
+  flex: 0 0 20px; width: 20px; text-align: center; font-size: 1.12rem !important; line-height: 1;
+  color: rgba(230, 244, 242, .72); transition: color .16s, transform .16s var(--wr-ease);
+}
+html body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail .wr-label { overflow: hidden; text-overflow: ellipsis; transition: opacity .16s, transform .2s var(--wr-ease); }
+html body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail .nav-link .badge, html body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail .sidebar-link .badge { margin-inline-start: auto; }
+
+html body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail .nav-link:hover, html body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail .sidebar-link:hover, html body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail .nav-link:focus-visible, html body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail .sidebar-link:focus-visible {
+  color: #fff !important; background: var(--wr-hover) !important;
+}
+html body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail .nav-link:hover > i, html body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail .sidebar-link:hover > i { color: var(--wr-accent); transform: scale(1.08); }
+html body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail .nav-link:focus-visible, html body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail .sidebar-link:focus-visible, html body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail .wr-foot :focus-visible { outline: 2px solid var(--wr-accent) !important; outline-offset: 2px; }
+
+html body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail .nav-link.active, html body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail .sidebar-link.active, html body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail .nav-link[aria-current="page"], html body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail .sidebar-link[aria-current="page"] {
+  color: #fff !important;
+  background: linear-gradient(90deg, rgba(45, 212, 191, .24), rgba(45, 212, 191, .06)) !important;
+  box-shadow: inset 0 0 0 1px rgba(45, 212, 191, .22) !important;
+}
+:dir(rtl) html body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail .nav-link.active, :dir(rtl) html body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail .sidebar-link.active { background: linear-gradient(270deg, rgba(45, 212, 191, .24), rgba(45, 212, 191, .06)) !important; }
+html body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail .nav-link.active > i, html body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail .sidebar-link.active > i { color: var(--wr-accent); }
+html body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail .nav-link.active::before, html body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail .sidebar-link.active::before {
+  content: ""; position: absolute; inset-inline-start: 0; top: 10px; bottom: 10px; width: 3px; border-radius: 3px;
+  background: var(--wr-accent); box-shadow: 0 0 12px rgba(45, 212, 191, .8);
+}
+
+/* ---------- footer: compact account + language + logout ---------- */
+html body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail .wr-foot {
+  display: grid !important; grid-template-columns: 1fr 1fr; gap: 8px;
+  margin: 0 !important; padding: 12px !important;
+  background: transparent !important; border: 0 !important; border-top: 1px solid var(--wr-line) !important; border-radius: 0 !important;
+}
+html body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail .wr-foot-wrap { padding: 0 !important; margin: 0 !important; }
+html body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail .wr-me {
+  grid-column: 1 / -1; grid-row: 1; display: flex !important; align-items: center; gap: 12px;
+  min-width: 0; padding: 6px 7px; margin: 0 !important; border-radius: 12px;
+  color: #fff !important; text-decoration: none !important; background: transparent !important; border: 0 !important;
+}
+html body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail a.wr-me:hover { background: var(--wr-hover) !important; }
+html body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail .wr-avatar, html body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail .wr-me .account-avatar, html body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail .wr-me .sidebar-avatar {
+  display: inline-grid !important; place-items: center; flex: 0 0 38px !important; width: 38px !important; height: 38px !important;
+  margin: 0 !important; border-radius: 50% !important; font-size: .82rem !important; font-weight: 800 !important;
+  color: #04201d !important; background: linear-gradient(135deg, #99f6e4, var(--wr-accent)) !important;
+  box-shadow: 0 0 0 3px rgba(45, 212, 191, .18) !important;
+}
+html body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail .wr-me-text { display: flex !important; flex-direction: column; min-width: 0; line-height: 1.2; }
+html body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail .wr-me-text > :first-child { color: #fff !important; font-weight: 700 !important; font-size: .88rem !important; margin: 0 !important; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail .wr-me-text > :last-child { color: var(--wr-muted) !important; font-size: .74rem !important; font-weight: 600 !important; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail .wr-me .sidebar-profile-arrow { display: none !important; }
+
+html body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail .wr-foot > .wusool-preferences { grid-column: 1; grid-row: 2; display: flex !important; margin: 0 !important; padding: 0 !important; border: 0 !important; }
+html body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail .wr-foot > .wusool-preferences label, html body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail .wr-foot > .wusool-preferences select { display: none !important; }
+html body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail .wr-foot > .wusool-preferences button, html body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail .wr-logout {
+  display: inline-flex !important; align-items: center; justify-content: center; gap: 8px;
+  width: 100%; height: 38px; margin: 0 !important; padding: 0 10px !important; border-radius: 10px !important;
+  font-size: .8rem !important; font-weight: 700 !important; white-space: nowrap; text-decoration: none !important;
+  color: var(--wr-text) !important; background: rgba(255, 255, 255, .05) !important; border: 1px solid rgba(148, 230, 220, .16) !important;
+  transition: background-color .16s, border-color .16s, color .16s;
+}
+html body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail .wr-foot > .wusool-preferences button::before { content: "\F3EE"; font-family: "bootstrap-icons"; font-weight: 400; font-size: .95rem; color: var(--wr-accent); }
+html body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail .wr-foot > .wusool-preferences button:hover { background: rgba(45, 212, 191, .14) !important; border-color: rgba(45, 212, 191, .45) !important; color: #fff !important; }
+html body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail .wr-logout { grid-column: 2; grid-row: 2; }
+html body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail .wr-foot:not(:has(> .wusool-preferences)) .wr-logout { grid-column: 1 / -1; }
+html body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail .wr-logout > i { font-size: .95rem; color: #fca5a5 !important; width: auto; flex: none; }
+html body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail .wr-logout:hover { background: rgba(248, 113, 113, .14) !important; border-color: rgba(248, 113, 113, .45) !important; color: #fff !important; }
+html body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail .wr-logout::before { content: none !important; }
+
+/* ---------- desktop rail behaviour ---------- */
+@media (min-width: 992px) {
+  :root { --organization-sidebar-width: var(--wr-collapsed) !important; --sidebar-width: var(--wr-collapsed) !important; }
+
+  html body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail {
+    width: var(--wr-collapsed) !important; min-width: var(--wr-collapsed) !important; max-width: none !important;
+    height: 100vh !important; visibility: visible !important; transform: none !important; z-index: 1040 !important;
+    transition: width .24s var(--wr-ease) .14s, flex-basis .24s var(--wr-ease) .14s, box-shadow .24s, margin .24s var(--wr-ease) .14s !important;
+  }
+  /* Admin pages: the rail is a flex item; while open it overlaps the page instead of pushing it. */
+  html body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail.admin-sidebar { position: sticky !important; top: 0 !important; flex: 0 0 var(--wr-collapsed) !important; }
+  /* Organization pages: the rail is fixed to the start edge. */
+  html body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail.organization-sidebar { position: fixed !important; inset-block: 0 !important; inset-inline-start: 0 !important; inset-inline-end: auto !important; }
+
+  html body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail:hover, html body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail:focus-within {
+    width: var(--wr-expanded) !important;
+    box-shadow: 22px 0 60px rgba(2, 12, 20, .45) !important;
+    transition-delay: .05s !important;
+  }
+  :dir(rtl) html body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail:hover, :dir(rtl) html body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail:focus-within { box-shadow: -22px 0 60px rgba(2, 12, 20, .45) !important; }
+  html body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail.admin-sidebar:hover, html body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail.admin-sidebar:focus-within { flex-basis: var(--wr-expanded) !important; margin-inline-end: calc(var(--wr-collapsed) - var(--wr-expanded)) !important; }
+
+  /* collapsed: icons only */
+  html body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail:not(:hover):not(:focus-within) .wr-label,
+  html body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail:not(:hover):not(:focus-within) .brand-link > div,
+  html body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail:not(:hover):not(:focus-within) .sidebar-brand > span:not(.sidebar-brand-icon),
+  html body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail:not(:hover):not(:focus-within) .wr-me-text,
+  html body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail:not(:hover):not(:focus-within) .badge { opacity: 0; transform: translateX(-6px); pointer-events: none; }
+  :dir(rtl) html body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail:not(:hover):not(:focus-within) .wr-label { transform: translateX(6px); }
+  html body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail:not(:hover):not(:focus-within) .sidebar-section-title,
+  html body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail:not(:hover):not(:focus-within) .sidebar-label { color: transparent !important; }
+  html body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail:not(:hover):not(:focus-within) .sidebar-section-title::before,
+  html body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail:not(:hover):not(:focus-within) .sidebar-label::before { opacity: 1; }
+  html body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail:not(:hover):not(:focus-within) .sidebar-navigation { scrollbar-width: none; }
+  html body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail:not(:hover):not(:focus-within) .sidebar-navigation::-webkit-scrollbar { width: 0; }
+  html body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail:not(:hover):not(:focus-within) .wr-foot > .wusool-preferences,
+  html body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail:not(:hover):not(:focus-within) .wr-logout { display: none !important; }
+  html body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail:hover .wr-label, html body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail:focus-within .wr-label { transition-delay: .08s; }
+
+  /* the page keeps a collapsed-rail gutter */
+  html body.has-organization-sidebar > :is(.organization-content, .organization-main, .organization-main-content, .main-content, .page-content) {
+    margin-left: 0 !important; margin-right: 0 !important; margin-inline-start: var(--wr-collapsed) !important;
+    width: auto !important; max-width: none !important;
+  }
+}
+
+/* ---------- phone / tablet: slide-in menu keeps full labels ---------- */
+@media (max-width: 991.98px) {
+  html body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail { width: min(300px, 86vw) !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail, html body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail * { transition: none !important; }
+}
+
+/* ---------- light-mode safety: the rail stays dark, so its icons/labels keep light colours ---------- */
+html body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail :is(.nav-link,.sidebar-link) > i { color: rgba(230, 244, 242, .78) !important; }
+html body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail :is(.nav-link,.sidebar-link):hover > i { color: #fff !important; }
+html body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail :is(.nav-link,.sidebar-link):is(.active,[aria-current="page"]) > i { color: var(--wr-accent) !important; }
+html body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail :is(.nav-link,.sidebar-link) .wr-label { color: inherit !important; }
+
+/* ---------- theme switch: a rail item (icon when collapsed, icon + label when expanded) ---------- */
+html body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail .wo-theme-switch {
+  display: flex !important; align-items: center !important; gap: 14px !important;
+  width: 100% !important; max-width: none !important; height: 44px; margin: 6px 0 !important; padding: 0 16px !important;
+  border-radius: 12px !important; border: 1px solid var(--wr-line) !important;
+  background: rgba(255, 255, 255, .04) !important; color: rgba(230, 244, 242, .85) !important;
+  font-size: .9rem !important; font-weight: 600 !important; white-space: nowrap; overflow: hidden; cursor: pointer;
+}
+html body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail .wo-theme-switch i { flex: 0 0 20px; width: 20px; text-align: center; font-size: 1.1rem; color: #fcd34d !important; }
+html body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail .wo-theme-switch span { display: inline !important; overflow: hidden; text-overflow: ellipsis; transition: opacity .16s; }
+html body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail .wo-theme-switch:hover { background: var(--wr-hover) !important; color: #fff !important; }
+@media (min-width: 992px) {
+  html body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail:not(:hover):not(:focus-within) .wo-theme-switch { padding: 0 !important; justify-content: center !important; gap: 0 !important; }
+  html body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail:not(:hover):not(:focus-within) .wo-theme-switch span { opacity: 0; width: 0; }
+}

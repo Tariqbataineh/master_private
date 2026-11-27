@@ -1,0 +1,48 @@
+@model Wusool.Web.Models.PublicPages.PublicPageViewModel
+@{
+    Layout = "~/Views/Shared/_PublicLayout.cshtml";
+    var page = System.IO.Path.GetFileNameWithoutExtension(Model.Route);
+    var title = page switch { "video" => "Wusool video", "contact" => "Contact us", _ => "Wusool overview" };
+    var arabicTitle = page switch { "video" => "فيديو وصول", "contact" => "تواصل معنا", _ => "نظرة عامة عن وصول" };
+}
+@section Head {
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@title | Wusool</title>
+    <script src="/assets/interaction-theme.js"></script>
+    <link rel="stylesheet" href="/assets/vendor/bootstrap-5.3.3/bootstrap.min.css" />
+    <link rel="stylesheet" href="/assets/vendor/bootstrap-icons/bootstrap-icons.css" />
+    <link rel="stylesheet" href="/assets/site.css" />
+    <link rel="stylesheet" href="/assets/theme-surfaces.css" />
+    <link rel="stylesheet" href="/assets/preferences.css" />
+    <link rel="stylesheet" href="/visitor/css/visitor-navigation.css" />
+    <script defer src="/assets/service-registry.js"></script>
+    <script defer src="/migration/public/visitor/runtime.js"></script>
+    <script defer src="/assets/interaction-i18n.js"></script>
+    <script defer src="/assets/interactions.js"></script>
+    <script defer src="/assets/preferences.js"></script>
+    <script defer src="/assets/vendor/bootstrap-5.3.3/bootstrap.bundle.min.js"></script>
+    <script defer src="/assets/site.js"></script>
+}
+<a class="skip-link" href="#mainContent">Skip to main content</a>
+@await Html.PartialAsync("_VisitorNavigation", page)
+<main id="mainContent" class="container py-5">
+    <h1 class="mb-4" data-wusool-en="@title" data-wusool-ar="@arabicTitle">@title</h1>
+    @if (page == "video")
+    {
+        <video controls playsinline preload="metadata" width="1280" height="720" class="visitor-info-video" aria-labelledby="videoDescription">
+            <source src="/assets/videos/wusool-preview.mp4" type="video/mp4" />
+        </video>
+        <p id="videoDescription" class="mt-3" data-wusool-en="Silent preview showing illustrations of Bank al Etihad, Irbid Specialty Hospital, and Orange Coding Academy." data-wusool-ar="فيديو صامت يعرض تصوّرات لبنك الاتحاد ومستشفى إربد التخصصي وأكاديمية أورانج للبرمجة.">Silent preview showing illustrations of Bank al Etihad, Irbid Specialty Hospital, and Orange Coding Academy.</p>
+    }
+    else if (page == "contact")
+    {
+        <p data-wusool-en="Need help with Wusool? Email our support team." data-wusool-ar="بحاجة لمساعدة باستخدام وصول؟ راسل فريق الدعم.">Need help with Wusool? Email our support team.</p>
+        <a href="mailto:support@@wusool.com" dir="ltr" translate="no">support@@wusool.com</a>
+    }
+    else
+    {
+        <p data-wusool-en="Use Wusool to find places, check their accessibility features, and plan your visit." data-wusool-ar="مع وصول بتقدر تبحث عن الأماكن، تشوف تسهيلات الوصول فيها، وتخطّط لزيارتك.">Use Wusool to find places, check their accessibility features, and plan your visit.</p>
+        <a class="btn btn-primary" href="accessibility-map.html" data-wusool-en="Explore the map" data-wusool-ar="استكشف الخريطة">Explore the map</a>
+    }
+</main>

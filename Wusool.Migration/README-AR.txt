@@ -1,0 +1,1 @@
+Fix: Organization Review password-only modal. On server, admin permission, active account and current password are checked. Only this review action omits the additional MFA step-up. Existing status remains pending unless API review succeeds. Backup current files; apply to project root; build and test. No SQL migrations.

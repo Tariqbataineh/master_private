@@ -1,0 +1,126 @@
+@model Wusool.Web.Models.OrganizationPages.OrganizationPageViewModel
+@{ Layout = "~/Views/Shared/_OrganizationLayout.cshtml"; }
+@section Head {
+<meta name="wusool-server-portal" content="Organization"><script src="/migration/public/incidents.js"></script><script defer src="/migration/frontend/presentation-fixes.js"></script>
+<script src="../../assets/interaction-theme.js"></script>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="Review history for organization branches."
+    >
+
+    <title>Visit Reviews | Wusool</title>
+
+    <!-- Bootstrap CSS -->
+    <link
+        href="../../assets/vendor/bootstrap-5.3.3/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <!-- Bootstrap Icons -->
+    <link
+        href="../../assets/vendor/bootstrap-icons/bootstrap-icons.css"
+        rel="stylesheet"
+    >
+
+    <!-- Shared Website CSS -->
+
+    <!-- Page CSS -->
+    <link
+        rel="stylesheet"
+        href="../css/visit-reviews.css"
+    >
+
+    <!-- Shared Sidebar CSS -->
+    <link
+        rel="stylesheet"
+        href="../css/organization-sidebar.css"
+    >
+    <!-- Dynamic Platform Runtime -->
+    <link rel="stylesheet" href="../../assets/platform-runtime.css">
+<script src="../../assets/api-config.js"></script>
+<script src="../../assets/interaction-policy.js"></script>
+
+
+<script src="../../assets/service-registry.js"></script>
+
+<script src="/migration/organization/mvc-http.js"></script><script src="/migration/management/validation.js"></script><script src="/migration/management/boundary.js"></script><script src="/migration/organization/boundary.js"></script><script src="/migration/management/page-runtime.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+<script src="/migration/frontend/legacy-live.js"></script>
+
+
+
+<link rel="stylesheet" href="../../assets/interactions.css"/>
+<script src="../../assets/interaction-i18n.js"></script>
+<script defer src="../../assets/interactions.js"></script>
+<link rel="stylesheet" href="../../assets/form-surfaces.css"/>
+<link rel="stylesheet" href="../../assets/theme-surfaces.css"/>
+<link rel="stylesheet" href="../../assets/preferences.css">
+<script defer src="../../assets/preferences.js"></script>
+<link rel="stylesheet" href="../../assets/presentation.css">
+<link rel="stylesheet" href="../../assets/portal-refinement.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@@500;600;700&amp;family=Inter:wght@@400;500;600;700&amp;family=Sora:wght@@500;600;700&amp;family=Tajawal:wght@@400;500;700&amp;display=swap" data-wusool-fonts="online-with-fallback">
+<link rel="stylesheet" href="../../assets/wusool-unified-design.css" data-wusool-design="unified-v1">
+<link rel="stylesheet" href="../../assets/wusool-dark-fix-v3.css" data-wusool-dark-fix="v3">
+
+<meta name="wusool-renderer" content="organization-razor-mvc">
+<meta name="wusool-host-identity" content="@Model.IdentityJson">
+
+}
+
+<a href="#mainContent" class="visually-hidden-focusable">Skip to reviews</a>
+<div id="organizationSidebarContainer"></div>
+<main id="mainContent" class="organization-main-content reviews-workspace">
+<header class="reviews-header"><div><p class="page-label">VISITOR EXPERIENCE</p><h1>Visit Reviews</h1><p class="text-secondary">Verified feedback from completed visits to your branches. Admin approval locks the visitor's review.</p></div><button id="openSidebarButton" type="button" class="btn btn-outline-primary d-lg-none" aria-label="Open navigation"><i class="bi bi-list"></i></button></header>
+<section class="reviews-metrics" aria-label="Review statistics" aria-live="polite"><article><span>Total reviews</span><strong id="reviewsTotal">0</strong></article><article><span>Approved rating</span><strong id="reviewsAverage">—</strong></article><article><span>Approved</span><strong id="reviewsApproved">0</strong></article><article><span>Pending review</span><strong id="reviewsPending">0</strong></article></section>
+<section class="reviews-filters" aria-label="Filter reviews"><label>Search<input id="reviewSearch" class="form-control" type="search" maxlength="200" placeholder="Visitor, branch or comment"></label><label>Branch<select id="reviewBranchFilter" class="form-select"><option value="">All branches</option></select></label><label>Status<select id="reviewStatusFilter" class="form-select"><option value="">All statuses</option><option value="Visible">Approved</option><option value="Pending">Pending</option><option value="Rejected">Rejected</option><option value="Hidden">Hidden</option></select></label><label>Rating<select id="reviewRatingFilter" class="form-select"><option value="">All ratings</option><option value="5">5 stars</option><option value="4">4 stars</option><option value="3">3 stars</option><option value="2">2 stars</option><option value="1">1 star</option></select></label></section>
+<p id="reviewResults" class="text-secondary small" role="status" aria-live="polite"></p><section id="visitReviewsGrid" class="visit-reviews-grid" aria-label="Visitor reviews"></section><p id="reviewEmpty" class="review-empty" hidden>No reviews yet. Reviews appear after a visitor completes a visit and submits feedback.</p>
+</main>
+    <!-- Bootstrap JavaScript -->
+    <script
+        src="../../assets/vendor/bootstrap-5.3.3/bootstrap.bundle.min.js"
+    ></script>
+
+    <!-- Shared Website JavaScript -->
+
+    <!-- Page JavaScript -->
+    
+
+    <!-- Shared Sidebar JavaScript -->
+    <script src="/migration/frontend/organization-sidebar.js"></script>
+
+    <!-- Dynamic Platform Runtime -->
+    
+    
+    
+    
+    
+    
+    
+    
+<script src="/migration/organization/start.js"></script>

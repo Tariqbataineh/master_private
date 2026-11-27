@@ -1,0 +1,128 @@
+.visitor-header {
+  position: relative;
+  z-index: 1030;
+}
+
+.visitor-header.sticky-top,
+.visitor-journey-shell > .visitor-header {
+  position: sticky;
+  top: 0;
+}
+
+.visitor-journey-shell #academyDestination {
+  scroll-margin-top: var(--visitor-header-height, 5.5rem);
+}
+
+.visitor-header .main-navbar {
+  margin: 0;
+  border-radius: 0;
+}
+
+body:not(.high-contrast) .visitor-header {
+  --visitor-nav-bg: #eaf7f5;
+  --visitor-nav-text: #16433e;
+  --visitor-nav-border: #badbd5;
+  --visitor-nav-active-bg: #ccece5;
+  --visitor-nav-active-text: #084d41;
+}
+
+html[data-wusool-color-mode="dark"] body:not(.high-contrast) .visitor-header {
+  --visitor-nav-bg: #102c2b;
+  --visitor-nav-text: #dbf1ec;
+  --visitor-nav-border: #365d57;
+  --visitor-nav-active-bg: #24564e;
+  --visitor-nav-active-text: #e3fff6;
+}
+
+html:root body:not(.high-contrast) .visitor-header .navbar.main-navbar {
+  background-color: var(--visitor-nav-bg) !important;
+  border-bottom: 1px solid var(--visitor-nav-border) !important;
+}
+
+body:not(.high-contrast) .visitor-header .navbar.main-navbar :is(.navbar-brand, .nav-link) {
+  color: var(--visitor-nav-text) !important;
+}
+
+body:not(.high-contrast) .visitor-header .navbar.main-navbar .nav-link:is(.active, :hover, :focus-visible) {
+  background-color: var(--visitor-nav-active-bg) !important;
+  color: var(--visitor-nav-active-text) !important;
+}
+
+.visitor-header .visitor-nav-inner {
+  width: 100%;
+  max-width: 1320px;
+  padding-block: .35rem;
+  gap: .75rem;
+}
+
+.visitor-header .navbar-collapse {
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.visitor-nav-links,
+.visitor-nav-actions {
+  gap: .5rem;
+}
+
+.visitor-nav-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.visitor-nav-actions .wusool-preferences {
+  margin: 0;
+  padding: 0;
+}
+
+.visitor-access-toggle {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+}
+
+.visitor-info-video {
+  display: block;
+  width: min(100%, 60rem);
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background: #112429;
+  border-radius: .75rem;
+}
+
+body:not(.high-contrast) :is(.login-page, .register-page) {
+  --visitor-auth-accent: #096354;
+  --visitor-auth-submit: #096354;
+  --visitor-auth-submit-hover: #084c42;
+}
+
+html[data-wusool-color-mode="dark"] body:not(.high-contrast) :is(.login-page, .register-page) {
+  --visitor-auth-accent: #83ded0;
+  --visitor-auth-submit: #126b5c;
+  --visitor-auth-submit-hover: #0c574b;
+}
+
+body:not(.high-contrast) :is(.login-page, .register-page) :is(.login-form-section, .register-form-section) .form-label-top {
+  color: var(--visitor-auth-accent) !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+
+body:not(.high-contrast) :is(.login-page, .register-page) :is(.login-button, .register-button) {
+  background: var(--visitor-auth-submit) !important;
+  border-color: var(--visitor-auth-submit) !important;
+  color: #fff !important;
+}
+
+body:not(.high-contrast) :is(.login-page, .register-page) :is(.login-button, .register-button):is(:hover, :focus-visible) {
+  background: var(--visitor-auth-submit-hover) !important;
+}
+
+@media (max-width: 1199.98px) {
+  .visitor-header .navbar-toggler {
+    margin-inline-start: auto;
+  }
+
+  .visitor-nav-actions {
+    padding-block: .5rem;
+  }
+}

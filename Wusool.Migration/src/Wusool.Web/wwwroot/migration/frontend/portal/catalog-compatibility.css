@@ -1,0 +1,17 @@
+/* Restore source styles.css card geometry after unified-ui's grid min-height reset.
+   Cards contain absolutely positioned copy, so content cannot size the grid row. */
+html body[data-page] .institution-grid > .institution-card { min-height:272px; }
+@media(max-width:1100px){html body[data-page] .institution-grid > .institution-card {min-height:230px;}}
+/* The dashboard has its own verified flowing-card repair and image sizing. */
+html body[data-page="user-dashboard"] .institution-grid > .institution-card {min-height:0;}
+
+/* Published catalog names/reasons must wrap inside narrow preview cards, in either direction. */
+@media(max-width:575px){#preview .service-card{min-inline-size:0}#preview .service-card>*{min-inline-size:0;max-inline-size:100%;overflow-wrap:anywhere;white-space:normal}}
+
+/* Keep actionable favorite controls above long, flowing card copy in RTL/mobile. */
+.institution-card>.favorite{z-index:2}
+
+/* Original recruitment footer actions must wrap inside the dialog in RTL/mobile.
+   The original nowrap footer put Confirm Attendance beyond the viewport. */
+body[data-page="recruitment"] .wusool-server-dialog .modal-footer{flex-wrap:wrap}
+body[data-page="recruitment"] .wusool-server-dialog .modal-footer>.btn{max-inline-size:100%;overflow-wrap:anywhere;white-space:normal}

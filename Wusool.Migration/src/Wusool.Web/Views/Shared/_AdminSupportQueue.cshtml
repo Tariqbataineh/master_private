@@ -1,0 +1,21 @@
+<section class="container-fluid px-3 px-md-4 px-xl-5 py-4" aria-labelledby="supportQueueTitle">
+<h2 id="supportQueueTitle" data-wusool-en="Support requests" data-wusool-ar="طلبات الدعم">Support requests</h2>
+<div class="row g-3" id="ticketStats"></div>
+<div class="d-flex gap-2 flex-wrap my-3">
+<input id="ticketSearch" class="form-control" aria-label="Search support / بحث الدعم" type="search">
+<select id="ticketStatusFilter" class="form-select" aria-label="Status / الحالة"><option value="all">All / الكل</option><option>Open</option><option>In Progress</option><option>Resolved</option><option>Closed</option></select>
+<select id="ticketPriorityFilter" class="form-select" aria-label="Priority / الأولوية"><option value="all">All / الكل</option><option>Low</option><option>Medium</option><option>High</option><option>Urgent</option></select>
+<button id="addTicketButton" disabled class="btn btn-outline-secondary">On-behalf creation unavailable / الإنشاء بالنيابة غير متاح</button>
+</div>
+<div class="table-responsive"><table class="table"><thead><tr><th>Subject / الموضوع</th><th>Requester / مقدم الطلب</th><th>Priority / الأولوية</th><th>Status / الحالة</th><th>Assignee / المسؤول</th><th>Date / التاريخ</th><th>Actions / الإجراءات</th></tr></thead><tbody id="ticketsTableBody"></tbody></table></div>
+</section>
+<div class="modal fade" id="ticketModal" tabindex="-1" aria-labelledby="ticketModalTitle" aria-hidden="true"><div class="modal-dialog modal-lg"><div class="modal-content">
+<div class="modal-header"><h2 class="modal-title h5" id="ticketModalTitle">Support / الدعم</h2><button class="btn-close" type="button" data-bs-dismiss="modal" aria-label="Close / إغلاق"></button></div>
+<div class="modal-body"><form id="ticketForm"><input id="ticketId" type="hidden">
+<label>Subject / الموضوع<input class="form-control" id="ticketSubject" disabled></label>
+<label>Description / التفاصيل<textarea class="form-control" id="ticketDescription" disabled></textarea></label>
+<label>Priority / الأولوية<input class="form-control" id="ticketPriority" disabled></label><label>Category / التصنيف<input class="form-control" id="ticketCategory" disabled></label>
+<label>Requester / مقدم الطلب<select class="form-select" id="ticketRequester" disabled></select></label><label>Branch / الفرع<select class="form-select" id="ticketBranch" disabled></select></label><label>Assignee / المسؤول<input class="form-control" id="ticketAssignedTo" disabled></label>
+<label>Status / الحالة<select id="ticketStatus" class="form-select"><option>Open</option><option>In Progress</option><option>Resolved</option><option>Closed</option></select></label>
+<label>Decision reason / سبب القرار<textarea id="ticketResolution" class="form-control" required maxlength="2000"></textarea></label><button class="btn btn-primary" type="submit">Save status / حفظ الحالة</button>
+</form></div></div></div></div>

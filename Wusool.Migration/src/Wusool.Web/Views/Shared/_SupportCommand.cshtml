@@ -1,0 +1,10 @@
+@model Wusool.Web.Models.UserPages.UserPageViewModel
+<template id="wusool-support-command">
+    @Html.AntiForgeryToken()
+    @if(Model.SupportBookingId is Guid booking){<input type="hidden" name="BookingId" value="@booking" />}
+    <input type="hidden" name="CommandId" value="@Model.SupportCommandId">
+</template>
+@if (Model.SupportReceiptId is Guid id)
+{
+    <meta name="wusool-support-receipt" content="@id">
+}

@@ -1,0 +1,311 @@
+@model Wusool.Web.Models.OrganizationPages.OrganizationPageViewModel
+@{ Layout = "~/Views/Shared/_OrganizationLayout.cshtml"; }
+@section Head {
+<meta name="wusool-server-portal" content="Organization"><script src="/migration/public/incidents.js"></script><script defer src="/migration/frontend/presentation-fixes.js"></script>
+<script src="../../assets/interaction-theme.js"></script>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="Wusool organization administration dashboard."
+    >
+
+    <title>Organization Dashboard | Wusool</title>
+
+    <!-- Bootstrap CSS -->
+    <link
+        href="../../assets/vendor/bootstrap-5.3.3/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <!-- Bootstrap Icons -->
+    <link
+        href="../../assets/vendor/bootstrap-icons/bootstrap-icons.css"
+        rel="stylesheet"
+    >
+
+    <!-- Page CSS -->
+    <link
+        rel="stylesheet"
+        href="../css/organization-dashboard.css"
+    >
+    <!-- Shared Organization Sidebar CSS -->
+    <link rel="stylesheet" href="../css/organization-sidebar.css">
+    <!-- Dynamic Platform Runtime -->
+    <link rel="stylesheet" href="../../assets/platform-runtime.css">
+<script src="../../assets/api-config.js"></script>
+<script src="../../assets/interaction-policy.js"></script>
+
+
+<script src="../../assets/service-registry.js"></script>
+
+<script src="/migration/organization/mvc-http.js"></script><script src="/migration/management/validation.js"></script><script src="/migration/management/boundary.js"></script><script src="/migration/organization/boundary.js"></script><script src="/migration/management/page-runtime.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+<script src="/migration/frontend/legacy-live.js"></script>
+
+
+
+<link rel="stylesheet" href="../../assets/interactions.css"/>
+<script src="../../assets/interaction-i18n.js"></script>
+<script defer src="../../assets/interactions.js"></script>
+<link rel="stylesheet" href="../../assets/form-surfaces.css"/>
+<link rel="stylesheet" href="../../assets/theme-surfaces.css"/>
+<link rel="stylesheet" href="../../assets/location-ui.css">
+
+
+<link rel="stylesheet" href="../../assets/preferences.css">
+<script defer src="../../assets/preferences.js"></script>
+<link rel="stylesheet" href="../../assets/presentation.css">
+<link rel="stylesheet" href="../../assets/portal-refinement.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@@500;600;700&amp;family=Inter:wght@@400;500;600;700&amp;family=Sora:wght@@500;600;700&amp;family=Tajawal:wght@@400;500;700&amp;display=swap" data-wusool-fonts="online-with-fallback">
+<link rel="stylesheet" href="../../assets/wusool-unified-design.css" data-wusool-design="unified-v1">
+
+<link rel="stylesheet" href="../../assets/wusool-dashboard-studio.css" data-wusool-dashboard-studio="v2">
+
+<link rel="stylesheet" href="../../assets/wusool-dark-fix-v3.css" data-wusool-dark-fix="v3">
+<link rel="stylesheet" href="/org/css/organization-dashboard-v2.css">
+
+<meta name="wusool-renderer" content="organization-razor-mvc">
+<meta name="wusool-host-identity" content="@Model.IdentityJson">
+
+}
+
+
+   
+    <!-- Shared Organization Sidebar -->
+    <div id="organizationSidebarContainer"></div>
+
+    <!-- Topbar -->
+    <header class="organization-topbar">
+
+        <button
+            type="button"
+            id="sidebarToggleButton"
+            class="sidebar-toggle-button"
+            aria-label="Open navigation"
+            aria-expanded="false"
+        >
+            <i class="bi bi-list"></i>
+        </button>
+
+        <div class="topbar-title">
+            <h1 class="wd-page-title" id="wdPageTitle">Organization Dashboard</h1>
+        </div>
+
+        <div class="topbar-actions">
+
+            <a
+                href="./notifications.html"
+                class="notification-button"
+                aria-label="Open notifications"
+            >
+                <i class="bi bi-bell"></i>
+
+                <span
+                    id="topbarNotificationCount"
+                    class="notification-count"
+                    hidden
+                >0</span>
+            </a>
+
+            <div class="dropdown">
+
+                <button
+                    type="button"
+                    class="profile-button dropdown-toggle"
+                    data-bs-toggle="dropdown"
+                    aria-expanded="false"
+                >
+
+                    <i class="bi bi-bank wd-org-icon" aria-hidden="true"></i>
+                    <span id="topbarOrganizationInitials" class="visually-hidden">OR</span>
+                    <span id="topbarOrganizationName" class="wd-org-name">Organization</span>
+
+                </button>
+
+                <ul class="dropdown-menu dropdown-menu-end">
+
+                    <li>
+                        <a
+                            class="dropdown-item"
+                            href="./organization-settings.html#manager-profile"
+                        >
+                            <i class="bi bi-building-gear"></i>
+                            Organization Profile
+                        </a>
+                    </li>
+
+                    <li>
+                        <a
+                            class="dropdown-item"
+                            href="./organization-settings.html"
+                        >
+                            <i class="bi bi-gear"></i>
+                            Account Settings
+                        </a>
+                    </li>
+
+                    <li>
+                        <hr class="dropdown-divider">
+                    </li>
+
+                    <li>
+                        <button
+                            type="button"
+                            id="dropdownLogoutButton"
+                            class="dropdown-item text-danger"
+                        >
+                            <i class="bi bi-box-arrow-left"></i>
+                            Log Out
+                        </button>
+                    </li>
+
+                </ul>
+
+            </div>
+
+            <a href="./organization-settings.html#manager-profile" class="wd-avatar" aria-label="Organization profile">
+                <i class="bi bi-person-fill" aria-hidden="true"></i>
+            </a>
+
+        </div>
+
+    </header>
+
+    <!-- Main Content: every figure is loaded from /org/actions/dashboard for this organization -->
+    <main class="organization-main wd" data-no-translate translate="no">
+        <div class="wd-wrap">
+
+            <section class="wd-welcome" aria-labelledby="wdWelcome">
+                <img class="wd-hero-img" src="/org/images/dashboard-hero.webp" width="810" height="382"
+                     alt="Accessible branch entrance with marked accessible parking, an entrance ramp and the main entrance">
+                <div class="wd-welcome-shade" aria-hidden="true"></div>
+                <div class="wd-welcome-copy">
+                    <span class="wd-eyebrow" id="wdEyebrow">Organization dashboard</span>
+                    <h1 id="wdWelcome">Welcome back</h1>
+                    <p id="wdWelcomeSub">Everything about your branches, visitors and publishing in one place.</p>
+                    <div class="wd-meta" id="wdMeta"></div>
+                    <div class="wd-actions">
+                        <a class="wd-btn is-primary" href="./add-branch.html"><i class="bi bi-plus-lg" aria-hidden="true"></i><span id="wdActAdd">Add branch</span></a>
+                        <a class="wd-btn" href="./visitor-tickets.html"><i class="bi bi-ticket-perforated" aria-hidden="true"></i><span id="wdActVisits">Visitor bookings</span></a>
+                        <a class="wd-btn" href="./branches.html"><i class="bi bi-buildings" aria-hidden="true"></i><span id="wdActBranches">Manage branches</span></a>
+                    </div>
+                </div>
+                <p class="wd-hero-badge" id="wdHeroBadge">
+                    <i class="bi bi-geo-alt" aria-hidden="true"></i>
+                    <span id="wdHeroBadgeText">Loading branch…</span>
+                </p>
+            </section>
+
+            <section class="wd-kpis" id="wdKpis" aria-live="polite" aria-labelledby="wdAnalyticsTitle">
+                <h2 class="visually-hidden" id="wdAnalyticsTitle">Branch Analytics</h2>
+            </section>
+
+            <div class="wd-grid">
+              <div class="wd-col wd-col-main">
+                <section class="wd-card wd-overview" aria-labelledby="wdOverviewTitle">
+                    <div class="wd-card-head">
+                        <span class="wd-head-ico"><i class="bi bi-buildings" aria-hidden="true"></i></span>
+                        <h2 id="wdOverviewTitle">Branch Overview</h2>
+                        <a class="wd-link" href="./branches.html" id="wdOverviewAll">View all</a>
+                    </div>
+                    <div class="wd-table-wrap">
+                        <table class="wd-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col" id="wdColBranch">Branch</th>
+                                    <th scope="col" id="wdColCity">City</th>
+                                    <th scope="col" id="wdColPhotos">Photos</th>
+                                    <th scope="col" id="wdColUpdated">Last update</th>
+                                    <th scope="col" id="wdColStatus">Publishing Status</th>
+                                    <th scope="col"><span class="visually-hidden" id="wdColAction">Open</span></th>
+                                </tr>
+                            </thead>
+                            <tbody id="wdBranches"></tbody>
+                        </table>
+                    </div>
+                </section>
+
+
+                <section class="wd-card wd-journey" aria-labelledby="wdJourneyTitle">
+                    <div class="wd-card-head">
+                        <span class="wd-head-ico"><i class="bi bi-signpost-split" aria-hidden="true"></i></span>
+                        <h2 id="wdJourneyTitle">Branch Publishing Journey</h2>
+                    </div>
+                    <ol class="wd-steps" id="wdSteps"></ol>
+                    <p class="wd-journey-note" id="wdJourneyNote" aria-live="polite"></p>
+                </section>
+              </div>
+              <div class="wd-col wd-col-side">
+                <section class="wd-card wd-breakdown" aria-labelledby="wdBreakdownTitle">
+                    <div class="wd-card-head">
+                        <span class="wd-head-ico"><i class="bi bi-pie-chart" aria-hidden="true"></i></span>
+                        <h2 id="wdBreakdownTitle">Branch Status Breakdown</h2>
+                        <span class="wd-chip" id="wdDataChip">Live data</span>
+                    </div>
+                    <div class="wd-donut" id="wdDonut" role="img" aria-label="Branch status breakdown"><div><b id="wdDonutValue">0%</b><small id="wdDonutLabel">Published</small></div></div>
+                    <div class="wd-bar" id="wdBar" role="img" aria-label="Branch status breakdown"></div>
+                    <ul class="wd-legend" id="wdLegend"></ul>
+                </section>
+
+
+                <section class="wd-card wd-activity" aria-labelledby="wdActivityTitle">
+                    <div class="wd-card-head">
+                        <span class="wd-head-ico"><i class="bi bi-activity" aria-hidden="true"></i></span>
+                        <h2 id="wdActivityTitle">Recent activity</h2>
+                    </div>
+                    <ul class="wd-feed" id="wdFeed"></ul>
+                </section>
+              </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Bootstrap JavaScript -->
+    <script
+        src="../../assets/vendor/bootstrap-5.3.3/bootstrap.bundle.min.js"
+    ></script>
+
+    <!-- Page JavaScript -->
+    
+
+
+    <!-- Shared Organization Sidebar JavaScript -->
+    <script src="/migration/frontend/organization-sidebar.js"></script>
+    <!-- Dynamic Platform Runtime -->
+    
+    
+    
+    
+    
+    
+    
+    
+    
+
+<script src="/migration/organization/start.js"></script>

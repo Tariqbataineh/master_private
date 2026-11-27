@@ -1,0 +1,77 @@
+@model string
+@{
+    var home = Model == "Home";
+    var map = Model == "accessibility-map";
+    var login = Model == "login";
+    var register = Model == "register";
+}
+<header class="visitor-header @(home ? "" : "sticky-top")">
+    <nav class="navbar navbar-expand-xl main-navbar" aria-label="Main navigation"
+         data-wusool-label-en="Main navigation" data-wusool-label-ar="التنقّل الرئيسي">
+        <div class="container visitor-nav-inner">
+            <a class="navbar-brand wusool-logo" href="home.html">
+                <span class="logo-icon" aria-hidden="true"><i class="bi bi-universal-access"></i></span>
+                <span data-wusool-en="Wusool" data-wusool-ar="وصول">Wusool</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar"
+                    aria-controls="mainNavbar" aria-expanded="false" aria-label="Open navigation menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNavbar">
+                <ul class="navbar-nav visitor-nav-links">
+                    <li class="nav-item">
+                        <a class="nav-link @(home ? "active" : "")" aria-current="@(home ? "page" : null)" href="home.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link @(map || Model == "place-details" ? "active" : "")" aria-current="@(map ? "page" : null)"
+                           href="accessibility-map.html" data-wusool-en="Map" data-wusool-ar="الخريطة">Map</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link @(Model == "video" ? "active" : "")" aria-current="@(Model == "video" ? "page" : null)" href="video.html" data-wusool-en="Video" data-wusool-ar="الفيديو">Video</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link @(Model == "overview" ? "active" : "")" aria-current="@(Model == "overview" ? "page" : null)" href="overview.html" data-wusool-en="Overview" data-wusool-ar="نظرة عامة">Overview</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link @(Model == "contact" ? "active" : "")" aria-current="@(Model == "contact" ? "page" : null)" href="contact.html" data-wusool-en="Contact us" data-wusool-ar="تواصل معنا">Contact us</a>
+                    </li>
+                    @if (home)
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link" href="#academyDestination" data-wusool-en="Orange Academy" data-wusool-ar="أكاديمية أورانج">Orange Academy</a>
+                        </li>
+                    }
+                </ul>
+                <div class="visitor-nav-actions">
+                    @if (login)
+                    {
+                        <a class="btn btn-outline-secondary active" href="#loginForm" aria-current="page">Log In</a>
+                    }
+                    else
+                    {
+                        <a class="btn btn-outline-secondary" href="login.html">Log In</a>
+                    }
+                    <a class="btn btn-primary @(register ? "active" : "")" href="@(register ? "#registerForm" : "register.html")" aria-current="@(register ? "page" : null)" data-wusool-en="Join" data-wusool-ar="انضم">Join</a>
+                    <div class="dropdown">
+                        <button class="btn btn-outline-secondary visitor-access-toggle" type="button" id="visitorAccess"
+                                data-bs-toggle="dropdown" aria-expanded="false" aria-label="Accessibility Tools"
+                                title="Accessibility Tools">
+                            <i class="bi bi-universal-access" aria-hidden="true"></i>
+                        </button>
+                        <div class="dropdown-menu dropdown-menu-end" aria-labelledby="visitorAccess">
+                            <button class="dropdown-item" id="decreaseFont" type="button" data-wusool-en="Decrease text size" data-wusool-ar="تصغير النص">Decrease text size</button>
+                            <button class="dropdown-item" id="increaseFont" type="button" data-wusool-en="Increase text size" data-wusool-ar="تكبير النص">Increase text size</button>
+                            <button class="dropdown-item" id="highContrast" type="button" aria-pressed="false">High Contrast</button>
+                            <button class="dropdown-item" id="readPage" type="button">Read Page</button>
+                            @if (home || map)
+                            {
+                                <button class="dropdown-item" id="voiceSearch" type="button">Voice Search</button>
+                            }
+                        </div>
+                    </div>
+                    <div data-visitor-preferences></div>
+                </div>
+            </div>
+        </div>
+    </nav>
+</header>

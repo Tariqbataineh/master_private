@@ -1,0 +1,26 @@
+@model Wusool.Web.Models.OrganizationPages.OrganizationPageViewModel
+@{ Layout = null; }
+<!doctype html>
+<html organization-page-attributes="@Model.HtmlAttributes">
+<head>
+<script src="/migration/frontend/request-sharing.js"></script>
+<script src="/migration/frontend/font-loader.js"></script>
+<script src="/migration/frontend/ui-storage.js"></script>
+<script src="/migration/frontend/catalog-capacity.js"></script>
+<script src="/migration/frontend/catalog-images.js"></script>
+@await RenderSectionAsync("Head", required: true)
+<link rel="stylesheet" href="/org/portal/org-portal.css">
+<script src="/org/portal/org-portal.js"></script>
+<link rel="stylesheet" href="/assets/wusool-dialogs.css" data-wusool-dialogs>
+<link rel="stylesheet" href="/assets/wusool-rail.css" data-wusool-rail>
+<script src="/assets/wusool-rail.js" defer></script>
+</head>
+<body organization-page-attributes="@Model.BodyAttributes">
+@RenderBody()
+@if(Model.Route=="/org/html/organization-settings.html"&&Model.UserId!=null){
+<script src="/account/security.js"></script>
+}
+<script src="/migration/outdoor/live.js"></script>
+<script defer src="/migration/public/announcements.js"></script>
+</body>
+</html>

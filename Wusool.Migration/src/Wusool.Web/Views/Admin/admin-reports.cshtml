@@ -1,0 +1,162 @@
+@model Wusool.Web.Models.AdminPages.AdminPageViewModel
+@{ Layout = "~/Views/Shared/_AdminLayout.cshtml"; }
+@section Head {
+<script src="/migration/public/incidents.js"></script><link rel="icon" href="/migration/admin/favicon.ico"><meta name="wusool-server-portal" content="Admin"><script src="/migration/admin/preferences-memory.js"></script><script defer src="/migration/frontend/presentation-fixes.js"></script>
+<script src="../../assets/interaction-theme.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports &amp; Export | Wusool</title>
+
+    <link href="../../assets/vendor/bootstrap-5.3.3/bootstrap.min.css" rel="stylesheet">
+    <link href="../../assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/admin-sidebar.css">
+    <link rel="stylesheet" href="../css/admin-common.css">
+    <link rel="stylesheet" href="../css/admin-reports.css">
+<script src="../../assets/api-config.js"></script>
+<script src="../../assets/interaction-policy.js"></script>
+
+
+<script src="../../assets/service-registry.js"></script>
+
+<script src="/migration/admin/mvc-http.js"></script><script src="/migration/management/validation.js"></script><script src="/migration/management/boundary.js"></script><script src="/migration/admin/boundary.js"></script><script src="/migration/management/page-runtime.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+<script src="/migration/frontend/legacy-live.js"></script>
+
+
+
+
+<link rel="stylesheet" href="../../assets/interactions.css"/>
+<script src="../../assets/interaction-i18n.js"></script>
+<script defer src="../../assets/interactions.js"></script>
+<link rel="stylesheet" href="../../assets/form-surfaces.css"/>
+<link rel="stylesheet" href="../../assets/theme-surfaces.css"/>
+<link rel="stylesheet" href="../../assets/preferences.css">
+<script defer src="../../assets/preferences.js"></script>
+<link rel="stylesheet" href="../../assets/presentation.css">
+<link rel="stylesheet" href="../../assets/portal-refinement.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@@500;600;700&amp;family=Inter:wght@@400;500;600;700&amp;family=Sora:wght@@500;600;700&amp;family=Tajawal:wght@@400;500;700&amp;display=swap" data-wusool-fonts="online-with-fallback">
+<link rel="stylesheet" href="../../assets/wusool-unified-design.css" data-wusool-design="unified-v1">
+<link rel="stylesheet" href="../../assets/wusool-dark-fix-v3.css" data-wusool-dark-fix="v3">
+
+<meta name="wusool-admin-razor" content="compiled">
+}
+
+
+<header class="mobile-header d-lg-none d-flex align-items-center justify-content-between px-3 py-2">
+    <a href="./admin-dashboard.html" class="brand-link d-flex align-items-center gap-2 text-decoration-none">
+        <span class="brand-icon"><i class="bi bi-universal-access"></i></span>
+        <span class="fw-bold fs-4">Wusool</span>
+    </a>
+
+    <button
+        class="btn btn-outline-light"
+        type="button"
+        data-bs-toggle="offcanvas"
+        data-bs-target="#adminSidebar"
+        aria-controls="adminSidebar"
+    >
+        <i class="bi bi-list fs-4"></i>
+    </button>
+</header>
+
+<div class="admin-layout">
+    <div id="adminSidebarContainer"></div>
+
+    <main class="main-content">
+        <header class="page-header border-bottom">
+            <div class="container-fluid px-3 px-md-4 px-xl-5 py-4">
+                <p class="page-label mb-2">ANALYTICS</p>
+                <h1 class="display-6 fw-bold mb-2">Reports & Export</h1>
+                <p class="text-secondary mb-0">Live platform summaries, and downloads of any dataset as CSV or JSON.</p>
+            </div>
+        </header>
+
+        <div class="container-fluid px-3 px-md-4 px-xl-5 py-4">
+            
+<section class="row g-3 mb-4" id="reportStats"></section>
+
+<div class="row g-4">
+    <div class="col-12 col-xl-6">
+        <article class="content-card">
+            <p class="page-label mb-1">BRANCH STATUS</p>
+            <h2 class="h4 fw-bold mb-4">Branch Distribution</h2>
+            <div id="branchReport"></div>
+        </article>
+    </div>
+
+    <div class="col-12 col-xl-6">
+        <article class="content-card">
+            <p class="page-label mb-1">SUPPORT</p>
+            <h2 class="h4 fw-bold mb-4">Ticket Distribution</h2>
+            <div id="ticketReport"></div>
+        </article>
+    </div>
+</div>
+
+@* Export Center merged into this page (2026-11-26). *@
+<article class="content-card mt-4" id="export">
+    <p class="page-label mb-1">DATA EXPORT</p>
+    <h2 class="h4 fw-bold mb-2">Export platform data</h2>
+    <p class="text-secondary mb-4">Choose a dataset and a format. Every page of the dataset is downloaded.</p>
+    <div class="row g-3 align-items-end">
+        <div class="col-md-5">
+            <label class="form-label fw-semibold" for="exportEntity">Data</label>
+            <select class="form-select" id="exportEntity">
+                <option value="organizations">Organizations</option>
+                <option value="branches">Branches</option>
+                <option value="users">Users</option>
+                <option value="tickets">Tickets</option>
+                <option value="reviews">Reviews</option>
+                <option value="subscriptions">Subscriptions</option>
+            </select>
+        </div>
+        <div class="col-md-4">
+            <label class="form-label fw-semibold" for="exportFormat">Format</label>
+            <select class="form-select" id="exportFormat">
+                <option value="csv">CSV</option>
+                <option value="json">JSON</option>
+            </select>
+        </div>
+        <div class="col-md-3">
+            <button class="btn btn-wusool w-100" id="exportButton" type="button">
+                <i class="bi bi-download me-2"></i>
+                Export
+            </button>
+        </div>
+    </div>
+</article>
+
+        </div>
+    </main>
+</div>
+
+<script src="../../assets/vendor/bootstrap-5.3.3/bootstrap.bundle.min.js"></script>
+
+
+
+
+
+
+<script src="/migration/frontend/admin-sidebar.js"></script>
+
+<script src="/migration/admin/start.js"></script>

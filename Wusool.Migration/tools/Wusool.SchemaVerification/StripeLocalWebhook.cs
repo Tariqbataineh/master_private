@@ -1,0 +1,19 @@
+using System.Diagnostics;
+using System.Text.Json;
+using System.Text.Json.Nodes;
+using System.Text.RegularExpressions;
+using Microsoft.Extensions.Configuration;
+internal static class StripeLocalWebhook
+{
+ public static async Task Run(string[] args)
+ {
+  if(!args.Contains("--approved-nonfinancial-webhook-listener"))throw new InvalidOperationException("Explicit nonfinancial forwarding approval required.");
+  var cli=args.SingleOrDefault(a=>a.StartsWith("--cli="))?[6..]??throw new InvalidOperationException("Verified Stripe CLI path required.");if(!Path.IsPathFullyQualified(cli)||!File.Exists(cli)||Path.GetFileName(cli)!="stripe.exe")throw new InvalidOperationException("Invalid CLI path.");
+  var config=new ConfigurationBuilder().AddUserSecrets("wusool-migration-foundation-web").Build();var key=config["Stripe:SecretKey"];if(key?.StartsWith("sk_test_",StringComparison.Ordinal)!=true||config["Stripe:Mode"]!="Sandbox")throw new InvalidOperationException("Test API credentials must be configured first.");
+  var path=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),"Microsoft/UserSecrets/wusool-migration-foundation-web/secrets.json");if(!File.Exists(path))throw new InvalidOperationException("Existing user-secret store required.");var evidence=Path.GetFullPath("artifacts/stripe-sandbox/webhook-runtime.json");bool connected=false,secretSaved=false,versionMatches=false;int forwarded=0;
+  var target=args.Contains("--approved-signed-duplicate-relay")?"https://localhost:7169/payments/stripe/webhook":"https://localhost:7168/payments/stripe/webhook";var start=new ProcessStartInfo(cli){UseShellExecute=false,CreateNoWindow=true,RedirectStandardOutput=true,RedirectStandardError=true};start.Environment["STRIPE_API_KEY"]=key;foreach(var arg in new[]{"listen","--skip-update","--latest","--events-from","@self","--color","off","--events","checkout.session.completed,checkout.session.async_payment_succeeded,checkout.session.async_payment_failed,checkout.session.expired","--forward-to",target})start.ArgumentList.Add(arg);
+  using var listener=Process.Start(start)!;var mutex=new SemaphoreSlim(1);async Task ProcessLine(string line){await mutex.WaitAsync();try{var match=Regex.Match(line,@"whsec_[A-Za-z0-9_]+");if(match.Success){var current=JsonNode.Parse(await File.ReadAllTextAsync(path))!.AsObject();current["Stripe:WebhookSecret"]=match.Value;await File.WriteAllTextAsync(path,current.ToJsonString(new JsonSerializerOptions{WriteIndented=true}));secretSaved=true;}if(line.Contains("Ready!",StringComparison.OrdinalIgnoreCase))connected=true;if(line.Contains(Stripe.StripeConfiguration.ApiVersion,StringComparison.Ordinal))versionMatches=true;if(line.Contains("[200]",StringComparison.Ordinal)||line.Contains("[400]",StringComparison.Ordinal)||line.Contains("[503]",StringComparison.Ordinal))forwarded++;await File.WriteAllTextAsync(evidence,JsonSerializer.Serialize(new{processId=listener.Id,connected,secretSaved,apiVersionMatchesSdk=versionMatches,forwardUrl=target,forwardedResponses=forwarded,realPaymentDeliveryVerified=false,financialTransactionSubmitted=false,secretsRecorded=false},new JsonSerializerOptions{WriteIndented=true}));if(connected&&secretSaved)Console.WriteLine("STRIPE_SAFE_WEBHOOK_CONNECTED: signing secret saved only in User Secrets; no checkout or payment created.");}finally{mutex.Release();}}
+  async Task Read(StreamReader reader){while(await reader.ReadLineAsync() is string line)await ProcessLine(line);}
+  try{await Task.WhenAll(Read(listener.StandardOutput),Read(listener.StandardError));await listener.WaitForExitAsync();if(listener.ExitCode!=0)throw new InvalidOperationException("Stripe listener exited; inspect credentials/network locally. No raw secret output saved.");}finally{if(!listener.HasExited){listener.Kill(true);await listener.WaitForExitAsync();}}
+ }
+}

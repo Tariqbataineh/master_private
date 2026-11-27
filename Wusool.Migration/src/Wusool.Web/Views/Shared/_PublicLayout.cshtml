@@ -1,0 +1,18 @@
+@model Wusool.Web.Models.PublicPages.PublicPageViewModel
+@{ Layout=null; }
+<!doctype html>
+<html user-page-attributes="@Model.HtmlAttributes">
+<head>
+<script src="/migration/frontend/request-sharing.js"></script>
+<script src="/migration/frontend/font-loader.js"></script>
+<script src="/migration/frontend/ui-storage.js"></script>
+@await RenderSectionAsync("Head",required:true)
+<meta name="wusool-renderer" content="razor-mvc">
+<link rel="stylesheet" href="/assets/wusool-dialogs.css" data-wusool-dialogs>
+</head>
+<body user-page-attributes="@Model.BodyAttributes">
+@RenderBody()
+<script src="/migration/frontend/public-images.js"></script>
+<script defer src="/migration/public/announcements.js"></script>
+</body>
+</html>

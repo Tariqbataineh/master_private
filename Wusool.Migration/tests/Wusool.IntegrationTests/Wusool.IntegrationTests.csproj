@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <IsTestProject>true</IsTestProject>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/Wusool.Web/Wusool.Web.csproj" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" />
+    <Compile Include="../../tools/Wusool.InitialAdmin/PrivateEnrollmentKey.cs" Link="PrivateEnrollmentKey.cs" />
+    <Compile Include="../Shared/FoundationWebFactory.cs" Link="FoundationWebFactory.cs" />
+    <Compile Include="../Shared/AuthenticationWebFactory.cs" Link="AuthenticationWebFactory.cs" />
+    <Compile Include="../Shared/EphemeralIdentityStore.cs" Link="EphemeralIdentityStore.cs" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" PrivateAssets="all" />
+    <Compile Include="../../tools/Wusool.SchemaVerification/UserPortalFinalDatabase.cs" Link="UserPortalFinalDatabase.cs" />
+    <Using Include="Xunit" />
+    <None Update="xunit.runner.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

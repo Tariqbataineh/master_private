@@ -1,0 +1,33 @@
+using System.Net;
+using System.Net.Http.Json;
+using System.Text.Json;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
+using Wusool.Application.Catalog;
+using Wusool.Infrastructure.Persistence;
+using Wusool.Domain.Schema.Catalog;
+using static Wusool.Tests.AuthenticationWebFactory;
+namespace Wusool.IntegrationTests;
+public sealed class OrganizationAuthoringTests
+{
+ [Fact]public async Task FloorDeclarationsPrivateMetadataAndReplacement_AreOwnedVersionedAndTruthful(){using var f=new ProfileSqliteFixture();var d=await OrganizationRazorMvcTests.VerifyOperations(f);await Verify(f,d);}
+ internal static async Task<Guid> Verify(ProfileSqliteFixture f,(Guid branch,Guid organization,TestAccount representative) d){
+  using var c=f.Client();await LoginAsync(c,d.representative,"Organization");var root=$"/org/actions/branches/{d.branch}";
+  var original=await c.GetFromJsonAsync<JsonElement>(root+"/declarations");var version=original.GetProperty("version").GetGuid();var floor=new FloorDeclaration(Guid.NewGuid(),"TEST-ONLY floor",0,new Dictionary<string,string?>{{"accessibleEntrance","not-sure"}},new Dictionary<string,IReadOnlyList<Guid>>{{"stairs",Array.Empty<Guid>()},{"elevator",Array.Empty<Guid>()},{"ramp",Array.Empty<Guid>()}});var body=new AccessibilityDeclaration([floor],"TEST-ONLY declaration",false);
+  Assert.Equal(HttpStatusCode.BadRequest,(await OrganizationRazorMvcTests.Post(c,root+"/declarations/save",body,Tag(version))).StatusCode);await RefreshCsrfAsync(c);
+  var saved=await OrganizationRazorMvcTests.Post(c,root+"/declarations/save",body,Tag(version));Assert.Equal(HttpStatusCode.OK,saved.StatusCode);Assert.False((await saved.Content.ReadFromJsonAsync<JsonElement>()).GetProperty("verified").GetBoolean());Assert.Equal(HttpStatusCode.PreconditionFailed,(await OrganizationRazorMvcTests.Post(c,root+"/declarations/save",body,Tag(version))).StatusCode);
+  var read=await c.GetFromJsonAsync<JsonElement>(root+"/declarations");Assert.Equal("TEST-ONLY floor",read.GetProperty("floors")[0].GetProperty("name").GetString());Assert.Equal("not-sure",read.GetProperty("floors")[0].GetProperty("declaration").GetProperty("accessibility").GetProperty("accessibleEntrance").GetString());
+  Assert.Equal(HttpStatusCode.BadRequest,(await OrganizationRazorMvcTests.Post(c,root+"/declarations/save",new{floors=body.Floors,notes=body.Notes,completed=true},Tag(read.GetProperty("version").GetGuid()))).StatusCode);
+  async Task<HttpResponseMessage> Upload(Guid command,string name,byte[] bytes,Guid? replace=null,Guid? expected=null){using var form=new MultipartFormDataContent();var file=new ByteArrayContent(bytes);file.Headers.ContentType=new("image/png");form.Add(file,"file",name);if(replace!=null)form.Add(new StringContent(replace.ToString()!),"replaceMediaId");using var q=new HttpRequestMessage(HttpMethod.Post,root+"/authored-media"){Content=form};q.Headers.Add("Idempotency-Key",command.ToString());if(expected!=null)q.Headers.TryAddWithoutValidation("If-Match",Tag(expected.Value));return await c.SendAsync(q);}
+  Assert.Equal(HttpStatusCode.UnsupportedMediaType,(await Upload(Guid.NewGuid(),"TEST-invalid.png",[1,2,3])).StatusCode);
+  var command=Guid.NewGuid();var uploaded=await Upload(command,"TEST-original.png",AiNavigationIntegrationTests.Png);Assert.Equal(HttpStatusCode.OK,uploaded.StatusCode);var media=(await uploaded.Content.ReadFromJsonAsync<JsonElement>()).GetProperty("mediaId").GetGuid();Assert.Equal(HttpStatusCode.OK,(await Upload(command,"TEST-original.png",AiNavigationIntegrationTests.Png)).StatusCode);
+  var list=await c.GetFromJsonAsync<JsonElement>(root+"/authored-media");var row=list.GetProperty("items").EnumerateArray().Single(x=>x.GetProperty("mediaId").GetGuid()==media);var metaVersion=row.GetProperty("version").GetGuid();var metadata=new BranchMediaMetadata(floor.Id,"TEST-ONLY title","main-entrance","Unverified fixture",null,null,null,null);
+  var metadataPath=root+$"/authored-media/{media}/save";Assert.Equal(HttpStatusCode.BadRequest,(await OrganizationRazorMvcTests.Post(c,metadataPath,new{metadata=metadata with{FloorId=Guid.NewGuid()}},Tag(metaVersion))).StatusCode);
+  var edited=await OrganizationRazorMvcTests.Post(c,metadataPath,new{metadata},Tag(metaVersion));Assert.Equal(HttpStatusCode.OK,edited.StatusCode);var next=(await edited.Content.ReadFromJsonAsync<JsonElement>()).GetProperty("version").GetGuid();Assert.Equal(HttpStatusCode.PreconditionFailed,(await OrganizationRazorMvcTests.Post(c,metadataPath,new{metadata},Tag(metaVersion))).StatusCode);Assert.Equal(AiNavigationIntegrationTests.Png,await c.GetByteArrayAsync($"/api/branches/{d.branch}/ai/media/{media}/download"));
+  Assert.Equal(HttpStatusCode.PreconditionFailed,(await Upload(Guid.NewGuid(),"TEST-replace.png",AiNavigationIntegrationTests.Png,media,metaVersion)).StatusCode);var replaced=await Upload(Guid.NewGuid(),"TEST-replace.png",AiNavigationIntegrationTests.Png,media,next);Assert.Equal(HttpStatusCode.OK,replaced.StatusCode);
+  var after=await c.GetFromJsonAsync<JsonElement>(root+"/authored-media");Assert.True(after.GetProperty("items").EnumerateArray().Single(x=>x.GetProperty("mediaId").GetGuid()==media).GetProperty("metadata").GetProperty("archived").GetBoolean());
+  var other=await f.Account("Organization");using(var isolated=f.Factory.Services.CreateScope()){var store=isolated.ServiceProvider.GetRequiredService<WusoolDbContext>();var org=new Wusool.Domain.Catalog.Organization{Id=Guid.NewGuid(),Name="TEST-ONLY other organization",Status="active",ApprovalStatus="approved",Version=Guid.NewGuid()};store.Add(org);store.Add(new Wusool.Domain.Catalog.OrganizationMembership{Id=Guid.NewGuid(),OrganizationId=org.Id,UserId=other.Id,MembershipRole="owner",Active=true,AllBranches=true,AccessibilityEvidence=true,Version=Guid.NewGuid()});await store.SaveChangesAsync();}using var wrong=f.Client();await LoginAsync(wrong,other,"Organization");Assert.Equal(HttpStatusCode.NotFound,(await wrong.GetAsync(root+"/declarations")).StatusCode);Assert.Equal(HttpStatusCode.NotFound,(await wrong.GetAsync(root+"/authored-media")).StatusCode);
+  using var scope=f.Factory.Services.CreateScope();var db=scope.ServiceProvider.GetRequiredService<WusoolDbContext>();Assert.NotNull((await db.Set<BranchFloor>().AsNoTracking().SingleAsync(x=>x.Id==floor.Id)).DeclaredAccessibilityJson);Assert.All(await db.Set<BranchFacility>().AsNoTracking().Where(x=>x.BranchId==d.branch).ToListAsync(),x=>Assert.Null(x.VerifiedAt));Assert.Equal(2,await db.Set<BranchMedia>().AsNoTracking().CountAsync(x=>x.BranchId==d.branch));return floor.Id;
+ }
+ internal static string Tag(Guid value)=>'"'+value.ToString("N")+'"';
+}

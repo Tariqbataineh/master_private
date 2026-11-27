@@ -1,0 +1,25 @@
+using System.Net;
+using System.Net.Http.Json;
+using System.Text.Json;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
+using Wusool.Domain.Bookings;
+using Wusool.Infrastructure.Persistence;
+using static Wusool.Tests.AuthenticationWebFactory;
+namespace Wusool.IntegrationTests;
+public sealed class OutdoorEdgeTests
+{
+ [Fact]public async Task Resume_Stop_ProviderUnavailable_Stale_Closure_AndForeignStaff()
+ {
+  using var f=OutdoorTrackingTests.FixtureFactory.Value?.Invoke()??new ProfileSqliteFixture();var ids=await UserPortalSqlIntegrationTests.Catalog(f);var user=await f.Account();using var c=f.Client();await LoginAsync(c,user);await RefreshCsrfAsync(c);Guid booking;Guid version;using(var scope=f.Factory.Services.CreateScope()){var db=scope.ServiceProvider.GetRequiredService<WusoolDbContext>();var br=await db.Set<Wusool.Domain.Catalog.Branch>().SingleAsync(x=>x.Id==ids.branch);br.Latitude=31.9539m;br.Longitude=35.9106m;var now=DateTimeOffset.UtcNow;var b=new Booking{Id=Guid.NewGuid(),UserId=user.Id,OrganizationId=ids.org,BranchId=ids.branch,ServiceId=ids.service,CommandId=Guid.NewGuid(),RequestHash=new byte[32],Reference="TEST-"+Guid.NewGuid().ToString("N"),Status="confirmed",JourneyState="on-the-way",Version=Guid.NewGuid(),Revision=1,Date=DateOnly.FromDateTime(TimeZoneInfo.ConvertTimeBySystemTimeZoneId(now,"Asia/Amman").DateTime),Time="09:00",StartsAt=now.AddMinutes(10),EndsAt=now.AddMinutes(40),DurationMinutes=30};db.Add(b);await db.SaveChangesAsync();booking=b.Id;version=b.Version;}
+  var root=$"/user/actions/bookings/{booking}/outdoor";var started=await c.PostAsJsonAsync(root+"/start",new{bookingVersion=version,bookingRevision=1L,consent=true});Assert.Equal(HttpStatusCode.Created,started.StatusCode);var s=await started.Content.ReadFromJsonAsync<JsonElement>();var id=s.GetProperty("id").GetGuid();var sv=s.GetProperty("version").GetGuid();
+  using var noCsrf=f.Client();await LoginAsync(noCsrf,user);Assert.Equal(HttpStatusCode.BadRequest,(await noCsrf.PostAsJsonAsync($"/user/actions/outdoor/{id}/position",new{})).StatusCode);var foreignSetup=await ManagementIntegrationTests.Setup(f);foreignSetup.admin.Dispose();var foreign=foreignSetup.representative;using var stranger=f.Client();await LoginAsync(stranger,foreign,"Organization");Assert.Equal(HttpStatusCode.Forbidden,(await stranger.GetAsync(root)).StatusCode);
+  var old=await AiNavigationIntegrationTests.Send(c,HttpMethod.Post,$"/user/actions/outdoor/{id}/position",new{latitude=31.9539m,longitude=35.91m,accuracy=10,observedAt=DateTimeOffset.UtcNow.AddMinutes(-5)},sv);Assert.Equal(HttpStatusCode.BadRequest,old.StatusCode);
+  var update=await AiNavigationIntegrationTests.Send(c,HttpMethod.Post,$"/user/actions/outdoor/{id}/position",new{latitude=31.9539m,longitude=35.91m,accuracy=10,observedAt=DateTimeOffset.UtcNow},sv);Assert.Equal(HttpStatusCode.OK,update.StatusCode);sv=(await update.Content.ReadFromJsonAsync<JsonElement>()).GetProperty("version").GetGuid();
+  var config=f.Factory.Services.GetRequiredService<IConfiguration>();config["OutdoorMaps:Provider"]="Google";config["GoogleMaps:ServerRoutesKey"]="";var route=await c.PostAsJsonAsync(root+"/route",new{});Assert.Equal(HttpStatusCode.ServiceUnavailable,route.StatusCode);Assert.Contains("GOOGLE_ROUTES_UNCONFIGURED",await route.Content.ReadAsStringAsync());
+  using(var scope=f.Factory.Services.CreateScope()){var db=scope.ServiceProvider.GetRequiredService<WusoolDbContext>();var row=await db.Set<OutdoorTrackingSession>().SingleAsync(x=>x.Id==id);row.ReceivedAt=DateTimeOffset.UtcNow.AddSeconds(-45);await db.SaveChangesAsync();}var stale=await c.GetFromJsonAsync<JsonElement>(root);Assert.Equal("stale",stale.GetProperty("state").GetString());Assert.Equal(JsonValueKind.Null,stale.GetProperty("latitude").ValueKind);sv=stale.GetProperty("version").GetGuid();
+  var end=await AiNavigationIntegrationTests.Send(c,HttpMethod.Post,$"/user/actions/outdoor/{id}/end",new{arrived=false,bookingVersion=version,bookingRevision=1L},sv);Assert.Equal(HttpStatusCode.OK,end.StatusCode);Assert.Equal("on-the-way",(await c.GetFromJsonAsync<JsonElement>($"/user/actions/bookings/{booking}")).GetProperty("journeyState").GetString());
+  var resumed=await c.PostAsJsonAsync(root+"/start",new{bookingVersion=version,bookingRevision=1L,consent=true});Assert.Equal(HttpStatusCode.Created,resumed.StatusCode);var second=await resumed.Content.ReadFromJsonAsync<JsonElement>();Assert.NotEqual(id,second.GetProperty("id").GetGuid());var cancelled=await AiNavigationIntegrationTests.Send(c,HttpMethod.Post,$"/user/actions/bookings/{booking}/journey",new{action="cancel",reason="TEST ONLY closure",expectedRevision=1L,timeZone="Asia/Amman"},version);Assert.Equal(HttpStatusCode.OK,cancelled.StatusCode);var revoked=await c.GetFromJsonAsync<JsonElement>(root);Assert.Equal("revoked",revoked.GetProperty("state").GetString());Assert.Equal(JsonValueKind.Null,revoked.GetProperty("latitude").ValueKind);
+ }
+}

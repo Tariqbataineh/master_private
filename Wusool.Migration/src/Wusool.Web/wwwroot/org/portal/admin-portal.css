@@ -1,0 +1,599 @@
+/* =====================================================================================
+   Wusool Admin (Control Center) — builds on org-portal.css (same midnight-teal system).
+   Scoped to html.wo-admin, which org-portal.js sets on /admin/html/ pages.
+   ===================================================================================== */
+html.wo-admin{--wo-admin-accent:#38bdf8;--wo-admin-accent-soft:rgba(56,189,248,.16)}
+
+/* ---------- Admin sidebar (labels, sections, order and routes untouched) ---------- */
+html.wo-admin body:not(.high-contrast) #adminSidebar{
+  background:linear-gradient(180deg,#06222a 0%,#051a20 70%,#04161b 100%)!important;
+  border-inline-end:1px solid var(--wo-line-soft)!important;box-shadow:12px 0 40px rgba(0,0,0,.25)!important;color:#d5e9e5!important}
+html.wo-admin body:not(.high-contrast) #adminSidebar .sidebar-brand{border-bottom:1px solid var(--wo-line-soft)}
+html.wo-admin body:not(.high-contrast) #adminSidebar .brand-link{color:#fff!important}
+html.wo-admin body:not(.high-contrast) #adminSidebar .brand-link small{color:#5eead4!important;letter-spacing:.06em;text-transform:uppercase;font-size:.72rem;font-weight:700}
+html.wo-admin body:not(.high-contrast) :is(#adminSidebar,.mobile-header) .brand-icon{background:linear-gradient(160deg,#22c7b1,#0f9488)!important;color:#022c27!important;box-shadow:0 0 18px rgba(45,212,191,.35)}
+html.wo-admin body:not(.high-contrast) #adminSidebar .sidebar-section-title{color:#7fa39d!important;font-size:.7rem;font-weight:800;letter-spacing:.1em;margin:18px 10px 6px}
+html.wo-admin body:not(.high-contrast) #adminSidebar .nav-link{color:#d5e9e5!important;border-radius:10px;border:1px solid transparent;padding:8px 12px;margin-bottom:2px;font-weight:500;transition:background .15s,border-color .15s}
+html.wo-admin body:not(.high-contrast) #adminSidebar .nav-link i{color:#9fe7da!important}
+html.wo-admin body:not(.high-contrast) #adminSidebar .nav-link:hover{background:rgba(45,212,191,.08)!important;color:#fff!important}
+html.wo-admin body:not(.high-contrast) #adminSidebar :is(.nav-link.active,.nav-link[aria-current="page"]){
+  background:linear-gradient(90deg,rgba(20,184,166,.32),rgba(20,184,166,.10))!important;color:#fff!important;
+  border-color:rgba(45,212,191,.6)!important;box-shadow:0 0 18px rgba(45,212,191,.18),inset 0 1px 0 rgba(255,255,255,.08)!important}
+html.wo-admin body:not(.high-contrast) #adminSidebar :is(.btn-outline-light,#adminLogoutButton){background:rgba(45,212,191,.06)!important;border:1px solid var(--wo-line)!important;color:#eaf6f4!important}
+html.wo-admin body:not(.high-contrast) #adminSidebar #sidebarAdminName{color:#fff!important;font-weight:700}
+html.wo-admin body:not(.high-contrast) .mobile-header{background:rgba(5,22,28,.92)!important}
+html.wo-admin body:not(.high-contrast) .mobile-header .btn-outline-light{border-color:var(--wo-line)!important;color:#eaf6f4!important}
+html.wo-admin body:not(.high-contrast) :is(.admin-layout,.main-content){background:transparent!important}
+html.wo-admin .wo-topbar .wo-org-pill .bi-shield-lock{color:#5eead4}
+
+/* ---------- Control-center hero: a data grid instead of branch photography ---------- */
+html.wo-admin body:not(.high-contrast) main .wu-primary-heading:not(.plans-hero){
+  background:
+    radial-gradient(600px 240px at 88% 0%,rgba(45,212,191,.22),transparent 65%),
+    radial-gradient(420px 200px at 70% 120%,rgba(56,189,248,.14),transparent 70%),
+    linear-gradient(rgba(45,212,191,.07) 1px,transparent 1px) 0 0/28px 28px,
+    linear-gradient(90deg,rgba(45,212,191,.07) 1px,transparent 1px) 0 0/28px 28px,
+    linear-gradient(115deg,rgba(9,40,48,.95),rgba(7,30,37,.9))!important}
+html.wo-admin body:not(.high-contrast) main .wu-primary-heading:not(.plans-hero)::before{display:none}
+html.wo-admin body:not(.high-contrast) main .wu-primary-heading .section-label{display:inline-flex;align-items:center;gap:8px;padding:4px 12px;border-radius:999px;border:1px solid rgba(45,212,191,.45);background:rgba(13,148,136,.14);letter-spacing:.08em;font-size:.72rem}
+/* The dashboard keeps a cinematic touch: the city hero on the right */
+html.wo-admin.wo-page-admin-dashboard body:not(.high-contrast) main .wu-primary-heading:not(.plans-hero){
+  background:linear-gradient(90deg,rgba(5,24,30,.97) 0%,rgba(5,24,30,.9) 40%,rgba(5,24,30,.4) 70%,rgba(5,24,30,.15) 100%),url("/org/images/dashboard-hero.webp") right 45%/cover no-repeat,#071e25!important;min-height:210px}
+html.wo-admin[dir="rtl"].wo-page-admin-dashboard body:not(.high-contrast) main .wu-primary-heading:not(.plans-hero){
+  background:linear-gradient(270deg,rgba(5,24,30,.97) 0%,rgba(5,24,30,.9) 40%,rgba(5,24,30,.4) 70%,rgba(5,24,30,.15) 100%),url("/org/images/dashboard-hero.webp") left 45%/cover no-repeat,#071e25!important}
+
+/* ---------- Management tables: compact glossy actions, side by side, coloured by intent ---------- */
+html.wo-admin body:not(.high-contrast) :is(.action-menu,.branch-actions,.booking-actions,.row-actions,.table-actions){display:flex!important;flex-wrap:wrap;gap:6px;align-items:center;min-width:240px;max-width:420px}
+html.wo-admin body:not(.high-contrast) main table td:last-child>.btn{margin:2px 0!important;margin-inline-end:6px!important}
+html.wo-admin body:not(.high-contrast) main table :is(.action-menu,.branch-actions,.booking-actions,.row-actions,.table-actions,td:last-child)>:is(.btn,a.btn){
+  display:inline-flex;align-items:center;gap:5px;white-space:nowrap;padding:5px 10px!important;min-height:30px;border-radius:9px!important;font-size:.8rem!important;font-weight:600;margin:0!important;
+  color:#e9fffb!important;background:linear-gradient(180deg,rgba(45,212,191,.28),rgba(13,110,104,.28))!important;border:1px solid rgba(94,234,212,.6)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 3px 10px rgba(0,0,0,.22)!important}
+html.wo-admin body:not(.high-contrast) main table :is(.action-menu,.branch-actions,.booking-actions,.row-actions,.table-actions,td:last-child)>.btn-outline-success{background:linear-gradient(180deg,#22c7b1,#0f9488)!important;color:#022c27!important;border-color:#5eead4!important}
+html.wo-admin body:not(.high-contrast) main table :is(.action-menu,.branch-actions,.booking-actions,.row-actions,.table-actions,td:last-child)>.btn-outline-warning{background:linear-gradient(180deg,#f2a52a,#c9810b)!important;color:#2a1800!important;border-color:#ffd38a!important}
+html.wo-admin body:not(.high-contrast) main table :is(.action-menu,.branch-actions,.booking-actions,.row-actions,.table-actions,td:last-child)>.btn-outline-danger{background:linear-gradient(180deg,#ef5a68,#b4232f)!important;color:#fff!important;border-color:#ff9aa4!important}
+html.wo-admin body:not(.high-contrast) main table :is(.action-menu,.branch-actions,.booking-actions,.row-actions,.table-actions,td:last-child)>.btn:is(:disabled,.disabled){opacity:.5;filter:saturate(.4)}
+html.wo-admin body:not(.high-contrast) main table :is(.action-menu,.branch-actions,.booking-actions,.row-actions,.table-actions,td:last-child)>.btn:hover:not(:disabled){filter:brightness(1.15)}
+html.wo-admin body:not(.high-contrast) main .table-responsive{border:1px solid var(--wo-line);border-radius:12px;background:rgba(4,22,28,.35)}
+html.wo-admin body:not(.high-contrast) main table>tbody>tr>td{padding-top:12px!important;padding-bottom:12px!important}
+html.wo-admin body:not(.high-contrast) main table td :is(code,.font-monospace,.text-danger.small,.entity-id){font-family:ui-monospace,Consolas,monospace;font-size:.78rem;color:#9fe7da!important;background:rgba(45,212,191,.08);padding:2px 6px;border-radius:6px;word-break:break-all}
+/* Expandable audit details rows */
+html.wo-admin body:not(.high-contrast) main table tr.collapse>td,html.wo-admin body:not(.high-contrast) main table tr.collapsing>td{background:rgba(4,22,28,.6)!important}
+html.wo-admin body:not(.high-contrast) main table pre{color:#dcebe8;background:rgba(2,12,15,.7);border:1px solid var(--wo-line-soft);border-radius:10px;padding:12px;max-height:320px;overflow:auto}
+
+/* ---------- Status words used across admin tables ---------- */
+html.wo-admin body:not(.high-contrast) main :is(.badge,.status-badge,.status-pill){border-radius:8px;font-weight:600}
+
+/* ---------- Status chips (badge-soft-*) and System Health tiles with a coloured rail ---------- */
+html.wo-admin body:not(.high-contrast) .badge:is(.badge-soft-success,.text-bg-success){color:#e9fffb!important;background:rgba(13,148,136,.22)!important;border:1.5px solid rgba(45,212,191,.75)!important}
+html.wo-admin body:not(.high-contrast) .badge:is(.badge-soft-warning,.text-bg-warning){color:#fff3df!important;background:rgba(170,112,13,.3)!important;border:1.5px solid #e2a43c!important}
+html.wo-admin body:not(.high-contrast) .badge:is(.badge-soft-danger,.text-bg-danger){color:#ffe3e6!important;background:rgba(180,35,47,.28)!important;border:1.5px solid #e2646f!important}
+html.wo-admin body:not(.high-contrast) .badge:is(.badge-soft-info,.badge-soft-secondary,.badge-soft-primary,.text-bg-info,.text-bg-secondary){color:#e7efff!important;background:rgba(47,86,135,.38)!important;border:1.5px solid #5b86bd!important}
+html.wo-admin:is(.wo-page-admin-system-health,.wo-page-admin-security-center,.wo-page-admin-error-center,.wo-page-admin-maintenance) body:not(.high-contrast) main :is(.builder-card,.card,.content-card){border-inline-start:4px solid rgba(160,186,182,.45)!important}
+html.wo-admin:is(.wo-page-admin-system-health,.wo-page-admin-security-center,.wo-page-admin-error-center,.wo-page-admin-maintenance) body:not(.high-contrast) main :is(.builder-card,.card,.content-card):has(> .badge-soft-success){border-inline-start-color:var(--wo-cyan)!important}
+html.wo-admin:is(.wo-page-admin-system-health,.wo-page-admin-security-center,.wo-page-admin-error-center,.wo-page-admin-maintenance) body:not(.high-contrast) main :is(.builder-card,.card,.content-card):has(> .badge-soft-warning){border-inline-start-color:var(--wo-amber)!important}
+html.wo-admin:is(.wo-page-admin-system-health,.wo-page-admin-security-center,.wo-page-admin-error-center,.wo-page-admin-maintenance) body:not(.high-contrast) main :is(.builder-card,.card,.content-card):has(> .badge-soft-danger){border-inline-start-color:var(--wo-red)!important}
+html.wo-admin.wo-page-admin-system-health body:not(.high-contrast) main .builder-card>.badge{font-size:.82rem;padding:5px 12px;margin-bottom:8px}
+
+/* ---------- Builders and editors (platform, forms, workflow, rules, navigation) ---------- */
+html.wo-admin body:not(.high-contrast) :is(.builder-canvas,.canvas,.builder-preview,.preview-frame,.workflow-canvas,.rules-canvas,.drop-zone,.dropzone){background:
+  linear-gradient(rgba(45,212,191,.06) 1px,transparent 1px) 0 0/24px 24px,
+  linear-gradient(90deg,rgba(45,212,191,.06) 1px,transparent 1px) 0 0/24px 24px,rgba(4,22,28,.6)!important;border:1px dashed rgba(45,212,191,.4)!important;border-radius:14px}
+html.wo-admin body:not(.high-contrast) :is(.builder-side-panel,.component-palette,.palette,.inspector,.properties-panel){background:linear-gradient(180deg,var(--wo-glass),var(--wo-glass-2))!important;border:1px solid var(--wo-line)!important;border-radius:14px;color:var(--wo-ink)!important}
+html.wo-admin body:not(.high-contrast) :is(.palette-item,.component-item,.block-item,.node,.workflow-node,.rule-card){background:rgba(10,40,48,.85)!important;border:1px solid var(--wo-line)!important;color:var(--wo-ink)!important;border-radius:10px}
+
+/* ---------- Sign-in ---------- */
+html.wo-admin.wo-page-admin-login body:not(.high-contrast) :is(.login-card,.admin-login-card,.auth-card,form.card){background:linear-gradient(180deg,var(--wo-glass),var(--wo-glass-2))!important;border:1px solid var(--wo-line)!important;border-radius:20px!important;box-shadow:0 30px 70px rgba(0,0,0,.45)!important}
+
+@media (max-width:991.98px){
+  html.wo-admin body:not(.high-contrast) :is(.action-menu,.branch-actions,.booking-actions){min-width:0;max-width:none}
+}
+html.wo-admin body:not(.high-contrast) .score-pill{display:inline-block;min-width:44px;text-align:center;padding:3px 10px;border-radius:8px;background:rgba(45,212,191,.12)!important;border:1px solid rgba(45,212,191,.4)!important;color:#eaf6f4!important;font-weight:700}
+/* Action columns: a predictable width so buttons sit side by side and wrap into tidy rows */
+html.wo-admin body:not(.high-contrast) main table td:last-child:has(> .btn){min-width:230px}
+html.wo-admin body:not(.high-contrast) main table td:last-child>.btn.ms-2{margin-inline-start:0!important}
+html.wo-admin body:not(.high-contrast) :is(.action-menu,.branch-actions,.booking-actions){min-width:200px;max-width:300px}
+@media (min-width:1400px){html.wo-admin body:not(.high-contrast) :is(.action-menu,.branch-actions,.booking-actions){max-width:380px}}
+/* Denser management tables on laptop widths */
+@media (min-width:992px) and (max-width:1439.98px){
+  html.wo-admin body:not(.high-contrast) main.main-content>.container-fluid,html.wo-admin body:not(.high-contrast) main.main-content .container-fluid.px-xl-5{padding-inline:20px!important}
+  html.wo-admin body:not(.high-contrast) main table{font-size:.86rem}
+  html.wo-admin body:not(.high-contrast) main table>:is(thead,tbody)>tr>:is(th,td){padding-inline:8px!important}
+}
+html.wo-admin body:not(.high-contrast) main table :is(.action-menu,.branch-actions,.booking-actions)>.btn{white-space:normal!important;text-align:start;line-height:1.25}
+html.wo-admin.wo-page-admin-tickets body:not(.high-contrast) main table td{overflow-wrap:anywhere}
+html.wo-admin.wo-page-admin-tickets body:not(.high-contrast) main table td:first-child{max-width:180px}
+html.wo-admin.wo-page-admin-tickets body:not(.high-contrast) main table td{white-space:normal!important}
+html.wo-admin.wo-page-admin-tickets body:not(.high-contrast) main table td:first-child{max-width:130px;font-family:ui-monospace,Consolas,monospace;font-size:.76rem}
+html.wo-admin.wo-page-admin-tickets body:not(.high-contrast) main table td:nth-child(4){min-width:96px}
+html.wo-admin.wo-page-admin-tickets body:not(.high-contrast) main table .badge{white-space:normal;text-align:start}
+html.wo-admin.wo-page-admin-tickets body:not(.high-contrast) .booking-actions{max-width:260px}
+html.wo-admin.wo-page-admin-tickets body:not(.high-contrast) main table td:nth-child(6){min-width:118px;overflow-wrap:normal}
+html.wo-admin.wo-page-admin-tickets body:not(.high-contrast) main table td:nth-child(6) .badge{overflow-wrap:normal;word-break:normal;white-space:normal;line-height:1.3}
+/* Account data review: a stray off-screen element (present before the redesign) created empty sideways scroll */
+html.wo-admin.wo-page-account-data-review,html.wo-admin.wo-page-account-data-review body{overflow-x:clip}
+
+/* =====================================================================================
+   Control Center v2 — a stronger, more distinctive admin layer
+   ===================================================================================== */
+html.wo-admin{--cc-cyan:#22d3ee;--cc-teal:#2dd4bf;--cc-amber:#f5a524;--cc-sky:#38bdf8;--cc-rose:#fb7185;--cc-violet:#a78bfa;--cc-glass:linear-gradient(180deg,rgba(14,52,62,.78),rgba(6,26,33,.88))}
+/* Canvas: faint control-room grid behind the content */
+html.wo-admin body:not(.high-contrast) main.main-content{background:
+  radial-gradient(900px 420px at 85% -10%,rgba(34,211,238,.10),transparent 60%),
+  linear-gradient(rgba(45,212,191,.035) 1px,transparent 1px) 0 0/32px 32px,
+  linear-gradient(90deg,rgba(45,212,191,.035) 1px,transparent 1px) 0 0/32px 32px!important}
+
+/* ---- Sidebar: icon chips, glowing active rail, ruled sections ---- */
+html.wo-admin body:not(.high-contrast) #adminSidebar .sidebar-navigation{padding-top:6px}
+html.wo-admin body:not(.high-contrast) #adminSidebar .sidebar-section-title{display:flex;align-items:center;gap:10px;margin:20px 8px 8px}
+html.wo-admin body:not(.high-contrast) #adminSidebar .sidebar-section-title::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(45,212,191,.35),transparent)}
+html.wo-admin body:not(.high-contrast) #adminSidebar .nav-link{position:relative;gap:12px!important;padding:6px 10px!important;font-size:.92rem}
+html.wo-admin body:not(.high-contrast) #adminSidebar .nav-link>i{display:inline-grid;place-items:center;width:32px;height:32px;flex:none;border-radius:9px;background:rgba(45,212,191,.08);border:1px solid rgba(45,212,191,.16);font-size:1rem;transition:background .15s,box-shadow .15s}
+html.wo-admin body:not(.high-contrast) #adminSidebar .nav-link:hover>i{background:rgba(45,212,191,.16)}
+html.wo-admin body:not(.high-contrast) #adminSidebar :is(.nav-link.active,.nav-link[aria-current="page"])>i{background:linear-gradient(160deg,#2dd4bf,#0f9488);color:#022c27!important;border-color:#5eead4;box-shadow:0 0 14px rgba(45,212,191,.55)}
+html.wo-admin body:not(.high-contrast) #adminSidebar :is(.nav-link.active,.nav-link[aria-current="page"])::before{content:"";position:absolute;inset-inline-start:-13px;top:8px;bottom:8px;width:4px;border-radius:4px;background:linear-gradient(180deg,#5eead4,#22d3ee);box-shadow:0 0 12px #2dd4bf}
+html.wo-admin body:not(.high-contrast) #adminSidebar .sidebar-account{background:linear-gradient(160deg,rgba(45,212,191,.12),rgba(6,26,33,.6))!important;border:1px solid var(--wo-line)!important;border-radius:14px!important}
+html.wo-admin body:not(.high-contrast) #adminSidebar .account-avatar{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:12px;background:linear-gradient(160deg,#2dd4bf,#0f9488)!important;color:#022c27!important;box-shadow:0 0 0 3px rgba(45,212,191,.18),0 0 16px rgba(45,212,191,.35)}
+html.wo-admin body:not(.high-contrast) #adminSidebar .sidebar-account small{color:#5eead4!important;font-weight:600;letter-spacing:.04em}
+
+/* ---- Top bar: glowing baseline ---- */
+html.wo-admin .wo-topbar{border-bottom:0!important;box-shadow:0 1px 0 rgba(45,212,191,.12)}
+html.wo-admin .wo-topbar::after{content:"";position:absolute;inset:auto 0 -1px 0;height:1px;background:linear-gradient(90deg,transparent,rgba(34,211,238,.7),rgba(45,212,191,.4),transparent)}
+html.wo-admin .wo-topbar-title{letter-spacing:-.01em}
+
+/* ---- Hero: bigger title and a radar accent ---- */
+html.wo-admin body:not(.high-contrast) main .wu-primary-heading:not(.plans-hero){padding-block:clamp(22px,3vw,34px)!important;min-height:0}
+html.wo-admin body:not(.high-contrast) main .wu-primary-heading :is(h1,.display-6){font-size:clamp(1.9rem,2.2vw + .8rem,2.6rem)!important;font-weight:800!important;letter-spacing:-.02em}
+html.wo-admin:not(.wo-page-admin-dashboard) body:not(.high-contrast) main .wu-primary-heading:not(.plans-hero)::after{content:"";position:absolute;inset-inline-end:-60px;top:50%;width:300px;height:300px;transform:translateY(-50%);border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(34,211,238,.22) 0 2px,transparent 3px),repeating-radial-gradient(circle,rgba(45,212,191,.16) 0 1px,transparent 1px 34px),conic-gradient(from 200deg,rgba(45,212,191,.28),transparent 25%);opacity:.8;-webkit-mask:radial-gradient(circle,#000 55%,transparent 72%);mask:radial-gradient(circle,#000 55%,transparent 72%)}
+html.wo-admin body:not(.high-contrast) main .wu-primary-heading>*{position:relative;z-index:1}
+
+/* ---- KPI tiles: accent bar, icon chip, colour coding, hover lift ---- */
+html.wo-admin body:not(.high-contrast) .stat-card{position:relative;overflow:hidden;--cc:var(--cc-teal);background:var(--cc-glass)!important;border:1px solid rgba(45,212,191,.22)!important;transition:transform .18s,box-shadow .18s,border-color .18s}
+html.wo-admin body:not(.high-contrast) .stat-card::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,var(--cc),transparent 85%)}
+html.wo-admin body:not(.high-contrast) .stat-card::after{content:"";position:absolute;inset-inline-end:-30px;bottom:-40px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--cc) 22%,transparent),transparent 70%);pointer-events:none}
+html.wo-admin body:not(.high-contrast) .stat-card:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--cc) 60%,transparent)!important;box-shadow:0 18px 36px rgba(0,0,0,.35),0 0 22px color-mix(in srgb,var(--cc) 25%,transparent)!important}
+html.wo-admin body:not(.high-contrast) .stat-card .stat-icon{display:inline-grid!important;place-items:center;width:46px;height:46px;border-radius:13px!important;background:color-mix(in srgb,var(--cc) 16%,transparent)!important;color:var(--cc)!important;border:1px solid color-mix(in srgb,var(--cc) 40%,transparent)!important;font-size:1.35rem}
+html.wo-admin body:not(.high-contrast) .stat-card :is(strong,.stat-value,h3,.h3,.fs-3,.fs-4){font-size:clamp(1.6rem,1.2vw + 1rem,2.1rem)!important;font-weight:800!important;color:#fff!important;letter-spacing:-.02em}
+html.wo-admin body:not(.high-contrast) :is(#statsContainer,.row) > :nth-child(6n+2) .stat-card{--cc:var(--cc-sky)}
+html.wo-admin body:not(.high-contrast) :is(#statsContainer,.row) > :nth-child(6n+3) .stat-card{--cc:var(--cc-violet)}
+html.wo-admin body:not(.high-contrast) :is(#statsContainer,.row) > :nth-child(6n+4) .stat-card{--cc:var(--cc-amber)}
+html.wo-admin body:not(.high-contrast) :is(#statsContainer,.row) > :nth-child(6n+5) .stat-card{--cc:var(--cc-cyan)}
+html.wo-admin body:not(.high-contrast) :is(#statsContainer,.row) > :nth-child(6n) .stat-card{--cc:var(--cc-rose)}
+/* Semantic colours beat position colours */
+html.wo-admin body:not(.high-contrast) .stat-card:has(.stat-icon:is(.pending,.warning)),html.wo-admin body:not(.high-contrast) .stat-card:has(.bi-hourglass-split,.bi-exclamation-triangle){--cc:var(--cc-amber)}
+html.wo-admin body:not(.high-contrast) .stat-card:has(.bi-flag,.bi-x-octagon,.bi-bug){--cc:var(--cc-rose)}
+html.wo-admin body:not(.high-contrast) .stat-card:has(.stat-icon:is(.pending,.warning,.attention,.info,.draft,.danger)){background:var(--cc-glass)!important}
+
+/* ---- Panels: glass with a lit top edge ---- */
+html.wo-admin body:not(.high-contrast) main :is(.content-card,.card,.builder-card,.filter-card,.table-card):not(.stat-card){border-radius:16px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 20px 44px rgba(0,0,0,.3)!important}
+html.wo-admin body:not(.high-contrast) main .page-label{display:inline-flex;align-items:center;gap:8px;color:#5eead4!important;font-weight:800;letter-spacing:.1em;font-size:.72rem}
+html.wo-admin body:not(.high-contrast) main .page-label::before{content:"";width:18px;height:2px;border-radius:2px;background:linear-gradient(90deg,#22d3ee,#2dd4bf)}
+
+/* ---- Dashboard: attention card, quick actions, activity timeline ---- */
+html.wo-admin.wo-page-admin-dashboard body:not(.high-contrast) .content-card:has(#attentionContainer){border-color:rgba(245,165,36,.45)!important;background:linear-gradient(180deg,rgba(66,46,12,.55),rgba(8,30,37,.9))!important}
+html.wo-admin.wo-page-admin-dashboard body:not(.high-contrast) #attentionCount{background:linear-gradient(180deg,#f8b13a,#d48806)!important;color:#2a1800!important;border-radius:999px;min-width:28px;padding:3px 9px;font-weight:800}
+html.wo-admin.wo-page-admin-dashboard body:not(.high-contrast) .attention-item{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;background:rgba(4,20,25,.55);border:1px solid rgba(245,165,36,.28);margin-bottom:8px;transition:border-color .15s,background .15s}
+html.wo-admin.wo-page-admin-dashboard body:not(.high-contrast) .attention-item:hover{border-color:#f5a524;background:rgba(245,165,36,.08)}
+html.wo-admin.wo-page-admin-dashboard body:not(.high-contrast) .quick-action{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:104px;padding:14px;border-radius:14px!important;text-decoration:none;color:#eaf6f4!important;font-weight:600;background:linear-gradient(160deg,rgba(45,212,191,.12),rgba(6,26,33,.7))!important;border:1px solid rgba(45,212,191,.28)!important;transition:transform .18s,border-color .18s,box-shadow .18s}
+html.wo-admin.wo-page-admin-dashboard body:not(.high-contrast) .quick-action i{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:13px;font-size:1.25rem;background:linear-gradient(160deg,#2dd4bf,#0f9488);color:#022c27!important;box-shadow:0 0 16px rgba(45,212,191,.35)}
+html.wo-admin.wo-page-admin-dashboard body:not(.high-contrast) .quick-action:hover{transform:translateY(-3px);border-color:#5eead4!important;box-shadow:0 14px 28px rgba(0,0,0,.35),0 0 18px rgba(45,212,191,.25)}
+html.wo-admin.wo-page-admin-dashboard body:not(.high-contrast) #activityContainer{position:relative;padding-inline-start:22px}
+html.wo-admin.wo-page-admin-dashboard body:not(.high-contrast) #activityContainer::before{content:"";position:absolute;inset-inline-start:8px;top:6px;bottom:6px;width:2px;background:linear-gradient(180deg,rgba(45,212,191,.8),rgba(45,212,191,.1))}
+html.wo-admin.wo-page-admin-dashboard body:not(.high-contrast) .activity-item{position:relative;border:0!important;background:transparent!important;padding:8px 0!important}
+html.wo-admin.wo-page-admin-dashboard body:not(.high-contrast) .activity-item::before{content:"";position:absolute;inset-inline-start:-19px;top:16px;width:12px;height:12px;border-radius:50%;background:#0a2a2e;border:3px solid var(--cc-teal);box-shadow:0 0 10px rgba(45,212,191,.5)}
+html.wo-admin.wo-page-admin-dashboard body:not(.high-contrast) .activity-item .activity-icon{background:rgba(45,212,191,.12)!important;color:#5eead4!important;border-radius:10px}
+html.wo-admin.wo-page-admin-dashboard body:not(.high-contrast) .search-box .global-search-input{background:rgba(4,20,25,.75)!important;border-color:rgba(45,212,191,.45)!important}
+
+/* ---- Tables: sticky header, row highlight ---- */
+html.wo-admin body:not(.high-contrast) main table>thead>tr>th{position:sticky;top:0;z-index:2;background:linear-gradient(180deg,#0e3a42,#0b2f36)!important;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:#bfe9e1!important}
+html.wo-admin body:not(.high-contrast) main table>tbody>tr:hover>td{background:rgba(45,212,191,.06)!important}
+html.wo-admin body:not(.high-contrast) main table>tbody>tr:hover>td:first-child{box-shadow:inset 3px 0 0 #2dd4bf}
+html.wo-admin[dir="rtl"] body:not(.high-contrast) main table>tbody>tr:hover>td:first-child{box-shadow:inset -3px 0 0 #2dd4bf}
+
+/* ---- Filter toolbars: one glass bar ---- */
+html.wo-admin body:not(.high-contrast) main :is(.filter-card,.toolbar,.filters,.table-toolbar){background:var(--cc-glass)!important;border:1px solid rgba(45,212,191,.22)!important;border-radius:14px!important}
+@media (prefers-reduced-motion:reduce){html.wo-admin .stat-card,html.wo-admin .quick-action{transition:none!important}html.wo-admin .stat-card:hover,html.wo-admin .quick-action:hover{transform:none!important}}
+
+/* =====================================================================================
+   Admin — light mode (the layers above are dark-first). Same look as the organization portal:
+   white cards, teal accents, readable text. Dark mode is untouched.
+   ===================================================================================== */
+html.wo-admin[data-wusool-color-mode="light"]{--cc-glass:#fff}
+html.wo-admin[data-wusool-color-mode="light"]:root body:not(.high-contrast) main.main-content{background:
+  radial-gradient(900px 420px at 85% -10%,rgba(20,184,166,.10),transparent 60%),
+  linear-gradient(rgba(13,148,136,.03) 1px,transparent 1px) 0 0/32px 32px,
+  linear-gradient(90deg,rgba(13,148,136,.03) 1px,transparent 1px) 0 0/32px 32px!important}
+
+/* panels, toolbars, KPI tiles */
+html.wo-admin[data-wusool-color-mode="light"]:root body:not(.high-contrast) main :is(.content-card,.card,.builder-card,.filter-card,.table-card,.toolbar,.filters,.table-toolbar):not(.stat-card):not(.wu-primary-heading){
+  background:#fff!important;background-image:none!important;border:1px solid #d6e7e8!important;box-shadow:0 12px 30px rgba(12,60,70,.07)!important;color:#16323a!important}
+html.wo-admin[data-wusool-color-mode="light"]:root body:not(.high-contrast) main :is(.toolbar,.filters,.table-toolbar){padding:14px!important;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+html.wo-admin[data-wusool-color-mode="light"]:root body:not(.high-contrast) .stat-card{background:#fff!important;background-image:none!important;border:1px solid #d6e7e8!important;box-shadow:0 10px 26px rgba(12,60,70,.08)!important}
+html.wo-admin[data-wusool-color-mode="light"]:root body:not(.high-contrast) .stat-card::after{display:none!important}
+html.wo-admin[data-wusool-color-mode="light"]:root body:not(.high-contrast) .stat-card :is(strong,.stat-value,h3,.h3,.fs-3,.fs-4){color:#0b2129!important}
+html.wo-admin[data-wusool-color-mode="light"]:root body:not(.high-contrast) .stat-card :is(p,small,.stat-label,span:not(.stat-icon)){color:#557379!important}
+html.wo-admin[data-wusool-color-mode="light"]:root body:not(.high-contrast) .stat-card:hover{box-shadow:0 16px 32px rgba(12,60,70,.12)!important}
+html.wo-admin[data-wusool-color-mode="light"]:root body:not(.high-contrast) main .page-label{color:#0f766e!important}
+
+/* tables */
+html.wo-admin[data-wusool-color-mode="light"]:root body:not(.high-contrast) main .table-responsive{background:#fff!important;border:1px solid #d6e7e8!important;border-radius:14px;scrollbar-width:thin;scrollbar-color:#b7d3d5 transparent}
+html.wo-admin[data-wusool-color-mode="light"]:root body:not(.high-contrast) main .table-responsive::-webkit-scrollbar{height:8px}
+html.wo-admin[data-wusool-color-mode="light"]:root body:not(.high-contrast) main .table-responsive::-webkit-scrollbar-thumb{background:#b7d3d5;border-radius:8px}
+html.wo-admin[data-wusool-color-mode="light"]:root body:not(.high-contrast) main table>thead>tr>th{background:#f2f8f8!important;color:#557379!important}
+html.wo-admin[data-wusool-color-mode="light"]:root body:not(.high-contrast) main table>tbody>tr:hover>td{background:rgba(20,184,166,.06)!important}
+html.wo-admin[data-wusool-color-mode="light"]:root body:not(.high-contrast) main table td :is(code,.font-monospace,.entity-id){color:#0f5c56!important;background:rgba(20,184,166,.10)!important}
+html.wo-admin[data-wusool-color-mode="light"]:root body:not(.high-contrast) main table td .text-danger.small{color:#b91c1c!important;background:rgba(239,68,68,.08)!important}
+html.wo-admin[data-wusool-color-mode="light"]:root body:not(.high-contrast) main table :is(tr.collapse,tr.collapsing)>td{background:#f4f9f9!important}
+html.wo-admin[data-wusool-color-mode="light"]:root body:not(.high-contrast) main table pre{color:#16323a!important;background:#f4f9f9!important;border-color:#d6e7e8!important}
+html.wo-admin[data-wusool-color-mode="light"]:root body:not(.high-contrast) .score-pill{color:#0f5c56!important;background:rgba(20,184,166,.10)!important;border-color:rgba(13,148,136,.3)!important}
+
+/* table action buttons: white outline by default, coloured by intent */
+html.wo-admin[data-wusool-color-mode="light"]:root body:not(.high-contrast) main table :is(.action-menu,.branch-actions,.booking-actions,.row-actions,.table-actions,td:last-child)>:is(.btn,a.btn){
+  color:#0f766e!important;background:#fff!important;border:1px solid rgba(13,148,136,.35)!important;box-shadow:0 2px 6px rgba(12,60,70,.06)!important;filter:none}
+html.wo-admin[data-wusool-color-mode="light"]:root body:not(.high-contrast) main table :is(.action-menu,.branch-actions,.booking-actions,.row-actions,.table-actions,td:last-child)>:is(.btn,a.btn):hover:not(:disabled){background:rgba(20,184,166,.08)!important;border-color:#14b8a6!important}
+html.wo-admin[data-wusool-color-mode="light"]:root body:not(.high-contrast) main table :is(.action-menu,.branch-actions,.booking-actions,.row-actions,.table-actions,td:last-child)>:is(.btn-outline-success,.btn-success){color:#fff!important;background:linear-gradient(135deg,#10b981,#059669)!important;border-color:transparent!important}
+html.wo-admin[data-wusool-color-mode="light"]:root body:not(.high-contrast) main table :is(.action-menu,.branch-actions,.booking-actions,.row-actions,.table-actions,td:last-child)>:is(.btn-outline-warning,.btn-warning){color:#92400e!important;background:#fff7e6!important;border-color:rgba(245,158,11,.5)!important}
+html.wo-admin[data-wusool-color-mode="light"]:root body:not(.high-contrast) main table :is(.action-menu,.branch-actions,.booking-actions,.row-actions,.table-actions,td:last-child)>:is(.btn-outline-danger,.btn-danger){color:#b91c1c!important;background:#fff1f1!important;border-color:rgba(239,68,68,.45)!important}
+html.wo-admin[data-wusool-color-mode="light"]:root body:not(.high-contrast) main table :is(.action-menu,.branch-actions,.booking-actions,.row-actions,.table-actions,td:last-child)>.btn:is(:disabled,.disabled){opacity:.55;filter:grayscale(.3)}
+html.wo-admin[data-wusool-color-mode="light"]:root body:not(.high-contrast) main table .btn *{color:inherit!important}
+/* the same intent colours for buttons outside tables */
+html.wo-admin[data-wusool-color-mode="light"]:root body:not(.high-contrast) main :is(.btn-warning,.btn-outline-warning):not(table *){color:#92400e!important;background:#fff7e6!important;border:1px solid rgba(245,158,11,.5)!important;box-shadow:none!important}
+html.wo-admin[data-wusool-color-mode="light"]:root body:not(.high-contrast) main :is(.btn-danger,.btn-outline-danger):not(table *){color:#b91c1c!important;background:#fff1f1!important;border:1px solid rgba(239,68,68,.45)!important;box-shadow:none!important}
+
+/* status chips */
+html.wo-admin[data-wusool-color-mode="light"]:root body:not(.high-contrast) .badge:is(.badge-soft-success,.text-bg-success){color:#047857!important;background:rgba(16,185,129,.12)!important;border:1px solid rgba(16,185,129,.4)!important}
+html.wo-admin[data-wusool-color-mode="light"]:root body:not(.high-contrast) .badge:is(.badge-soft-warning,.text-bg-warning){color:#92400e!important;background:rgba(245,158,11,.14)!important;border:1px solid rgba(245,158,11,.45)!important}
+html.wo-admin[data-wusool-color-mode="light"]:root body:not(.high-contrast) .badge:is(.badge-soft-danger,.text-bg-danger){color:#b91c1c!important;background:rgba(239,68,68,.10)!important;border:1px solid rgba(239,68,68,.35)!important}
+html.wo-admin[data-wusool-color-mode="light"]:root body:not(.high-contrast) .badge:is(.badge-soft-info,.badge-soft-secondary,.badge-soft-primary,.text-bg-info,.text-bg-secondary){color:#1e3a8a!important;background:rgba(59,107,176,.10)!important;border:1px solid rgba(59,107,176,.3)!important}
+
+/* builders and editors */
+html.wo-admin[data-wusool-color-mode="light"]:root body:not(.high-contrast) :is(.builder-canvas,.canvas,.builder-preview,.preview-frame,.workflow-canvas,.rules-canvas,.drop-zone,.dropzone){background:
+  linear-gradient(rgba(13,148,136,.06) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,rgba(13,148,136,.06) 1px,transparent 1px) 0 0/24px 24px,#f7fbfb!important;border-color:rgba(13,148,136,.35)!important}
+html.wo-admin[data-wusool-color-mode="light"]:root body:not(.high-contrast) :is(.builder-side-panel,.component-palette,.palette,.inspector,.properties-panel,.palette-item,.component-item,.block-item,.node,.workflow-node,.rule-card){background:#fff!important;color:#16323a!important;border-color:#d6e7e8!important}
+
+/* dashboard: attention card, quick actions, activity, search */
+html.wo-admin.wo-page-admin-dashboard[data-wusool-color-mode="light"]:root body:not(.high-contrast) .content-card:has(#attentionContainer){background:linear-gradient(180deg,#fff8eb,#fff)!important;border-color:rgba(245,158,11,.4)!important}
+html.wo-admin.wo-page-admin-dashboard[data-wusool-color-mode="light"]:root body:not(.high-contrast) .content-card:has(#attentionContainer) :is(h2,h3,.h4){color:#0b2129!important}
+html.wo-admin.wo-page-admin-dashboard[data-wusool-color-mode="light"]:root body:not(.high-contrast) .content-card:has(#attentionContainer) :is(p,.text-secondary,.text-muted){color:#557379!important}
+html.wo-admin.wo-page-admin-dashboard[data-wusool-color-mode="light"]:root body:not(.high-contrast) .attention-item{background:#fff!important;border-color:rgba(245,158,11,.35)!important;color:#16323a!important}
+html.wo-admin.wo-page-admin-dashboard[data-wusool-color-mode="light"]:root body:not(.high-contrast) .quick-action{background:#fff!important;color:#16323a!important;border:1px solid #d6e7e8!important}
+html.wo-admin.wo-page-admin-dashboard[data-wusool-color-mode="light"]:root body:not(.high-contrast) .activity-item::before{background:#fff}
+html.wo-admin.wo-page-admin-dashboard[data-wusool-color-mode="light"]:root body:not(.high-contrast) .activity-item .activity-icon{background:rgba(20,184,166,.10)!important;color:#0f766e!important}
+html.wo-admin.wo-page-admin-dashboard[data-wusool-color-mode="light"]:root body:not(.high-contrast) .search-box .global-search-input{background:#fff!important;border-color:rgba(13,148,136,.35)!important;color:#16323a!important}
+
+/* notices outside <main> (e.g. the dashboard period note) */
+html.wo[data-wusool-color-mode="light"]:root body:not(.high-contrast) .alert:is(.alert-info,.alert-success,.alert-primary){color:#0b5c55!important;background:rgba(20,184,166,.08)!important;border:1px solid rgba(20,184,166,.3)!important}
+html.wo[data-wusool-color-mode="light"]:root body:not(.high-contrast) .alert.alert-warning{color:#92400e!important;background:rgba(245,158,11,.12)!important;border:1px solid rgba(245,158,11,.4)!important}
+html.wo[data-wusool-color-mode="light"]:root body:not(.high-contrast) .alert.alert-danger{color:#b91c1c!important;background:rgba(239,68,68,.08)!important;border:1px solid rgba(239,68,68,.3)!important}
+html.wo[data-wusool-color-mode="light"]:root body:not(.high-contrast) .alert *{color:inherit!important}
+
+/* avatars in dark mode were dim */
+html.wo-admin:root body:not(.high-contrast) main .organization-avatar{color:#fff!important;background:linear-gradient(135deg,#14b8a6,#0ea5e9)!important;border:0!important;font-weight:800}
+html.wo-admin:root body:not(.high-contrast) main .wu-primary-heading:not(.plans-hero)::after{display:none!important}
+html.wo-admin body main .wo-period-note{display:flex;align-items:center;gap:8px;margin:-6px 4px 18px;font-size:.84rem;font-weight:600;color:var(--wo-muted)!important}
+html.wo-admin body main .wo-period-note .bi{color:#14b8a6!important}
+html.wo body main .wo-pager{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:16px;font-weight:800;color:var(--x-ink)}
+html.wo body main .wo-pager .btn{display:inline-flex;align-items:center;gap:4px;border-radius:10px!important;font-weight:800!important}
+html.wo body main .vt-chip-entity{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:.78rem;font-weight:800;color:var(--t-teal)!important;background:var(--t-teal-s);white-space:nowrap}
+html.wo body main .vt-chip-entity .bi{color:inherit!important}
+html.wo body main .booking-filters .form-select{width:auto!important;flex:0 1 240px}
+html.wo body main .booking-filters .vt-search{flex:1 1 360px}
+
+/* ===================== Admin: professional tables, actions, filters, popups ===================== */
+html.wo{--wa-ink:#0f2f3a;--wa-muted:#5b7380;--wa-line:#e1ecec;--wa-soft:#f4f9f8;--wa-surface:#fff;--wa-brand:#0b7d6d;--wa-brand2:#14b8a6;--wa-danger:#c0392b;--wa-danger-bg:#fdecea}
+html.wo[data-wusool-color-mode="dark"]{--wa-ink:#e6f2ef;--wa-muted:#9db3ae;--wa-line:rgba(45,212,191,.16);--wa-soft:rgba(45,212,191,.06);--wa-surface:#0f2a30;--wa-brand:#2dd4bf;--wa-brand2:#5eead4;--wa-danger:#ff8a80;--wa-danger-bg:rgba(255,138,128,.1)}
+
+/* Row actions */
+html body .wa-actions{display:inline-flex;align-items:center;justify-content:flex-end;gap:6px;flex-wrap:nowrap}
+html body .wa-actions .wa-btn{display:inline-flex!important;align-items:center;gap:6px;height:34px;padding:0 12px!important;margin:0!important;border-radius:10px!important;font-size:.8rem!important;font-weight:700!important;white-space:nowrap;border:1px solid var(--wa-line)!important;background:var(--wa-surface)!important;color:var(--wa-ink)!important;box-shadow:0 1px 2px rgba(0,0,0,.04)!important;transition:border-color .15s,background .15s,transform .15s}
+html body .wa-actions .wa-btn i{color:var(--wa-brand)!important;font-size:.9rem}
+html body .wa-actions .wa-btn:hover{border-color:var(--wa-brand)!important;background:var(--wa-soft)!important;transform:translateY(-1px)}
+html body .wa-actions .wa-btn:first-child{background:linear-gradient(110deg,#0d9488,#14b8a6)!important;border-color:transparent!important;color:#fff!important}
+html body .wa-actions .wa-btn:first-child i{color:#fff!important}
+html body .wa-menu{position:relative;display:inline-flex}
+html body .wa-more{width:34px;height:34px;border-radius:10px;border:1px solid var(--wa-line);background:var(--wa-surface);color:var(--wa-ink);display:grid;place-items:center;font-size:1.05rem;cursor:pointer;transition:background .15s,border-color .15s}
+html body .wa-more:hover,html body .wa-more[aria-expanded="true"]{border-color:var(--wa-brand);background:var(--wa-soft)}
+html body .wa-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+html body .wa-panel{position:fixed;z-index:1080;min-width:220px;padding:6px;border-radius:14px;border:1px solid var(--wa-line);background:var(--wa-surface);box-shadow:0 18px 48px rgba(4,30,36,.18);display:flex;flex-direction:column;gap:2px;animation:wa-pop .12s ease-out}
+html.wo[data-wusool-color-mode="dark"] body .wa-panel{box-shadow:0 18px 48px rgba(0,0,0,.5)}
+@keyframes wa-pop{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+html body .wa-panel .wa-item{display:flex!important;align-items:center;gap:10px;width:100%;margin:0!important;padding:9px 12px!important;border:0!important;border-radius:10px!important;background:transparent!important;color:var(--wa-ink)!important;font-size:.84rem!important;font-weight:600!important;text-align:start;white-space:nowrap;box-shadow:none!important;text-decoration:none}
+html body .wa-panel .wa-item i{width:18px;color:var(--wa-brand)!important;font-size:.95rem}
+html body .wa-panel .wa-item:hover:not(:disabled){background:var(--wa-soft)!important}
+html body .wa-panel .wa-item:disabled{opacity:.45;cursor:not-allowed}
+html body .wa-panel .wa-item.is-danger,html body .wa-panel .wa-item.is-danger i{color:var(--wa-danger)!important}
+html body .wa-panel .wa-item.is-danger:hover:not(:disabled){background:var(--wa-danger-bg)!important}
+html body .wa-panel .wa-sep{height:1px;margin:4px 6px;background:var(--wa-line)}
+
+/* Tables */
+html.wo body main .table-responsive,html.wo body main .table-wrapper{border-radius:16px!important;border:1px solid var(--wa-line)!important;overflow:auto;background:var(--wa-surface)}
+html.wo body main table.table{margin:0!important;border-collapse:separate!important;border-spacing:0}
+html.wo body main table.table thead th{position:sticky;top:0;z-index:1;padding:14px 16px!important;font-size:.72rem!important;font-weight:800!important;letter-spacing:.08em;text-transform:uppercase;color:var(--wa-muted)!important;background:var(--wa-soft)!important;border-bottom:1px solid var(--wa-line)!important;white-space:nowrap}
+html.wo body main table.table tbody td{padding:14px 16px!important;vertical-align:middle!important;border-bottom:1px solid var(--wa-line)!important;color:var(--wa-ink);font-size:.88rem}
+html.wo body main table.table tbody tr{transition:background .15s}
+html.wo body main table.table tbody tr:hover > td{background:var(--wa-soft)!important}
+html.wo body main table.table tbody tr:last-child > td{border-bottom:0!important}
+html.wo body main table.table tbody td:last-child{text-align:end;white-space:nowrap;width:1%}
+html.wo body main table.table .badge,html.wo body main table.table [class*="status-badge"]{border-radius:999px!important;padding:5px 10px!important;font-weight:700!important}
+
+/* Filter / toolbar rows: one tidy line */
+html.wo body main :is(.filters,.filter-bar,.toolbar,.table-toolbar,.admin-filters,.content-card > .d-flex:first-child){gap:10px!important;align-items:center!important}
+html.wo body main :is(input[type=search],input.form-control,select.form-select){border-radius:12px!important}
+
+/* Popups (admin dialogs and Bootstrap modals) */
+html.wo body :is(dialog.wusool-initial-dialog,dialog.wusool-confirm-dialog)[open]:not(.tv-modal):not(.w-ticket-editor):not(.w-service-manager):not(.recruitment-dialog){width:min(720px,calc(100vw - 32px))!important;max-width:none!important;padding:0!important;border-radius:22px!important;overflow:hidden!important;border:1px solid var(--wa-line)!important}
+html.wo body :is(dialog.wusool-initial-dialog,dialog.wusool-confirm-dialog)[open]:not(.tv-modal):not(.w-ticket-editor):not(.w-service-manager):not(.recruitment-dialog) > form{display:flex;flex-direction:column;max-height:min(88dvh,900px);overflow:auto;margin:0;padding:0 26px 0}
+html.wo body:not(.high-contrast) :is(dialog.wusool-initial-dialog,dialog.wusool-confirm-dialog)[open]:not(.tv-modal):not(.w-ticket-editor):not(.w-service-manager):not(.recruitment-dialog) > form > h2:first-child{margin:0 -26px 18px!important;padding:20px 26px!important;font-size:1.2rem!important;font-weight:800!important;color:#fff!important;-webkit-text-fill-color:#fff!important;background:linear-gradient(115deg,#072e47,#076c71 70%,#0a8a80)!important}
+html.wo body :is(dialog.wusool-initial-dialog,dialog.wusool-confirm-dialog)[open] label{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:.84rem;color:var(--wa-ink)}
+html.wo body :is(dialog.wusool-initial-dialog,dialog.wusool-confirm-dialog)[open] :is(input:not([type=checkbox]):not([type=radio]),select,textarea){border-radius:12px!important;min-height:44px}
+html.wo body:not(.high-contrast) :is(dialog.wusool-initial-dialog,dialog.wusool-confirm-dialog)[open]:not(.w-ticket-editor):not(.w-service-manager) .initial-actions{position:sticky;bottom:0;display:flex!important;justify-content:flex-end;gap:10px;margin:18px -26px 0!important;padding:14px 26px!important;border-top:1px solid var(--wa-line);background:var(--wa-surface)!important}
+html.wo body :is(dialog.wusool-initial-dialog,dialog.wusool-confirm-dialog)[open] .initial-actions .btn{min-width:120px;border-radius:12px!important;font-weight:800!important}
+html.wo body .modal-content{border-radius:22px!important;overflow:hidden;border:1px solid var(--wa-line)!important}
+html.wo body:not(.high-contrast) .modal-header{background:linear-gradient(115deg,#072e47,#076c71 70%,#0a8a80)!important;border:0!important;padding:18px 24px!important}
+html.wo body:not(.high-contrast) .modal-header :is(.modal-title,h2,h3,h4,h5){color:#fff!important;-webkit-text-fill-color:#fff!important;font-weight:800!important}
+html.wo body:not(.high-contrast) .modal-header .btn-close{filter:invert(1) grayscale(1) brightness(2)}
+html.wo body .modal-body{padding:22px 24px!important}
+html.wo body .modal-footer{padding:14px 24px!important;border-top:1px solid var(--wa-line)!important;gap:10px}
+html.wo body .modal-footer .btn{border-radius:12px!important;font-weight:800!important;min-width:110px}
+
+/* ===== Admin: toolbar, KPIs, usage bars, ledger, people cards ===== */
+/* Toolbar: search (with icon) + filters on one line, primary action at the end */
+html.wo body main .toolbar,html.wo body main .booking-toolbar{display:flex!important;flex-wrap:wrap;align-items:center!important;justify-content:space-between;gap:12px!important;padding:14px 16px!important;border-radius:16px!important;border:1px solid var(--wa-line)!important;background:var(--wa-soft)!important}
+html.wo body main :is(.toolbar,.booking-toolbar) > :is(.d-flex.flex-wrap,.booking-filters){display:flex!important;flex-wrap:wrap;align-items:center;gap:10px!important;flex:1 1 auto;min-width:0}
+html.wo body main :is(.toolbar,.booking-toolbar) :is(input[type=search],input.form-control){flex:1 1 280px;max-width:440px;width:auto!important;min-height:44px;padding-inline-start:40px!important;background:var(--wa-surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%235b7380' viewBox='0 0 16 16'%3E%3Cpath d='M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398l3.85 3.85a1 1 0 0 0 1.415-1.414zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0'/%3E%3C/svg%3E") no-repeat 14px center!important}
+html[dir=rtl].wo body main :is(.toolbar,.booking-toolbar) :is(input[type=search],input.form-control){background-position:calc(100% - 14px) center!important}
+html.wo body main :is(.toolbar,.booking-toolbar) select.form-select{flex:0 0 auto;width:auto!important;min-width:170px;min-height:44px;margin:0!important}
+html.wo body main :is(.toolbar,.booking-toolbar) > :is(.btn,button,div:last-child:not(.d-flex):not(.booking-filters)){flex:0 0 auto}
+/* KPI strip */
+html body .wa-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:0 0 18px}
+html body .wa-kpi{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:16px;border:1px solid var(--wa-line);background:var(--wa-surface);box-shadow:0 6px 18px rgba(4,30,36,.05);position:relative;overflow:hidden}
+html body .wa-kpi::after{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,#0d9488,#5eead4)}
+html body .wa-kpi.is-ok::after{background:linear-gradient(90deg,#10a37f,#6ee7b7)}
+html body .wa-kpi.is-warn::after{background:linear-gradient(90deg,#d97706,#fcd34d)}
+html body .wa-kpi-icon{flex:none;width:44px;height:44px;border-radius:13px;display:grid;place-items:center;font-size:1.2rem;background:var(--wa-soft);color:var(--wa-brand)}
+html body .wa-kpi-icon i{color:var(--wa-brand)!important}
+html body .wa-kpi.is-ok .wa-kpi-icon i{color:#10a37f!important}
+html body .wa-kpi.is-warn .wa-kpi-icon i{color:#d97706!important}
+html body .wa-kpi strong{display:block;font-size:1.55rem;font-weight:800;line-height:1.1;color:var(--wa-ink)!important}
+html body .wa-kpi span:not(.wa-kpi-icon){display:block;font-size:.78rem;font-weight:700;color:var(--wa-muted)!important}
+/* Branch usage */
+html body .wa-usage{display:grid;gap:6px;min-width:150px}
+html body .wa-usage-top{display:flex;align-items:baseline;gap:6px}
+html body .wa-usage-top strong{font-size:.95rem;font-weight:800;color:var(--wa-ink)!important}
+html body .wa-usage-top span{font-size:.75rem;color:var(--wa-muted)!important}
+html body .wa-usage-bar{height:6px;border-radius:999px;background:var(--wa-line);overflow:hidden}
+html body .wa-usage-bar span{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#0d9488,#2dd4bf)}
+html body .wa-usage-bar.is-full span{background:linear-gradient(90deg,#d97706,#f59e0b)}
+html body .wa-usage-meta{font-size:.72rem!important;line-height:1.45;color:var(--wa-muted)!important}
+/* Ledger table */
+html body .wa-ledger{border:1px solid var(--wa-line);border-radius:16px;overflow:hidden;background:var(--wa-surface)}
+html body .wa-ledger-row{display:grid;grid-template-columns:minmax(170px,1.3fr) minmax(160px,1.4fr) 90px 130px 110px 120px;align-items:center;gap:12px;padding:12px 16px;border-top:1px solid var(--wa-line);font-size:.86rem;color:var(--wa-ink)}
+html body .wa-ledger-row.is-head{border-top:0;background:var(--wa-soft);font-size:.7rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--wa-muted)}
+html body .wa-ledger-row:not(.is-head):hover{background:var(--wa-soft)}
+html body .wa-ledger-inv strong{display:block;font-weight:800;color:var(--wa-ink)!important}
+html body .wa-ledger-inv small{font-family:ui-monospace,Consolas,monospace;font-size:.74rem;color:var(--wa-muted)!important}
+html body .wa-ledger-amt{font-weight:800;font-variant-numeric:tabular-nums}
+html body .wa-ledger-act{text-align:end}
+html body .wa-ledger-detail:not(:empty){padding:10px 16px;border-top:1px dashed var(--wa-line);background:var(--wa-soft);font-size:.82rem}
+html body .wa-btn-ghost{border:1px solid var(--wa-line);background:var(--wa-surface);color:var(--wa-brand);border-radius:10px;padding:6px 12px;font-size:.78rem;font-weight:800;cursor:pointer}
+html body .wa-btn-ghost:hover{border-color:var(--wa-brand)}
+html body .wa-pill{display:inline-flex;justify-content:center;padding:4px 10px;border-radius:999px;font-size:.74rem;font-weight:800;background:var(--wa-soft);color:var(--wa-muted)}
+html body .wa-pill.is-paid{background:#dff7ee;color:#08775a}
+html body .wa-pill.is-pending{background:#fff4dd;color:#8a5a00}
+html body .wa-pill.is-expired,html body .wa-pill.is-failed{background:#fdecea;color:#b0434b}
+html.wo[data-wusool-color-mode="dark"] body .wa-pill.is-paid{background:rgba(95,213,154,.14);color:#5fd59a}
+html.wo[data-wusool-color-mode="dark"] body .wa-pill.is-pending{background:rgba(242,184,75,.14);color:#f6c66b}
+html.wo[data-wusool-color-mode="dark"] body .wa-pill:is(.is-expired,.is-failed){background:rgba(255,155,147,.12);color:#ff9b93}
+html body .wa-muted{color:var(--wa-muted)!important}
+@media (max-width:900px){html body .wa-ledger-row{grid-template-columns:1fr 1fr}html body .wa-ledger-row.is-head{display:none}}
+/* View-as people cards */
+html body main .wa-people{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-top:12px}
+html body main details.wa-person{margin:0!important;padding:16px!important;border-radius:16px!important;border:1px solid var(--wa-line)!important;background:var(--wa-surface)!important;box-shadow:0 6px 18px rgba(4,30,36,.05)!important;transition:transform .15s,box-shadow .15s}
+html body main details.wa-person:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(4,30,36,.1)!important}
+html body main details.wa-person > summary{display:flex;align-items:center;gap:12px;list-style:none;cursor:pointer;font-weight:800;font-size:1rem;color:var(--wa-ink)!important;margin-bottom:10px}
+html body main details.wa-person > summary::-webkit-details-marker{display:none}
+html body .wa-avatar{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:800;color:#fff!important;background:linear-gradient(135deg,#0d9488,#2dd4bf)}
+html body main details.wa-person dl{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:8px 14px;margin:0;padding-top:10px;border-top:1px solid var(--wa-line)}
+html body main details.wa-person dl > div,html body main details.wa-person dl{min-width:0}
+html body main details.wa-person dt{font-size:.68rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--wa-muted)!important}
+html body main details.wa-person dd{margin:0;font-size:.88rem;font-weight:700;color:var(--wa-ink)!important;overflow-wrap:anywhere;text-align:end}
+/* Cards & text readability in light mode (any faint text on admin pages) */
+html.wo[data-wusool-color-mode="light"] body main :is(.content-card,.card,article) :is(p,span,small,li,dd,td,label):not(.badge):not([class*="status"]):not(.wa-pill):not(.btn *){color:#2c4a55}
+html.wo[data-wusool-color-mode="light"] body main :is(.content-card,.card,article) :is(h1,h2,h3,h4,h5,strong,dt,th){color:#0f2f3a}
+
+html body main details.wa-person dl > div{display:contents}
+html body main details.wa-person dd:is(:has(+ dt),:last-child){}
+html body main details.wa-person dd{font-weight:700}
+/* ===== Admin long lists as paginated tables ===== */
+html body .wa-list-source{display:none!important}
+html body .wa-list{display:grid;gap:14px}
+html body .wa-list-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:14px;border:1px solid var(--wa-line);background:var(--wa-soft)}
+html body .wa-list-bar input[type=search]{flex:1 1 280px;max-width:460px;min-height:42px;border-radius:12px!important;padding-inline-start:40px!important;background:var(--wa-surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%235b7380' viewBox='0 0 16 16'%3E%3Cpath d='M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398l3.85 3.85a1 1 0 0 0 1.415-1.414zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0'/%3E%3C/svg%3E") no-repeat 14px center!important}
+html[dir=rtl] body .wa-list-bar input[type=search]{background-position:calc(100% - 14px) center!important}
+html body .wa-list-count{font-size:.82rem;font-weight:800;color:var(--wa-muted)!important;white-space:nowrap}
+html body .wa-table-wrap{border-radius:16px;border:1px solid var(--wa-line);overflow:auto;background:var(--wa-surface)}
+html body table.wa-table{margin:0;width:100%}
+html body table.wa-table th{padding:12px 16px!important;font-size:.7rem!important;font-weight:800!important;letter-spacing:.08em;text-transform:uppercase;color:var(--wa-muted)!important;background:var(--wa-soft)!important;border-bottom:1px solid var(--wa-line)!important;white-space:nowrap}
+html body table.wa-table td{padding:11px 16px!important;font-size:.86rem;color:var(--wa-ink)!important;border-bottom:1px solid var(--wa-line)!important;vertical-align:middle;max-width:420px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html body table.wa-table tbody tr:hover td{background:var(--wa-soft)!important}
+html body table.wa-table tbody tr:last-child td{border-bottom:0!important}
+html body .wa-list-controls{text-align:end;white-space:nowrap}
+html body .wa-list-controls{display:table-cell}
+html body .wa-list-controls > *{vertical-align:middle;margin-inline-start:8px}
+html body .wa-list-controls input[type=checkbox]{width:18px;height:18px;accent-color:#0b7d6d}
+html body .wa-list-controls .btn{padding:5px 12px!important;font-size:.78rem!important;font-weight:800!important;border-radius:10px!important}
+html body .wa-code{display:inline-block;padding:3px 8px;border-radius:8px;font-family:ui-monospace,Consolas,monospace;font-size:.74rem;font-weight:700;background:var(--wa-soft);color:var(--wa-ink);border:1px solid var(--wa-line)}
+html body .wa-empty{text-align:center!important;color:var(--wa-muted)!important;padding:28px!important}
+html body .wa-pager{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap}
+html body .wa-page{min-width:38px;height:38px;padding:0 12px;border-radius:11px;border:1px solid var(--wa-line);background:var(--wa-surface);color:var(--wa-ink);font-weight:800;font-size:.84rem;cursor:pointer}
+html body .wa-page:hover:not(:disabled){border-color:var(--wa-brand)}
+html body .wa-page.is-current{background:linear-gradient(110deg,#0d9488,#14b8a6);border-color:transparent;color:#fff}
+html body .wa-page:disabled{opacity:.45;cursor:not-allowed}
+html body .wa-gap{color:var(--wa-muted);padding:0 4px}
+html body #recoveryItems.wa-moved{margin:24px clamp(16px,3vw,48px)!important}
+html body main #recoveryItems.wa-moved{margin:24px clamp(16px,3vw,48px) 40px!important;padding:20px!important;width:auto!important;max-width:none!important;border-radius:18px!important;border:1px solid var(--wa-line)!important;background:var(--wa-surface)!important}
+/* Account action dialogs */
+html.wo body dialog.wa-account-dialog[open] .wa-dialog-intro{margin:0 0 16px;font-size:.9rem;line-height:1.6;color:var(--wa-muted)!important}
+html.wo body dialog.wa-account-dialog[open] label{margin-bottom:12px}
+html.wo body dialog.wa-account-dialog[open] .wa-dialog-ack{flex-direction:row!important;align-items:center;gap:8px;padding:10px 12px;border-radius:12px;background:var(--wa-danger-bg);color:var(--wa-danger)!important;font-weight:700}
+html.wo body dialog.wa-account-dialog[open] .wa-dialog-ack input{width:18px;height:18px;accent-color:#c0392b;margin:0}
+html.wo body dialog.wa-account-dialog[open] .wa-dialog-error:empty{display:none}
+html.wo body:not(.high-contrast) dialog.wa-account-dialog.is-danger[open] > form > h2:first-child{background:linear-gradient(115deg,#4a1015,#8f1d26 70%,#b3303a)!important}
+/* Menu items: one quiet style whatever Bootstrap colour the original button had */
+html.wo body:not(.high-contrast) main .wa-panel .wa-item.wa-item.wa-item,html.wo body:not(.high-contrast) .wa-panel .wa-item.btn{display:flex!important;width:100%!important;min-height:0!important;height:auto!important;margin:0!important;padding:9px 12px!important;border:0!important;border-radius:10px!important;background:transparent!important;background-image:none!important;box-shadow:none!important;color:var(--wa-ink)!important;-webkit-text-fill-color:var(--wa-ink)!important;font-size:.84rem!important;font-weight:600!important;justify-content:flex-start!important;text-align:start!important;transform:none!important;filter:none!important}
+html.wo body:not(.high-contrast) main .wa-panel .wa-item.wa-item.wa-item i{color:var(--wa-brand)!important;-webkit-text-fill-color:var(--wa-brand)!important}
+html.wo body:not(.high-contrast) main .wa-panel .wa-item.wa-item.wa-item:hover:not(:disabled){background:var(--wa-soft)!important}
+html.wo body:not(.high-contrast) main .wa-panel .wa-item.wa-item.wa-item.is-danger,html.wo body:not(.high-contrast) main .wa-panel .wa-item.wa-item.wa-item.is-danger i{color:var(--wa-danger)!important;-webkit-text-fill-color:var(--wa-danger)!important}
+html.wo body:not(.high-contrast) main .wa-panel .wa-item.wa-item.wa-item.is-danger:hover:not(:disabled){background:var(--wa-danger-bg)!important}
+html body .wa-panel{max-width:calc(100vw - 16px)}
+/* Cancel in popups: white secondary button in light mode */
+html.wo[data-wusool-color-mode="light"] body:not(.high-contrast) dialog[open] .initial-actions .btn-outline-secondary{background:#fff!important;color:#123a49!important;-webkit-text-fill-color:#123a49!important;border:1px solid #c9dcdc!important;box-shadow:none!important}
+/* No page may scroll sideways: wide content scrolls inside its own container instead. */
+html.wo,html.wo body{overflow-x:clip!important;max-width:100%}
+html.wo body main{min-width:0;max-width:100%}
+/* Filter chips */
+html body .wa-chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+html body .wa-chip{padding:7px 14px;border-radius:999px;border:1px solid var(--wa-line);background:var(--wa-surface);color:var(--wa-ink);font-size:.8rem;font-weight:800;cursor:pointer;transition:background .15s,border-color .15s}
+html body .wa-chip:hover{border-color:var(--wa-brand)}
+html body .wa-chip.is-on{background:linear-gradient(110deg,#0d9488,#14b8a6);border-color:transparent;color:#fff}
+html body details.wa-person[hidden]{display:none!important}
+html body .wa-viewas-kpis{margin:0 0 6px}
+/* Booking timeline */
+html body ol.wbt-timeline{list-style:none;margin:8px 0 0;padding:0;position:relative}
+html body ol.wbt-timeline::before{content:"";position:absolute;top:8px;bottom:8px;inset-inline-start:19px;width:2px;background:var(--wa-line)}
+html body .wbt-step{position:relative;display:flex;gap:14px;padding:0 0 18px}
+html body .wbt-step:last-child{padding-bottom:0}
+html body .wbt-dot{position:relative;z-index:1;flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:1rem;border:2px solid var(--wa-surface);box-shadow:0 0 0 2px var(--wa-line)}
+html body .wbt-step.is-info .wbt-dot{background:#e6f6f4;color:#0b7d6d}
+html body .wbt-step.is-ok .wbt-dot{background:#dff7ee;color:#08775a}
+html body .wbt-step.is-warn .wbt-dot{background:#fff4dd;color:#8a5a00}
+html body .wbt-step.is-bad .wbt-dot{background:#fdecea;color:#b0434b}
+html.wo[data-wusool-color-mode="dark"] body .wbt-step .wbt-dot{background:rgba(45,212,191,.14);color:#5eead4}
+html body .wbt-dot i{color:inherit!important;-webkit-text-fill-color:currentColor!important}
+html body .wbt-body{flex:1;min-width:0;padding:8px 14px 10px;border-radius:14px;border:1px solid var(--wa-line);background:var(--wa-surface)}
+html body .wbt-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+html body .wbt-head strong{font-size:.92rem;font-weight:800;color:var(--wa-ink)!important;-webkit-text-fill-color:var(--wa-ink)!important}
+html body .wbt-head time{font-size:.76rem;font-weight:700;color:var(--wa-muted)!important;white-space:nowrap}
+html body .wbt-who{display:block;margin-top:2px;font-size:.76rem;color:var(--wa-muted)!important}
+html body .wbt-note{margin:6px 0 0!important;padding:8px 10px;border-radius:10px;background:var(--wa-soft);font-size:.82rem;color:var(--wa-ink)!important;-webkit-text-fill-color:var(--wa-ink)!important}
+html body .wbt-empty{color:var(--wa-muted)!important}
+html.wo body dialog[open] .initial-actions{position:sticky;z-index:5!important}
+/* Admin Recruitment: full width like every other admin page, readable active tab, no stray status circle */
+html.wo body #recruitmentRoot.recruitment-shell{max-width:none!important;width:auto!important;margin:0!important;padding:24px clamp(16px,2.4vw,32px)!important}
+html.wo body #recruitmentRoot .recruitment-nav a[aria-current],html.wo body #recruitmentRoot .recruitment-nav a[aria-current] *{color:#fff!important;-webkit-text-fill-color:#fff!important}
+html.wo body #recruitmentRoot .recruitment-status:empty{display:none!important}
+html.wo body #recruitmentRoot :is(.recruitment-stat,.recruit-v2-stat,.recruitment-panel){border-radius:16px!important}
+
+/* ===== Reports & Export ===== */
+html body main .wr-toolbar{display:flex!important;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 18px}
+html body main .wr-toolbar .wr-field{display:flex;flex-direction:column;gap:6px;font-size:.78rem;font-weight:800;color:var(--wa-muted)!important;min-width:220px}
+html body main .wr-toolbar .wr-field select{min-height:44px}
+html body main .wr-toolbar .wr-actions{display:flex;flex-wrap:wrap;gap:10px}
+html body main .wr-toolbar .wr-actions .btn{min-height:44px;border-radius:12px!important;font-weight:800!important;display:inline-flex;align-items:center}
+html body main .wr-toolbar .wr-note{flex:1 0 100%;margin:0;font-size:.8rem;color:var(--wa-muted)!important}
+html body main #reportStats.wa-kpis{margin:0 0 24px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+html body .wa-kpi .wr-sub{display:block;font-size:.72rem;font-weight:700;color:var(--wa-brand)!important;margin-top:2px}
+html body main table.wr-dist td.wr-count{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+html.wo body main table.table.wr-dist tbody td:last-child{width:38%;text-align:start}
+html body main td.wr-share{display:table-cell}
+html body main td.wr-share .wa-usage-bar{display:inline-block;width:calc(100% - 48px);vertical-align:middle;margin-inline-end:8px}
+html body main td.wr-share small{font-weight:800;color:var(--wa-muted)!important}
+html body main td.wr-share,html body main td.wr-share small{white-space:nowrap!important;overflow:visible!important;text-overflow:clip!important}
+html body main td.wr-share .wa-usage-bar{width:calc(100% - 52px);min-width:40px}
+
+/* ===== Audit log ===== */
+html body main .wal-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:14px}
+html body main .wal-bar input[type=search]{flex:1 1 260px;min-height:44px}
+html body main .wal-bar select{flex:0 0 auto;width:auto;min-width:160px;min-height:44px}
+html body main .wal-bar .wa-list-count{margin-inline-start:auto;font-size:.8rem;font-weight:800;color:var(--wa-muted)!important}
+html body main .wal-note{margin:0 0 12px;font-size:.8rem;color:var(--wa-muted)!important}
+html body main .wal-person{display:flex;align-items:center;gap:10px;font-weight:700;min-width:0}
+html body main .wal-person .wa-avatar{width:32px;height:32px;border-radius:10px;font-size:.85rem}
+html body main .wal-when strong{display:block;font-size:.84rem;font-weight:700}
+html body main .wal-when small{font-size:.74rem;color:var(--wa-muted)!important}
+html.wo body main table.table.wal-table tbody td:last-child{width:auto;text-align:start}
+html body main .wa-list-bar.wal-bar{display:flex!important;flex-wrap:wrap!important;grid-template-columns:none!important}
+html body main .wal-bar select.form-select{flex:0 0 190px!important;width:190px!important;max-width:190px}
+html body main .wal-bar input[type=search]{flex:1 1 240px!important;width:auto!important;max-width:none!important}
+@media (max-width:760px){html body main .wal-bar select.form-select{flex:1 1 100%!important;width:100%!important;max-width:none}}
+
+/* ===== System health ===== */
+html body main .wh-grid{display:grid;gap:16px}
+html body main .wh-summary{display:flex;align-items:center;gap:16px;padding:20px 22px;border-radius:18px;border:1px solid var(--wa-line);background:var(--wa-surface);box-shadow:0 6px 18px rgba(4,30,36,.05);border-inline-start:5px solid #10a37f}
+html body main .wh-summary.is-warn{border-inline-start-color:#d97706}
+html body main .wh-summary-icon{flex:none;width:52px;height:52px;border-radius:15px;display:grid;place-items:center;font-size:1.5rem;background:#dff7ee}
+html body main .wh-summary-icon i{color:#08775a!important}
+html body main .wh-summary.is-warn .wh-summary-icon{background:#fff4dd}
+html body main .wh-summary.is-warn .wh-summary-icon i{color:#b45309!important}
+html.wo[data-wusool-color-mode="dark"] body main .wh-summary-icon{background:rgba(95,213,154,.14)}
+html.wo[data-wusool-color-mode="dark"] body main .wh-summary-icon i{color:#5fd59a!important}
+html body main .wh-summary > div{flex:1;min-width:0}
+html body main .wh-summary strong{display:block;font-size:1.15rem;font-weight:800;color:var(--wa-ink)!important}
+html body main .wh-summary > div span{font-size:.82rem;color:var(--wa-muted)!important}
+html body main .wh-refresh{border-radius:12px!important;font-weight:800!important;min-height:42px}
+html body main .wh-list{border:1px solid var(--wa-line);border-radius:18px;background:var(--wa-surface);overflow:hidden}
+html body main .wh-row{display:flex;align-items:center;gap:16px;padding:16px 22px;border-top:1px solid var(--wa-line)}
+html body main .wh-row:first-child{border-top:0}
+html body main .wh-icon{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--wa-soft);font-size:1.1rem}
+html body main .wh-icon i{color:var(--wa-brand)!important}
+html body main .wh-text{flex:1;min-width:0}
+html body main .wh-text strong{display:block;font-weight:800;color:var(--wa-ink)!important}
+html body main .wh-text span{display:block;font-size:.84rem;color:var(--wa-muted)!important}
+html body main .wh-row .wa-pill{flex:none;padding:6px 12px}
+@media (max-width:640px){html body main .wh-summary,html body main .wh-row{flex-wrap:wrap}}
+
+/* ===== Maintenance ===== */
+html body main .wm-note{display:flex;align-items:center;margin:0;padding:12px 16px;border-radius:14px;background:var(--wa-soft);border:1px solid var(--wa-line);font-size:.84rem;color:var(--wa-muted)!important}
+html body main .wm-note i{color:var(--wa-brand)!important}
+html body main .wm-card{height:100%;display:flex;flex-direction:column;gap:14px;padding:20px;border-radius:18px;border:1px solid var(--wa-line);background:var(--wa-surface);box-shadow:0 6px 18px rgba(4,30,36,.05)}
+html body main .wm-card.is-live{border-color:#e7a19a;box-shadow:0 0 0 3px rgba(192,57,43,.08)}
+html body main .wm-head{display:flex;align-items:flex-start;gap:12px}
+html body main .wm-head > div{flex:1;min-width:0}
+html body main .wm-head h3{margin:0;font-size:1.05rem;font-weight:800;color:var(--wa-ink)!important}
+html body main .wm-head p{margin:2px 0 0;font-size:.8rem;color:var(--wa-muted)!important}
+html body main .wm-icon{flex:none;width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:var(--wa-soft);font-size:1.15rem}
+html body main .wm-icon i{color:var(--wa-brand)!important}
+html body main .wm-status{margin:0;padding:10px 12px;border-radius:12px;background:var(--wa-soft);font-size:.84rem;font-weight:700;color:var(--wa-ink)!important}
+html body main .wm-list{display:grid;gap:8px}
+html body main .wm-empty{margin:0;font-size:.84rem;color:var(--wa-muted)!important}
+html body main .wm-window{border:1px solid var(--wa-line);border-radius:14px;background:var(--wa-surface)}
+html body main .wm-window > summary,html body main .wm-add > summary{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;cursor:pointer;list-style:none;font-weight:700;font-size:.86rem;color:var(--wa-ink)!important}
+html body main :is(.wm-window,.wm-add) > summary::-webkit-details-marker{display:none}
+html body main .wm-window[open] > summary{border-bottom:1px dashed var(--wa-line)}
+html body main .wm-msg{margin:10px 14px 0;font-size:.84rem;color:var(--wa-muted)!important}
+html body main .wm-add{margin-top:auto;border:1px dashed var(--wa-brand);border-radius:14px}
+html body main .wm-add > summary{justify-content:center;color:var(--wa-brand)!important;font-weight:800}
+html body main .wm-add > summary i{color:var(--wa-brand)!important}
+html body main .wm-form{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:14px}
+html body main .wm-field{display:flex;flex-direction:column;gap:6px;font-size:.78rem;font-weight:800;color:var(--wa-muted)!important;min-width:0}
+html body main .wm-field.is-wide,html body main .wm-switch,html body main .wm-save,html body main .wm-error{grid-column:1/-1}
+html body main .wm-field .form-control{min-height:42px;border-radius:12px!important;font-size:.88rem}
+html body main .wm-switch{display:flex;align-items:center;gap:10px;font-weight:700;font-size:.86rem;color:var(--wa-ink)!important;cursor:pointer}
+html body main .wm-switch input{position:absolute;opacity:0;pointer-events:none}
+html body main .wm-track{position:relative;width:42px;height:24px;border-radius:999px;background:var(--wa-line);transition:background .15s;flex:none}
+html body main .wm-track::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .15s}
+html body main .wm-switch input:checked + .wm-track{background:#0d9488}
+html body main .wm-switch input:checked + .wm-track::after{transform:translateX(18px)}
+html[dir=rtl] body main .wm-switch input:checked + .wm-track::after{transform:translateX(-18px)}
+html body main .wm-switch input:focus-visible + .wm-track{outline:2px solid var(--wa-brand);outline-offset:2px}
+html body main .wm-save{min-height:44px;border-radius:12px!important;font-weight:800!important}
+html body main .wm-error{margin:0;font-size:.8rem;color:var(--wa-danger)!important}
+html body main .wm-error:empty{display:none}
+@media (max-width:520px){html body main .wm-form{grid-template-columns:1fr}}
+html body main .wm-form{grid-template-columns:1fr!important}
+html body main label.wm-switch,html body main label.wm-switch:hover{background:transparent!important;box-shadow:none!important;padding:0!important;border:0!important}
+html body main .wm-switch > span:last-child{background:transparent!important;color:var(--wa-ink)!important}
+html body main .wm-window[open] > .wm-msg{display:none}
+html body main .wm-window:not([open]) > .wm-msg{margin:0 14px 12px}
+html.wo body:not(.high-contrast) main label.wm-switch:has(> input){background:transparent!important;border:0!important}
+
+/* Media + announcements polish */
+html body main :is(.content-card,article) > .wa-kpis{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+html body main :is(.content-card,article) > .wa-kpis .wa-kpi{padding:14px}
+html body main #mediaGrid > p:only-child,html body main #mediaGrid:empty + p{margin:0;padding:34px 16px;text-align:center;border:1px dashed var(--wa-line);border-radius:16px;color:var(--wa-muted)!important;font-weight:600}
+html body main #mediaRules{display:flex;align-items:flex-start}
+html body main #mediaRules i{margin-top:2px}
+html body main .wml-empty{flex:1 0 100%;width:100%;margin:0;padding:34px 16px;text-align:center;border:1px dashed var(--wa-line);border-radius:16px;color:var(--wa-muted)!important;font-weight:600}
+html body main :is(.content-card,article) > .wa-kpis .wa-kpi-icon{width:38px;height:38px;font-size:1rem}
+html body main :is(.content-card,article) > .wa-kpis .wa-kpi span:not(.wa-kpi-icon){white-space:normal;overflow-wrap:anywhere}
