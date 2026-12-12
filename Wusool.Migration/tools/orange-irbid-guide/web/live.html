@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>الإرشاد المباشر | أكاديمية أورنج إربد</title>
+  <script defer src="/live.js"></script>
+  <style>
+    :root{color-scheme:light;--ink:#172622;--muted:#4a6059;--paper:#f7f3ed;--panel:#fffdf9;--line:#d9dfd6;--green:#175749;--warm:#ffdeaa;font:16px/1.65 "Segoe UI",Tahoma,sans-serif}
+    *{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper)}
+    [hidden]{display:none!important}header{background:#142721;color:#fffdf9;padding:.85rem max(1rem,calc((100% - 960px)/2))}
+    header a{color:#ffd69c;white-space:nowrap}header nav{display:flex;justify-content:space-between;gap:.8rem;flex-wrap:wrap}
+    main{width:min(960px, 100% - 2rem);margin:1.5rem auto 2.5rem}
+    h1,h2,p{margin:0}h1{font-size:clamp(1.9rem,4.2vw,3rem);line-height:1.2}h2{font-size:1.14rem}
+    .intro{margin:.45rem 0 1.2rem;color:var(--muted)}
+    .layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.95fr);gap:1rem;align-items:start}
+    .panel{background:var(--panel);border:1px solid var(--line);border-radius:.85rem;padding:1rem}
+    label{display:block;font-weight:650;margin:.65rem 0 .2rem}
+    input,button,select{font:inherit}
+    select{width:100%;min-height:2.8rem;background:#fff;border:1px solid #95a89e;border-radius:.45rem;padding:.3rem .5rem;color:var(--ink)}
+    button{background:var(--green);border:1px solid var(--green);color:white;border-radius:.45rem;padding:.5rem .95rem;min-height:44px;cursor:pointer}
+    button:disabled{opacity:.52;cursor:default}
+    button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #9d5421;outline-offset:2px}
+    .actions{display:flex;gap:.65rem;flex-wrap:wrap;margin-block-start:.9rem}
+    #stop{background:#fffdf9;color:var(--green)}
+    #instruction{background:#eef5ef;border-inline-start:4px solid var(--green);padding:.7rem .85rem;margin:.45rem 0 0;font-size:1.17rem;font-weight:650}
+    #notice,#place,#count,#last,#seen{color:var(--muted);margin:.4rem 0}
+    video{width:100%;max-height:65vh;min-height:180px;border-radius:.65rem;background:#142721;object-fit:contain}
+    audio{display:block;width:100%;margin-block-start:.65rem}
+    @media(max-width:680px){.layout{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <header><nav aria-label="الدليل"><strong>أكاديمية أورنج للبرمجة · إربد</strong><a href="/photo">الدليل بالصور</a></nav></header>
+  <main>
+    <h1>الإرشاد المباشر داخل الأكاديمية</h1>
+    <p class="intro">اضغط «ابدأ» واختار وجهتك. المكان والخطوات بتتحدّث لحالها من الكاميرا.</p>
+    <div class="layout">
+      <div>
+        <section class="panel" aria-labelledby="setup">
+          <h2 id="setup">وين بدك تروح؟</h2>
+          <label for="mode">نوع المسار</label>
+          <select id="mode">
+            <option value="walking">مشاة</option>
+            <option value="wheelchair">كرسي متحرك</option>
+          </select>
+          <div class="actions">
+            <button id="ask" type="button">ابدأ</button>
+            <button id="stop" hidden type="button">أوقف الكاميرا</button>
+          </div>
+          <div id="destinations" class="actions" hidden></div>
+          <p id="notice" role="status"></p>
+          <p id="seen" hidden></p>
+          <video id="camera" aria-label="معاينة الكاميرا" playsinline muted hidden></video>
+        </section>
+      </div>
+      <section class="panel" aria-labelledby="guidance" id="route" hidden>
+        <h2 id="guidance">الخطوة الحالية</h2>
+        <p id="place" hidden></p>
+        <p id="count" hidden></p>
+        <p id="instruction" aria-live="polite"></p>
+        <p id="last" hidden></p>
+        <audio id="voice" controls hidden aria-label="صوت الإرشاد"></audio>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

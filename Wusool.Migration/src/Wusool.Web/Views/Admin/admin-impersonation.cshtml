@@ -1,0 +1,133 @@
+@model Wusool.Web.Models.AdminPages.AdminPageViewModel
+@{ Layout = "~/Views/Shared/_AdminLayout.cshtml"; ViewData["Unified"] = true; }
+@section PortalStyles {
+    <link rel="stylesheet" href="/admin/css/dashboard-reference.css" asp-append-version="true">
+    <link rel="stylesheet" href="/admin/css/management-reference.css" asp-append-version="true">
+}
+@section Head {
+<link rel="icon" href="/migration/admin/favicon.ico">
+<script src="/migration/frontend/boundary.js"></script><script src="/migration/frontend/shell.js"></script><script defer src="/migration/frontend/presentation-fixes.js"></script>
+<script src="../../assets/interaction-theme.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>View As User / Organization | Wusool</title>
+
+    <link href="../../assets/vendor/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
+    <link href="../../assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/admin-sidebar.css">
+    <link rel="stylesheet" href="../css/admin-common.css">
+    <link rel="stylesheet" href="../css/admin-impersonation.css">
+<script src="../../assets/api-config.js"></script>
+<script src="../../assets/interaction-policy.js"></script>
+
+
+<script src="../../assets/service-registry.js"></script>
+
+<script src="/migration/admin/mvc-http.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+<script src="/migration/frontend/legacy-live.js"></script>
+
+
+
+
+<link rel="stylesheet" href="../../assets/interactions.css"/>
+<script src="../../assets/interaction-i18n.js"></script>
+<script defer src="../../assets/interactions.js"></script>
+<link rel="stylesheet" href="../../assets/form-surfaces.css"/>
+<link rel="stylesheet" href="../../assets/theme-surfaces.css"/>
+<link rel="stylesheet" href="../../assets/preferences.css">
+<script defer src="../../assets/preferences.js"></script>
+<link rel="stylesheet" href="../../assets/presentation.css">
+<link rel="stylesheet" href="../../assets/portal-refinement.css">
+@await Html.PartialAsync("_Design")
+<link rel="stylesheet" href="../../assets/wusool-dark-fix-v3.css" data-wusool-dark-fix="v3">
+
+<meta name="wusool-admin-razor" content="compiled">
+}
+
+
+<div class="admin-layout">
+    <div id="adminSidebarContainer"></div>
+
+    <main id="adminManagement" class="main-content" data-admin-reference="impersonation">
+        <header class="page-header wu-management-hero">
+            <div class="container-fluid px-3 px-md-4 px-xl-5 py-4">
+                <p class="page-label mb-2">SUPPORT TOOL</p>
+                <h1 class="display-6 fw-bold mb-2">View As User / Organization</h1>
+                <p class="text-secondary mb-0" data-wusool-en="Search and preview accounts from your admin session." data-wusool-ar="ابحث عن الحسابات واستعرضها من جلسة الإدارة.">Search and preview accounts from your admin session.</p>
+            </div>
+        <div class="wu-management-art" aria-hidden="true"><i class="bi bi-person-vcard wu-banner-symbol"></i></div>
+        </header>
+
+        <div class="container-fluid wu-management-body">
+            
+<div class="row g-4">
+    <div class="col-12 col-xl-6">
+        <article class="content-card">
+            <p class="page-label mb-1">VIEW AS USER</p>
+            <h2 class="h4 fw-bold mb-4">User Preview</h2>
+
+            <input
+                type="search"
+                class="form-control mb-3"
+                id="userImpersonationSearch"
+                placeholder="Search users..."
+            >
+
+            <div id="userImpersonationList"></div>
+        </article>
+    </div>
+
+    <div class="col-12 col-xl-6">
+        <article class="content-card">
+            <p class="page-label mb-1">VIEW AS ORGANIZATION</p>
+            <h2 class="h4 fw-bold mb-4">Organization Preview</h2>
+
+            <input
+                type="search"
+                class="form-control mb-3"
+                id="orgImpersonationSearch"
+                placeholder="Search organizations..."
+            >
+
+            <div id="orgImpersonationList"></div>
+        </article>
+    </div>
+</div>
+
+        </div>
+    </main>
+</div>
+
+<script src="../../assets/vendor/bootstrap-5.3.8/bootstrap.bundle.min.js"></script>
+
+
+
+
+<script src="/migration/frontend/admin-sidebar.js"></script>
+
+    
+    
+    
+
+
+<script defer src="/migration/frontend/admin-account-preview.js"></script>

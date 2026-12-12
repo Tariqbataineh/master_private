@@ -1,0 +1,12 @@
+@model bool
+<div class="wu-login-switch" role="navigation" aria-label="Account type"
+     data-wusool-label-en="Account type" data-wusool-label-ar="نوع الحساب">
+    <a href="/visitor/html/login.html" aria-current="@(!Model ? "page" : null)">
+        <i class="bi bi-person" aria-hidden="true"></i>
+        <span data-wusool-en="Personal Account" data-wusool-ar="حساب شخصي">Personal Account</span>
+    </a>
+    <a href="/org/html/organization-login.html" aria-current="@(Model ? "page" : null)">
+        <i class="bi bi-buildings" aria-hidden="true"></i>
+        <span data-wusool-en="Organization" data-wusool-ar="مؤسسة">Organization</span>
+    </a>
+</div>

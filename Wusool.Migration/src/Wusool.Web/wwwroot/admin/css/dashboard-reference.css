@@ -1,0 +1,375 @@
+/* The reference layout shares the portal's live controls and theme tokens. */
+html:root:root:root:root:root:root:has(:is(#wusoolDashboard,#adminManagement)) {
+  --wu-rd-sidebar-w: 248px;
+  --wr-collapsed: var(--wu-rd-sidebar-w);
+  --wr-expanded: var(--wu-rd-sidebar-w);
+  --sidebar-width: var(--wu-rd-sidebar-w);
+  --wu-rd-gap: 16px;
+  --wu-rd-r-lg: 17px;
+  --wu-rd-r-xl: 20px;
+  --dashboard-gutter: clamp(16px, 1.8vw, 28px);
+  --admin-banner-height: 156px;
+  --admin-banner-top: 20px;
+  --admin-banner-padding-block: 22px;
+  --admin-banner-padding-inline: 32px;
+  --dashboard-art: url('../../assets/images/admin-accessible-transport.png');
+}
+html:has(:is(#wusoolDashboard,#adminManagement)):not([data-wusool-color-mode="dark"]) {
+  --wu-rd-canvas: #edf2f6;
+  --wu-rd-surface: #f7f9fb;
+  --wu-rd-surface-2: #e5ebf1;
+  --wu-rd-border: #cdd9e3;
+  --wu-rd-text: #081d32;
+  --wu-rd-muted: #20374d;
+  --wu-rd-primary: #007681;
+  --wu-rd-secondary: #006773;
+  --wu-rd-accent: #dcf1ef;
+  --wu-rd-link: #00586a;
+  --wu-rd-hero: radial-gradient(ellipse at 43% 0%, #b5e1e3, transparent 62%), linear-gradient(115deg, #e8f4f5, #f7fafb 80%);
+  --wu-rd-hero-border: #fff;
+  --wu-rd-on-hero: #082a3d;
+  --wu-rd-on-hero-muted: #142e46;
+  --wu-rd-shadow: 0 1px 2px #183a4f0a, 0 7px 14px #183a4f12;
+}
+:is(#wusoolDashboard,#adminManagement) { flex: 1 1 0%; min-width: 0; padding: 0 !important; }
+html body:has(:is(#wusoolDashboard,#adminManagement)) .admin-layout { min-height: 100vh; }
+html:root:root:root:root:root:root body:has(:is(#wusoolDashboard,#adminManagement)) .wo-topbar.wu-dashboard-topbar {
+  display: flex !important;
+  min-height: 59px;
+  padding: 6px var(--dashboard-gutter);
+  margin-block: 0 !important;
+  border-radius: 0;
+  gap: 16px;
+  background: var(--wu-rd-surface) !important;
+}
+.wu-dashboard-topbar .wo-topbar-title { font-size: clamp(1rem, 1.65vw, 1.5rem); }
+.wu-dashboard-menu, .wu-dashboard-tools > summary {
+  display: grid;
+  place-items: center;
+  min-width: 40px;
+  min-height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--wu-rd-text);
+  cursor: pointer;
+  font-size: 1.2rem;
+  list-style: none;
+}
+.wu-dashboard-menu { font-size: 1.55rem; }
+.wu-dashboard-tools > summary::-webkit-details-marker { display: none; }
+.wu-dashboard-menu:hover, .wu-dashboard-tools > summary:hover { background: var(--wu-rd-accent); }
+.wu-dashboard-tools { position: relative; }
+#wusoolDashboard > .wu-dashboard-tools { margin: 8px var(--dashboard-gutter); }
+.wu-dashboard-tool-panel {
+  position: absolute;
+  z-index: 2;
+  inset-inline-end: 0;
+  top: calc(100% + 5px);
+  display: grid;
+  gap: 8px;
+  inline-size: min(290px, calc(100vw - 32px));
+  padding: 16px;
+  border: 1px solid var(--wu-rd-border);
+  border-radius: 12px;
+  background: var(--wu-rd-surface);
+  box-shadow: var(--wu-rd-shadow);
+}
+.wu-dashboard-tool-panel small { color: var(--wu-rd-muted); }
+.wu-dashboard-topbar a.wo-avatar { display: flex; gap: 8px; width: auto; padding-inline: 10px; }
+.wu-dashboard-account-label { font-size: .9rem; font-weight: 650; }
+
+html body:has(:is(#wusoolDashboard,#adminManagement)) #adminSidebar#adminSidebar#adminSidebar.wr-rail {
+  background: var(--dashboard-art) center bottom / auto 220px no-repeat,
+    radial-gradient(ellipse at 30% 5%, var(--wu-rd-secondary-fill), transparent 48%),
+    linear-gradient(175deg, var(--wu-rd-primary), var(--wu-rd-primary) 57%, var(--wu-rd-secondary-fill)) !important;
+}
+html body:has(:is(#wusoolDashboard,#adminManagement)) #adminSidebar.wr-rail .sidebar-brand { padding: 16px 26px !important; border: 0 !important; }
+html body:has(:is(#wusoolDashboard,#adminManagement)) #adminSidebar.wr-rail .brand-link { gap: 10px !important; text-transform: uppercase; }
+html body:has(:is(#wusoolDashboard,#adminManagement)) #adminSidebar#adminSidebar.wr-rail .brand-icon { flex-basis: 36px !important; width: 36px !important; height: 36px !important; border-radius: 50% !important; background: var(--wu-rd-surface) !important; color: var(--wu-rd-secondary-text) !important; box-shadow: none !important; }
+html body:has(:is(#wusoolDashboard,#adminManagement)) #adminSidebar .brand-icon i, #adminSidebar:has(.wu-dashboard-more) .sidebar-brand small { display: none; }
+html body:has(:is(#wusoolDashboard,#adminManagement)) #adminSidebar .brand-icon::after { content: 'W'; font-weight: 900; }
+html body:has(:is(#wusoolDashboard,#adminManagement)) #adminSidebar.wr-rail .sidebar-navigation { padding-inline: 9px !important; }
+html body:has(:is(#wusoolDashboard,#adminManagement)) #adminSidebar#adminSidebar#adminSidebar.wr-rail .nav-link { margin: 3px 0 !important; min-height: 42px !important; padding: 7px 18px !important; gap: 14px !important; font-weight: 550; }
+html body:has(:is(#wusoolDashboard,#adminManagement)) #adminSidebar#adminSidebar#adminSidebar.wr-rail .nav-link.active {
+  background: linear-gradient(110deg, var(--wu-rd-secondary-fill), var(--wu-rd-secondary-fill)) !important;
+  border: 1px solid var(--wu-rd-secondary-fill) !important;
+  color: white !important;
+}
+html body:has(:is(#wusoolDashboard,#adminManagement)) #adminSidebar#adminSidebar#adminSidebar.wr-rail .nav-link i { color: var(--wu-rd-on-primary) !important; width: 24px; height: 24px; flex: 0 0 24px; background: transparent !important; box-shadow: none !important; }
+#adminSidebar:has(.wu-dashboard-more) .sidebar-section-title { margin: 21px 14px 10px; text-transform: uppercase; }
+#adminSidebar .wu-dashboard-more > summary { margin: 10px 14px; cursor: pointer; color: var(--wu-rd-on-primary); font-size: .82rem; }
+#adminSidebar:has(.wu-dashboard-more) .offcanvas-body { padding-block-end: 135px !important; }
+
+#wusoolDashboard #dashboardWelcome {
+  display: flex !important;
+  align-items: center !important;
+  min-height: var(--admin-banner-height) !important;
+  margin: var(--admin-banner-top) var(--dashboard-gutter) 0 !important;
+  padding: var(--admin-banner-padding-block) var(--admin-banner-padding-inline) !important;
+}
+#wusoolDashboard .wu-dash-hero-copy { position: relative; z-index: 1; padding: 0; }
+#wusoolDashboard .wu-dash-hero .page-label {
+  display: inline-block;
+  border-radius: 20px;
+  padding-inline: 12px;
+  background: var(--wu-rd-accent);
+}
+#wusoolDashboard .wu-dash-hero h1 { font-size: clamp(1.65rem, 2.15vw, 2rem) !important; }
+#wusoolDashboard .wu-dash-hero-copy > p.text-secondary { max-width: 70ch; }
+#wusoolDashboard #dashboardWelcome .wu-dash-hero-art {
+  position: absolute;
+  inset: 0 0 0 auto;
+  display: block;
+  width: 47%;
+  block-size: 100% !important;
+  background: var(--dashboard-art) right -85px bottom / auto 146% no-repeat;
+  mask-image: linear-gradient(to right, transparent, black 21%);
+}
+[dir="rtl"] #wusoolDashboard #dashboardWelcome .wu-dash-hero-art { inset: 0 auto 0 0; transform: scaleX(-1); }
+#wusoolDashboard .wu-dash-body { padding: 16px var(--dashboard-gutter) 32px !important; }
+#statsContainer.wu-kpi-grid { gap: 11px 16px; }
+#statsContainer .wu-kpi { min-height: 80px; padding: 12px 19px; border-radius: 17px; }
+#statsContainer .wu-kpi-icon { width: 61px; height: 51px; font-size: 1.55rem; }
+#statsContainer .wu-kpi-value { font-size: 1.8rem !important; }
+#statsContainer .wu-kpi-go { display: none; }
+#wusoolDashboard .wu-dash-bento { margin-top: 19px; gap: 13px 16px; }
+#wusoolDashboard .wu-dash-bento .content-card { padding: 14px 18px 18px !important; }
+#wusoolDashboard .wu-card-head { margin-bottom: 13px; align-items: center; }
+#wusoolDashboard .wu-card-title { font-size: 1.125rem !important; }
+#wusoolDashboard .wu-card-icon { width: 47px; height: 43px; font-size: 1.25rem; }
+#wusoolDashboard .wu-bars-list { gap: 6px; }
+#wusoolDashboard .wu-bar { grid-template-columns: minmax(0, 1.1fr) minmax(30px, .95fr) 3rem; }
+#wusoolDashboard .wu-bar-track { height: 12px; }
+#wusoolDashboard .wu-dash-health .wu-card-head { align-items: start; }
+.wu-health-links { display: grid; gap: 14px; }
+.wu-health-links a {
+  display: grid;
+  grid-template-columns: 25px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  min-height: 58px;
+  padding: 10px 14px;
+  border: 1px solid var(--wu-rd-border);
+  border-radius: 12px;
+  color: var(--wu-rd-text);
+  text-decoration: none;
+  font-size: .86rem;
+  font-weight: 650;
+}
+.wu-health-links i { font-size: 1.3rem; color: var(--wu-rd-primary); }
+.wu-health-links a:hover { background: var(--wu-rd-accent); }
+.wu-health-links small:not(:empty) { padding: 4px 8px; border-radius: 20px; background: var(--wu-rd-surface-2); }
+.wu-health-links small[data-level="ok"] { background: var(--wu-rd-ok-bg); color: var(--wu-rd-ok); }
+.wu-health-links small[data-level="warn"] { background: var(--wu-rd-warn-bg); color: var(--wu-rd-warn); }
+#wusoolDashboard .wu-dash-attention .attention-item { padding: 9px 11px !important; }
+#wusoolDashboard .wu-dash-attention .attention-text { line-height: 1.22; }
+#wusoolDashboard .wu-attention-badge { background: #ae5200; color: white; }
+#wusoolDashboard .wu-table tbody td { padding-block: 7px !important; }
+#wusoolDashboard .wu-table thead th { padding-block: 8px !important; }
+#wusoolDashboard .wu-dash-side { align-content: start; gap: 20px; min-width: 0; grid-template-columns: minmax(0,1fr); }
+#wusoolDashboard .wu-dash-attention { grid-area: auto; min-width: 0; width: 100%; }
+.wu-dashboard-tool-panel #woPeriodNote { margin: 0 !important; }
+#wusoolDashboard #dashboardQuickActions {
+  background: radial-gradient(ellipse at 20% 0, var(--wu-rd-secondary-fill), transparent 80%), linear-gradient(135deg, var(--wu-rd-primary), var(--wu-rd-primary)) !important;
+  color: white !important;
+}
+#wusoolDashboard #dashboardQuickActions .wu-card-title { color: white !important; margin-bottom: 16px !important; }
+#wusoolDashboard #dashboardQuickActions .quick-action {
+  min-height: 49px !important;
+  padding: 8px 11px !important;
+  background: #ffffff16 !important;
+  color: white !important;
+  border-color: #ffffff35 !important;
+  flex-direction: row !important;
+  align-items: center !important;
+}
+#wusoolDashboard #dashboardQuickActions .quick-action i {
+  background: transparent !important;
+  color: white !important;
+  block-size: 27px !important;
+  font-size: 1.34rem;
+}
+#wusoolDashboard #dashboardQuickActions .quick-action:hover { background: #ffffff29 !important; }
+.wu-dash-help {
+  display: grid;
+  grid-template-columns: 40% 1fr;
+  align-items: center;
+  min-height: 160px;
+  gap: 14px;
+  padding: 16px;
+  border: 1px solid var(--wu-rd-hero-border);
+  border-radius: 20px;
+  background: var(--wu-rd-hero);
+  color: var(--wu-rd-on-hero);
+  text-decoration: none;
+  box-shadow: var(--wu-rd-shadow);
+}
+.wu-dash-help small { display: block; margin-top: 4px; color: var(--wu-rd-on-hero-muted); }
+.wu-help-art {
+  display: block;
+  align-self: end;
+  height: 126px;
+  background: url('../../assets/images/admin-reports-illustration.png') center bottom / contain no-repeat;
+}
+#wusoolDashboard :focus-visible, .wu-dashboard-topbar :focus-visible { outline: 2px solid var(--wu-rd-focus); outline-offset: 3px; }
+
+@media (min-width: 992px) {
+  html body:has(:is(#wusoolDashboard,#adminManagement)) #adminSidebar#adminSidebar#adminSidebar.wr-rail { margin-inline-end: 0 !important; }
+  html body:has(:is(#wusoolDashboard,#adminManagement)) #adminSidebar#adminSidebar#adminSidebar.wr-rail .wr-label,
+  html body:has(:is(#wusoolDashboard,#adminManagement)) #adminSidebar#adminSidebar#adminSidebar.wr-rail .brand-link > div { opacity: 1 !important; transform: none !important; }
+  html body:has(:is(#wusoolDashboard,#adminManagement)) .wu-dashboard-nav-hidden #adminSidebar#adminSidebar#adminSidebar.wr-rail { display: none !important; }
+}
+@media (min-width: 1200px) {
+  #wusoolDashboard .wu-dash-bento { grid-template-columns: minmax(0, 1.21fr) minmax(0, .8fr) minmax(0, 1fr); grid-template-areas: 'chart health side' 'act act side'; }
+  #wusoolDashboard .wu-dash-health { grid-area: health; }
+  #wusoolDashboard .wu-dash-chart { min-height: 274px; }
+}
+@media (min-width: 992px) and (max-width: 1279px) {
+  #wusoolDashboard .wu-dash-side { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  #wusoolDashboard .wu-dash-help { grid-column: 1 / -1; }
+}
+@media (max-width: 991.98px) {
+  html:root:root:root:root:root:root:has(:is(#wusoolDashboard,#adminManagement)) {
+    --admin-banner-height: 160px;
+    --admin-banner-padding-block: 19px;
+    --admin-banner-padding-inline: 20px;
+  }
+  #wusoolDashboard #dashboardWelcome .wu-dash-hero-art { opacity: .28; width: 68%; }
+  #wusoolDashboard .wu-dash-side { order: 2; }
+}
+@media (max-width: 575.98px) {
+  .wu-dashboard-topbar .wo-sep, .wu-dashboard-account-label, .wu-dashboard-topbar .wo-org-name { display: none; }
+  .wu-dashboard-topbar .wo-topbar-actions { gap: 4px; }
+  .wu-dashboard-topbar .wo-org-pill { padding-inline: 8px; }
+  #statsContainer .wu-kpi { grid-column: span 6; flex-direction: row; align-items: center; gap: 8px; min-height: 72px; padding: 8px; }
+  #statsContainer .wu-kpi-icon { width: 34px; height: 36px; font-size: 1rem; }
+  #statsContainer .wu-kpi-label { line-height: 1.2; }
+}
+
+@media (max-width: 575.98px) {
+  html body:has(:is(#wusoolDashboard,#adminManagement)) .wu-dashboard-topbar .wo-org-pill { display: none !important; }
+  .wu-dashboard-topbar a.wo-avatar { padding-inline: 6px; }
+  html body:has(:is(#wusoolDashboard,#adminManagement)) .wu-dashboard-topbar a.wo-avatar > .bi-chevron-down { display: none !important; }
+  #wusoolDashboard .wu-card-link { font-size: var(--wu-rd-fs-xs); }
+}
+#wusoolDashboard .wu-dashboard-overview { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin-top:18px; }
+#wusoolDashboard .wu-dashboard-overview .content-card { min-width:0; padding:20px !important; }
+#wusoolDashboard .wu-dashboard-overview h2 { font-size:1.4rem !important; margin-bottom:16px; }
+#wusoolDashboard .wu-dashboard-overview progress { width:100%; min-width:48px; accent-color:var(--wu-rd-secondary-text); }
+#wusoolDashboard .wu-dashboard-service { display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:10px; padding:10px; border:1px solid var(--wu-rd-border); border-radius:11px; margin-bottom:5px; }
+#wusoolDashboard .wu-dashboard-service i { color:var(--wu-rd-link); }
+#wusoolDashboard .wu-dashboard-service small { display:block; color:var(--wu-rd-muted); }
+#statsContainer .wu-kpi { flex-direction:row; align-items:center; min-width:0; border-top:2px solid var(--wu-rd-secondary-fill); gap:9px; }
+@media (min-width:1200px) { #statsContainer .wu-kpi { grid-column:span 2; min-height:92px; padding:10px; } #statsContainer .wu-kpi-icon { width:42px; } }
+@media (max-width:767.98px) { #wusoolDashboard .wu-dashboard-overview { grid-template-columns:1fr; } }
+
+html body:has(:is(#wusoolDashboard,#adminManagement)) #adminSidebar#adminSidebar#adminSidebar.wr-rail .wr-foot-wrap {
+  background: var(--wu-rd-primary) !important;
+  border-top: 1px solid #ffffff24;
+}
+html body:has(:is(#wusoolDashboard,#adminManagement)) #adminSidebar#adminSidebar#adminSidebar.wr-rail .offcanvas-body {
+  padding: 0 !important;
+}
+html body:has(:is(#wusoolDashboard,#adminManagement)) #adminSidebar#adminSidebar#adminSidebar.wr-rail .nav-link {
+  min-height: 39px !important;
+  padding-block: 5px !important;
+}
+.wu-dashboard-topbar .wo-avatar { white-space: nowrap; }
+#wusoolDashboard .wu-banner-symbol {
+  position: absolute;
+  inset: auto 7% 12% auto;
+  display: grid;
+  place-items: center;
+  width: clamp(60px, 9vw, 130px);
+  aspect-ratio: 1.22;
+  color: var(--wu-rd-secondary-text);
+  background: var(--wu-rd-accent);
+  border: 5px solid var(--wu-rd-secondary-fill);
+  border-radius: 12px;
+  box-shadow: 6px 7px var(--wu-rd-primary);
+  font-size: clamp(28px, 4.5vw, 67px);
+  transform: skew(-7deg);
+}
+@media (max-width: 767.98px) {
+  #wusoolDashboard .wu-banner-symbol { display: none; }
+}
+
+#wusoolDashboard .wu-dashboard-card-heading { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:7px; }
+#wusoolDashboard .wu-dashboard-card-heading h2 { margin-bottom:0; }
+#wusoolDashboard .wu-dashboard-card-heading h2 i { color:var(--wu-rd-link); }
+#wusoolDashboard .wu-dashboard-priority { grid-template-columns:minmax(0,1.24fr) minmax(0,1fr); }
+.wu-dashboard-priority-side { display:grid; gap:12px; min-width:0; }
+.wu-dashboard-attention-item { display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:11px; border:1px solid var(--wu-rd-border); border-radius:11px; padding:9px 12px; margin-top:7px; color:var(--wu-rd-text); text-decoration:none; }
+.wu-dashboard-attention-item small { display:block; color:var(--wu-rd-muted); }
+.wu-dashboard-attention-item:hover { background:var(--wu-rd-accent); }
+#wusoolDashboard .wu-dashboard-overview .wu-dashboard-quick { background:linear-gradient(130deg,var(--wu-rd-secondary-fill),var(--wu-rd-primary)) !important; border-color:var(--wu-rd-primary) !important; }
+#wusoolDashboard .wu-dashboard-quick h2 { color:var(--wu-rd-on-primary) !important; }
+.wu-dashboard-quick-links { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+.wu-dashboard-quick-links a { display:flex; align-items:center; gap:8px; padding:8px 10px; min-height:40px; border:1px solid #ffffff48; border-radius:9px; background:#ffffff18; color:white; text-decoration:none; }
+.wu-dashboard-quick-links a:hover { background:#ffffff30; }
+#wusoolDashboard .wu-dashboard-recent { grid-template-columns:minmax(0,2fr) minmax(0,1fr); }
+#wusoolDashboard .wu-help-art { display:block; height:120px; background:url('../../assets/images/admin-reports-illustration.png') center bottom / contain no-repeat; }
+/* v2 (Agent B): 9 KPIs as an even 3x3 grid (no stretched orphan row) */
+@media (min-width:1200px) {
+  #statsContainer .wu-kpi,
+  #statsContainer .wu-dashboard-extra-kpi { grid-column:span 4; min-height:80px; }
+}
+@media (max-width:767.98px) {
+  #wusoolDashboard :is(.wu-dashboard-priority,.wu-dashboard-recent) { grid-template-columns:1fr; }
+}
+
+#wusoolDashboard #dashboardWelcome { justify-content: flex-start !important; }
+#wusoolDashboard #dashboardWelcome > .wu-dash-hero-copy { margin-inline: 0 !important; text-align: start !important; }
+html body #wusoolDashboard .wu-dashboard-quick .wu-dashboard-quick-links a,
+html body #wusoolDashboard .wu-dashboard-quick .wu-dashboard-quick-links a i {
+  color: var(--wu-rd-on-primary) !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+
+/* Give the admin title and actions the same rhythm on each portal page. */
+html body:has(:is(#wusoolDashboard,#adminManagement)) .wu-dashboard-topbar.wo-topbar {
+  min-height: 58px;
+  padding-block: 7px;
+  gap: clamp(9px, 1.15vw, 17px);
+  align-items: center;
+}
+.wu-dashboard-topbar .wu-dashboard-menu {
+  flex: 0 0 36px;
+  min-width: 36px;
+  min-height: 36px;
+  font-size: 1.25rem;
+}
+html body .wu-dashboard-topbar .wo-topbar-title {
+  margin: 0;
+  padding-inline-start: clamp(8px, 1vw, 14px);
+  border-inline-start: 1px solid var(--wu-rd-border);
+  font-size: clamp(1rem, 1.5vw, 1.4rem);
+  line-height: 1.25;
+}
+.wu-dashboard-topbar .wo-topbar-actions { gap: clamp(5px, .8vw, 12px); }
+.wu-dashboard-topbar .wo-topbar-actions :is(.wo-org-pill,.wo-bell,.wo-avatar) {
+  min-height: 36px;
+  align-items: center;
+  white-space: nowrap;
+}
+@media (max-width:575.98px) {
+  html body:has(:is(#wusoolDashboard,#adminManagement)) .wu-dashboard-topbar.wo-topbar {
+    padding-inline: 10px;
+    gap: 7px;
+    min-height: 52px;
+  }
+  html body .wu-dashboard-topbar .wo-topbar-title { padding-inline-start: 7px; }
+}
+
+#wusoolDashboard #dashboardWelcome {
+  flex-direction: row !important;
+  justify-content: flex-start !important;
+}
+#wusoolDashboard #dashboardWelcome > .wu-dash-hero-copy {
+  flex: 0 1 auto;
+  text-align: left !important;
+  margin-left: 0 !important;
+  margin-right: auto !important;
+}

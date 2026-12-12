@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inside Orange Coding Academy Irbid | Wusool</title>
+<meta name="description" content="Take a photo of where you are inside Orange Coding Academy Irbid, choose where you want to go, and get written and spoken directions.">
+<script src="/assets/interaction-theme.js"></script>
+<link rel="stylesheet" href="/assets/wusool-design.css">
+<link rel="stylesheet" href="/assets/preferences.css">
+<link rel="stylesheet" href="/orange-guide/app.css">
+<script defer src="/assets/preferences.js"></script>
+<script defer src="/orange-guide/app.js?v=live2"></script>
+</head>
+<body class="og">
+<a class="og-skip" href="#main" id="skip">Skip to content</a>
+<header class="og-top">
+  <a class="og-back" id="back" href="./home.html#academyDestination">Back to the journey</a>
+</header>
+<main id="main" class="og-main" translate="no">
+  <section class="og-hero">
+    <p class="og-eyebrow" id="eyebrow">Orange Coding Academy · Irbid</p>
+    <h1 id="title">Find your way inside</h1>
+    <p class="og-lead" id="lead">Take a photo of where you are, choose where you want to go, and get directions you can read or listen to.</p>
+  </section>
+
+  <section class="og-card" id="where" aria-labelledby="q1">
+    <h2 id="q1">Where are you now?</h2>
+    <p class="og-sub" id="s1"></p>
+    <button class="og-btn og-primary og-block" id="live" type="button" disabled></button>
+    <video id="liveVideo" playsinline muted hidden width="640" height="360"></video>
+    <p class="og-note" id="liveStatus" role="status" hidden></p>
+    <input id="file" type="file" accept="image/*" capture="environment" hidden>
+    <button class="og-btn og-primary og-block" id="snap" type="button"></button>
+    <p class="og-note" id="busy" role="status" hidden></p>
+    <div id="result" aria-live="polite" hidden></div>
+    <details class="og-manual" id="manualBox"><summary id="manual"></summary><div class="og-grid" id="all"></div></details>
+  </section>
+
+  <section class="og-card" id="going" aria-labelledby="q2" hidden>
+    <h2 id="q2"></h2>
+    <p class="og-sub" id="here"></p>
+    <label for="routeMode" id="routeModeLabel"></label>
+    <select id="routeMode">
+      <option value="walking" id="routeWalking"></option>
+      <option value="wheelchair" id="routeWheelchair"></option>
+    </select>
+    <p class="og-note" id="rampNote" hidden></p>
+    <p class="og-note" id="noRoutes" role="status" hidden></p>
+    <div class="og-dest" id="dest"></div>
+  </section>
+
+  <section class="og-card" id="route" aria-labelledby="q3" hidden>
+    <h2 id="q3"></h2>
+    <p class="og-sub" id="to"></p>
+    <ol class="og-steps" id="steps"></ol>
+    <div class="og-row">
+      <button class="og-btn og-primary" id="speak" type="button"></button>
+      <button class="og-btn" id="stop" type="button"></button>
+      <button class="og-btn" id="again" type="button"></button>
+    </div>
+    <p class="og-note og-warn" id="novoice" hidden></p>
+  </section>
+
+  <p class="og-foot" id="foot"></p>
+</main>
+</body>
+</html>

@@ -1,0 +1,35 @@
+@model Wusool.Web.Models.UserPages.UserPageViewModel
+@{ Layout = "~/Views/Shared/_UserLayout.cshtml"; }
+@section Head {
+<script src="/migration/public/incidents.js"></script><script src="/migration/frontend/boundary.js"></script><script src="/migration/frontend/shell.js"></script><script defer src="/migration/frontend/presentation-fixes.js"></script>
+  <meta charset="utf-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  >
+
+  <title>Service Preview | Wusool</title>
+
+  <link
+    rel="stylesheet"
+    href="../../assets/wusool/styles.css"
+  >
+  <link rel="stylesheet" href="../../assets/wusool/unified-ui.css">
+<script src="/assets/interaction-theme.js"></script><script src="/assets/preferences.js"></script><script src="/assets/api-config.js"></script><script src="/assets/service-registry.js"></script><script src="/migration/frontend/portal/mvc-http.js"></script>@await Html.PartialAsync("~/Views/Shared/_Context.cshtml", Model)
+
+}
+
+  <main class="panel plain-content">
+
+    <h2>User Service Preview</h2>
+
+    <div
+      class="detail-grid"
+      id="preview"
+    ></div>
+
+  </main>
+
+  <script type="module" src="/migration/frontend/portal/service-preview.js"></script>
+<script type="module" src="/migration/frontend/portal/legacy-entry.js"></script>

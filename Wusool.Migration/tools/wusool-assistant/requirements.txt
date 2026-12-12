@@ -1,0 +1,6 @@
+# Installed in .runtime/wusool-stt. llama-cpp-python must be a CUDA build (the CPU wheel is refused at load).
+llama-cpp-python==0.3.37
+faster-whisper==1.2.1
+ctranslate2==4.9.2
+numpy==2.5.5
+Jinja2==3.1.6

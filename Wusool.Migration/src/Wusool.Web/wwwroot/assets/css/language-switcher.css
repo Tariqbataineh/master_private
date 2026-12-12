@@ -1,0 +1,19 @@
+.language-switcher-floating {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 9999;
+  font-family: inherit;
+}
+.language-switcher-floating select {
+  padding: 8px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--c-d4e4e2);
+  background: var(--c-ffffff);
+  cursor: pointer;
+  box-shadow: 0 4px 15px var(--c-000000-a120);
+}
+html[dir='rtl'] .language-switcher-floating {
+  right: auto;
+  left: 20px;
+}

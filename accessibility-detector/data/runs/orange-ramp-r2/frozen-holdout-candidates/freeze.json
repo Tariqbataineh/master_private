@@ -1,0 +1,17 @@
+{
+  "calibration_manifest_sha256": "9b37a109bdb0809a94a5ff9eb5e53227bd380f6d158226a03c6fc25eb9aaad03",
+  "flip_test": true,
+  "matching_iou": 0.5,
+  "fixed_thresholds": {
+    "stairs": 0.5,
+    "ramp": 0.5,
+    "door": 0.5
+  },
+  "calibration_rule": "Same threshold grid and same old-model recall reference at 0.50 for both candidates.",
+  "files": {
+    "old.pt": "74316bffae7e24dde081579cbb6e70f7e2aaff9e3aa69857136e9075a14f92b0",
+    "old-thresholds.json": "9e1e26a9fee0b4c78525245e5e58fa431e1512a2fb645577c15126ed0bda83ee",
+    "new.pt": "7712356b48cc9b4cb09c3346e0f04d6b0004aed5af913b4be91b71378c568f80",
+    "new-thresholds.json": "e82dfa0760838d854e9df7bf5c2ae5c1fb757d182c5294356f1168429065eacf"
+  }
+}

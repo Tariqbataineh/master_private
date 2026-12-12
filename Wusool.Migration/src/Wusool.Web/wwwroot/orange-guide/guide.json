@@ -1,0 +1,3318 @@
+{
+ "version": 2,
+ "places": [
+  {
+   "id": "courtyard",
+   "name": {
+    "ar": "الساحة الخارجية",
+    "en": "the outside courtyard"
+   },
+   "hint": {
+    "ar": "ساحة المبنى وكشك الحارس",
+    "en": "Outside, by the guard booth"
+   },
+   "destination": false,
+   "thumb": "thumbs/courtyard.jpg"
+  },
+  {
+   "id": "entrance",
+   "name": {
+    "ar": "بسطة المدخل عند الباب الزجاجي",
+    "en": "the entrance landing at the glass door"
+   },
+   "hint": {
+    "ar": "البسطة عند الباب الزجاجي الرئيسي تحت لافتة Orange Digital Village Irbid",
+    "en": "The landing at the main glass door below the Orange Digital Village Irbid sign"
+   },
+   "destination": false,
+   "thumb": "thumbs/entrance.jpg"
+  },
+  {
+   "id": "reception",
+   "name": {
+    "ar": "الاستقبال",
+    "en": "the reception"
+   },
+   "hint": {
+    "ar": "مكتب الاستقبال تحت لافتة FAB LAB",
+    "en": "The desk under the FAB LAB sign"
+   },
+   "destination": true,
+   "thumb": "thumbs/reception.jpg"
+  },
+  {
+   "id": "right_corridor",
+   "name": {
+    "ar": "الممر الأيمن (الغرف الزجاجية)",
+    "en": "the right-hand corridor (glass rooms)"
+   },
+   "hint": {
+    "ar": "ممر فيه غرف زجاجية وجدار عليه أرقام",
+    "en": "Corridor with glass rooms and the binary-digit wall"
+   },
+   "destination": false,
+   "thumb": "thumbs/right_corridor.jpg"
+  },
+  {
+   "id": "training_hall",
+   "name": {
+    "ar": "قاعة التدريس",
+    "en": "the training room"
+   },
+   "hint": {
+    "ar": "القاعة الكبيرة بالطاولات البيضاء",
+    "en": "The big hall with white tables"
+   },
+   "destination": true,
+   "thumb": "thumbs/training_hall.jpg"
+  },
+  {
+   "id": "coaches_room",
+   "name": {
+    "ar": "غرفة الكوتشات",
+    "en": "the coaches' room"
+   },
+   "hint": {
+    "ar": "مكتب زجاجي فيه مكاتب العمل",
+    "en": "Glass office with work desks"
+   },
+   "destination": true,
+   "thumb": "thumbs/coaches_room.jpg"
+  },
+  {
+   "id": "manager_office",
+   "name": {
+    "ar": "مكتب المدير",
+    "en": "the manager's office"
+   },
+   "hint": {
+    "ar": "غرفة صغيرة بنهاية الممر ببرداية برتقالية",
+    "en": "Small room at the corridor end with an orange blind"
+   },
+   "destination": true,
+   "thumb": "thumbs/manager_office.jpg"
+  },
+  {
+   "id": "left_corridor",
+   "name": {
+    "ar": "الممر الأيسر",
+    "en": "the left-hand corridor"
+   },
+   "hint": {
+    "ar": "الممر بين الاستقبال وغرفة الطاولات",
+    "en": "The corridor between reception and the table room"
+   },
+   "destination": false,
+   "thumb": "thumbs/left_corridor.jpg"
+  },
+  {
+   "id": "kitchen",
+   "name": {
+    "ar": "المطبخ",
+    "en": "the kitchen"
+   },
+   "hint": {
+    "ar": "منطقة الاستراحة: رسومات أكل على الحائط وطاولة وكراسي",
+    "en": "Break area: food drawings on the wall, a table and chairs"
+   },
+   "destination": true,
+   "thumb": "thumbs/kitchen.jpg"
+  },
+  {
+   "id": "bathroom",
+   "name": {
+    "ar": "ممر الحمامات",
+    "en": "the restroom corridor"
+   },
+   "hint": {
+    "ar": "ممر الحمامات مقابل المطبخ",
+    "en": "The restroom corridor opposite the kitchen"
+   },
+   "destination": true,
+   "thumb": "thumbs/bathroom.jpg"
+  },
+  {
+   "id": "accessible_wc",
+   "name": {
+    "ar": "حمام ذوي الإعاقة",
+    "en": "the accessible restroom"
+   },
+   "hint": {
+    "ar": "أول باب على اليمين عند دخول ممر الحمامات",
+    "en": "First door on the right when entering the restroom corridor"
+   },
+   "destination": true,
+   "thumb": null
+  },
+  {
+   "id": "regular_wc",
+   "name": {
+    "ar": "الحمام العادي",
+    "en": "the regular restroom"
+   },
+   "hint": {
+    "ar": "الباب الثاني على اليمين عند دخول ممر الحمامات",
+    "en": "Second door on the right when entering the restroom corridor"
+   },
+   "destination": true,
+   "thumb": null
+  },
+  {
+   "id": "side_stair_door",
+   "name": {
+    "ar": "الباب الجانبي للدرج عند البسطة",
+    "en": "the side stair door at the landing"
+   },
+   "hint": {
+    "ar": "على اليسار عند أعلى المنحدر، قبل الباب الزجاجي الرئيسي",
+    "en": "On the left at the top of the ramp, before the main glass door"
+   },
+   "destination": true,
+   "thumb": null
+  },
+  {
+   "id": "interior_stairs",
+   "name": {
+    "ar": "أسفل الدرج الداخلي",
+    "en": "the foot of the interior stairs"
+   },
+   "hint": {
+    "ar": "مقابل المطبخ، بجانب ممر الحمامات",
+    "en": "Opposite the kitchen, beside the restroom corridor"
+   },
+   "destination": true,
+   "thumb": null
+  },
+  {
+   "id": "table_room",
+   "name": {
+    "ar": "غرفة الطاولات",
+    "en": "the table room"
+   },
+   "hint": {
+    "ar": "آخر الممر الأيسر",
+    "en": "At the end of the left-hand corridor"
+   },
+   "destination": true,
+   "thumb": null
+  }
+ ],
+ "routes": {
+  "courtyard": {
+   "entrance": {
+    "ar": [
+     "اتجه نحو المدخل تحت لافتة Orange Digital Village Irbid.",
+     "اطلع الدرجتين إلى البسطة أمام الباب الزجاجي."
+    ],
+    "en": [
+     "Head toward the entrance under the Orange Digital Village Irbid sign.",
+     "Go up the two steps to the landing in front of the glass door."
+    ],
+    "sources": [
+     "video",
+     "owner"
+    ]
+   },
+   "reception": {
+    "ar": [
+     "اتجه نحو المدخل تحت لافتة Orange Digital Village Irbid.",
+     "اطلع الدرجتين إلى البسطة أمام الباب الزجاجي.",
+     "ادخل من الباب الزجاجي الرئيسي؛ الاستقبال قدّامك."
+    ],
+    "en": [
+     "Head toward the entrance under the Orange Digital Village Irbid sign.",
+     "Go up the two steps to the landing in front of the glass door.",
+     "Enter through the main glass door; reception is straight ahead."
+    ],
+    "sources": [
+     "video",
+     "owner",
+     "video"
+    ]
+   },
+   "training_hall": {
+    "ar": [
+     "اتجه نحو المدخل تحت لافتة Orange Digital Village Irbid.",
+     "اطلع الدرجتين إلى البسطة أمام الباب الزجاجي.",
+     "ادخل من الباب الزجاجي الرئيسي؛ الاستقبال قدّامك.",
+     "من الاستقبال اتجه يمين وامشِ في الممر.",
+     "أول غرفة زجاجية على يسارك، بابها زجاج مطفّى مكتوب عليه Orange، هي قاعة التدريس.",
+     "لقاعة التدريس باب رئيسي ومدخل صغير."
+    ],
+    "en": [
+     "Head toward the entrance under the Orange Digital Village Irbid sign.",
+     "Go up the two steps to the landing in front of the glass door.",
+     "Enter through the main glass door; reception is straight ahead.",
+     "From the reception turn right and walk down the corridor.",
+     "The first glass room on your left, with the frosted door marked Orange, is the training room.",
+     "The training room has a main door and a smaller entrance."
+    ],
+    "sources": [
+     "video",
+     "owner",
+     "video",
+     "owner",
+     "video",
+     "owner"
+    ]
+   },
+   "coaches_room": {
+    "ar": [
+     "اتجه نحو المدخل تحت لافتة Orange Digital Village Irbid.",
+     "اطلع الدرجتين إلى البسطة أمام الباب الزجاجي.",
+     "ادخل من الباب الزجاجي الرئيسي؛ الاستقبال قدّامك.",
+     "من الاستقبال اتجه يمين وكمّل للأمام.",
+     "اترك أول غرفة على يسارك، وغرفة الكوتشات هي الغرفة الثانية على اليسار.",
+     "هي بجانب مكتب المدير مباشرة."
+    ],
+    "en": [
+     "Head toward the entrance under the Orange Digital Village Irbid sign.",
+     "Go up the two steps to the landing in front of the glass door.",
+     "Enter through the main glass door; reception is straight ahead.",
+     "From the reception turn right and keep going forward.",
+     "Skip the first room on your left; the coaches' room is the second room on the left.",
+     "It is right next to the manager's office."
+    ],
+    "sources": [
+     "video",
+     "owner",
+     "video",
+     "owner",
+     "owner",
+     "owner"
+    ]
+   },
+   "manager_office": {
+    "ar": [
+     "اتجه نحو المدخل تحت لافتة Orange Digital Village Irbid.",
+     "اطلع الدرجتين إلى البسطة أمام الباب الزجاجي.",
+     "ادخل من الباب الزجاجي الرئيسي؛ الاستقبال قدّامك.",
+     "من الاستقبال اتجه يمين وامشِ في الممر.",
+     "مكتب المدير هو آخر مكتب قدامك في نهاية الممر."
+    ],
+    "en": [
+     "Head toward the entrance under the Orange Digital Village Irbid sign.",
+     "Go up the two steps to the landing in front of the glass door.",
+     "Enter through the main glass door; reception is straight ahead.",
+     "From the reception turn right and walk down the corridor.",
+     "The manager's office is the last office facing you at the end of the corridor."
+    ],
+    "sources": [
+     "video",
+     "owner",
+     "video",
+     "owner",
+     "owner"
+    ]
+   },
+   "kitchen": {
+    "ar": [
+     "اتجه نحو المدخل تحت لافتة Orange Digital Village Irbid.",
+     "اطلع الدرجتين إلى البسطة أمام الباب الزجاجي.",
+     "ادخل من الباب الزجاجي الرئيسي؛ الاستقبال قدّامك.",
+     "من الاستقبال اتجه يسار وامشِ في الممر.",
+     "المطبخ على يمينك."
+    ],
+    "en": [
+     "Head toward the entrance under the Orange Digital Village Irbid sign.",
+     "Go up the two steps to the landing in front of the glass door.",
+     "Enter through the main glass door; reception is straight ahead.",
+     "From the reception turn left and walk down the corridor.",
+     "The kitchen is on your right."
+    ],
+    "sources": [
+     "video",
+     "owner",
+     "video",
+     "owner",
+     "owner"
+    ]
+   },
+   "bathroom": {
+    "ar": [
+     "اتجه نحو المدخل تحت لافتة Orange Digital Village Irbid.",
+     "اطلع الدرجتين إلى البسطة أمام الباب الزجاجي.",
+     "ادخل من الباب الزجاجي الرئيسي؛ الاستقبال قدّامك.",
+     "من الاستقبال اتجه يسار وامشِ في الممر.",
+     "عند المطبخ ادخل ممر الحمامات المقابل له."
+    ],
+    "en": [
+     "Head toward the entrance under the Orange Digital Village Irbid sign.",
+     "Go up the two steps to the landing in front of the glass door.",
+     "Enter through the main glass door; reception is straight ahead.",
+     "From reception, turn left and follow the corridor.",
+     "At the kitchen, enter the restroom corridor opposite it."
+    ],
+    "sources": [
+     "video",
+     "owner",
+     "video",
+     "owner",
+     "owner"
+    ]
+   },
+   "accessible_wc": {
+    "ar": [
+     "اتجه نحو المدخل تحت لافتة Orange Digital Village Irbid.",
+     "اطلع الدرجتين إلى البسطة أمام الباب الزجاجي.",
+     "ادخل من الباب الزجاجي الرئيسي؛ الاستقبال قدّامك.",
+     "من الاستقبال اتجه يسار وامشِ في الممر.",
+     "عند المطبخ ادخل ممر الحمامات المقابل له.",
+     "حمام ذوي الإعاقة أول باب على يمينك."
+    ],
+    "en": [
+     "Head toward the entrance under the Orange Digital Village Irbid sign.",
+     "Go up the two steps to the landing in front of the glass door.",
+     "Enter through the main glass door; reception is straight ahead.",
+     "From reception, turn left and follow the corridor.",
+     "At the kitchen, enter the restroom corridor opposite it.",
+     "The accessible restroom is the first door on your right."
+    ],
+    "sources": [
+     "video",
+     "owner",
+     "video",
+     "owner",
+     "owner",
+     "owner"
+    ]
+   },
+   "regular_wc": {
+    "ar": [
+     "اتجه نحو المدخل تحت لافتة Orange Digital Village Irbid.",
+     "اطلع الدرجتين إلى البسطة أمام الباب الزجاجي.",
+     "ادخل من الباب الزجاجي الرئيسي؛ الاستقبال قدّامك.",
+     "من الاستقبال اتجه يسار وامشِ في الممر.",
+     "عند المطبخ ادخل ممر الحمامات المقابل له.",
+     "الحمام العادي ثاني باب على يمينك."
+    ],
+    "en": [
+     "Head toward the entrance under the Orange Digital Village Irbid sign.",
+     "Go up the two steps to the landing in front of the glass door.",
+     "Enter through the main glass door; reception is straight ahead.",
+     "From reception, turn left and follow the corridor.",
+     "At the kitchen, enter the restroom corridor opposite it.",
+     "The regular restroom is the second door on your right."
+    ],
+    "sources": [
+     "video",
+     "owner",
+     "video",
+     "owner",
+     "owner",
+     "owner"
+    ]
+   },
+   "side_stair_door": {
+    "ar": [
+     "اتجه نحو المدخل تحت لافتة Orange Digital Village Irbid.",
+     "اطلع الدرجتين إلى البسطة أمام الباب الزجاجي.",
+     "توقّف عند الباب الجانبي على اليسار عند أعلى المنحدر، قبل الباب الزجاجي الرئيسي."
+    ],
+    "en": [
+     "Head toward the entrance under the Orange Digital Village Irbid sign.",
+     "Go up the two steps to the landing in front of the glass door.",
+     "Stop at the side door on the left at the top of the ramp, before the main glass door."
+    ],
+    "sources": [
+     "video",
+     "owner",
+     "owner"
+    ]
+   },
+   "interior_stairs": {
+    "ar": [
+     "اتجه نحو المدخل تحت لافتة Orange Digital Village Irbid.",
+     "اطلع الدرجتين إلى البسطة أمام الباب الزجاجي.",
+     "ادخل من الباب الزجاجي الرئيسي؛ الاستقبال قدّامك.",
+     "من الاستقبال اتجه يسار وامشِ في الممر.",
+     "توقّف عند أسفل الدرج الداخلي المقابل للمطبخ، بجانب ممر الحمامات."
+    ],
+    "en": [
+     "Head toward the entrance under the Orange Digital Village Irbid sign.",
+     "Go up the two steps to the landing in front of the glass door.",
+     "Enter through the main glass door; reception is straight ahead.",
+     "From reception, turn left and follow the corridor.",
+     "Stop at the foot of the interior stairs opposite the kitchen, beside the restroom corridor."
+    ],
+    "sources": [
+     "video",
+     "owner",
+     "video",
+     "owner",
+     "owner"
+    ]
+   },
+   "table_room": {
+    "ar": [
+     "اتجه نحو المدخل تحت لافتة Orange Digital Village Irbid.",
+     "اطلع الدرجتين إلى البسطة أمام الباب الزجاجي.",
+     "ادخل من الباب الزجاجي الرئيسي؛ الاستقبال قدّامك.",
+     "من الاستقبال اتجه يسار وامشِ في الممر.",
+     "كمّل لآخر الممر؛ هناك غرفة الطاولات."
+    ],
+    "en": [
+     "Head toward the entrance under the Orange Digital Village Irbid sign.",
+     "Go up the two steps to the landing in front of the glass door.",
+     "Enter through the main glass door; reception is straight ahead.",
+     "From reception, turn left and follow the corridor.",
+     "Continue to the end of the corridor to the table room."
+    ],
+    "sources": [
+     "video",
+     "owner",
+     "video",
+     "owner",
+     "owner"
+    ]
+   }
+  },
+  "entrance": {
+   "courtyard": {
+    "ar": [
+     "انزل الدرجتين من البسطة إلى الساحة الخارجية."
+    ],
+    "en": [
+     "Go down the two steps from the landing to the outside courtyard."
+    ],
+    "sources": [
+     "owner"
+    ]
+   },
+   "reception": {
+    "ar": [
+     "ادخل من الباب الزجاجي الرئيسي؛ الاستقبال قدّامك."
+    ],
+    "en": [
+     "Enter through the main glass door; reception is straight ahead."
+    ],
+    "sources": [
+     "video"
+    ]
+   },
+   "training_hall": {
+    "ar": [
+     "ادخل من الباب الزجاجي الرئيسي؛ الاستقبال قدّامك.",
+     "من الاستقبال اتجه يمين وامشِ في الممر.",
+     "أول غرفة زجاجية على يسارك، بابها زجاج مطفّى مكتوب عليه Orange، هي قاعة التدريس.",
+     "لقاعة التدريس باب رئيسي ومدخل صغير."
+    ],
+    "en": [
+     "Enter through the main glass door; reception is straight ahead.",
+     "From the reception turn right and walk down the corridor.",
+     "The first glass room on your left, with the frosted door marked Orange, is the training room.",
+     "The training room has a main door and a smaller entrance."
+    ],
+    "sources": [
+     "video",
+     "owner",
+     "video",
+     "owner"
+    ]
+   },
+   "coaches_room": {
+    "ar": [
+     "ادخل من الباب الزجاجي الرئيسي؛ الاستقبال قدّامك.",
+     "من الاستقبال اتجه يمين وكمّل للأمام.",
+     "اترك أول غرفة على يسارك، وغرفة الكوتشات هي الغرفة الثانية على اليسار.",
+     "هي بجانب مكتب المدير مباشرة."
+    ],
+    "en": [
+     "Enter through the main glass door; reception is straight ahead.",
+     "From the reception turn right and keep going forward.",
+     "Skip the first room on your left; the coaches' room is the second room on the left.",
+     "It is right next to the manager's office."
+    ],
+    "sources": [
+     "video",
+     "owner",
+     "owner",
+     "owner"
+    ]
+   },
+   "manager_office": {
+    "ar": [
+     "ادخل من الباب الزجاجي الرئيسي؛ الاستقبال قدّامك.",
+     "من الاستقبال اتجه يمين وامشِ في الممر.",
+     "مكتب المدير هو آخر مكتب قدامك في نهاية الممر."
+    ],
+    "en": [
+     "Enter through the main glass door; reception is straight ahead.",
+     "From the reception turn right and walk down the corridor.",
+     "The manager's office is the last office facing you at the end of the corridor."
+    ],
+    "sources": [
+     "video",
+     "owner",
+     "owner"
+    ]
+   },
+   "kitchen": {
+    "ar": [
+     "ادخل من الباب الزجاجي الرئيسي؛ الاستقبال قدّامك.",
+     "من الاستقبال اتجه يسار وامشِ في الممر.",
+     "المطبخ على يمينك."
+    ],
+    "en": [
+     "Enter through the main glass door; reception is straight ahead.",
+     "From the reception turn left and walk down the corridor.",
+     "The kitchen is on your right."
+    ],
+    "sources": [
+     "video",
+     "owner",
+     "owner"
+    ]
+   },
+   "bathroom": {
+    "ar": [
+     "ادخل من الباب الزجاجي الرئيسي؛ الاستقبال قدّامك.",
+     "من الاستقبال اتجه يسار وامشِ في الممر.",
+     "عند المطبخ ادخل ممر الحمامات المقابل له."
+    ],
+    "en": [
+     "Enter through the main glass door; reception is straight ahead.",
+     "From reception, turn left and follow the corridor.",
+     "At the kitchen, enter the restroom corridor opposite it."
+    ],
+    "sources": [
+     "video",
+     "owner",
+     "owner"
+    ]
+   },
+   "accessible_wc": {
+    "ar": [
+     "ادخل من الباب الزجاجي الرئيسي؛ الاستقبال قدّامك.",
+     "من الاستقبال اتجه يسار وامشِ في الممر.",
+     "عند المطبخ ادخل ممر الحمامات المقابل له.",
+     "حمام ذوي الإعاقة أول باب على يمينك."
+    ],
+    "en": [
+     "Enter through the main glass door; reception is straight ahead.",
+     "From reception, turn left and follow the corridor.",
+     "At the kitchen, enter the restroom corridor opposite it.",
+     "The accessible restroom is the first door on your right."
+    ],
+    "sources": [
+     "video",
+     "owner",
+     "owner",
+     "owner"
+    ]
+   },
+   "regular_wc": {
+    "ar": [
+     "ادخل من الباب الزجاجي الرئيسي؛ الاستقبال قدّامك.",
+     "من الاستقبال اتجه يسار وامشِ في الممر.",
+     "عند المطبخ ادخل ممر الحمامات المقابل له.",
+     "الحمام العادي ثاني باب على يمينك."
+    ],
+    "en": [
+     "Enter through the main glass door; reception is straight ahead.",
+     "From reception, turn left and follow the corridor.",
+     "At the kitchen, enter the restroom corridor opposite it.",
+     "The regular restroom is the second door on your right."
+    ],
+    "sources": [
+     "video",
+     "owner",
+     "owner",
+     "owner"
+    ]
+   },
+   "side_stair_door": {
+    "ar": [
+     "توقّف عند الباب الجانبي على اليسار عند أعلى المنحدر، قبل الباب الزجاجي الرئيسي."
+    ],
+    "en": [
+     "Stop at the side door on the left at the top of the ramp, before the main glass door."
+    ],
+    "sources": [
+     "owner"
+    ]
+   },
+   "interior_stairs": {
+    "ar": [
+     "ادخل من الباب الزجاجي الرئيسي؛ الاستقبال قدّامك.",
+     "من الاستقبال اتجه يسار وامشِ في الممر.",
+     "توقّف عند أسفل الدرج الداخلي المقابل للمطبخ، بجانب ممر الحمامات."
+    ],
+    "en": [
+     "Enter through the main glass door; reception is straight ahead.",
+     "From reception, turn left and follow the corridor.",
+     "Stop at the foot of the interior stairs opposite the kitchen, beside the restroom corridor."
+    ],
+    "sources": [
+     "video",
+     "owner",
+     "owner"
+    ]
+   },
+   "table_room": {
+    "ar": [
+     "ادخل من الباب الزجاجي الرئيسي؛ الاستقبال قدّامك.",
+     "من الاستقبال اتجه يسار وامشِ في الممر.",
+     "كمّل لآخر الممر؛ هناك غرفة الطاولات."
+    ],
+    "en": [
+     "Enter through the main glass door; reception is straight ahead.",
+     "From reception, turn left and follow the corridor.",
+     "Continue to the end of the corridor to the table room."
+    ],
+    "sources": [
+     "video",
+     "owner",
+     "owner"
+    ]
+   }
+  },
+  "reception": {
+   "courtyard": {
+    "ar": [
+     "اطلع من الباب الزجاجي الرئيسي إلى البسطة.",
+     "انزل الدرجتين من البسطة إلى الساحة الخارجية."
+    ],
+    "en": [
+     "Exit through the main glass door onto the landing.",
+     "Go down the two steps from the landing to the outside courtyard."
+    ],
+    "sources": [
+     "owner",
+     "owner"
+    ]
+   },
+   "entrance": {
+    "ar": [
+     "اطلع من الباب الزجاجي الرئيسي إلى البسطة."
+    ],
+    "en": [
+     "Exit through the main glass door onto the landing."
+    ],
+    "sources": [
+     "owner"
+    ]
+   },
+   "training_hall": {
+    "ar": [
+     "من الاستقبال اتجه يمين وامشِ في الممر.",
+     "أول غرفة زجاجية على يسارك، بابها زجاج مطفّى مكتوب عليه Orange، هي قاعة التدريس.",
+     "لقاعة التدريس باب رئيسي ومدخل صغير."
+    ],
+    "en": [
+     "From the reception turn right and walk down the corridor.",
+     "The first glass room on your left, with the frosted door marked Orange, is the training room.",
+     "The training room has a main door and a smaller entrance."
+    ],
+    "sources": [
+     "owner",
+     "video",
+     "owner"
+    ]
+   },
+   "coaches_room": {
+    "ar": [
+     "من الاستقبال اتجه يمين وكمّل للأمام.",
+     "اترك أول غرفة على يسارك، وغرفة الكوتشات هي الغرفة الثانية على اليسار.",
+     "هي بجانب مكتب المدير مباشرة."
+    ],
+    "en": [
+     "From the reception turn right and keep going forward.",
+     "Skip the first room on your left; the coaches' room is the second room on the left.",
+     "It is right next to the manager's office."
+    ],
+    "sources": [
+     "owner",
+     "owner",
+     "owner"
+    ]
+   },
+   "manager_office": {
+    "ar": [
+     "من الاستقبال اتجه يمين وامشِ في الممر.",
+     "مكتب المدير هو آخر مكتب قدامك في نهاية الممر."
+    ],
+    "en": [
+     "From the reception turn right and walk down the corridor.",
+     "The manager's office is the last office facing you at the end of the corridor."
+    ],
+    "sources": [
+     "owner",
+     "owner"
+    ]
+   },
+   "kitchen": {
+    "ar": [
+     "من الاستقبال اتجه يسار وامشِ في الممر.",
+     "المطبخ على يمينك."
+    ],
+    "en": [
+     "From the reception turn left and walk down the corridor.",
+     "The kitchen is on your right."
+    ],
+    "sources": [
+     "owner",
+     "owner"
+    ]
+   },
+   "bathroom": {
+    "ar": [
+     "من الاستقبال اتجه يسار وامشِ في الممر.",
+     "عند المطبخ ادخل ممر الحمامات المقابل له."
+    ],
+    "en": [
+     "From reception, turn left and follow the corridor.",
+     "At the kitchen, enter the restroom corridor opposite it."
+    ],
+    "sources": [
+     "owner",
+     "owner"
+    ]
+   },
+   "accessible_wc": {
+    "ar": [
+     "من الاستقبال اتجه يسار وامشِ في الممر.",
+     "عند المطبخ ادخل ممر الحمامات المقابل له.",
+     "حمام ذوي الإعاقة أول باب على يمينك."
+    ],
+    "en": [
+     "From reception, turn left and follow the corridor.",
+     "At the kitchen, enter the restroom corridor opposite it.",
+     "The accessible restroom is the first door on your right."
+    ],
+    "sources": [
+     "owner",
+     "owner",
+     "owner"
+    ]
+   },
+   "regular_wc": {
+    "ar": [
+     "من الاستقبال اتجه يسار وامشِ في الممر.",
+     "عند المطبخ ادخل ممر الحمامات المقابل له.",
+     "الحمام العادي ثاني باب على يمينك."
+    ],
+    "en": [
+     "From reception, turn left and follow the corridor.",
+     "At the kitchen, enter the restroom corridor opposite it.",
+     "The regular restroom is the second door on your right."
+    ],
+    "sources": [
+     "owner",
+     "owner",
+     "owner"
+    ]
+   },
+   "side_stair_door": {
+    "ar": [
+     "اطلع من الباب الزجاجي الرئيسي إلى البسطة.",
+     "توقّف عند الباب الجانبي على اليسار عند أعلى المنحدر، قبل الباب الزجاجي الرئيسي."
+    ],
+    "en": [
+     "Exit through the main glass door onto the landing.",
+     "Stop at the side door on the left at the top of the ramp, before the main glass door."
+    ],
+    "sources": [
+     "owner",
+     "owner"
+    ]
+   },
+   "interior_stairs": {
+    "ar": [
+     "من الاستقبال اتجه يسار وامشِ في الممر.",
+     "توقّف عند أسفل الدرج الداخلي المقابل للمطبخ، بجانب ممر الحمامات."
+    ],
+    "en": [
+     "From reception, turn left and follow the corridor.",
+     "Stop at the foot of the interior stairs opposite the kitchen, beside the restroom corridor."
+    ],
+    "sources": [
+     "owner",
+     "owner"
+    ]
+   },
+   "table_room": {
+    "ar": [
+     "من الاستقبال اتجه يسار وامشِ في الممر.",
+     "كمّل لآخر الممر؛ هناك غرفة الطاولات."
+    ],
+    "en": [
+     "From reception, turn left and follow the corridor.",
+     "Continue to the end of the corridor to the table room."
+    ],
+    "sources": [
+     "owner",
+     "owner"
+    ]
+   }
+  },
+  "right_corridor": {
+   "courtyard": {
+    "ar": [
+     "ارجع في الممر باتجاه الاستقبال (لافتة FAB LAB).",
+     "اطلع من الباب الزجاجي الرئيسي إلى البسطة.",
+     "انزل الدرجتين من البسطة إلى الساحة الخارجية."
+    ],
+    "en": [
+     "Walk back along the corridor to the reception (FAB LAB sign).",
+     "Exit through the main glass door onto the landing.",
+     "Go down the two steps from the landing to the outside courtyard."
+    ],
+    "sources": [
+     "video",
+     "owner",
+     "owner"
+    ]
+   },
+   "entrance": {
+    "ar": [
+     "ارجع في الممر باتجاه الاستقبال (لافتة FAB LAB).",
+     "اطلع من الباب الزجاجي الرئيسي إلى البسطة."
+    ],
+    "en": [
+     "Walk back along the corridor to the reception (FAB LAB sign).",
+     "Exit through the main glass door onto the landing."
+    ],
+    "sources": [
+     "video",
+     "owner"
+    ]
+   },
+   "reception": {
+    "ar": [
+     "ارجع في الممر باتجاه الاستقبال (لافتة FAB LAB)."
+    ],
+    "en": [
+     "Walk back along the corridor to the reception (FAB LAB sign)."
+    ],
+    "sources": [
+     "video"
+    ]
+   },
+   "training_hall": {
+    "ar": [
+     "ارجع في الممر باتجاه الاستقبال (لافتة FAB LAB).",
+     "من الاستقبال اتجه يمين وامشِ في الممر.",
+     "أول غرفة زجاجية على يسارك، بابها زجاج مطفّى مكتوب عليه Orange، هي قاعة التدريس.",
+     "لقاعة التدريس باب رئيسي ومدخل صغير."
+    ],
+    "en": [
+     "Walk back along the corridor to the reception (FAB LAB sign).",
+     "From the reception turn right and walk down the corridor.",
+     "The first glass room on your left, with the frosted door marked Orange, is the training room.",
+     "The training room has a main door and a smaller entrance."
+    ],
+    "sources": [
+     "video",
+     "owner",
+     "video",
+     "owner"
+    ]
+   },
+   "coaches_room": {
+    "ar": [
+     "ارجع في الممر باتجاه الاستقبال (لافتة FAB LAB).",
+     "من الاستقبال اتجه يمين وكمّل للأمام.",
+     "اترك أول غرفة على يسارك، وغرفة الكوتشات هي الغرفة الثانية على اليسار.",
+     "هي بجانب مكتب المدير مباشرة."
+    ],
+    "en": [
+     "Walk back along the corridor to the reception (FAB LAB sign).",
+     "From the reception turn right and keep going forward.",
+     "Skip the first room on your left; the coaches' room is the second room on the left.",
+     "It is right next to the manager's office."
+    ],
+    "sources": [
+     "video",
+     "owner",
+     "owner",
+     "owner"
+    ]
+   },
+   "manager_office": {
+    "ar": [
+     "ارجع في الممر باتجاه الاستقبال (لافتة FAB LAB).",
+     "من الاستقبال اتجه يمين وامشِ في الممر.",
+     "مكتب المدير هو آخر مكتب قدامك في نهاية الممر."
+    ],
+    "en": [
+     "Walk back along the corridor to the reception (FAB LAB sign).",
+     "From the reception turn right and walk down the corridor.",
+     "The manager's office is the last office facing you at the end of the corridor."
+    ],
+    "sources": [
+     "video",
+     "owner",
+     "owner"
+    ]
+   },
+   "kitchen": {
+    "ar": [
+     "ارجع في الممر باتجاه الاستقبال (لافتة FAB LAB).",
+     "من الاستقبال اتجه يسار وامشِ في الممر.",
+     "المطبخ على يمينك."
+    ],
+    "en": [
+     "Walk back along the corridor to the reception (FAB LAB sign).",
+     "From the reception turn left and walk down the corridor.",
+     "The kitchen is on your right."
+    ],
+    "sources": [
+     "video",
+     "owner",
+     "owner"
+    ]
+   },
+   "bathroom": {
+    "ar": [
+     "ارجع في الممر باتجاه الاستقبال (لافتة FAB LAB).",
+     "من الاستقبال اتجه يسار وامشِ في الممر.",
+     "عند المطبخ ادخل ممر الحمامات المقابل له."
+    ],
+    "en": [
+     "Walk back along the corridor to the reception (FAB LAB sign).",
+     "From reception, turn left and follow the corridor.",
+     "At the kitchen, enter the restroom corridor opposite it."
+    ],
+    "sources": [
+     "video",
+     "owner",
+     "owner"
+    ]
+   },
+   "accessible_wc": {
+    "ar": [
+     "ارجع في الممر باتجاه الاستقبال (لافتة FAB LAB).",
+     "من الاستقبال اتجه يسار وامشِ في الممر.",
+     "عند المطبخ ادخل ممر الحمامات المقابل له.",
+     "حمام ذوي الإعاقة أول باب على يمينك."
+    ],
+    "en": [
+     "Walk back along the corridor to the reception (FAB LAB sign).",
+     "From reception, turn left and follow the corridor.",
+     "At the kitchen, enter the restroom corridor opposite it.",
+     "The accessible restroom is the first door on your right."
+    ],
+    "sources": [
+     "video",
+     "owner",
+     "owner",
+     "owner"
+    ]
+   },
+   "regular_wc": {
+    "ar": [
+     "ارجع في الممر باتجاه الاستقبال (لافتة FAB LAB).",
+     "من الاستقبال اتجه يسار وامشِ في الممر.",
+     "عند المطبخ ادخل ممر الحمامات المقابل له.",
+     "الحمام العادي ثاني باب على يمينك."
+    ],
+    "en": [
+     "Walk back along the corridor to the reception (FAB LAB sign).",
+     "From reception, turn left and follow the corridor.",
+     "At the kitchen, enter the restroom corridor opposite it.",
+     "The regular restroom is the second door on your right."
+    ],
+    "sources": [
+     "video",
+     "owner",
+     "owner",
+     "owner"
+    ]
+   },
+   "side_stair_door": {
+    "ar": [
+     "ارجع في الممر باتجاه الاستقبال (لافتة FAB LAB).",
+     "اطلع من الباب الزجاجي الرئيسي إلى البسطة.",
+     "توقّف عند الباب الجانبي على اليسار عند أعلى المنحدر، قبل الباب الزجاجي الرئيسي."
+    ],
+    "en": [
+     "Walk back along the corridor to the reception (FAB LAB sign).",
+     "Exit through the main glass door onto the landing.",
+     "Stop at the side door on the left at the top of the ramp, before the main glass door."
+    ],
+    "sources": [
+     "video",
+     "owner",
+     "owner"
+    ]
+   },
+   "interior_stairs": {
+    "ar": [
+     "ارجع في الممر باتجاه الاستقبال (لافتة FAB LAB).",
+     "من الاستقبال اتجه يسار وامشِ في الممر.",
+     "توقّف عند أسفل الدرج الداخلي المقابل للمطبخ، بجانب ممر الحمامات."
+    ],
+    "en": [
+     "Walk back along the corridor to the reception (FAB LAB sign).",
+     "From reception, turn left and follow the corridor.",
+     "Stop at the foot of the interior stairs opposite the kitchen, beside the restroom corridor."
+    ],
+    "sources": [
+     "video",
+     "owner",
+     "owner"
+    ]
+   },
+   "table_room": {
+    "ar": [
+     "ارجع في الممر باتجاه الاستقبال (لافتة FAB LAB).",
+     "من الاستقبال اتجه يسار وامشِ في الممر.",
+     "كمّل لآخر الممر؛ هناك غرفة الطاولات."
+    ],
+    "en": [
+     "Walk back along the corridor to the reception (FAB LAB sign).",
+     "From reception, turn left and follow the corridor.",
+     "Continue to the end of the corridor to the table room."
+    ],
+    "sources": [
+     "video",
+     "owner",
+     "owner"
+    ]
+   }
+  },
+  "training_hall": {
+   "courtyard": {
+    "ar": [
+     "اطلع من باب القاعة الزجاجي إلى الممر، وارجع باتجاه الاستقبال (لافتة FAB LAB).",
+     "اطلع من الباب الزجاجي الرئيسي إلى البسطة.",
+     "انزل الدرجتين من البسطة إلى الساحة الخارجية."
+    ],
+    "en": [
+     "Leave the hall through its glass door into the corridor and walk back to the reception (FAB LAB sign).",
+     "Exit through the main glass door onto the landing.",
+     "Go down the two steps from the landing to the outside courtyard."
+    ],
+    "sources": [
+     "video",
+     "owner",
+     "owner"
+    ]
+   },
+   "entrance": {
+    "ar": [
+     "اطلع من باب القاعة الزجاجي إلى الممر، وارجع باتجاه الاستقبال (لافتة FAB LAB).",
+     "اطلع من الباب الزجاجي الرئيسي إلى البسطة."
+    ],
+    "en": [
+     "Leave the hall through its glass door into the corridor and walk back to the reception (FAB LAB sign).",
+     "Exit through the main glass door onto the landing."
+    ],
+    "sources": [
+     "video",
+     "owner"
+    ]
+   },
+   "reception": {
+    "ar": [
+     "اطلع من باب القاعة الزجاجي إلى الممر، وارجع باتجاه الاستقبال (لافتة FAB LAB)."
+    ],
+    "en": [
+     "Leave the hall through its glass door into the corridor and walk back to the reception (FAB LAB sign)."
+    ],
+    "sources": [
+     "video"
+    ]
+   },
+   "coaches_room": {
+    "ar": [
+     "اطلع من القاعة وكمّل في الممر بعيداً عن الاستقبال؛ غرفة الكوتشات هي الغرفة التالية على نفس الجهة."
+    ],
+    "en": [
+     "Leave the hall and keep going along the corridor away from the reception; the coaches' room is the next room on the same side."
+    ],
+    "sources": [
+     "owner"
+    ]
+   },
+   "manager_office": {
+    "ar": [
+     "اطلع من القاعة وكمّل في الممر بعيداً عن الاستقبال لآخره؛ مكتب المدير هو آخر مكتب قدامك."
+    ],
+    "en": [
+     "Leave the hall and keep going along the corridor, away from the reception, to its end; the manager's office is the last office facing you."
+    ],
+    "sources": [
+     "owner"
+    ]
+   },
+   "kitchen": {
+    "ar": [
+     "اطلع من باب القاعة الزجاجي إلى الممر، وارجع باتجاه الاستقبال (لافتة FAB LAB).",
+     "من الاستقبال اتجه يسار وامشِ في الممر.",
+     "المطبخ على يمينك."
+    ],
+    "en": [
+     "Leave the hall through its glass door into the corridor and walk back to the reception (FAB LAB sign).",
+     "From the reception turn left and walk down the corridor.",
+     "The kitchen is on your right."
+    ],
+    "sources": [
+     "video",
+     "owner",
+     "owner"
+    ]
+   },
+   "bathroom": {
+    "ar": [
+     "اطلع من باب القاعة الزجاجي إلى الممر، وارجع باتجاه الاستقبال (لافتة FAB LAB).",
+     "من الاستقبال اتجه يسار وامشِ في الممر.",
+     "عند المطبخ ادخل ممر الحمامات المقابل له."
+    ],
+    "en": [
+     "Leave the hall through its glass door into the corridor and walk back to the reception (FAB LAB sign).",
+     "From reception, turn left and follow the corridor.",
+     "At the kitchen, enter the restroom corridor opposite it."
+    ],
+    "sources": [
+     "video",
+     "owner",
+     "owner"
+    ]
+   },
+   "accessible_wc": {
+    "ar": [
+     "اطلع من باب القاعة الزجاجي إلى الممر، وارجع باتجاه الاستقبال (لافتة FAB LAB).",
+     "من الاستقبال اتجه يسار وامشِ في الممر.",
+     "عند المطبخ ادخل ممر الحمامات المقابل له.",
+     "حمام ذوي الإعاقة أول باب على يمينك."
+    ],
+    "en": [
+     "Leave the hall through its glass door into the corridor and walk back to the reception (FAB LAB sign).",
+     "From reception, turn left and follow the corridor.",
+     "At the kitchen, enter the restroom corridor opposite it.",
+     "The accessible restroom is the first door on your right."
+    ],
+    "sources": [
+     "video",
+     "owner",
+     "owner",
+     "owner"
+    ]
+   },
+   "regular_wc": {
+    "ar": [
+     "اطلع من باب القاعة الزجاجي إلى الممر، وارجع باتجاه الاستقبال (لافتة FAB LAB).",
+     "من الاستقبال اتجه يسار وامشِ في الممر.",
+     "عند المطبخ ادخل ممر الحمامات المقابل له.",
+     "الحمام العادي ثاني باب على يمينك."
+    ],
+    "en": [
+     "Leave the hall through its glass door into the corridor and walk back to the reception (FAB LAB sign).",
+     "From reception, turn left and follow the corridor.",
+     "At the kitchen, enter the restroom corridor opposite it.",
+     "The regular restroom is the second door on your right."
+    ],
+    "sources": [
+     "video",
+     "owner",
+     "owner",
+     "owner"
+    ]
+   },
+   "side_stair_door": {
+    "ar": [
+     "اطلع من باب القاعة الزجاجي إلى الممر، وارجع باتجاه الاستقبال (لافتة FAB LAB).",
+     "اطلع من الباب الزجاجي الرئيسي إلى البسطة.",
+     "توقّف عند الباب الجانبي على اليسار عند أعلى المنحدر، قبل الباب الزجاجي الرئيسي."
+    ],
+    "en": [
+     "Leave the hall through its glass door into the corridor and walk back to the reception (FAB LAB sign).",
+     "Exit through the main glass door onto the landing.",
+     "Stop at the side door on the left at the top of the ramp, before the main glass door."
+    ],
+    "sources": [
+     "video",
+     "owner",
+     "owner"
+    ]
+   },
+   "interior_stairs": {
+    "ar": [
+     "اطلع من باب القاعة الزجاجي إلى الممر، وارجع باتجاه الاستقبال (لافتة FAB LAB).",
+     "من الاستقبال اتجه يسار وامشِ في الممر.",
+     "توقّف عند أسفل الدرج الداخلي المقابل للمطبخ، بجانب ممر الحمامات."
+    ],
+    "en": [
+     "Leave the hall through its glass door into the corridor and walk back to the reception (FAB LAB sign).",
+     "From reception, turn left and follow the corridor.",
+     "Stop at the foot of the interior stairs opposite the kitchen, beside the restroom corridor."
+    ],
+    "sources": [
+     "video",
+     "owner",
+     "owner"
+    ]
+   },
+   "table_room": {
+    "ar": [
+     "اطلع من باب القاعة الزجاجي إلى الممر، وارجع باتجاه الاستقبال (لافتة FAB LAB).",
+     "من الاستقبال اتجه يسار وامشِ في الممر.",
+     "كمّل لآخر الممر؛ هناك غرفة الطاولات."
+    ],
+    "en": [
+     "Leave the hall through its glass door into the corridor and walk back to the reception (FAB LAB sign).",
+     "From reception, turn left and follow the corridor.",
+     "Continue to the end of the corridor to the table room."
+    ],
+    "sources": [
+     "video",
+     "owner",
+     "owner"
+    ]
+   }
+  },
+  "coaches_room": {
+   "courtyard": {
+    "ar": [
+     "اطلع إلى الممر وارجع باتجاه الاستقبال (لافتة FAB LAB).",
+     "اطلع من الباب الزجاجي الرئيسي إلى البسطة.",
+     "انزل الدرجتين من البسطة إلى الساحة الخارجية."
+    ],
+    "en": [
+     "Step out into the corridor and walk back to the reception (FAB LAB sign).",
+     "Exit through the main glass door onto the landing.",
+     "Go down the two steps from the landing to the outside courtyard."
+    ],
+    "sources": [
+     "video",
+     "owner",
+     "owner"
+    ]
+   },
+   "entrance": {
+    "ar": [
+     "اطلع إلى الممر وارجع باتجاه الاستقبال (لافتة FAB LAB).",
+     "اطلع من الباب الزجاجي الرئيسي إلى البسطة."
+    ],
+    "en": [
+     "Step out into the corridor and walk back to the reception (FAB LAB sign).",
+     "Exit through the main glass door onto the landing."
+    ],
+    "sources": [
+     "video",
+     "owner"
+    ]
+   },
+   "reception": {
+    "ar": [
+     "اطلع إلى الممر وارجع باتجاه الاستقبال (لافتة FAB LAB)."
+    ],
+    "en": [
+     "Step out into the corridor and walk back to the reception (FAB LAB sign)."
+    ],
+    "sources": [
+     "video"
+    ]
+   },
+   "training_hall": {
+    "ar": [
+     "اطلع من الغرفة وارجع في الممر باتجاه الاستقبال؛ قاعة التدريس هي أول غرفة زجاجية في الممر من جهة الاستقبال، بابها مطفّى مكتوب عليه Orange."
+    ],
+    "en": [
+     "Step out and walk back along the corridor toward the reception; the training room is the first glass room from the reception end, its frosted door marked Orange."
+    ],
+    "sources": [
+     "video"
+    ]
+   },
+   "manager_office": {
+    "ar": [
+     "مكتب المدير بجانب غرفة الكوتشات مباشرة، كمّل في الممر لآخره وهو آخر مكتب قدامك."
+    ],
+    "en": [
+     "The manager's office is right next to the coaches' room: continue to the end of the corridor, the last office facing you."
+    ],
+    "sources": [
+     "owner"
+    ]
+   },
+   "kitchen": {
+    "ar": [
+     "اطلع إلى الممر وارجع باتجاه الاستقبال (لافتة FAB LAB).",
+     "من الاستقبال اتجه يسار وامشِ في الممر.",
+     "المطبخ على يمينك."
+    ],
+    "en": [
+     "Step out into the corridor and walk back to the reception (FAB LAB sign).",
+     "From the reception turn left and walk down the corridor.",
+     "The kitchen is on your right."
+    ],
+    "sources": [
+     "video",
+     "owner",
+     "owner"
+    ]
+   },
+   "bathroom": {
+    "ar": [
+     "اطلع إلى الممر وارجع باتجاه الاستقبال (لافتة FAB LAB).",
+     "من الاستقبال اتجه يسار وامشِ في الممر.",
+     "عند المطبخ ادخل ممر الحمامات المقابل له."
+    ],
+    "en": [
+     "Step out into the corridor and walk back to the reception (FAB LAB sign).",
+     "From reception, turn left and follow the corridor.",
+     "At the kitchen, enter the restroom corridor opposite it."
+    ],
+    "sources": [
+     "video",
+     "owner",
+     "owner"
+    ]
+   },
+   "accessible_wc": {
+    "ar": [
+     "اطلع إلى الممر وارجع باتجاه الاستقبال (لافتة FAB LAB).",
+     "من الاستقبال اتجه يسار وامشِ في الممر.",
+     "عند المطبخ ادخل ممر الحمامات المقابل له.",
+     "حمام ذوي الإعاقة أول باب على يمينك."
+    ],
+    "en": [
+     "Step out into the corridor and walk back to the reception (FAB LAB sign).",
+     "From reception, turn left and follow the corridor.",
+     "At the kitchen, enter the restroom corridor opposite it.",
+     "The accessible restroom is the first door on your right."
+    ],
+    "sources": [
+     "video",
+     "owner",
+     "owner",
+     "owner"
+    ]
+   },
+   "regular_wc": {
+    "ar": [
+     "اطلع إلى الممر وارجع باتجاه الاستقبال (لافتة FAB LAB).",
+     "من الاستقبال اتجه يسار وامشِ في الممر.",
+     "عند المطبخ ادخل ممر الحمامات المقابل له.",
+     "الحمام العادي ثاني باب على يمينك."
+    ],
+    "en": [
+     "Step out into the corridor and walk back to the reception (FAB LAB sign).",
+     "From reception, turn left and follow the corridor.",
+     "At the kitchen, enter the restroom corridor opposite it.",
+     "The regular restroom is the second door on your right."
+    ],
+    "sources": [
+     "video",
+     "owner",
+     "owner",
+     "owner"
+    ]
+   },
+   "side_stair_door": {
+    "ar": [
+     "اطلع إلى الممر وارجع باتجاه الاستقبال (لافتة FAB LAB).",
+     "اطلع من الباب الزجاجي الرئيسي إلى البسطة.",
+     "توقّف عند الباب الجانبي على اليسار عند أعلى المنحدر، قبل الباب الزجاجي الرئيسي."
+    ],
+    "en": [
+     "Step out into the corridor and walk back to the reception (FAB LAB sign).",
+     "Exit through the main glass door onto the landing.",
+     "Stop at the side door on the left at the top of the ramp, before the main glass door."
+    ],
+    "sources": [
+     "video",
+     "owner",
+     "owner"
+    ]
+   },
+   "interior_stairs": {
+    "ar": [
+     "اطلع إلى الممر وارجع باتجاه الاستقبال (لافتة FAB LAB).",
+     "من الاستقبال اتجه يسار وامشِ في الممر.",
+     "توقّف عند أسفل الدرج الداخلي المقابل للمطبخ، بجانب ممر الحمامات."
+    ],
+    "en": [
+     "Step out into the corridor and walk back to the reception (FAB LAB sign).",
+     "From reception, turn left and follow the corridor.",
+     "Stop at the foot of the interior stairs opposite the kitchen, beside the restroom corridor."
+    ],
+    "sources": [
+     "video",
+     "owner",
+     "owner"
+    ]
+   },
+   "table_room": {
+    "ar": [
+     "اطلع إلى الممر وارجع باتجاه الاستقبال (لافتة FAB LAB).",
+     "من الاستقبال اتجه يسار وامشِ في الممر.",
+     "كمّل لآخر الممر؛ هناك غرفة الطاولات."
+    ],
+    "en": [
+     "Step out into the corridor and walk back to the reception (FAB LAB sign).",
+     "From reception, turn left and follow the corridor.",
+     "Continue to the end of the corridor to the table room."
+    ],
+    "sources": [
+     "video",
+     "owner",
+     "owner"
+    ]
+   }
+  },
+  "manager_office": {
+   "courtyard": {
+    "ar": [
+     "اطلع إلى الممر وارجع باتجاه الاستقبال (لافتة FAB LAB).",
+     "اطلع من الباب الزجاجي الرئيسي إلى البسطة.",
+     "انزل الدرجتين من البسطة إلى الساحة الخارجية."
+    ],
+    "en": [
+     "Step out into the corridor and walk back to the reception (FAB LAB sign).",
+     "Exit through the main glass door onto the landing.",
+     "Go down the two steps from the landing to the outside courtyard."
+    ],
+    "sources": [
+     "video",
+     "owner",
+     "owner"
+    ]
+   },
+   "entrance": {
+    "ar": [
+     "اطلع إلى الممر وارجع باتجاه الاستقبال (لافتة FAB LAB).",
+     "اطلع من الباب الزجاجي الرئيسي إلى البسطة."
+    ],
+    "en": [
+     "Step out into the corridor and walk back to the reception (FAB LAB sign).",
+     "Exit through the main glass door onto the landing."
+    ],
+    "sources": [
+     "video",
+     "owner"
+    ]
+   },
+   "reception": {
+    "ar": [
+     "اطلع إلى الممر وارجع باتجاه الاستقبال (لافتة FAB LAB)."
+    ],
+    "en": [
+     "Step out into the corridor and walk back to the reception (FAB LAB sign)."
+    ],
+    "sources": [
+     "video"
+    ]
+   },
+   "training_hall": {
+    "ar": [
+     "اطلع من المكتب وارجع في الممر باتجاه الاستقبال؛ قاعة التدريس هي أول غرفة زجاجية في الممر من جهة الاستقبال، بابها مطفّى مكتوب عليه Orange."
+    ],
+    "en": [
+     "Step out and walk back along the corridor toward the reception; the training room is the first glass room from the reception end, its frosted door marked Orange."
+    ],
+    "sources": [
+     "video"
+    ]
+   },
+   "coaches_room": {
+    "ar": [
+     "اطلع من المكتب؛ غرفة الكوتشات هي الغرفة المجاورة له مباشرة في الممر باتجاه الاستقبال."
+    ],
+    "en": [
+     "Step out; the coaches' room is the room right next to the manager's office, back toward the reception."
+    ],
+    "sources": [
+     "owner"
+    ]
+   },
+   "kitchen": {
+    "ar": [
+     "اطلع إلى الممر وارجع باتجاه الاستقبال (لافتة FAB LAB).",
+     "من الاستقبال اتجه يسار وامشِ في الممر.",
+     "المطبخ على يمينك."
+    ],
+    "en": [
+     "Step out into the corridor and walk back to the reception (FAB LAB sign).",
+     "From the reception turn left and walk down the corridor.",
+     "The kitchen is on your right."
+    ],
+    "sources": [
+     "video",
+     "owner",
+     "owner"
+    ]
+   },
+   "bathroom": {
+    "ar": [
+     "اطلع إلى الممر وارجع باتجاه الاستقبال (لافتة FAB LAB).",
+     "من الاستقبال اتجه يسار وامشِ في الممر.",
+     "عند المطبخ ادخل ممر الحمامات المقابل له."
+    ],
+    "en": [
+     "Step out into the corridor and walk back to the reception (FAB LAB sign).",
+     "From reception, turn left and follow the corridor.",
+     "At the kitchen, enter the restroom corridor opposite it."
+    ],
+    "sources": [
+     "video",
+     "owner",
+     "owner"
+    ]
+   },
+   "accessible_wc": {
+    "ar": [
+     "اطلع إلى الممر وارجع باتجاه الاستقبال (لافتة FAB LAB).",
+     "من الاستقبال اتجه يسار وامشِ في الممر.",
+     "عند المطبخ ادخل ممر الحمامات المقابل له.",
+     "حمام ذوي الإعاقة أول باب على يمينك."
+    ],
+    "en": [
+     "Step out into the corridor and walk back to the reception (FAB LAB sign).",
+     "From reception, turn left and follow the corridor.",
+     "At the kitchen, enter the restroom corridor opposite it.",
+     "The accessible restroom is the first door on your right."
+    ],
+    "sources": [
+     "video",
+     "owner",
+     "owner",
+     "owner"
+    ]
+   },
+   "regular_wc": {
+    "ar": [
+     "اطلع إلى الممر وارجع باتجاه الاستقبال (لافتة FAB LAB).",
+     "من الاستقبال اتجه يسار وامشِ في الممر.",
+     "عند المطبخ ادخل ممر الحمامات المقابل له.",
+     "الحمام العادي ثاني باب على يمينك."
+    ],
+    "en": [
+     "Step out into the corridor and walk back to the reception (FAB LAB sign).",
+     "From reception, turn left and follow the corridor.",
+     "At the kitchen, enter the restroom corridor opposite it.",
+     "The regular restroom is the second door on your right."
+    ],
+    "sources": [
+     "video",
+     "owner",
+     "owner",
+     "owner"
+    ]
+   },
+   "side_stair_door": {
+    "ar": [
+     "اطلع إلى الممر وارجع باتجاه الاستقبال (لافتة FAB LAB).",
+     "اطلع من الباب الزجاجي الرئيسي إلى البسطة.",
+     "توقّف عند الباب الجانبي على اليسار عند أعلى المنحدر، قبل الباب الزجاجي الرئيسي."
+    ],
+    "en": [
+     "Step out into the corridor and walk back to the reception (FAB LAB sign).",
+     "Exit through the main glass door onto the landing.",
+     "Stop at the side door on the left at the top of the ramp, before the main glass door."
+    ],
+    "sources": [
+     "video",
+     "owner",
+     "owner"
+    ]
+   },
+   "interior_stairs": {
+    "ar": [
+     "اطلع إلى الممر وارجع باتجاه الاستقبال (لافتة FAB LAB).",
+     "من الاستقبال اتجه يسار وامشِ في الممر.",
+     "توقّف عند أسفل الدرج الداخلي المقابل للمطبخ، بجانب ممر الحمامات."
+    ],
+    "en": [
+     "Step out into the corridor and walk back to the reception (FAB LAB sign).",
+     "From reception, turn left and follow the corridor.",
+     "Stop at the foot of the interior stairs opposite the kitchen, beside the restroom corridor."
+    ],
+    "sources": [
+     "video",
+     "owner",
+     "owner"
+    ]
+   },
+   "table_room": {
+    "ar": [
+     "اطلع إلى الممر وارجع باتجاه الاستقبال (لافتة FAB LAB).",
+     "من الاستقبال اتجه يسار وامشِ في الممر.",
+     "كمّل لآخر الممر؛ هناك غرفة الطاولات."
+    ],
+    "en": [
+     "Step out into the corridor and walk back to the reception (FAB LAB sign).",
+     "From reception, turn left and follow the corridor.",
+     "Continue to the end of the corridor to the table room."
+    ],
+    "sources": [
+     "video",
+     "owner",
+     "owner"
+    ]
+   }
+  },
+  "left_corridor": {
+   "courtyard": {
+    "ar": [
+     "ارجع في الممر باتجاه الاستقبال (لافتة FAB LAB).",
+     "اطلع من الباب الزجاجي الرئيسي إلى البسطة.",
+     "انزل الدرجتين من البسطة إلى الساحة الخارجية."
+    ],
+    "en": [
+     "Walk back along the corridor to the reception (FAB LAB sign).",
+     "Exit through the main glass door onto the landing.",
+     "Go down the two steps from the landing to the outside courtyard."
+    ],
+    "sources": [
+     "video",
+     "owner",
+     "owner"
+    ]
+   },
+   "entrance": {
+    "ar": [
+     "ارجع في الممر باتجاه الاستقبال (لافتة FAB LAB).",
+     "اطلع من الباب الزجاجي الرئيسي إلى البسطة."
+    ],
+    "en": [
+     "Walk back along the corridor to the reception (FAB LAB sign).",
+     "Exit through the main glass door onto the landing."
+    ],
+    "sources": [
+     "video",
+     "owner"
+    ]
+   },
+   "reception": {
+    "ar": [
+     "ارجع في الممر باتجاه الاستقبال (لافتة FAB LAB)."
+    ],
+    "en": [
+     "Walk back along the corridor to the reception (FAB LAB sign)."
+    ],
+    "sources": [
+     "video"
+    ]
+   },
+   "training_hall": {
+    "ar": [
+     "ارجع في الممر باتجاه الاستقبال (لافتة FAB LAB).",
+     "من الاستقبال اتجه يمين وامشِ في الممر.",
+     "أول غرفة زجاجية على يسارك، بابها زجاج مطفّى مكتوب عليه Orange، هي قاعة التدريس.",
+     "لقاعة التدريس باب رئيسي ومدخل صغير."
+    ],
+    "en": [
+     "Walk back along the corridor to the reception (FAB LAB sign).",
+     "From the reception turn right and walk down the corridor.",
+     "The first glass room on your left, with the frosted door marked Orange, is the training room.",
+     "The training room has a main door and a smaller entrance."
+    ],
+    "sources": [
+     "video",
+     "owner",
+     "video",
+     "owner"
+    ]
+   },
+   "coaches_room": {
+    "ar": [
+     "ارجع في الممر باتجاه الاستقبال (لافتة FAB LAB).",
+     "من الاستقبال اتجه يمين وكمّل للأمام.",
+     "اترك أول غرفة على يسارك، وغرفة الكوتشات هي الغرفة الثانية على اليسار.",
+     "هي بجانب مكتب المدير مباشرة."
+    ],
+    "en": [
+     "Walk back along the corridor to the reception (FAB LAB sign).",
+     "From the reception turn right and keep going forward.",
+     "Skip the first room on your left; the coaches' room is the second room on the left.",
+     "It is right next to the manager's office."
+    ],
+    "sources": [
+     "video",
+     "owner",
+     "owner",
+     "owner"
+    ]
+   },
+   "manager_office": {
+    "ar": [
+     "ارجع في الممر باتجاه الاستقبال (لافتة FAB LAB).",
+     "من الاستقبال اتجه يمين وامشِ في الممر.",
+     "مكتب المدير هو آخر مكتب قدامك في نهاية الممر."
+    ],
+    "en": [
+     "Walk back along the corridor to the reception (FAB LAB sign).",
+     "From the reception turn right and walk down the corridor.",
+     "The manager's office is the last office facing you at the end of the corridor."
+    ],
+    "sources": [
+     "video",
+     "owner",
+     "owner"
+    ]
+   },
+   "kitchen": {
+    "ar": [
+     "ارجع في الممر باتجاه الاستقبال (لافتة FAB LAB).",
+     "من الاستقبال اتجه يسار وامشِ في الممر.",
+     "المطبخ على يمينك."
+    ],
+    "en": [
+     "Walk back along the corridor to the reception (FAB LAB sign).",
+     "From the reception turn left and walk down the corridor.",
+     "The kitchen is on your right."
+    ],
+    "sources": [
+     "video",
+     "owner",
+     "owner"
+    ]
+   },
+   "bathroom": {
+    "ar": [
+     "ارجع في الممر باتجاه الاستقبال (لافتة FAB LAB).",
+     "من الاستقبال اتجه يسار وامشِ في الممر.",
+     "عند المطبخ ادخل ممر الحمامات المقابل له."
+    ],
+    "en": [
+     "Walk back along the corridor to the reception (FAB LAB sign).",
+     "From reception, turn left and follow the corridor.",
+     "At the kitchen, enter the restroom corridor opposite it."
+    ],
+    "sources": [
+     "video",
+     "owner",
+     "owner"
+    ]
+   },
+   "accessible_wc": {
+    "ar": [
+     "ارجع في الممر باتجاه الاستقبال (لافتة FAB LAB).",
+     "من الاستقبال اتجه يسار وامشِ في الممر.",
+     "عند المطبخ ادخل ممر الحمامات المقابل له.",
+     "حمام ذوي الإعاقة أول باب على يمينك."
+    ],
+    "en": [
+     "Walk back along the corridor to the reception (FAB LAB sign).",
+     "From reception, turn left and follow the corridor.",
+     "At the kitchen, enter the restroom corridor opposite it.",
+     "The accessible restroom is the first door on your right."
+    ],
+    "sources": [
+     "video",
+     "owner",
+     "owner",
+     "owner"
+    ]
+   },
+   "regular_wc": {
+    "ar": [
+     "ارجع في الممر باتجاه الاستقبال (لافتة FAB LAB).",
+     "من الاستقبال اتجه يسار وامشِ في الممر.",
+     "عند المطبخ ادخل ممر الحمامات المقابل له.",
+     "الحمام العادي ثاني باب على يمينك."
+    ],
+    "en": [
+     "Walk back along the corridor to the reception (FAB LAB sign).",
+     "From reception, turn left and follow the corridor.",
+     "At the kitchen, enter the restroom corridor opposite it.",
+     "The regular restroom is the second door on your right."
+    ],
+    "sources": [
+     "video",
+     "owner",
+     "owner",
+     "owner"
+    ]
+   },
+   "side_stair_door": {
+    "ar": [
+     "ارجع في الممر باتجاه الاستقبال (لافتة FAB LAB).",
+     "اطلع من الباب الزجاجي الرئيسي إلى البسطة.",
+     "توقّف عند الباب الجانبي على اليسار عند أعلى المنحدر، قبل الباب الزجاجي الرئيسي."
+    ],
+    "en": [
+     "Walk back along the corridor to the reception (FAB LAB sign).",
+     "Exit through the main glass door onto the landing.",
+     "Stop at the side door on the left at the top of the ramp, before the main glass door."
+    ],
+    "sources": [
+     "video",
+     "owner",
+     "owner"
+    ]
+   },
+   "interior_stairs": {
+    "ar": [
+     "ارجع في الممر باتجاه الاستقبال (لافتة FAB LAB).",
+     "من الاستقبال اتجه يسار وامشِ في الممر.",
+     "توقّف عند أسفل الدرج الداخلي المقابل للمطبخ، بجانب ممر الحمامات."
+    ],
+    "en": [
+     "Walk back along the corridor to the reception (FAB LAB sign).",
+     "From reception, turn left and follow the corridor.",
+     "Stop at the foot of the interior stairs opposite the kitchen, beside the restroom corridor."
+    ],
+    "sources": [
+     "video",
+     "owner",
+     "owner"
+    ]
+   },
+   "table_room": {
+    "ar": [
+     "ارجع في الممر باتجاه الاستقبال (لافتة FAB LAB).",
+     "من الاستقبال اتجه يسار وامشِ في الممر.",
+     "كمّل لآخر الممر؛ هناك غرفة الطاولات."
+    ],
+    "en": [
+     "Walk back along the corridor to the reception (FAB LAB sign).",
+     "From reception, turn left and follow the corridor.",
+     "Continue to the end of the corridor to the table room."
+    ],
+    "sources": [
+     "video",
+     "owner",
+     "owner"
+    ]
+   }
+  },
+  "kitchen": {
+   "courtyard": {
+    "ar": [
+     "اطلع من المطبخ وارجع في الممر باتجاه الاستقبال (لافتة FAB LAB).",
+     "اطلع من الباب الزجاجي الرئيسي إلى البسطة.",
+     "انزل الدرجتين من البسطة إلى الساحة الخارجية."
+    ],
+    "en": [
+     "Leave the kitchen and walk back along the corridor to the reception (FAB LAB sign).",
+     "Exit through the main glass door onto the landing.",
+     "Go down the two steps from the landing to the outside courtyard."
+    ],
+    "sources": [
+     "video",
+     "owner",
+     "owner"
+    ]
+   },
+   "entrance": {
+    "ar": [
+     "اطلع من المطبخ وارجع في الممر باتجاه الاستقبال (لافتة FAB LAB).",
+     "اطلع من الباب الزجاجي الرئيسي إلى البسطة."
+    ],
+    "en": [
+     "Leave the kitchen and walk back along the corridor to the reception (FAB LAB sign).",
+     "Exit through the main glass door onto the landing."
+    ],
+    "sources": [
+     "video",
+     "owner"
+    ]
+   },
+   "reception": {
+    "ar": [
+     "اطلع من المطبخ وارجع في الممر باتجاه الاستقبال (لافتة FAB LAB)."
+    ],
+    "en": [
+     "Leave the kitchen and walk back along the corridor to the reception (FAB LAB sign)."
+    ],
+    "sources": [
+     "video"
+    ]
+   },
+   "training_hall": {
+    "ar": [
+     "اطلع من المطبخ وارجع في الممر باتجاه الاستقبال (لافتة FAB LAB).",
+     "من الاستقبال اتجه يمين وامشِ في الممر.",
+     "أول غرفة زجاجية على يسارك، بابها زجاج مطفّى مكتوب عليه Orange، هي قاعة التدريس.",
+     "لقاعة التدريس باب رئيسي ومدخل صغير."
+    ],
+    "en": [
+     "Leave the kitchen and walk back along the corridor to the reception (FAB LAB sign).",
+     "From the reception turn right and walk down the corridor.",
+     "The first glass room on your left, with the frosted door marked Orange, is the training room.",
+     "The training room has a main door and a smaller entrance."
+    ],
+    "sources": [
+     "video",
+     "owner",
+     "video",
+     "owner"
+    ]
+   },
+   "coaches_room": {
+    "ar": [
+     "اطلع من المطبخ وارجع في الممر باتجاه الاستقبال (لافتة FAB LAB).",
+     "من الاستقبال اتجه يمين وكمّل للأمام.",
+     "اترك أول غرفة على يسارك، وغرفة الكوتشات هي الغرفة الثانية على اليسار.",
+     "هي بجانب مكتب المدير مباشرة."
+    ],
+    "en": [
+     "Leave the kitchen and walk back along the corridor to the reception (FAB LAB sign).",
+     "From the reception turn right and keep going forward.",
+     "Skip the first room on your left; the coaches' room is the second room on the left.",
+     "It is right next to the manager's office."
+    ],
+    "sources": [
+     "video",
+     "owner",
+     "owner",
+     "owner"
+    ]
+   },
+   "manager_office": {
+    "ar": [
+     "اطلع من المطبخ وارجع في الممر باتجاه الاستقبال (لافتة FAB LAB).",
+     "من الاستقبال اتجه يمين وامشِ في الممر.",
+     "مكتب المدير هو آخر مكتب قدامك في نهاية الممر."
+    ],
+    "en": [
+     "Leave the kitchen and walk back along the corridor to the reception (FAB LAB sign).",
+     "From the reception turn right and walk down the corridor.",
+     "The manager's office is the last office facing you at the end of the corridor."
+    ],
+    "sources": [
+     "video",
+     "owner",
+     "owner"
+    ]
+   },
+   "bathroom": {
+    "ar": [
+     "عند المطبخ ادخل ممر الحمامات المقابل له."
+    ],
+    "en": [
+     "At the kitchen, enter the restroom corridor opposite it."
+    ],
+    "sources": [
+     "owner"
+    ]
+   },
+   "accessible_wc": {
+    "ar": [
+     "عند المطبخ ادخل ممر الحمامات المقابل له.",
+     "حمام ذوي الإعاقة أول باب على يمينك."
+    ],
+    "en": [
+     "At the kitchen, enter the restroom corridor opposite it.",
+     "The accessible restroom is the first door on your right."
+    ],
+    "sources": [
+     "owner",
+     "owner"
+    ]
+   },
+   "regular_wc": {
+    "ar": [
+     "عند المطبخ ادخل ممر الحمامات المقابل له.",
+     "الحمام العادي ثاني باب على يمينك."
+    ],
+    "en": [
+     "At the kitchen, enter the restroom corridor opposite it.",
+     "The regular restroom is the second door on your right."
+    ],
+    "sources": [
+     "owner",
+     "owner"
+    ]
+   },
+   "side_stair_door": {
+    "ar": [
+     "اطلع من المطبخ وارجع في الممر باتجاه الاستقبال (لافتة FAB LAB).",
+     "اطلع من الباب الزجاجي الرئيسي إلى البسطة.",
+     "توقّف عند الباب الجانبي على اليسار عند أعلى المنحدر، قبل الباب الزجاجي الرئيسي."
+    ],
+    "en": [
+     "Leave the kitchen and walk back along the corridor to the reception (FAB LAB sign).",
+     "Exit through the main glass door onto the landing.",
+     "Stop at the side door on the left at the top of the ramp, before the main glass door."
+    ],
+    "sources": [
+     "video",
+     "owner",
+     "owner"
+    ]
+   },
+   "interior_stairs": {
+    "ar": [
+     "الدرج الداخلي مقابل المطبخ، بجانب ممر الحمامات. توقّف عند أسفله."
+    ],
+    "en": [
+     "The interior stairs are opposite the kitchen, beside the restroom corridor. Stop at their foot."
+    ],
+    "sources": [
+     "owner"
+    ]
+   },
+   "table_room": {
+    "ar": [
+     "اطلع من المطبخ وارجع في الممر باتجاه الاستقبال (لافتة FAB LAB).",
+     "من الاستقبال اتجه يسار وامشِ في الممر.",
+     "كمّل لآخر الممر؛ هناك غرفة الطاولات."
+    ],
+    "en": [
+     "Leave the kitchen and walk back along the corridor to the reception (FAB LAB sign).",
+     "From reception, turn left and follow the corridor.",
+     "Continue to the end of the corridor to the table room."
+    ],
+    "sources": [
+     "video",
+     "owner",
+     "owner"
+    ]
+   }
+  },
+  "bathroom": {
+   "courtyard": {
+    "ar": [
+     "ارجع إلى مدخل ممر الحمامات المقابل للمطبخ، ثم اتبع الممر الرئيسي باتجاه الاستقبال.",
+     "اطلع من الباب الزجاجي الرئيسي إلى البسطة.",
+     "انزل الدرجتين من البسطة إلى الساحة الخارجية."
+    ],
+    "en": [
+     "Return to the restroom corridor entrance opposite the kitchen, then follow the main corridor toward reception.",
+     "Exit through the main glass door onto the landing.",
+     "Go down the two steps from the landing to the outside courtyard."
+    ],
+    "sources": [
+     "owner",
+     "owner",
+     "owner"
+    ]
+   },
+   "entrance": {
+    "ar": [
+     "ارجع إلى مدخل ممر الحمامات المقابل للمطبخ، ثم اتبع الممر الرئيسي باتجاه الاستقبال.",
+     "اطلع من الباب الزجاجي الرئيسي إلى البسطة."
+    ],
+    "en": [
+     "Return to the restroom corridor entrance opposite the kitchen, then follow the main corridor toward reception.",
+     "Exit through the main glass door onto the landing."
+    ],
+    "sources": [
+     "owner",
+     "owner"
+    ]
+   },
+   "reception": {
+    "ar": [
+     "ارجع إلى مدخل ممر الحمامات المقابل للمطبخ، ثم اتبع الممر الرئيسي باتجاه الاستقبال."
+    ],
+    "en": [
+     "Return to the restroom corridor entrance opposite the kitchen, then follow the main corridor toward reception."
+    ],
+    "sources": [
+     "owner"
+    ]
+   },
+   "training_hall": {
+    "ar": [
+     "ارجع إلى مدخل ممر الحمامات المقابل للمطبخ، ثم اتبع الممر الرئيسي باتجاه الاستقبال.",
+     "من الاستقبال اتجه يمين وامشِ في الممر.",
+     "أول غرفة زجاجية على يسارك، بابها زجاج مطفّى مكتوب عليه Orange، هي قاعة التدريس.",
+     "لقاعة التدريس باب رئيسي ومدخل صغير."
+    ],
+    "en": [
+     "Return to the restroom corridor entrance opposite the kitchen, then follow the main corridor toward reception.",
+     "From the reception turn right and walk down the corridor.",
+     "The first glass room on your left, with the frosted door marked Orange, is the training room.",
+     "The training room has a main door and a smaller entrance."
+    ],
+    "sources": [
+     "owner",
+     "owner",
+     "video",
+     "owner"
+    ]
+   },
+   "coaches_room": {
+    "ar": [
+     "ارجع إلى مدخل ممر الحمامات المقابل للمطبخ، ثم اتبع الممر الرئيسي باتجاه الاستقبال.",
+     "من الاستقبال اتجه يمين وكمّل للأمام.",
+     "اترك أول غرفة على يسارك، وغرفة الكوتشات هي الغرفة الثانية على اليسار.",
+     "هي بجانب مكتب المدير مباشرة."
+    ],
+    "en": [
+     "Return to the restroom corridor entrance opposite the kitchen, then follow the main corridor toward reception.",
+     "From the reception turn right and keep going forward.",
+     "Skip the first room on your left; the coaches' room is the second room on the left.",
+     "It is right next to the manager's office."
+    ],
+    "sources": [
+     "owner",
+     "owner",
+     "owner",
+     "owner"
+    ]
+   },
+   "manager_office": {
+    "ar": [
+     "ارجع إلى مدخل ممر الحمامات المقابل للمطبخ، ثم اتبع الممر الرئيسي باتجاه الاستقبال.",
+     "من الاستقبال اتجه يمين وامشِ في الممر.",
+     "مكتب المدير هو آخر مكتب قدامك في نهاية الممر."
+    ],
+    "en": [
+     "Return to the restroom corridor entrance opposite the kitchen, then follow the main corridor toward reception.",
+     "From the reception turn right and walk down the corridor.",
+     "The manager's office is the last office facing you at the end of the corridor."
+    ],
+    "sources": [
+     "owner",
+     "owner",
+     "owner"
+    ]
+   },
+   "kitchen": {
+    "ar": [
+     "ارجع إلى مدخل ممر الحمامات؛ المطبخ مقابله."
+    ],
+    "en": [
+     "Go back to the restroom corridor entrance; the kitchen is opposite it."
+    ],
+    "sources": [
+     "owner"
+    ]
+   },
+   "accessible_wc": {
+    "ar": [
+     "حمام ذوي الإعاقة أول باب على يمينك."
+    ],
+    "en": [
+     "The accessible restroom is the first door on your right."
+    ],
+    "sources": [
+     "owner"
+    ]
+   },
+   "regular_wc": {
+    "ar": [
+     "الحمام العادي ثاني باب على يمينك."
+    ],
+    "en": [
+     "The regular restroom is the second door on your right."
+    ],
+    "sources": [
+     "owner"
+    ]
+   },
+   "side_stair_door": {
+    "ar": [
+     "ارجع إلى مدخل ممر الحمامات المقابل للمطبخ، ثم اتبع الممر الرئيسي باتجاه الاستقبال.",
+     "اطلع من الباب الزجاجي الرئيسي إلى البسطة.",
+     "توقّف عند الباب الجانبي على اليسار عند أعلى المنحدر، قبل الباب الزجاجي الرئيسي."
+    ],
+    "en": [
+     "Return to the restroom corridor entrance opposite the kitchen, then follow the main corridor toward reception.",
+     "Exit through the main glass door onto the landing.",
+     "Stop at the side door on the left at the top of the ramp, before the main glass door."
+    ],
+    "sources": [
+     "owner",
+     "owner",
+     "owner"
+    ]
+   },
+   "interior_stairs": {
+    "ar": [
+     "ارجع إلى مدخل ممر الحمامات المقابل للمطبخ، ثم اتبع الممر الرئيسي باتجاه الاستقبال.",
+     "من الاستقبال اتجه يسار وامشِ في الممر.",
+     "توقّف عند أسفل الدرج الداخلي المقابل للمطبخ، بجانب ممر الحمامات."
+    ],
+    "en": [
+     "Return to the restroom corridor entrance opposite the kitchen, then follow the main corridor toward reception.",
+     "From reception, turn left and follow the corridor.",
+     "Stop at the foot of the interior stairs opposite the kitchen, beside the restroom corridor."
+    ],
+    "sources": [
+     "owner",
+     "owner",
+     "owner"
+    ]
+   },
+   "table_room": {
+    "ar": [
+     "ارجع إلى مدخل ممر الحمامات المقابل للمطبخ، ثم اتبع الممر الرئيسي باتجاه الاستقبال.",
+     "من الاستقبال اتجه يسار وامشِ في الممر.",
+     "كمّل لآخر الممر؛ هناك غرفة الطاولات."
+    ],
+    "en": [
+     "Return to the restroom corridor entrance opposite the kitchen, then follow the main corridor toward reception.",
+     "From reception, turn left and follow the corridor.",
+     "Continue to the end of the corridor to the table room."
+    ],
+    "sources": [
+     "owner",
+     "owner",
+     "owner"
+    ]
+   }
+  },
+  "accessible_wc": {
+   "courtyard": {
+    "ar": [
+     "ارجع إلى مدخل ممر الحمامات المقابل للمطبخ، ثم اتبع الممر الرئيسي باتجاه الاستقبال.",
+     "اطلع من الباب الزجاجي الرئيسي إلى البسطة.",
+     "انزل الدرجتين من البسطة إلى الساحة الخارجية."
+    ],
+    "en": [
+     "Return to the restroom corridor entrance opposite the kitchen, then follow the main corridor toward reception.",
+     "Exit through the main glass door onto the landing.",
+     "Go down the two steps from the landing to the outside courtyard."
+    ],
+    "sources": [
+     "owner",
+     "owner",
+     "owner"
+    ]
+   },
+   "entrance": {
+    "ar": [
+     "ارجع إلى مدخل ممر الحمامات المقابل للمطبخ، ثم اتبع الممر الرئيسي باتجاه الاستقبال.",
+     "اطلع من الباب الزجاجي الرئيسي إلى البسطة."
+    ],
+    "en": [
+     "Return to the restroom corridor entrance opposite the kitchen, then follow the main corridor toward reception.",
+     "Exit through the main glass door onto the landing."
+    ],
+    "sources": [
+     "owner",
+     "owner"
+    ]
+   },
+   "reception": {
+    "ar": [
+     "ارجع إلى مدخل ممر الحمامات المقابل للمطبخ، ثم اتبع الممر الرئيسي باتجاه الاستقبال."
+    ],
+    "en": [
+     "Return to the restroom corridor entrance opposite the kitchen, then follow the main corridor toward reception."
+    ],
+    "sources": [
+     "owner"
+    ]
+   },
+   "training_hall": {
+    "ar": [
+     "ارجع إلى مدخل ممر الحمامات المقابل للمطبخ، ثم اتبع الممر الرئيسي باتجاه الاستقبال.",
+     "من الاستقبال اتجه يمين وامشِ في الممر.",
+     "أول غرفة زجاجية على يسارك، بابها زجاج مطفّى مكتوب عليه Orange، هي قاعة التدريس.",
+     "لقاعة التدريس باب رئيسي ومدخل صغير."
+    ],
+    "en": [
+     "Return to the restroom corridor entrance opposite the kitchen, then follow the main corridor toward reception.",
+     "From the reception turn right and walk down the corridor.",
+     "The first glass room on your left, with the frosted door marked Orange, is the training room.",
+     "The training room has a main door and a smaller entrance."
+    ],
+    "sources": [
+     "owner",
+     "owner",
+     "video",
+     "owner"
+    ]
+   },
+   "coaches_room": {
+    "ar": [
+     "ارجع إلى مدخل ممر الحمامات المقابل للمطبخ، ثم اتبع الممر الرئيسي باتجاه الاستقبال.",
+     "من الاستقبال اتجه يمين وكمّل للأمام.",
+     "اترك أول غرفة على يسارك، وغرفة الكوتشات هي الغرفة الثانية على اليسار.",
+     "هي بجانب مكتب المدير مباشرة."
+    ],
+    "en": [
+     "Return to the restroom corridor entrance opposite the kitchen, then follow the main corridor toward reception.",
+     "From the reception turn right and keep going forward.",
+     "Skip the first room on your left; the coaches' room is the second room on the left.",
+     "It is right next to the manager's office."
+    ],
+    "sources": [
+     "owner",
+     "owner",
+     "owner",
+     "owner"
+    ]
+   },
+   "manager_office": {
+    "ar": [
+     "ارجع إلى مدخل ممر الحمامات المقابل للمطبخ، ثم اتبع الممر الرئيسي باتجاه الاستقبال.",
+     "من الاستقبال اتجه يمين وامشِ في الممر.",
+     "مكتب المدير هو آخر مكتب قدامك في نهاية الممر."
+    ],
+    "en": [
+     "Return to the restroom corridor entrance opposite the kitchen, then follow the main corridor toward reception.",
+     "From the reception turn right and walk down the corridor.",
+     "The manager's office is the last office facing you at the end of the corridor."
+    ],
+    "sources": [
+     "owner",
+     "owner",
+     "owner"
+    ]
+   },
+   "kitchen": {
+    "ar": [
+     "ارجع إلى مدخل ممر الحمامات المقابل للمطبخ، ثم اتبع الممر الرئيسي باتجاه الاستقبال.",
+     "من الاستقبال اتجه يسار وامشِ في الممر.",
+     "المطبخ على يمينك."
+    ],
+    "en": [
+     "Return to the restroom corridor entrance opposite the kitchen, then follow the main corridor toward reception.",
+     "From the reception turn left and walk down the corridor.",
+     "The kitchen is on your right."
+    ],
+    "sources": [
+     "owner",
+     "owner",
+     "owner"
+    ]
+   },
+   "bathroom": {
+    "ar": [
+     "ارجع إلى مدخل ممر الحمامات المقابل للمطبخ، ثم اتبع الممر الرئيسي باتجاه الاستقبال.",
+     "من الاستقبال اتجه يسار وامشِ في الممر.",
+     "عند المطبخ ادخل ممر الحمامات المقابل له."
+    ],
+    "en": [
+     "Return to the restroom corridor entrance opposite the kitchen, then follow the main corridor toward reception.",
+     "From reception, turn left and follow the corridor.",
+     "At the kitchen, enter the restroom corridor opposite it."
+    ],
+    "sources": [
+     "owner",
+     "owner",
+     "owner"
+    ]
+   },
+   "regular_wc": {
+    "ar": [
+     "الحمام العادي هو الباب اللي بعد حمام ذوي الإعاقة مباشرة."
+    ],
+    "en": [
+     "The regular restroom is the door right after the accessible restroom."
+    ],
+    "sources": [
+     "owner"
+    ]
+   },
+   "side_stair_door": {
+    "ar": [
+     "ارجع إلى مدخل ممر الحمامات المقابل للمطبخ، ثم اتبع الممر الرئيسي باتجاه الاستقبال.",
+     "اطلع من الباب الزجاجي الرئيسي إلى البسطة.",
+     "توقّف عند الباب الجانبي على اليسار عند أعلى المنحدر، قبل الباب الزجاجي الرئيسي."
+    ],
+    "en": [
+     "Return to the restroom corridor entrance opposite the kitchen, then follow the main corridor toward reception.",
+     "Exit through the main glass door onto the landing.",
+     "Stop at the side door on the left at the top of the ramp, before the main glass door."
+    ],
+    "sources": [
+     "owner",
+     "owner",
+     "owner"
+    ]
+   },
+   "interior_stairs": {
+    "ar": [
+     "ارجع إلى مدخل ممر الحمامات المقابل للمطبخ، ثم اتبع الممر الرئيسي باتجاه الاستقبال.",
+     "من الاستقبال اتجه يسار وامشِ في الممر.",
+     "توقّف عند أسفل الدرج الداخلي المقابل للمطبخ، بجانب ممر الحمامات."
+    ],
+    "en": [
+     "Return to the restroom corridor entrance opposite the kitchen, then follow the main corridor toward reception.",
+     "From reception, turn left and follow the corridor.",
+     "Stop at the foot of the interior stairs opposite the kitchen, beside the restroom corridor."
+    ],
+    "sources": [
+     "owner",
+     "owner",
+     "owner"
+    ]
+   },
+   "table_room": {
+    "ar": [
+     "ارجع إلى مدخل ممر الحمامات المقابل للمطبخ، ثم اتبع الممر الرئيسي باتجاه الاستقبال.",
+     "من الاستقبال اتجه يسار وامشِ في الممر.",
+     "كمّل لآخر الممر؛ هناك غرفة الطاولات."
+    ],
+    "en": [
+     "Return to the restroom corridor entrance opposite the kitchen, then follow the main corridor toward reception.",
+     "From reception, turn left and follow the corridor.",
+     "Continue to the end of the corridor to the table room."
+    ],
+    "sources": [
+     "owner",
+     "owner",
+     "owner"
+    ]
+   }
+  },
+  "regular_wc": {
+   "courtyard": {
+    "ar": [
+     "ارجع إلى مدخل ممر الحمامات المقابل للمطبخ، ثم اتبع الممر الرئيسي باتجاه الاستقبال.",
+     "اطلع من الباب الزجاجي الرئيسي إلى البسطة.",
+     "انزل الدرجتين من البسطة إلى الساحة الخارجية."
+    ],
+    "en": [
+     "Return to the restroom corridor entrance opposite the kitchen, then follow the main corridor toward reception.",
+     "Exit through the main glass door onto the landing.",
+     "Go down the two steps from the landing to the outside courtyard."
+    ],
+    "sources": [
+     "owner",
+     "owner",
+     "owner"
+    ]
+   },
+   "entrance": {
+    "ar": [
+     "ارجع إلى مدخل ممر الحمامات المقابل للمطبخ، ثم اتبع الممر الرئيسي باتجاه الاستقبال.",
+     "اطلع من الباب الزجاجي الرئيسي إلى البسطة."
+    ],
+    "en": [
+     "Return to the restroom corridor entrance opposite the kitchen, then follow the main corridor toward reception.",
+     "Exit through the main glass door onto the landing."
+    ],
+    "sources": [
+     "owner",
+     "owner"
+    ]
+   },
+   "reception": {
+    "ar": [
+     "ارجع إلى مدخل ممر الحمامات المقابل للمطبخ، ثم اتبع الممر الرئيسي باتجاه الاستقبال."
+    ],
+    "en": [
+     "Return to the restroom corridor entrance opposite the kitchen, then follow the main corridor toward reception."
+    ],
+    "sources": [
+     "owner"
+    ]
+   },
+   "training_hall": {
+    "ar": [
+     "ارجع إلى مدخل ممر الحمامات المقابل للمطبخ، ثم اتبع الممر الرئيسي باتجاه الاستقبال.",
+     "من الاستقبال اتجه يمين وامشِ في الممر.",
+     "أول غرفة زجاجية على يسارك، بابها زجاج مطفّى مكتوب عليه Orange، هي قاعة التدريس.",
+     "لقاعة التدريس باب رئيسي ومدخل صغير."
+    ],
+    "en": [
+     "Return to the restroom corridor entrance opposite the kitchen, then follow the main corridor toward reception.",
+     "From the reception turn right and walk down the corridor.",
+     "The first glass room on your left, with the frosted door marked Orange, is the training room.",
+     "The training room has a main door and a smaller entrance."
+    ],
+    "sources": [
+     "owner",
+     "owner",
+     "video",
+     "owner"
+    ]
+   },
+   "coaches_room": {
+    "ar": [
+     "ارجع إلى مدخل ممر الحمامات المقابل للمطبخ، ثم اتبع الممر الرئيسي باتجاه الاستقبال.",
+     "من الاستقبال اتجه يمين وكمّل للأمام.",
+     "اترك أول غرفة على يسارك، وغرفة الكوتشات هي الغرفة الثانية على اليسار.",
+     "هي بجانب مكتب المدير مباشرة."
+    ],
+    "en": [
+     "Return to the restroom corridor entrance opposite the kitchen, then follow the main corridor toward reception.",
+     "From the reception turn right and keep going forward.",
+     "Skip the first room on your left; the coaches' room is the second room on the left.",
+     "It is right next to the manager's office."
+    ],
+    "sources": [
+     "owner",
+     "owner",
+     "owner",
+     "owner"
+    ]
+   },
+   "manager_office": {
+    "ar": [
+     "ارجع إلى مدخل ممر الحمامات المقابل للمطبخ، ثم اتبع الممر الرئيسي باتجاه الاستقبال.",
+     "من الاستقبال اتجه يمين وامشِ في الممر.",
+     "مكتب المدير هو آخر مكتب قدامك في نهاية الممر."
+    ],
+    "en": [
+     "Return to the restroom corridor entrance opposite the kitchen, then follow the main corridor toward reception.",
+     "From the reception turn right and walk down the corridor.",
+     "The manager's office is the last office facing you at the end of the corridor."
+    ],
+    "sources": [
+     "owner",
+     "owner",
+     "owner"
+    ]
+   },
+   "kitchen": {
+    "ar": [
+     "ارجع إلى مدخل ممر الحمامات المقابل للمطبخ، ثم اتبع الممر الرئيسي باتجاه الاستقبال.",
+     "من الاستقبال اتجه يسار وامشِ في الممر.",
+     "المطبخ على يمينك."
+    ],
+    "en": [
+     "Return to the restroom corridor entrance opposite the kitchen, then follow the main corridor toward reception.",
+     "From the reception turn left and walk down the corridor.",
+     "The kitchen is on your right."
+    ],
+    "sources": [
+     "owner",
+     "owner",
+     "owner"
+    ]
+   },
+   "bathroom": {
+    "ar": [
+     "ارجع إلى مدخل ممر الحمامات المقابل للمطبخ، ثم اتبع الممر الرئيسي باتجاه الاستقبال.",
+     "من الاستقبال اتجه يسار وامشِ في الممر.",
+     "عند المطبخ ادخل ممر الحمامات المقابل له."
+    ],
+    "en": [
+     "Return to the restroom corridor entrance opposite the kitchen, then follow the main corridor toward reception.",
+     "From reception, turn left and follow the corridor.",
+     "At the kitchen, enter the restroom corridor opposite it."
+    ],
+    "sources": [
+     "owner",
+     "owner",
+     "owner"
+    ]
+   },
+   "accessible_wc": {
+    "ar": [
+     "حمام ذوي الإعاقة هو الباب اللي قبل الحمام العادي، أول باب في ممر الحمامات."
+    ],
+    "en": [
+     "The accessible restroom is the door before the regular one, the first door of the restroom corridor."
+    ],
+    "sources": [
+     "owner"
+    ]
+   },
+   "side_stair_door": {
+    "ar": [
+     "ارجع إلى مدخل ممر الحمامات المقابل للمطبخ، ثم اتبع الممر الرئيسي باتجاه الاستقبال.",
+     "اطلع من الباب الزجاجي الرئيسي إلى البسطة.",
+     "توقّف عند الباب الجانبي على اليسار عند أعلى المنحدر، قبل الباب الزجاجي الرئيسي."
+    ],
+    "en": [
+     "Return to the restroom corridor entrance opposite the kitchen, then follow the main corridor toward reception.",
+     "Exit through the main glass door onto the landing.",
+     "Stop at the side door on the left at the top of the ramp, before the main glass door."
+    ],
+    "sources": [
+     "owner",
+     "owner",
+     "owner"
+    ]
+   },
+   "interior_stairs": {
+    "ar": [
+     "ارجع إلى مدخل ممر الحمامات المقابل للمطبخ، ثم اتبع الممر الرئيسي باتجاه الاستقبال.",
+     "من الاستقبال اتجه يسار وامشِ في الممر.",
+     "توقّف عند أسفل الدرج الداخلي المقابل للمطبخ، بجانب ممر الحمامات."
+    ],
+    "en": [
+     "Return to the restroom corridor entrance opposite the kitchen, then follow the main corridor toward reception.",
+     "From reception, turn left and follow the corridor.",
+     "Stop at the foot of the interior stairs opposite the kitchen, beside the restroom corridor."
+    ],
+    "sources": [
+     "owner",
+     "owner",
+     "owner"
+    ]
+   },
+   "table_room": {
+    "ar": [
+     "ارجع إلى مدخل ممر الحمامات المقابل للمطبخ، ثم اتبع الممر الرئيسي باتجاه الاستقبال.",
+     "من الاستقبال اتجه يسار وامشِ في الممر.",
+     "كمّل لآخر الممر؛ هناك غرفة الطاولات."
+    ],
+    "en": [
+     "Return to the restroom corridor entrance opposite the kitchen, then follow the main corridor toward reception.",
+     "From reception, turn left and follow the corridor.",
+     "Continue to the end of the corridor to the table room."
+    ],
+    "sources": [
+     "owner",
+     "owner",
+     "owner"
+    ]
+   }
+  },
+  "side_stair_door": {
+   "courtyard": {
+    "ar": [
+     "انزل الدرجتين من البسطة إلى الساحة الخارجية."
+    ],
+    "en": [
+     "Go down the two steps from the landing to the outside courtyard."
+    ],
+    "sources": [
+     "owner"
+    ]
+   },
+   "entrance": {
+    "ar": [
+     "ادخل من الباب الزجاجي الرئيسي؛ الاستقبال قدّامك.",
+     "اطلع من الباب الزجاجي الرئيسي إلى البسطة."
+    ],
+    "en": [
+     "Enter through the main glass door; reception is straight ahead.",
+     "Exit through the main glass door onto the landing."
+    ],
+    "sources": [
+     "video",
+     "owner"
+    ]
+   },
+   "reception": {
+    "ar": [
+     "ادخل من الباب الزجاجي الرئيسي؛ الاستقبال قدّامك."
+    ],
+    "en": [
+     "Enter through the main glass door; reception is straight ahead."
+    ],
+    "sources": [
+     "video"
+    ]
+   },
+   "training_hall": {
+    "ar": [
+     "ادخل من الباب الزجاجي الرئيسي؛ الاستقبال قدّامك.",
+     "من الاستقبال اتجه يمين وامشِ في الممر.",
+     "أول غرفة زجاجية على يسارك، بابها زجاج مطفّى مكتوب عليه Orange، هي قاعة التدريس.",
+     "لقاعة التدريس باب رئيسي ومدخل صغير."
+    ],
+    "en": [
+     "Enter through the main glass door; reception is straight ahead.",
+     "From the reception turn right and walk down the corridor.",
+     "The first glass room on your left, with the frosted door marked Orange, is the training room.",
+     "The training room has a main door and a smaller entrance."
+    ],
+    "sources": [
+     "video",
+     "owner",
+     "video",
+     "owner"
+    ]
+   },
+   "coaches_room": {
+    "ar": [
+     "ادخل من الباب الزجاجي الرئيسي؛ الاستقبال قدّامك.",
+     "من الاستقبال اتجه يمين وكمّل للأمام.",
+     "اترك أول غرفة على يسارك، وغرفة الكوتشات هي الغرفة الثانية على اليسار.",
+     "هي بجانب مكتب المدير مباشرة."
+    ],
+    "en": [
+     "Enter through the main glass door; reception is straight ahead.",
+     "From the reception turn right and keep going forward.",
+     "Skip the first room on your left; the coaches' room is the second room on the left.",
+     "It is right next to the manager's office."
+    ],
+    "sources": [
+     "video",
+     "owner",
+     "owner",
+     "owner"
+    ]
+   },
+   "manager_office": {
+    "ar": [
+     "ادخل من الباب الزجاجي الرئيسي؛ الاستقبال قدّامك.",
+     "من الاستقبال اتجه يمين وامشِ في الممر.",
+     "مكتب المدير هو آخر مكتب قدامك في نهاية الممر."
+    ],
+    "en": [
+     "Enter through the main glass door; reception is straight ahead.",
+     "From the reception turn right and walk down the corridor.",
+     "The manager's office is the last office facing you at the end of the corridor."
+    ],
+    "sources": [
+     "video",
+     "owner",
+     "owner"
+    ]
+   },
+   "kitchen": {
+    "ar": [
+     "ادخل من الباب الزجاجي الرئيسي؛ الاستقبال قدّامك.",
+     "من الاستقبال اتجه يسار وامشِ في الممر.",
+     "المطبخ على يمينك."
+    ],
+    "en": [
+     "Enter through the main glass door; reception is straight ahead.",
+     "From the reception turn left and walk down the corridor.",
+     "The kitchen is on your right."
+    ],
+    "sources": [
+     "video",
+     "owner",
+     "owner"
+    ]
+   },
+   "bathroom": {
+    "ar": [
+     "ادخل من الباب الزجاجي الرئيسي؛ الاستقبال قدّامك.",
+     "من الاستقبال اتجه يسار وامشِ في الممر.",
+     "عند المطبخ ادخل ممر الحمامات المقابل له."
+    ],
+    "en": [
+     "Enter through the main glass door; reception is straight ahead.",
+     "From reception, turn left and follow the corridor.",
+     "At the kitchen, enter the restroom corridor opposite it."
+    ],
+    "sources": [
+     "video",
+     "owner",
+     "owner"
+    ]
+   },
+   "accessible_wc": {
+    "ar": [
+     "ادخل من الباب الزجاجي الرئيسي؛ الاستقبال قدّامك.",
+     "من الاستقبال اتجه يسار وامشِ في الممر.",
+     "عند المطبخ ادخل ممر الحمامات المقابل له.",
+     "حمام ذوي الإعاقة أول باب على يمينك."
+    ],
+    "en": [
+     "Enter through the main glass door; reception is straight ahead.",
+     "From reception, turn left and follow the corridor.",
+     "At the kitchen, enter the restroom corridor opposite it.",
+     "The accessible restroom is the first door on your right."
+    ],
+    "sources": [
+     "video",
+     "owner",
+     "owner",
+     "owner"
+    ]
+   },
+   "regular_wc": {
+    "ar": [
+     "ادخل من الباب الزجاجي الرئيسي؛ الاستقبال قدّامك.",
+     "من الاستقبال اتجه يسار وامشِ في الممر.",
+     "عند المطبخ ادخل ممر الحمامات المقابل له.",
+     "الحمام العادي ثاني باب على يمينك."
+    ],
+    "en": [
+     "Enter through the main glass door; reception is straight ahead.",
+     "From reception, turn left and follow the corridor.",
+     "At the kitchen, enter the restroom corridor opposite it.",
+     "The regular restroom is the second door on your right."
+    ],
+    "sources": [
+     "video",
+     "owner",
+     "owner",
+     "owner"
+    ]
+   },
+   "table_room": {
+    "ar": [
+     "ادخل من الباب الزجاجي الرئيسي؛ الاستقبال قدّامك.",
+     "من الاستقبال اتجه يسار وامشِ في الممر.",
+     "كمّل لآخر الممر؛ هناك غرفة الطاولات."
+    ],
+    "en": [
+     "Enter through the main glass door; reception is straight ahead.",
+     "From reception, turn left and follow the corridor.",
+     "Continue to the end of the corridor to the table room."
+    ],
+    "sources": [
+     "video",
+     "owner",
+     "owner"
+    ]
+   }
+  },
+  "interior_stairs": {
+   "courtyard": {
+    "ar": [
+     "من أسفل الدرج ارجع إلى الممر الرئيسي باتجاه الاستقبال.",
+     "اطلع من الباب الزجاجي الرئيسي إلى البسطة.",
+     "انزل الدرجتين من البسطة إلى الساحة الخارجية."
+    ],
+    "en": [
+     "From the foot of the stairs, follow the main corridor back toward reception.",
+     "Exit through the main glass door onto the landing.",
+     "Go down the two steps from the landing to the outside courtyard."
+    ],
+    "sources": [
+     "owner",
+     "owner",
+     "owner"
+    ]
+   },
+   "entrance": {
+    "ar": [
+     "من أسفل الدرج ارجع إلى الممر الرئيسي باتجاه الاستقبال.",
+     "اطلع من الباب الزجاجي الرئيسي إلى البسطة."
+    ],
+    "en": [
+     "From the foot of the stairs, follow the main corridor back toward reception.",
+     "Exit through the main glass door onto the landing."
+    ],
+    "sources": [
+     "owner",
+     "owner"
+    ]
+   },
+   "reception": {
+    "ar": [
+     "من أسفل الدرج ارجع إلى الممر الرئيسي باتجاه الاستقبال."
+    ],
+    "en": [
+     "From the foot of the stairs, follow the main corridor back toward reception."
+    ],
+    "sources": [
+     "owner"
+    ]
+   },
+   "training_hall": {
+    "ar": [
+     "من أسفل الدرج ارجع إلى الممر الرئيسي باتجاه الاستقبال.",
+     "من الاستقبال اتجه يمين وامشِ في الممر.",
+     "أول غرفة زجاجية على يسارك، بابها زجاج مطفّى مكتوب عليه Orange، هي قاعة التدريس.",
+     "لقاعة التدريس باب رئيسي ومدخل صغير."
+    ],
+    "en": [
+     "From the foot of the stairs, follow the main corridor back toward reception.",
+     "From the reception turn right and walk down the corridor.",
+     "The first glass room on your left, with the frosted door marked Orange, is the training room.",
+     "The training room has a main door and a smaller entrance."
+    ],
+    "sources": [
+     "owner",
+     "owner",
+     "video",
+     "owner"
+    ]
+   },
+   "coaches_room": {
+    "ar": [
+     "من أسفل الدرج ارجع إلى الممر الرئيسي باتجاه الاستقبال.",
+     "من الاستقبال اتجه يمين وكمّل للأمام.",
+     "اترك أول غرفة على يسارك، وغرفة الكوتشات هي الغرفة الثانية على اليسار.",
+     "هي بجانب مكتب المدير مباشرة."
+    ],
+    "en": [
+     "From the foot of the stairs, follow the main corridor back toward reception.",
+     "From the reception turn right and keep going forward.",
+     "Skip the first room on your left; the coaches' room is the second room on the left.",
+     "It is right next to the manager's office."
+    ],
+    "sources": [
+     "owner",
+     "owner",
+     "owner",
+     "owner"
+    ]
+   },
+   "manager_office": {
+    "ar": [
+     "من أسفل الدرج ارجع إلى الممر الرئيسي باتجاه الاستقبال.",
+     "من الاستقبال اتجه يمين وامشِ في الممر.",
+     "مكتب المدير هو آخر مكتب قدامك في نهاية الممر."
+    ],
+    "en": [
+     "From the foot of the stairs, follow the main corridor back toward reception.",
+     "From the reception turn right and walk down the corridor.",
+     "The manager's office is the last office facing you at the end of the corridor."
+    ],
+    "sources": [
+     "owner",
+     "owner",
+     "owner"
+    ]
+   },
+   "kitchen": {
+    "ar": [
+     "المطبخ مقابل الدرج الداخلي."
+    ],
+    "en": [
+     "The kitchen is opposite the interior stairs."
+    ],
+    "sources": [
+     "owner"
+    ]
+   },
+   "bathroom": {
+    "ar": [
+     "ممر الحمامات بجانب الدرج الداخلي، مقابل المطبخ."
+    ],
+    "en": [
+     "The restroom corridor is beside the interior stairs, opposite the kitchen."
+    ],
+    "sources": [
+     "owner"
+    ]
+   },
+   "accessible_wc": {
+    "ar": [
+     "من أسفل الدرج ارجع إلى الممر الرئيسي باتجاه الاستقبال.",
+     "من الاستقبال اتجه يسار وامشِ في الممر.",
+     "عند المطبخ ادخل ممر الحمامات المقابل له.",
+     "حمام ذوي الإعاقة أول باب على يمينك."
+    ],
+    "en": [
+     "From the foot of the stairs, follow the main corridor back toward reception.",
+     "From reception, turn left and follow the corridor.",
+     "At the kitchen, enter the restroom corridor opposite it.",
+     "The accessible restroom is the first door on your right."
+    ],
+    "sources": [
+     "owner",
+     "owner",
+     "owner",
+     "owner"
+    ]
+   },
+   "regular_wc": {
+    "ar": [
+     "من أسفل الدرج ارجع إلى الممر الرئيسي باتجاه الاستقبال.",
+     "من الاستقبال اتجه يسار وامشِ في الممر.",
+     "عند المطبخ ادخل ممر الحمامات المقابل له.",
+     "الحمام العادي ثاني باب على يمينك."
+    ],
+    "en": [
+     "From the foot of the stairs, follow the main corridor back toward reception.",
+     "From reception, turn left and follow the corridor.",
+     "At the kitchen, enter the restroom corridor opposite it.",
+     "The regular restroom is the second door on your right."
+    ],
+    "sources": [
+     "owner",
+     "owner",
+     "owner",
+     "owner"
+    ]
+   },
+   "table_room": {
+    "ar": [
+     "من أسفل الدرج ارجع إلى الممر الرئيسي باتجاه الاستقبال.",
+     "من الاستقبال اتجه يسار وامشِ في الممر.",
+     "كمّل لآخر الممر؛ هناك غرفة الطاولات."
+    ],
+    "en": [
+     "From the foot of the stairs, follow the main corridor back toward reception.",
+     "From reception, turn left and follow the corridor.",
+     "Continue to the end of the corridor to the table room."
+    ],
+    "sources": [
+     "owner",
+     "owner",
+     "owner"
+    ]
+   }
+  },
+  "table_room": {
+   "courtyard": {
+    "ar": [
+     "اطلع من غرفة الطاولات وارجع في الممر باتجاه الاستقبال.",
+     "اطلع من الباب الزجاجي الرئيسي إلى البسطة.",
+     "انزل الدرجتين من البسطة إلى الساحة الخارجية."
+    ],
+    "en": [
+     "Leave the table room and follow the corridor back to reception.",
+     "Exit through the main glass door onto the landing.",
+     "Go down the two steps from the landing to the outside courtyard."
+    ],
+    "sources": [
+     "owner",
+     "owner",
+     "owner"
+    ]
+   },
+   "entrance": {
+    "ar": [
+     "اطلع من غرفة الطاولات وارجع في الممر باتجاه الاستقبال.",
+     "اطلع من الباب الزجاجي الرئيسي إلى البسطة."
+    ],
+    "en": [
+     "Leave the table room and follow the corridor back to reception.",
+     "Exit through the main glass door onto the landing."
+    ],
+    "sources": [
+     "owner",
+     "owner"
+    ]
+   },
+   "reception": {
+    "ar": [
+     "اطلع من غرفة الطاولات وارجع في الممر باتجاه الاستقبال."
+    ],
+    "en": [
+     "Leave the table room and follow the corridor back to reception."
+    ],
+    "sources": [
+     "owner"
+    ]
+   },
+   "training_hall": {
+    "ar": [
+     "اطلع من غرفة الطاولات وارجع في الممر باتجاه الاستقبال.",
+     "من الاستقبال اتجه يمين وامشِ في الممر.",
+     "أول غرفة زجاجية على يسارك، بابها زجاج مطفّى مكتوب عليه Orange، هي قاعة التدريس.",
+     "لقاعة التدريس باب رئيسي ومدخل صغير."
+    ],
+    "en": [
+     "Leave the table room and follow the corridor back to reception.",
+     "From the reception turn right and walk down the corridor.",
+     "The first glass room on your left, with the frosted door marked Orange, is the training room.",
+     "The training room has a main door and a smaller entrance."
+    ],
+    "sources": [
+     "owner",
+     "owner",
+     "video",
+     "owner"
+    ]
+   },
+   "coaches_room": {
+    "ar": [
+     "اطلع من غرفة الطاولات وارجع في الممر باتجاه الاستقبال.",
+     "من الاستقبال اتجه يمين وكمّل للأمام.",
+     "اترك أول غرفة على يسارك، وغرفة الكوتشات هي الغرفة الثانية على اليسار.",
+     "هي بجانب مكتب المدير مباشرة."
+    ],
+    "en": [
+     "Leave the table room and follow the corridor back to reception.",
+     "From the reception turn right and keep going forward.",
+     "Skip the first room on your left; the coaches' room is the second room on the left.",
+     "It is right next to the manager's office."
+    ],
+    "sources": [
+     "owner",
+     "owner",
+     "owner",
+     "owner"
+    ]
+   },
+   "manager_office": {
+    "ar": [
+     "اطلع من غرفة الطاولات وارجع في الممر باتجاه الاستقبال.",
+     "من الاستقبال اتجه يمين وامشِ في الممر.",
+     "مكتب المدير هو آخر مكتب قدامك في نهاية الممر."
+    ],
+    "en": [
+     "Leave the table room and follow the corridor back to reception.",
+     "From the reception turn right and walk down the corridor.",
+     "The manager's office is the last office facing you at the end of the corridor."
+    ],
+    "sources": [
+     "owner",
+     "owner",
+     "owner"
+    ]
+   },
+   "kitchen": {
+    "ar": [
+     "اطلع من غرفة الطاولات وارجع في الممر باتجاه الاستقبال.",
+     "من الاستقبال اتجه يسار وامشِ في الممر.",
+     "المطبخ على يمينك."
+    ],
+    "en": [
+     "Leave the table room and follow the corridor back to reception.",
+     "From the reception turn left and walk down the corridor.",
+     "The kitchen is on your right."
+    ],
+    "sources": [
+     "owner",
+     "owner",
+     "owner"
+    ]
+   },
+   "bathroom": {
+    "ar": [
+     "اطلع من غرفة الطاولات وارجع في الممر باتجاه الاستقبال.",
+     "من الاستقبال اتجه يسار وامشِ في الممر.",
+     "عند المطبخ ادخل ممر الحمامات المقابل له."
+    ],
+    "en": [
+     "Leave the table room and follow the corridor back to reception.",
+     "From reception, turn left and follow the corridor.",
+     "At the kitchen, enter the restroom corridor opposite it."
+    ],
+    "sources": [
+     "owner",
+     "owner",
+     "owner"
+    ]
+   },
+   "accessible_wc": {
+    "ar": [
+     "اطلع من غرفة الطاولات وارجع في الممر باتجاه الاستقبال.",
+     "من الاستقبال اتجه يسار وامشِ في الممر.",
+     "عند المطبخ ادخل ممر الحمامات المقابل له.",
+     "حمام ذوي الإعاقة أول باب على يمينك."
+    ],
+    "en": [
+     "Leave the table room and follow the corridor back to reception.",
+     "From reception, turn left and follow the corridor.",
+     "At the kitchen, enter the restroom corridor opposite it.",
+     "The accessible restroom is the first door on your right."
+    ],
+    "sources": [
+     "owner",
+     "owner",
+     "owner",
+     "owner"
+    ]
+   },
+   "regular_wc": {
+    "ar": [
+     "اطلع من غرفة الطاولات وارجع في الممر باتجاه الاستقبال.",
+     "من الاستقبال اتجه يسار وامشِ في الممر.",
+     "عند المطبخ ادخل ممر الحمامات المقابل له.",
+     "الحمام العادي ثاني باب على يمينك."
+    ],
+    "en": [
+     "Leave the table room and follow the corridor back to reception.",
+     "From reception, turn left and follow the corridor.",
+     "At the kitchen, enter the restroom corridor opposite it.",
+     "The regular restroom is the second door on your right."
+    ],
+    "sources": [
+     "owner",
+     "owner",
+     "owner",
+     "owner"
+    ]
+   },
+   "side_stair_door": {
+    "ar": [
+     "اطلع من غرفة الطاولات وارجع في الممر باتجاه الاستقبال.",
+     "اطلع من الباب الزجاجي الرئيسي إلى البسطة.",
+     "توقّف عند الباب الجانبي على اليسار عند أعلى المنحدر، قبل الباب الزجاجي الرئيسي."
+    ],
+    "en": [
+     "Leave the table room and follow the corridor back to reception.",
+     "Exit through the main glass door onto the landing.",
+     "Stop at the side door on the left at the top of the ramp, before the main glass door."
+    ],
+    "sources": [
+     "owner",
+     "owner",
+     "owner"
+    ]
+   },
+   "interior_stairs": {
+    "ar": [
+     "اطلع من غرفة الطاولات وارجع في الممر باتجاه الاستقبال.",
+     "من الاستقبال اتجه يسار وامشِ في الممر.",
+     "توقّف عند أسفل الدرج الداخلي المقابل للمطبخ، بجانب ممر الحمامات."
+    ],
+    "en": [
+     "Leave the table room and follow the corridor back to reception.",
+     "From reception, turn left and follow the corridor.",
+     "Stop at the foot of the interior stairs opposite the kitchen, beside the restroom corridor."
+    ],
+    "sources": [
+     "owner",
+     "owner",
+     "owner"
+    ]
+   }
+  }
+ },
+ "wheelchairRoutes": {
+  "courtyard": {
+   "entrance": {
+    "ar": [
+     "اتجه نحو المدخل تحت لافتة Orange Digital Village Irbid.",
+     "خذ المنحدر الطولي على يسار المدخل واطلع عليه حتى البسطة."
+    ],
+    "en": [
+     "Head toward the entrance under the Orange Digital Village Irbid sign.",
+     "Take the long ramp on the left as you face the entrance and follow it up to the landing."
+    ],
+    "sources": [
+     "video",
+     "owner"
+    ]
+   },
+   "reception": {
+    "ar": [
+     "اتجه نحو المدخل تحت لافتة Orange Digital Village Irbid.",
+     "خذ المنحدر الطولي على يسار المدخل واطلع عليه حتى البسطة.",
+     "ادخل من الباب الزجاجي الرئيسي؛ الاستقبال قدّامك."
+    ],
+    "en": [
+     "Head toward the entrance under the Orange Digital Village Irbid sign.",
+     "Take the long ramp on the left as you face the entrance and follow it up to the landing.",
+     "Enter through the main glass door; reception is straight ahead."
+    ],
+    "sources": [
+     "video",
+     "owner",
+     "video"
+    ]
+   }
+  },
+  "entrance": {
+   "courtyard": {
+    "ar": [
+     "من البسطة، اتبع المنحدر الطولي نزولًا إلى الساحة الخارجية."
+    ],
+    "en": [
+     "From the landing, follow the long ramp down to the outside courtyard."
+    ],
+    "sources": [
+     "owner"
+    ]
+   },
+   "reception": {
+    "ar": [
+     "ادخل من الباب الزجاجي الرئيسي؛ الاستقبال قدّامك."
+    ],
+    "en": [
+     "Enter through the main glass door; reception is straight ahead."
+    ],
+    "sources": [
+     "video"
+    ]
+   }
+  },
+  "reception": {
+   "courtyard": {
+    "ar": [
+     "اطلع من الباب الزجاجي الرئيسي إلى البسطة.",
+     "من البسطة، اتبع المنحدر الطولي نزولًا إلى الساحة الخارجية."
+    ],
+    "en": [
+     "Exit through the main glass door onto the landing.",
+     "From the landing, follow the long ramp down to the outside courtyard."
+    ],
+    "sources": [
+     "owner",
+     "owner"
+    ]
+   },
+   "entrance": {
+    "ar": [
+     "اطلع من الباب الزجاجي الرئيسي إلى البسطة."
+    ],
+    "en": [
+     "Exit through the main glass door onto the landing."
+    ],
+    "sources": [
+     "owner"
+    ]
+   }
+  }
+ },
+ "unverified": {
+  "stair_connection": {
+   "status": "unverified",
+   "description": "Whether the stairs behind the side door connect to the interior stairs."
+  },
+  "right_corridor_second_door_and_big_hall": {
+   "status": "unverified",
+   "description": "What lies beyond the second door on the right and how to reach the big hall."
+  },
+  "for_guests_only": {
+   "status": "unverified",
+   "description": "Whether the door marked For Guests Only is the accessible restroom."
+  },
+  "dimensions_and_ramp_slope": {
+   "status": "unverified",
+   "description": "Dimensions and ramp slope are estimates; no measurements are available."
+  }
+ }
+}

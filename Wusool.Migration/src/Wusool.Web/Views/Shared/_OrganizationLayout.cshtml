@@ -1,0 +1,38 @@
+@model Wusool.Web.Models.OrganizationPages.OrganizationPageViewModel
+@{ Layout = null; }
+<!doctype html>
+<html organization-page-attributes="@Model.HtmlAttributes" data-wu-unified="@(ViewData["Unified"] is true ? "1" : "0")">
+<head>
+@if (ViewData["Unified"] is not true)
+{
+    @await Html.PartialAsync("_Design")
+}
+@Html.Raw(Wusool.Web.Configuration.MvcPageRouting.PageHead(Context))
+<script src="/migration/frontend/request-sharing.js"></script>
+<script src="/migration/frontend/ui-storage.js"></script>
+<script src="/migration/frontend/catalog-capacity.js"></script>
+<script src="/migration/frontend/catalog-images.js" asp-append-version="true"></script>
+@await RenderSectionAsync("Head", required: true)
+<link rel="stylesheet" href="/org/portal/org-portal.css" asp-append-version="true">
+<script defer src="/org/portal/org-portal.js" asp-append-version="true"></script>
+<link rel="stylesheet" href="/assets/wusool-dialogs.css" asp-append-version="true" data-wusool-dialogs>
+<link rel="stylesheet" href="/assets/wusool-rail.css" asp-append-version="true" data-wusool-rail>
+@if (Model.Route is not ("/org/html/organization-login.html" or "/org/html/organization-register.html" or "/org/html/forgot-password.html" or "/org/html/reset-password.html" or "/org/html/registration-pending.html")) {
+<link rel="stylesheet" href="/assets/wusool-redesign.css" asp-append-version="true" data-wusool-redesign>
+<script defer src="/assets/wu-table-labels.js" asp-append-version="true"></script>
+}
+<script src="/assets/wusool-rail.js" defer asp-append-version="true"></script>
+@await RenderSectionAsync("PortalStyles", required: false)
+</head>
+<body organization-page-attributes="@Model.BodyAttributes">
+@if (Model.UserId != null) { <template id="wusool-portal-sidebar">@Html.Raw(Wusool.Web.Configuration.PortalSidebarMarkup.OrganizationSidebar)</template> }
+@RenderBody()
+@if(Model.Route=="/org/html/organization-settings.html"&&Model.UserId!=null){
+<script src="/account/security.js"></script>
+}
+@if (Model.Route is "/org/html/visitor-tickets.html"){
+<script src="/migration/outdoor/live.js"></script>
+}
+<script defer src="/migration/public/announcements.js"></script>
+</body>
+</html>

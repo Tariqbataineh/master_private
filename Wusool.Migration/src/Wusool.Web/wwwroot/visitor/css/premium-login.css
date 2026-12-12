@@ -1,0 +1,181 @@
+/* Premium login polish inspired by cinematic product-auth flows. */
+body {
+  background:
+    radial-gradient(circle at 15% 10%, var(--c-14b8a6-a120), transparent 28rem),
+    var(--c-f8fbfb);
+}
+
+.login-page {
+  min-height: calc(100vh - 142px);
+  display: grid;
+  align-items: center;
+  padding: 42px 0 64px;
+}
+
+.login-container {
+  min-height: 650px;
+  overflow: hidden;
+  background: var(--c-ffffff);
+  border: 1px solid var(--c-0c3c46-a100);
+  border-radius: 30px;
+  box-shadow: 0 35px 90px var(--c-042f3e-a160);
+}
+
+.login-hero {
+  position: relative;
+  isolation: isolate;
+  min-height: 650px;
+  padding: 58px;
+  overflow: hidden;
+  background:
+    linear-gradient(180deg, var(--c-081a26-a180), var(--c-001a25-a800)),
+    url("../../assets/images/orange_home.jpg") center/cover no-repeat;
+}
+
+.login-hero::after {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  content: "";
+  background:
+    radial-gradient(circle at 76% 18%, var(--c-5eead4-a300), transparent 26%),
+    linear-gradient(120deg, var(--c-01212d-a80), var(--c-01212d-a350));
+}
+
+.hero-decoration {
+  filter: blur(28px);
+  opacity: .45;
+}
+
+.login-hero .hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 520px;
+  margin-top: auto;
+}
+
+.login-hero .hero-label {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 11px;
+  color: var(--c-d8fff8);
+  background: var(--c-ffffff-a80);
+  border: 1px solid var(--c-ffffff-a180);
+  border-radius: 999px;
+  font-size: 11px;
+  letter-spacing: .09em;
+  backdrop-filter: blur(12px);
+}
+
+.login-hero h1 {
+  margin-top: 22px;
+  color: var(--c-ffffff);
+  font-size: clamp(44px, 5vw, 66px);
+  line-height: .98;
+  letter-spacing: -.05em;
+}
+
+.login-hero h1 span {
+  color: var(--c-b8fff4);
+}
+
+.login-hero p {
+  max-width: 460px;
+  color: var(--c-ffffff-a700);
+  font-size: 17px;
+}
+
+.hero-brand {
+  width: max-content;
+  max-width: 100%;
+  padding: 12px 14px;
+  background: var(--c-ffffff-a100);
+  border: 1px solid var(--c-ffffff-a160);
+  border-radius: 16px;
+  backdrop-filter: blur(14px);
+}
+
+.login-form-section {
+  padding: 58px 50px;
+  background:
+    radial-gradient(circle at 100% 0%, var(--c-14b8a6-a80), transparent 21rem),
+    var(--c-ffffff);
+}
+
+.login-form-wrapper {
+  max-width: 440px;
+  margin: 0 auto;
+}
+
+.form-label-top {
+  color: var(--c-0f766e);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: .10em;
+}
+
+.login-form-wrapper h2 {
+  margin-top: 10px;
+  font-size: 40px;
+  letter-spacing: -.04em;
+}
+
+.form-description {
+  margin-bottom: 30px;
+}
+
+.custom-input-group {
+  min-height: 56px;
+  overflow: hidden;
+  background: var(--c-f8fbfb);
+  border: 1px solid var(--c-dce7e6);
+  border-radius: 15px;
+  transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+
+.custom-input-group:focus-within {
+  border-color: var(--c-0f766e);
+  box-shadow: 0 0 0 5px var(--c-0f766e-a100);
+  transform: translateY(-1px);
+}
+
+.custom-input-group .input-group-text,
+.custom-input-group .form-control,
+.password-toggle {
+  background: transparent !important;
+  border: 0 !important;
+}
+
+.login-button {
+  min-height: 56px;
+  margin-top: 18px;
+  border-radius: 15px;
+  background: linear-gradient(135deg, var(--c-0f766e), var(--c-134652));
+  box-shadow: 0 18px 34px var(--c-0f766e-a180);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.login-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 22px 40px var(--c-0f766e-a250);
+}
+
+.privacy-message {
+  padding: 13px 14px;
+  background: var(--c-f8fbfb);
+  border: 1px solid var(--c-e3eceb);
+  border-radius: 14px;
+}
+
+@media (max-width: 991px) {
+  .login-hero { min-height: 420px; padding: 38px 30px; }
+  .login-form-section { padding: 42px 28px; }
+}
+
+@media (max-width: 575px) {
+  .login-page { padding-top: 20px; }
+  .login-container { border-radius: 22px; }
+  .login-hero { min-height: 350px; padding: 28px 22px; }
+  .login-hero h1 { font-size: 42px; }
+  .login-form-wrapper h2 { font-size: 34px; }
+}

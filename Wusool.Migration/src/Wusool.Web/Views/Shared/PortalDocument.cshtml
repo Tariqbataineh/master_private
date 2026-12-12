@@ -1,0 +1,1 @@
+@{ Layout = null; var __design = await Html.PartialAsync("_Design"); using var __w = new System.IO.StringWriter(); __design.WriteTo(__w, System.Text.Encodings.Web.HtmlEncoder.Default); }@Html.Raw(Wusool.Web.Configuration.MvcPageRouting.AddPageHead(Wusool.Web.Configuration.PortalUiHosting.Document((string)Model, Context.Request.Path.Value), Context, __w.ToString()))

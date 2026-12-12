@@ -1,0 +1,256 @@
+/* WUSOOL Dashboard Studio — visual layer only, dark emerald identity.
+   Loaded AFTER existing dashboard + recruitment styles.
+   Only body[data-wu-portal-dashboard] and body[data-wu-recruitment] are affected. */
+body[data-wu-portal-dashboard], body[data-wu-recruitment]{
+  --ws-forest:var(--c-153d37);--ws-forest-2:var(--c-11634f);--ws-accent:var(--c-10a37f);
+  --ws-text:var(--c-193a31);--ws-muted:var(--c-526b65);--ws-card:var(--c-ffffff);
+  --ws-stroke:var(--c-d4e4e2);--ws-canvas:var(--c-f8fbfb);--ws-muted-bg:var(--c-e7f4ee);
+  --ws-card-shadow:0 15px 42px var(--c-0d3b2b-a80);
+}
+html[data-wusool-color-mode="dark"] body[data-wu-portal-dashboard],
+html[data-wusool-color-mode="dark"] body[data-wu-recruitment]{
+  --ws-forest:var(--c-103e35);--ws-forest-2:var(--c-167b63);--ws-accent:var(--c-88e2c4);
+  --ws-text:var(--c-eef9f4);--ws-muted:var(--c-b9d7d2);--ws-card:var(--c-20312d);
+  --ws-stroke:var(--c-355448);--ws-canvas:var(--c-081a18);--ws-muted-bg:var(--c-294238);
+  --ws-card-shadow:0 18px 42px var(--c-000000-a180);
+}
+body[data-wu-portal-dashboard] :is(.dashboard-title,.welcome-title,.page-header h1),
+body[data-wu-recruitment] :is(.recruit-v2-hero h1,.recruit-v2-list-title h2){font-family: var(--wu-heading-font);letter-spacing:normal;}
+body[data-wu-portal-dashboard] :is(.summary-card,.stat-card,.content-card,.saved-place-card),
+body[data-wu-recruitment] :is(.recruit-v2-item,.recruit-v2-metric,.recruit-v2-guide,.recruit-v2-flow-step){
+  border-radius:20px;box-shadow:var(--ws-card-shadow);
+}
+
+/* The illustrated dark dashboard is now implemented on real role pages. */
+body[data-wu-portal-dashboard] :is(.dashboard-hero,.welcome-section,.page-header){
+  position:relative;isolation:isolate;overflow:hidden;
+  background:linear-gradient(115deg,var(--c-153d37) 0%,var(--c-115c52) 66%,var(--c-167b63) 100%)!important;
+  color:var(--c-f5fff9)!important;border:1px solid var(--c-88e2c4-a250)!important;
+  border-radius:26px!important;
+  box-shadow:0 20px 48px var(--c-0d3b2b-a180);
+}
+body[data-wu-portal-dashboard] :is(.dashboard-hero,.welcome-section,.page-header)::before{
+  content:"";position:absolute;z-index:-1;pointer-events:none;inset:0;
+  background:radial-gradient(circle at 88% 25%,var(--c-8ef9cb-a180),transparent 42%),
+             radial-gradient(circle at 10% 105%,var(--c-10a37f-a200),transparent 40%);
+}
+body[data-wu-portal-dashboard] :is(.dashboard-hero,.welcome-section,.page-header) :is(h1,h2,.dashboard-title,.welcome-title,.page-label,.section-label,.dashboard-date){color:var(--c-ffffff)!important;}
+body[data-wu-portal-dashboard] :is(.dashboard-hero,.welcome-section,.page-header) :is(.dashboard-description,.welcome-description,.text-secondary,.text-muted){color:var(--c-cae8d8)!important;opacity:1!important;}
+body[data-wu-portal-dashboard] :is(.dashboard-hero,.welcome-section,.page-header) .btn-wusool{background:var(--c-a3f0da)!important;color:var(--c-0d3b2b)!important;border-color:var(--c-a3f0da)!important;font-weight:750;}
+body[data-wu-portal-dashboard] :is(.dashboard-hero,.welcome-section,.page-header) .btn-wusool:hover{background:var(--c-c4f8e4)!important;}
+body[data-wu-portal-dashboard] :is(.dashboard-hero,.welcome-section,.page-header) .navigation-highlight{
+  border:1px solid var(--c-b8ffdf-a250);background:var(--c-032720-a350);
+  box-shadow:0 14px 32px var(--c-000000-a140);backdrop-filter:blur(8px);
+}
+body[data-wu-portal-dashboard] :is(.dashboard-hero,.welcome-section,.page-header) .navigation-highlight :is(h2,p){color:var(--c-ffffff)!important;}
+body[data-wu-portal-dashboard] :is(.dashboard-hero,.welcome-section,.page-header) .place-search .input-group{border:1px solid var(--c-b4f2d8-a500);}
+body[data-wu-portal-dashboard] :is(.dashboard-hero,.welcome-section,.page-header) .place-search :is(.form-control,.input-group-text){color:var(--c-193a31);background:var(--c-ffffff);}
+body[data-wu-portal-dashboard] :is(.dashboard-hero,.welcome-section,.page-header) .place-search .form-control::placeholder{color:var(--c-526b65);opacity:1;}
+body[data-wu-portal-dashboard] :is(.dashboard-hero,.welcome-section,.page-header) :is(.dashboard-range,.global-search-input){background:var(--c-ffffff)!important;color:var(--c-193a31)!important;border-color:var(--c-a8e1ce)!important;}
+body[data-wu-portal-dashboard] :is(.dashboard-hero,.welcome-section,.page-header) .page-label{color:var(--c-b1efcf)!important;}
+body[data-wu-portal-dashboard] :is(.dashboard-hero,.welcome-section,.page-header) :is(.global-search-icon,.current-date){color:var(--c-a8e1ce)!important;}
+
+/* Dark palette for dashboard panels: legible tables/charts and real metric values remain intact. */
+html[data-wusool-color-mode="dark"] body[data-wu-portal-dashboard] :is(.organization-main,.main-content,main#mainContent){background-color:var(--ws-canvas);color:var(--ws-text);}
+html[data-wusool-color-mode="dark"] body[data-wu-portal-dashboard] :is(.summary-card,.stat-card,.content-card,.saved-place-card,.account-status-section,.quick-action,.activity-item,.attention-item){background-color:var(--ws-card)!important;color:var(--ws-text)!important;border-color:var(--ws-stroke)!important;}
+html[data-wusool-color-mode="dark"] body[data-wu-portal-dashboard] :is(.summary-card,.stat-card,.content-card,.saved-place-card,.account-status-section,.quick-action) :is(h2,h3,h4,.summary-value,.stat-number,.stat-content strong,.text-dark){color:var(--ws-text)!important;}
+html[data-wusool-color-mode="dark"] body[data-wu-portal-dashboard] :is(.summary-label,.stat-content p,.stat-content small,.text-secondary,.text-muted,.account-status-section p){color:var(--ws-muted)!important;}
+html[data-wusool-color-mode="dark"] body[data-wu-portal-dashboard] :is(.summary-icon,.stat-icon,.quick-action-icon,.attention-icon,.activity-icon){background-color:var(--ws-muted-bg)!important;color:var(--ws-accent)!important;}
+html[data-wusool-color-mode="dark"] body[data-wu-portal-dashboard] :is(.quick-action,.stat-link){color:var(--ws-text)!important;}
+html[data-wusool-color-mode="dark"] body[data-wu-portal-dashboard] :is(.dashboard-section,.organization-main) :is(h2,h3,h4){color:var(--ws-text);}
+html[data-wusool-color-mode="dark"] body[data-wu-portal-dashboard] .main-content :is(.table,.table-responsive){--bs-table-bg:transparent;--bs-table-color:var(--ws-text);--bs-table-border-color:var(--ws-stroke);}
+html[data-wusool-color-mode="dark"] body[data-wu-portal-dashboard] .main-content :is(.quick-action,.stat-card,.summary-card):hover{border-color:var(--c-80cdb4)!important;}
+html[data-wusool-color-mode="light"] body[data-wu-portal-dashboard] :is(.summary-card,.stat-card,.content-card,.saved-place-card,.account-status-section){border-color:var(--ws-stroke);background:var(--ws-card);color:var(--ws-text);}
+
+/* A single, calm green language for recruitment, assessments and interviews. */
+body[data-wu-recruitment] .recruitment-shell,
+body[data-wu-recruitment] .recruitment-dialog{
+  --rv-ink:var(--ws-text);--rv-muted:var(--ws-muted);--rv-line:var(--ws-stroke);
+  --rv-panel:var(--ws-card);--rv-soft:var(--ws-muted-bg);
+  --rv-primary:var(--wu-brand);--rv-primary-bright:var(--ws-accent);
+}
+body[data-wu-recruitment] .recruit-v2-hero{background:linear-gradient(115deg,var(--c-153d37),var(--c-14513f) 65%,var(--c-167b63))!important;border:1px solid var(--c-88e2c4-a250);box-shadow:0 20px 45px var(--c-032e20-a180);}
+body[data-wu-recruitment] .recruit-v2-hero :is(h1,p){color:var(--c-ffffff)!important;}
+body[data-wu-recruitment] .recruit-v2-hero .recruit-v2-hero-kicker{color:var(--c-b5f6d8);}
+body[data-wu-recruitment] .recruit-v2-art-center{background:linear-gradient(140deg,var(--c-4de1af),var(--c-167b63));}
+body[data-wu-recruitment] .recruitment-nav{background:var(--ws-card)!important;border-color:var(--ws-stroke)!important;}
+body[data-wu-recruitment] .recruitment-nav a{color:var(--ws-muted)!important;}
+body[data-wu-recruitment] .recruitment-nav a:hover{background:var(--ws-muted-bg)!important;color:var(--wu-brand)!important;}
+body[data-wu-recruitment] .recruitment-nav a[aria-current]{background:linear-gradient(115deg,var(--c-167b63),var(--c-10a37f))!important;color:var(--c-ffffff)!important;}
+body[data-wu-recruitment] :is(.recruit-v2-item,.recruit-v2-metric,.recruitment-tools.recruit-v2-tools,.recruitment-empty,.recruit-v2-track-side,.recruit-v2-flow-step){background:var(--ws-card)!important;border-color:var(--ws-stroke)!important;color:var(--ws-text)!important;}
+body[data-wu-recruitment] :is(.recruit-v2-item-heading h3,.recruit-v2-list-title h2,.recruit-v2-metric strong,.recruit-v2-flow-step strong,.recruitment-empty h2){color:var(--ws-text)!important;}
+body[data-wu-recruitment] :is(.recruit-v2-item-heading p,.recruit-v2-metric span:not(.recruit-v2-icon),.recruit-v2-footer-sub,.recruit-v2-muted,.recruitment-empty p,.recruit-v2-tools label){color:var(--ws-muted)!important;}
+body[data-wu-recruitment] .recruit-v2-icon{background:var(--ws-muted-bg)!important;color:var(--wu-brand)!important;}
+body[data-wu-recruitment] .recruit-v2-guide{background:var(--ws-muted-bg)!important;border-color:var(--ws-stroke)!important;color:var(--ws-text);}
+body[data-wu-recruitment] .recruit-v2-guide :is(h3,p){color:var(--ws-text)!important;}
+body[data-wu-recruitment] :is(.recruit-v2-tools .btn,.recruit-v3-primary){background:linear-gradient(112deg,var(--c-11634f),var(--c-0b9475))!important;color:var(--c-ffffff)!important;}
+body[data-wu-recruitment] .recruit-v2-tools :is(input,select){background:var(--ws-card)!important;color:var(--ws-text)!important;border-color:var(--ws-stroke)!important;}
+body[data-wu-recruitment] .recruit-v3-pass-cta{background:var(--ws-muted-bg)!important;border-color:var(--ws-stroke)!important;color:var(--ws-text)!important;}
+body[data-wu-recruitment] .recruit-v3-pass-title h3{color:var(--ws-text)!important;}
+body[data-wu-recruitment] .recruit-v3-pass-title p,body[data-wu-recruitment] .recruit-v3-pass-min{color:var(--ws-muted)!important;}
+/* Recruitment dialogs are appended to body by the existing business UI code. */
+body[data-wu-recruitment] dialog.recruitment-dialog[open]{
+  background:var(--ws-card)!important;color:var(--ws-text)!important;border-color:var(--ws-stroke)!important;
+  max-width:calc(100vw - 24px);max-height:calc(100dvh - 24px);box-shadow:0 26px 72px var(--c-000000-a200);
+}
+body[data-wu-recruitment] dialog.recruitment-dialog header{background:linear-gradient(112deg,var(--c-153d37),var(--c-11634f))!important;color:var(--c-ffffff)!important;}
+body[data-wu-recruitment] dialog.recruitment-dialog :is(.recruit-v2-exam-overview,.recruit-v2-tracking-head,.recruit-v2-builder-head,.recruit-v3-schedule-heading,.recruit-v3-interview-grid>div,.recruit-v2-mini-record,.recruit-v2-awaiting){background:var(--ws-muted-bg)!important;border-color:var(--ws-stroke)!important;color:var(--ws-text)!important;}
+body[data-wu-recruitment] dialog.recruitment-dialog :is(.recruit-v2-exam-overview,.recruit-v2-tracking-head,.recruit-v2-builder-head,.recruit-v3-schedule-heading,.recruit-v3-interview-grid>div) :is(h3,p,strong){color:var(--ws-text)!important;}
+body[data-wu-recruitment] dialog.recruitment-dialog :is(.recruit-v3-schedule-pills>span,.recruit-v2-exam-badges>span,.recruit-v2-question,.recruit-v2-option,.recruitment-card){background:var(--ws-muted-bg)!important;color:var(--ws-text)!important;border-color:var(--ws-stroke)!important;}
+body[data-wu-recruitment] dialog.recruitment-dialog :is(input:not([type=checkbox]):not([type=radio]),select,textarea){background:var(--ws-card)!important;color:var(--ws-text)!important;border-color:var(--ws-stroke)!important;}
+body[data-wu-recruitment] dialog.recruitment-dialog :is(input,textarea)::placeholder{color:var(--ws-muted)!important;opacity:1;}
+body[data-wu-recruitment] dialog.recruitment-dialog .recruit-v3-secondary{background:var(--ws-card)!important;color:var(--wu-brand)!important;border-color:var(--ws-stroke)!important;}
+body[data-wu-recruitment] dialog.recruitment-dialog :is(.recruit-v2-exam-dates,.recruit-v2-question-number,.recruit-v2-question-top,.recruit-v2-exam-badges){color:var(--ws-text);}
+html[data-wusool-color-mode="light"] body[data-wu-recruitment] dialog.recruitment-dialog::backdrop{background:transparent!important;backdrop-filter:none!important;}
+html[data-wusool-color-mode="dark"] body[data-wu-recruitment] dialog.recruitment-dialog::backdrop{background:var(--c-000c08-a300)!important;backdrop-filter:none!important;}
+
+/* Dashboard personal layout studio: no drag interaction until explicitly enabled. */
+.wu-layout-panel{display:flex;align-items:center;gap:9px;flex-wrap:wrap;max-width:100%;}
+.wu-layout-help{flex-basis:100%;font-size:.82rem;line-height:1.5;margin:6px 0 0!important;color:var(--c-d2f5e5)!important;max-width:540px;}
+.wu-layout-button{min-height:39px!important;min-width:39px;padding:8px 13px!important;display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:11px!important;font:600 var(--wu-font);border:1px solid var(--c-acffda-a450);color:var(--c-ffffff)!important;background:var(--c-032e20-a250)!important;box-shadow:none!important;cursor:pointer;}
+.wu-layout-button:hover{background:var(--c-6ee7b7-a200)!important;}
+.wu-layout-button:focus-visible{outline:3px solid var(--c-ceffe3)!important;outline-offset:2px;}
+.wu-layout-button[hidden],.wu-layout-widget-controls[hidden],.wu-layout-help[hidden]{display:none!important;}
+.wu-layout-reset{background:var(--c-000000-a140)!important;}
+body[data-wu-portal-dashboard] .dashboard-hero .wu-layout-panel{margin-top:16px;}
+body[data-wu-portal-dashboard] .welcome-actions .wu-layout-panel{justify-content:flex-end;margin-top:13px;}
+body[data-wu-portal-dashboard] .page-header .wu-layout-panel{justify-content:flex-start;margin-top:12px;}
+.wu-layout-widget{position:relative;}
+.wu-layout-widget-controls{position:absolute;z-index:20;inset-block-start:9px;inset-inline-end:12px;display:flex;gap:5px;align-items:center;padding:5px;border-radius:13px;background:var(--ws-forest,var(--c-174c40));box-shadow:0 7px 20px var(--c-000000-a180);}
+.wu-layout-widget-controls .wu-layout-button{padding:7px!important;width:34px;min-width:34px;min-height:34px!important;}
+.wu-layout-widget-controls .wu-layout-button span{display:none;}
+.wu-layout-widget-controls .wu-drag-handle{cursor:grab;touch-action:none;}
+.wu-layout-widget-controls .wu-drag-handle:active{cursor:grabbing;}
+.wu-layout-widget-controls .wu-layout-button:disabled{opacity:.35!important;cursor:not-allowed;}
+body.wu-layout-editing .wu-layout-widget{outline:2px dashed var(--c-10b981-a550);outline-offset:-3px;border-radius:19px;}
+body.wu-layout-editing .wu-layout-widget.wu-is-dragging{opacity:.42;}
+body.wu-layout-editing .wu-layout-widget > *:not(.wu-layout-widget-controls){pointer-events:auto;}
+body.wu-layout-editing .wu-layout-widget-controls{pointer-events:auto;}
+body.wu-layout-editing .wu-layout-widget:hover{outline-color:var(--c-19c999);}
+body[data-wu-portal-dashboard] :is(.dashboard-hero,.welcome-section,.page-header) .wu-layout-button{color:var(--c-ffffff)!important;}
+body[data-wu-portal-dashboard] .wu-layout-widget-controls .wu-layout-button{color:var(--c-ffffff)!important;}
+@media(max-width:767px){
+  body[data-wu-portal-dashboard] :is(.dashboard-hero,.welcome-section,.page-header){border-radius:19px!important;}
+  .wu-layout-panel{justify-content:flex-start!important;}
+  .wu-layout-widget-controls{inset-block-start:4px;inset-inline-end:5px;}
+  .wu-layout-widget-controls .wu-layout-button{min-width:30px;width:30px;min-height:30px!important;}
+  body.wu-layout-editing .wu-layout-widget{padding-top:36px;}
+  body[data-wu-recruitment] .recruitment-nav{grid-template-columns:repeat(3,minmax(0,1fr));}
+}
+@media(prefers-reduced-motion:reduce){.wu-layout-widget,.wu-layout-button{transition:none!important;}}
+/* Bootstrap .row > * otherwise stretches drag controls across an entire row. */
+body[data-wu-portal-dashboard] .wu-layout-widget-controls{
+  width:max-content!important;max-width:calc(100% - 16px)!important;
+  padding:5px!important;flex:0 0 auto!important;margin:0!important;
+}
+
+body.wu-layout-editing .wu-layout-widget.wu-is-touch-target{outline:3px solid var(--c-4de1af)!important;outline-offset:-3px;}
+/* Nested organization/dashboard cards previously retained white gradients in dark mode. */
+html[data-wusool-color-mode="dark"] body[data-wu-portal-dashboard="organization"] :is(.subscription-card,.quick-action-card){
+  background:var(--ws-card)!important;color:var(--ws-text)!important;border-color:var(--ws-stroke)!important;
+}
+html[data-wusool-color-mode="dark"] body[data-wu-portal-dashboard="organization"] :is(.subscription-card,.quick-action-card) :is(.section-title,.subscription-information dd,.quick-action-card strong){color:var(--ws-text)!important;}
+html[data-wusool-color-mode="dark"] body[data-wu-portal-dashboard="organization"] :is(.subscription-card,.quick-action-card) :is(dt,small,.subscription-usage span,.subscription-usage small,.quick-action-card small){color:var(--ws-muted)!important;}
+html[data-wusool-color-mode="dark"] body[data-wu-portal-dashboard="organization"] .subscription-information>div{border-color:var(--ws-stroke)!important;}
+html[data-wusool-color-mode="dark"] body[data-wu-portal-dashboard="organization"] .quick-action-card{background:var(--ws-muted-bg)!important;}
+html[data-wusool-color-mode="dark"] body[data-wu-portal-dashboard="admin"] .quick-action{
+  background:var(--ws-muted-bg)!important;border-color:var(--ws-stroke)!important;color:var(--ws-text)!important;
+}
+html[data-wusool-color-mode="dark"] body[data-wu-portal-dashboard="admin"] .quick-action:hover{background:var(--c-355448)!important;border-color:var(--c-88e2c4)!important;}
+html[data-wusool-color-mode="dark"] body[data-wu-portal-dashboard="organization"] .subscription-usage .progress{background:var(--c-355448)!important;}
+/* Dashboard header colors */
+html body[data-wu-portal-dashboard]
+:is(.page-header, .dashboard-hero, .welcome-section)
+:is(h1, h2, .dashboard-title, .welcome-title) {
+  color: var(--c-167b63) !important;
+}
+
+html body[data-wu-portal-dashboard]
+:is(.page-header, .dashboard-hero, .welcome-section)
+.wu-layout-button {
+  background: var(--c-167b63) !important;
+  border-color: var(--c-167b63) !important;
+  color: var(--c-ffffff) !important;
+  opacity: 1;
+}
+
+html body[data-wu-portal-dashboard]
+:is(.page-header, .dashboard-hero, .welcome-section)
+.wu-layout-button:hover:not(:disabled) {
+  background: var(--c-11634f) !important;
+  border-color: var(--c-11634f) !important;
+}
+
+html[data-wusool-color-mode="dark"]
+body[data-wu-portal-dashboard]
+:is(.page-header, .dashboard-hero, .welcome-section)
+:is(h1, h2, .dashboard-title, .welcome-title) {
+  color: var(--c-b1efcf) !important;
+}
+
+html[data-wusool-color-mode="dark"]
+body[data-wu-portal-dashboard]
+:is(.page-header, .dashboard-hero, .welcome-section)
+:is(.global-search-input, .dashboard-range) {
+  background: var(--c-20312d) !important;
+  color: var(--c-eef9f4) !important;
+  border-color: var(--c-526b65) !important;
+}
+
+html[data-wusool-color-mode="dark"]
+body[data-wu-portal-dashboard]
+.global-search-input::placeholder {
+  color: var(--c-b9d7d2) !important;
+}
+/* User dashboard only */
+html body:has(#userSidebar) .dashboard-hero
+:is(.wu-layout-button, .btn-wusool, .navigation-highlight .btn-light):hover:not(:disabled) {
+  background: var(--c-11634f) !important;
+  border-color: var(--c-11634f) !important;
+}
+
+html body:has(#userSidebar) .dashboard-hero .dashboard-title {
+  color: var(--wu-brand, var(--c-167b63)) !important;
+}
+
+html body:has(#userSidebar) .dashboard-hero
+:is(.dashboard-date, .dashboard-description, .wu-layout-help) {
+  color: var(--wu-muted, var(--c-526b65)) !important;
+}
+
+html body:has(#userSidebar) .dashboard-hero .place-search
+:is(.form-control, .input-group-text) {
+  background: var(--wu-surface, var(--c-ffffff)) !important;
+  color: var(--wu-text, var(--c-193a31)) !important;
+  border-color: var(--wu-border, var(--c-d4e4e2)) !important;
+}
+
+html body:has(#userSidebar) .dashboard-hero
+.form-control::placeholder {
+  color: var(--wu-muted, var(--c-526b65)) !important;
+  opacity: 1;
+}
+
+html body:has(#userSidebar) .dashboard-hero
+:is(.wu-layout-button, .btn-wusool, .navigation-highlight .btn-light) {
+  background: var(--c-167b63) !important;
+  border-color: var(--c-167b63) !important;
+  color: var(--c-ffffff) !important;
+}
+
+html body:has(#userSidebar) .dashboard-hero
+:is(.wu-layout-button, .btn-wusool, .navigation-highlight .btn-light)
+:hover:not(:disabled) {
+  background: var(--c-11634f) !important;
+  border-color: var(--c-11634f) !important;
+}
+
+html body:has(#userSidebar) .dashboard-hero .navigation-highlight {
+  background: var(--wu-surface, var(--c-ffffff)) !important;
+  border-color: var(--wu-border, var(--c-d4e4e2)) !important;
+}
+
+html body:has(#userSidebar) .dashboard-hero
+.navigation-highlight :is(h2, p, .highlight-icon) {
+  color: var(--wu-text, var(--c-193a31)) !important;
+}

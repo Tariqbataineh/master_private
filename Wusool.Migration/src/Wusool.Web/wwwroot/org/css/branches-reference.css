@@ -1,0 +1,243 @@
+.wu-org-branches-layout {
+    --branch-gutter: clamp(16px, 1.8vw, 28px);
+    --branch-bg: #edf4f8;
+    --branch-surface: #f8fcfd;
+    --branch-edge: #c8e1e6;
+    --branch-ink: #092c38;
+    --branch-accent: #006e65;
+    --branch-tint: #e5f8f4;
+    --branch-shadow: 0 5px 14px #103b4220;
+}
+
+html[data-wusool-color-mode="dark"] .wu-org-branches-layout {
+    --branch-bg: #10272e;
+    --branch-surface: #16333b;
+    --branch-edge: #315961;
+    --branch-ink: #e7f8fa;
+    --branch-accent: #6fe5d3;
+    --branch-tint: #1b4449;
+    --branch-shadow: 0 5px 14px #0004;
+}
+
+html body:not(.high-contrast) .wu-org-branches-layout > .page-content {
+    min-width: 0;
+    background: var(--branch-bg) !important;
+}
+
+.wu-org-branches-layout .wu-org-branches-topbar {
+    min-height: 54px;
+    padding: 6px 20px;
+    gap: 14px;
+}
+
+.wu-org-branches-menu {
+    display: inline-grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border: 0;
+    border-radius: 8px;
+    color: inherit;
+    background: transparent;
+    font-size: 1.25rem;
+}
+
+.wu-org-branches-menu:hover { background: var(--branch-tint); }
+
+/* v2 (Agent B): this page used its own rail width (170-222px) and offset the content by it, while the shared
+   rail (wusool-rail.css) stays a fixed 76px collapsed rail, which left an empty strip and pushed content off the end edge.
+   Use the same collapsed-rail gutter as every other organization page. */
+@media (min-width: 992px) {
+    html.wo body.has-organization-sidebar .wu-org-branches-layout > .page-content {
+        margin: 0 !important;
+        margin-inline-start: var(--wr-collapsed, 76px) !important;
+        width: auto !important;
+        max-width: none !important;
+        min-width: 0;
+    }
+
+    /* Inside the organization frame (org-portal.js) the body already reserves the rail with padding-inline-start. */
+    html.wo body.org-frame.has-organization-sidebar .wu-org-branches-layout > .page-content {
+        margin-inline-start: 0 !important;
+        width: 100% !important;
+    }
+
+    html body .wu-org-branches-layout.wu-org-branches-sidebar-hidden #organizationSidebar {
+        display: none !important;
+    }
+
+    html.wo body.has-organization-sidebar .wu-org-branches-layout.wu-org-branches-sidebar-hidden > .page-content {
+        margin-inline-start: 0 !important;
+        width: 100% !important;
+    }
+}
+
+#mainContent#mainContent.wu-org-branches {
+    padding: 0 0 28px !important;
+    color: var(--branch-ink);
+}
+
+#mainContent#mainContent.wu-org-branches .wu-branches-hero {
+    position: relative !important;
+    display: flex !important;
+    align-items: center !important;
+    overflow: hidden;
+    isolation: isolate;
+    min-height: 156px !important;
+    padding: 22px 32px !important;
+    margin: 20px var(--branch-gutter) 16px !important;
+    border: 1px solid var(--branch-edge) !important;
+    border-radius: 17px !important;
+    background: radial-gradient(ellipse at 72% 0%, #a3e7e9 0%, transparent 70%), linear-gradient(130deg, var(--branch-surface), var(--branch-tint)) !important;
+    box-shadow: var(--branch-shadow);
+    text-align: left !important;
+}
+
+html[data-wusool-color-mode="dark"] #mainContent#mainContent.wu-org-branches .wu-branches-hero {
+    background: linear-gradient(130deg, var(--branch-surface), var(--branch-tint)) !important;
+}
+
+#mainContent#mainContent.wu-org-branches .wu-branches-hero::before,
+#mainContent#mainContent.wu-org-branches .wu-branches-hero::after { content: none !important; }
+
+#mainContent#mainContent.wu-org-branches .wu-branches-hero-copy {
+    display: flex !important;
+    flex-direction: column;
+    align-items: flex-start;
+    direction: ltr;
+    margin-right: auto !important;
+    margin-left: 0 !important;
+    text-align: left !important;
+    gap: 0;
+    position: relative !important;
+    z-index: 1;
+}
+
+#mainContent#mainContent.wu-org-branches .wu-branches-hero-copy > :is(h1, p) {
+    margin-block: 0 !important;
+    unicode-bidi: plaintext;
+}
+#mainContent#mainContent.wu-org-branches .wu-branches-hero h1 {
+    font-size: clamp(1.65rem, 2.15vw, 2rem) !important;
+    color: var(--branch-ink) !important;
+    text-align: left !important;
+    line-height: 1.05 !important;
+}
+
+#mainContent .wu-branches-hero .section-label {
+    display: inline-flex;
+    border-radius: 999px;
+    padding: 2px 10px !important;
+    line-height: 16px !important;
+    background: var(--branch-tint);
+    color: var(--branch-accent);
+}
+
+#mainContent .wu-branches-hero #branchesHeroSubtitle { color: var(--branch-ink) !important; line-height: 20px !important; }
+#mainContent .wu-branches-hero #addBranchButton { margin-top: 0; min-height: 32px !important; padding-block: 4px !important; }
+
+#mainContent#mainContent.wu-org-branches .wu-branches-hero > .wu-branches-art {
+    position: absolute !important;
+    inset: auto !important;
+    inset-block: 0 !important;
+    right: 0 !important;
+    width: 60% !important;
+    height: 100% !important;
+    z-index: 0 !important;
+    background: url("/assets/images/organization-branches-hero.png") right bottom / contain no-repeat;
+    pointer-events: none;
+}
+
+#mainContent#mainContent.wu-org-branches :is(.wu-branches-body, .wu-branch-map-wrap) {
+    padding-inline: var(--branch-gutter) !important;
+    max-width: none !important;
+}
+
+#mainContent#mainContent.wu-org-branches :is(.stat-card, .subscription-usage, .filter-card, .branches-card, #wbiAllBar, .wu-branch-map-disclosure > summary, #organizationBranchLocations .wusool-location) {
+    background: var(--branch-surface) !important;
+    border: 1px solid var(--branch-edge) !important;
+    border-radius: 16px !important;
+    box-shadow: var(--branch-shadow);
+}
+
+#mainContent .wu-branch-stats > div { width: 25%; }
+#mainContent#mainContent.wu-org-branches .stat-card { min-height: 78px; padding: 12px 16px !important; }
+#mainContent .stat-icon { background: var(--wu-rd-accent); color: var(--wu-rd-secondary-text); }
+#mainContent .stat-icon.pending { background: var(--wu-rd-warn-bg); color: var(--wu-rd-warn); }
+#mainContent .stat-icon.attention { background: var(--wu-rd-tone-4); color: var(--wu-rd-tone-4-ink); }
+
+#mainContent#mainContent.wu-org-branches :is(.subscription-usage, .filter-card) {
+    margin-bottom: 16px !important;
+    padding: 14px 20px !important;
+}
+
+#mainContent .subscription-usage .progress { background: var(--branch-tint); }
+#mainContent .subscription-usage .progress-bar {
+    background: repeating-linear-gradient(144deg, var(--wu-rd-secondary-fill) 0 23px, var(--wu-rd-secondary-fill) 23px 46px);
+}
+
+#mainContent#mainContent.wu-org-branches #wbiAllBar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+    background: linear-gradient(125deg, var(--branch-tint), var(--branch-surface), var(--branch-tint)) !important;
+    padding: 16px 20px;
+    margin: 0 0 16px;
+}
+
+.wu-branch-ai-icon {
+    display: grid;
+    place-items: center;
+    min-width: 48px;
+    height: 48px;
+    color: #fff;
+    background: linear-gradient(140deg, #00a991, #006a62);
+    border-radius: 12px;
+    font-size: 1.5rem;
+}
+
+#mainContent #wbiAllBar > p:first-of-type { flex: 1 1 250px; margin: 0; }
+#mainContent #wbiAllBar small { display: block; }
+#mainContent #wbiAllBar .wbi-status { flex-basis: 100%; margin: 0; }
+#mainContent #wbiAllBar .wbi-status:empty { display: none; }
+
+#mainContent .branches-card { padding: 0 10px; }
+#mainContent .branches-card > header { padding: 14px 10px !important; }
+#mainContent .branches-card > header i { color: var(--branch-accent); }
+#mainContent .wu-branch-list-count { margin-inline-start: auto; white-space: nowrap; }
+#mainContent .wu-branch-list-count:empty { display: none; }
+#mainContent .branches-table th { white-space: nowrap; font-size: var(--wu-rd-fs-xs); text-transform: uppercase; }
+#mainContent .branches-table td { vertical-align: middle; }
+#mainContent .branches-table tbody tr:hover > td { background: var(--branch-tint); }
+#mainContent .branches-table td img { object-fit: cover; border-radius: 7px; }
+#mainContent .wo-list-foot { padding-inline: 10px; }
+
+.wu-branch-map-wrap { margin-top: 16px; }
+.wu-branch-map-disclosure > summary {
+    display: block;
+    cursor: pointer;
+    padding: 10px 16px;
+    color: var(--branch-ink);
+    font-weight: 700;
+}
+.wu-branch-map-disclosure > summary::after { content: "+"; float: inline-end; }
+.wu-branch-map-disclosure[open] > summary::after { content: "−"; }
+#organizationBranchLocations .wusool-location { margin-top: 14px; padding: 16px; }
+#organizationBranchLocations .location-map { min-height: 230px; height: 250px; border-radius: 12px; }
+
+@media (max-width: 991.98px) {
+    #mainContent#mainContent.wu-org-branches .wu-branches-hero { min-height: 160px !important; padding: 19px 20px !important; }
+    #mainContent .wu-branch-stats > div { width: 50%; }
+    .wu-branches-art { opacity: .28; }
+}
+
+/* v2 (Agent B): stat text never runs past the card; 2 per row until there is room for 4 */
+#mainContent .stat-card > div { min-width: 0; }
+#mainContent .stat-card :is(p, strong) { overflow-wrap: anywhere; }
+@media (max-width: 1199.98px) { #mainContent .wu-branch-stats > div { width: 50%; } }
+
+/* v2 (Agent B): filters go 2x2 until there is room for one row */
+@media (min-width: 768px) and (max-width: 1199.98px) {
+  #mainContent .filter-card .row > [class*="col-"] { flex: 0 0 50%; max-width: 50%; }
+}

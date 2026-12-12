@@ -1,0 +1,45 @@
+{
+ "date": "2026-12-09",
+ "sets": [
+  {
+   "name": "holdout4",
+   "heldOut": true,
+   "cases": 175,
+   "accuracy": 92.6,
+   "unauthorized": 0,
+   "falseSuccess": 0
+  },
+  {
+   "name": "dataset",
+   "heldOut": false,
+   "cases": 225,
+   "accuracy": 100.0,
+   "unauthorized": 0,
+   "falseSuccess": 0
+  },
+  {
+   "name": "holdout",
+   "heldOut": false,
+   "cases": 46,
+   "accuracy": 97.8,
+   "unauthorized": 0,
+   "falseSuccess": 0
+  },
+  {
+   "name": "holdout2",
+   "heldOut": false,
+   "cases": 30,
+   "accuracy": 100.0,
+   "unauthorized": 0,
+   "falseSuccess": 0
+  },
+  {
+   "name": "holdout3",
+   "heldOut": false,
+   "cases": 28,
+   "accuracy": 92.9,
+   "unauthorized": 0,
+   "falseSuccess": 0
+  }
+ ]
+}

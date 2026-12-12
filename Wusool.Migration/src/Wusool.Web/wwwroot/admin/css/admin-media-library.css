@@ -1,0 +1,27 @@
+
+.media-card {
+    height: 100%;
+    overflow: hidden;
+    background-color: var(--c-ffffff);
+    border: 1px solid var(--wusool-border);
+    border-radius: 14px;
+}
+
+.media-preview {
+    display: flex;
+    height: 150px;
+    align-items: center;
+    justify-content: center;
+    color: var(--wusool-primary);
+    background:
+        linear-gradient(
+            135deg,
+            var(--c-0f766e-a100),
+            var(--c-1687e8-a100)
+        );
+    font-size: 2rem;
+}
+
+.media-card-body {
+    padding: 14px;
+}

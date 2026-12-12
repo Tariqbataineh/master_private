@@ -1,0 +1,337 @@
+[
+  {
+    "source": "assets/interaction-theme.js",
+    "target": "src/Wusool.Web/wwwroot/assets/interaction-theme.js",
+    "sha256": "b432404e1286666e26dae7fc1e2e07d94beae87ae44c31061d0a79d144f78ff5",
+    "roles": [
+      "Admin",
+      "Organization"
+    ]
+  },
+  {
+    "source": "assets/vendor/bootstrap-5.3.3/bootstrap.min.css",
+    "target": "src/Wusool.Web/wwwroot/assets/vendor/bootstrap-5.3.3/bootstrap.min.css",
+    "sha256": "3c8f27e6009ccfd710a905e6dcf12d0ee3c6f2ac7da05b0572d3e0d12e736fc8",
+    "roles": [
+      "Admin",
+      "Organization"
+    ]
+  },
+  {
+    "source": "assets/vendor/bootstrap-icons/bootstrap-icons.css",
+    "target": "src/Wusool.Web/wwwroot/assets/vendor/bootstrap-icons/bootstrap-icons.css",
+    "sha256": "4ffa6bea4304d2eda418683f56261685ed47bf00995039f27e5ad62d53938d2d",
+    "roles": [
+      "Admin",
+      "Organization"
+    ]
+  },
+  {
+    "source": "assets/vendor/bootstrap-icons/fonts/bootstrap-icons.woff2",
+    "target": "src/Wusool.Web/wwwroot/assets/vendor/bootstrap-icons/fonts/bootstrap-icons.woff2",
+    "sha256": "476adf42b40325098fcfa8b36ab3e769186bb4f6ce6a249753e2e1a9c22bf99e",
+    "roles": [
+      "Admin"
+    ]
+  },
+  {
+    "source": "assets/vendor/bootstrap-icons/fonts/bootstrap-icons.woff",
+    "target": "src/Wusool.Web/wwwroot/assets/vendor/bootstrap-icons/fonts/bootstrap-icons.woff",
+    "sha256": "bb1de989b83970f6f4e54de1cd974c5cba55b73582da5e1b225a6d0edf029483",
+    "roles": [
+      "Admin"
+    ]
+  },
+  {
+    "source": "admin/css/admin-sidebar.css",
+    "target": "src/Wusool.Web/wwwroot/admin/css/admin-sidebar.css",
+    "sha256": "06dd1fa353782bc1805f83f64c1e0cfdf8adcb083771759623002ac7378413c0",
+    "roles": [
+      "Admin"
+    ]
+  },
+  {
+    "source": "admin/css/admin-common.css",
+    "target": "src/Wusool.Web/wwwroot/admin/css/admin-common.css",
+    "sha256": "12bd2807a60ed1c1cd304343f77c26c60e8219c25103441cafc3c65db58ec5d6",
+    "roles": [
+      "Admin"
+    ]
+  },
+  {
+    "source": "admin/css/admin-organizations.css",
+    "target": "src/Wusool.Web/wwwroot/admin/css/admin-organizations.css",
+    "sha256": "fd54cc7a88eafb756db96dc9292fef4c3c3912bad8db7b050cbedf8f8747fb8e",
+    "roles": [
+      "Admin"
+    ]
+  },
+  {
+    "source": "assets/api-config.js",
+    "target": "src/Wusool.Web/wwwroot/assets/api-config.js",
+    "sha256": "8f5bf2ff54a756d110ca8d1b06afac74e4edd2da76fdd18d94ddfc25447b7b00",
+    "roles": [
+      "Admin",
+      "Organization"
+    ]
+  },
+  {
+    "source": "assets/interaction-policy.js",
+    "target": "src/Wusool.Web/wwwroot/assets/interaction-policy.js",
+    "sha256": "040d43c1865e1b4cab2c3f6d125d936bdd975db974bb937d69e4f890fd6b8e65",
+    "roles": [
+      "Admin",
+      "Organization"
+    ]
+  },
+  {
+    "source": "assets/location-service.js",
+    "target": "src/Wusool.Web/wwwroot/assets/location-service.js",
+    "sha256": "05305a5039bb3cdcb56b2c14a39d62ad510b08e0656a5c1463c600829565ac46",
+    "roles": [
+      "Admin",
+      "Organization"
+    ]
+  },
+  {
+    "source": "assets/branch-workflow.js",
+    "target": "src/Wusool.Web/wwwroot/assets/branch-workflow.js",
+    "sha256": "7540371ffc3b42620e8a17aa5433ca47626a6754c577331bffe8f695a8eef285",
+    "roles": [
+      "Admin",
+      "Organization"
+    ]
+  },
+  {
+    "source": "assets/service-registry.js",
+    "target": "src/Wusool.Web/wwwroot/assets/service-registry.js",
+    "sha256": "105739e9d4f4b27ec66b64464add56b9bf27d4c7a6fcaf72a4065dda9aa8dec8",
+    "roles": [
+      "Admin",
+      "Organization"
+    ]
+  },
+  {
+    "source": "assets/http-client.js",
+    "target": "src/Wusool.Web/wwwroot/assets/http-client.js",
+    "sha256": "701544f260469dbea9c417fcfd639bfcf04710a6d4c5c572f5acb59c71564acd",
+    "roles": [
+      "Admin",
+      "Organization"
+    ]
+  },
+  {
+    "source": "assets/interactions.css",
+    "target": "src/Wusool.Web/wwwroot/assets/interactions.css",
+    "sha256": "8d649a3c49a0a2da3b61c866c500ad9f17af9d6fd01d8ec89e46369aa4464419",
+    "roles": [
+      "Admin",
+      "Organization"
+    ]
+  },
+  {
+    "source": "assets/interaction-i18n.js",
+    "target": "src/Wusool.Web/wwwroot/assets/interaction-i18n.js",
+    "sha256": "cb98958dd85de24f7c5a42b1f9adbf8c5c99a30f7c6f3c26ed0cb6be3c48e8c5",
+    "roles": [
+      "Admin",
+      "Organization"
+    ]
+  },
+  {
+    "source": "assets/interactions.js",
+    "target": "src/Wusool.Web/wwwroot/assets/interactions.js",
+    "sha256": "ebcec6436a38add6b47e9a403f032c5e40d9b2fbe4ce99672268655e7bd6b910",
+    "roles": [
+      "Admin",
+      "Organization"
+    ]
+  },
+  {
+    "source": "assets/form-surfaces.css",
+    "target": "src/Wusool.Web/wwwroot/assets/form-surfaces.css",
+    "sha256": "c1995032489ba37a58ac22cec52d5fc20bc65c644b65c1aaf0bd0e3ca8e0c129",
+    "roles": [
+      "Admin",
+      "Organization"
+    ]
+  },
+  {
+    "source": "assets/theme-surfaces.css",
+    "target": "src/Wusool.Web/wwwroot/assets/theme-surfaces.css",
+    "sha256": "8d08f34be1d371e5f7013093cf4d9511346c06c78874a5ec8d37267e6060136a",
+    "roles": [
+      "Admin",
+      "Organization"
+    ]
+  },
+  {
+    "source": "assets/location-ui.css",
+    "target": "src/Wusool.Web/wwwroot/assets/location-ui.css",
+    "sha256": "3ab39968f44bb2ddcf432aced8d2e6137eb86cd91ca183f6e561296d997ea5ca",
+    "roles": [
+      "Admin",
+      "Organization"
+    ]
+  },
+  {
+    "source": "assets/google-maps-loader.js",
+    "target": "src/Wusool.Web/wwwroot/assets/google-maps-loader.js",
+    "sha256": "13edc70c55701e0354d027b21beca38285f9eaa2ad0689e4d9c16eb69f6237e0",
+    "roles": [
+      "Admin",
+      "Organization"
+    ]
+  },
+  {
+    "source": "assets/location-ui.js",
+    "target": "src/Wusool.Web/wwwroot/assets/location-ui.js",
+    "sha256": "fe1ff71c81bc2893ee73384b515c0104b4dcdb74d7d62a1356a363500e17b549",
+    "roles": [
+      "Admin",
+      "Organization"
+    ]
+  },
+  {
+    "source": "assets/hours-approval.css",
+    "target": "src/Wusool.Web/wwwroot/assets/hours-approval.css",
+    "sha256": "37598f545065370c1ae558c351b1858e3109668914e23a309c8da29433e42a39",
+    "roles": [
+      "Admin"
+    ]
+  },
+  {
+    "source": "assets/preferences.css",
+    "target": "src/Wusool.Web/wwwroot/assets/preferences.css",
+    "sha256": "2b1f380e3eee8cd9cd256299ded2a42692b9fc18277e490675abaf86f0cb57bc",
+    "roles": [
+      "Admin",
+      "Organization"
+    ]
+  },
+  {
+    "source": "assets/preferences.js",
+    "target": "src/Wusool.Web/wwwroot/assets/preferences.js",
+    "sha256": "649cbe5f60e6eba538ae2388198051cfafb86b1b8751ffe82a71ec16b45a0282",
+    "roles": [
+      "Admin",
+      "Organization"
+    ]
+  },
+  {
+    "source": "assets/presentation.css",
+    "target": "src/Wusool.Web/wwwroot/assets/presentation.css",
+    "sha256": "e61e3d1741989b860ab198e37c78ea3e5046fb1f47d0c0c859f99d0556364ea6",
+    "roles": [
+      "Admin",
+      "Organization"
+    ]
+  },
+  {
+    "source": "assets/portal-refinement.css",
+    "target": "src/Wusool.Web/wwwroot/assets/portal-refinement.css",
+    "sha256": "058c689d956198009fc2fbf566781dfa27b69cb019c3c1e080c7a9a9e3a03b86",
+    "roles": [
+      "Admin",
+      "Organization"
+    ]
+  },
+  {
+    "source": "assets/wusool-dark-fix-v3.css",
+    "target": "src/Wusool.Web/wwwroot/assets/wusool-dark-fix-v3.css",
+    "sha256": "23404a53acdc1180d2b0872fd2591835a281982dcdbce952334875460f93c67b",
+    "roles": [
+      "Admin",
+      "Organization"
+    ]
+  },
+  {
+    "source": "assets/vendor/bootstrap-5.3.3/bootstrap.bundle.min.js",
+    "target": "src/Wusool.Web/wwwroot/assets/vendor/bootstrap-5.3.3/bootstrap.bundle.min.js",
+    "sha256": "0833b2e9c3a26c258476c46266e6877fc75218625162e0460be9a3a098a61c6c",
+    "roles": [
+      "Admin",
+      "Organization"
+    ]
+  },
+  {
+    "source": "admin/css/admin-audit-log.css",
+    "target": "src/Wusool.Web/wwwroot/admin/css/admin-audit-log.css",
+    "sha256": "e81c356ddae08490f0147a61412790ff78476a221a206fb18d50a97e5f30dd0f",
+    "roles": [
+      "Admin"
+    ]
+  },
+  {
+    "source": "org/css/branches.css",
+    "target": "src/Wusool.Web/wwwroot/org/css/branches.css",
+    "sha256": "b3bd0960cd38384395b955c811089f29525432ee61c556d5ca1431d968422527",
+    "roles": [
+      "Organization"
+    ]
+  },
+  {
+    "source": "org/css/organization-sidebar.css",
+    "target": "src/Wusool.Web/wwwroot/org/css/organization-sidebar.css",
+    "sha256": "cbc3157d691c40b3a8887581b04efc3c0d7b92bf0c1b393fc70c9fbe2ff2560d",
+    "roles": [
+      "Organization"
+    ]
+  },
+  {
+    "source": "assets/platform-runtime.css",
+    "target": "src/Wusool.Web/wwwroot/assets/platform-runtime.css",
+    "sha256": "567a17e3fe9f96dd0a618a535f34a56f6e4773b95cefcd25c60fc582e50d240e",
+    "roles": [
+      "Organization"
+    ]
+  },
+  {
+    "source": "org/css/add-branch.css",
+    "target": "src/Wusool.Web/wwwroot/org/css/add-branch.css",
+    "sha256": "9188b0094ca82008ad0cff043f045f851c5d3de159ddd02705fc9a8a8aee6979",
+    "roles": [
+      "Organization"
+    ]
+  },
+  {
+    "source": "org/css/edit-branch.css",
+    "target": "src/Wusool.Web/wwwroot/org/css/edit-branch.css",
+    "sha256": "089195b9d9ca64392bb8a586b84f5d9fcca062496c33c2c0d76611e8a70b64e4",
+    "roles": [
+      "Organization"
+    ]
+  },
+  {
+    "source": "org/css/branch-working-hours.css",
+    "target": "src/Wusool.Web/wwwroot/org/css/branch-working-hours.css",
+    "sha256": "b91a64c5195ee684d671ff9a2ab5b9f07b0a09103453754db0e89251c3da0bdd",
+    "roles": [
+      "Organization"
+    ]
+  },
+  {
+    "source": "org/css/notifications.css",
+    "target": "src/Wusool.Web/wwwroot/org/css/notifications.css",
+    "sha256": "02cd3bd1e8fa1c434979dde7eacb2ededefcd2dc739919b8c9c60fbd545397a9",
+    "roles": [
+      "Organization"
+    ]
+  },
+  {
+    "source": "admin/components/admin-sidebar.html",
+    "target": "src/Wusool.Web/wwwroot/admin/components/admin-sidebar.html",
+    "sha256": "038e3fd12aab7f3cdc1987591fc58e6a002d8cfbe82a396fcce1699f9af242fd",
+    "roles": [
+      "Admin"
+    ]
+  },
+  {
+    "source": "org/components/organization-sidebar.html",
+    "target": "src/Wusool.Web/wwwroot/org/components/organization-sidebar.html",
+    "sha256": "e99e981d1a6961dc357e4defb946b7aa26b7c4fc61009d633ea3d52699cdaacc",
+    "roles": [
+      "Organization"
+    ]
+  }
+]

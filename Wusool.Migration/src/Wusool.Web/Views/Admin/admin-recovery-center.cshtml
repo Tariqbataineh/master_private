@@ -1,0 +1,118 @@
+@model Wusool.Web.Models.AdminPages.AdminPageViewModel
+@{ Layout = "~/Views/Shared/_AdminLayout.cshtml"; ViewData["Unified"] = true; }
+@section PortalStyles {
+    <link rel="stylesheet" href="/admin/css/dashboard-reference.css" asp-append-version="true">
+    <link rel="stylesheet" href="/admin/css/management-reference.css" asp-append-version="true">
+}
+@section Head {
+<script src="/migration/public/incidents.js"></script><link rel="icon" href="/migration/admin/favicon.ico"><meta name="wusool-server-portal" content="Admin"><script src="/migration/admin/preferences-memory.js"></script><script defer src="/migration/frontend/presentation-fixes.js"></script>
+<script src="../../assets/interaction-theme.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recovery Center | Wusool</title>
+
+    <link href="../../assets/vendor/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
+    <link href="../../assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/admin-sidebar.css">
+    <link rel="stylesheet" href="../css/admin-common.css">
+    <link rel="stylesheet" href="../css/admin-recovery-center.css">
+<script src="../../assets/api-config.js"></script>
+<script src="../../assets/interaction-policy.js"></script>
+
+
+<script src="../../assets/service-registry.js"></script>
+
+<script src="/migration/admin/mvc-http.js"></script><script src="/migration/management/validation.js"></script><script src="/migration/management/boundary.js"></script><script src="/migration/admin/boundary.js"></script><script src="/migration/management/page-runtime.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+<script src="/migration/frontend/legacy-live.js"></script>
+
+
+
+
+<link rel="stylesheet" href="../../assets/interactions.css"/>
+<script src="../../assets/interaction-i18n.js"></script>
+<script defer src="../../assets/interactions.js"></script>
+<link rel="stylesheet" href="../../assets/form-surfaces.css"/>
+<link rel="stylesheet" href="../../assets/theme-surfaces.css"/>
+<link rel="stylesheet" href="../../assets/preferences.css">
+<script defer src="../../assets/preferences.js"></script>
+<link rel="stylesheet" href="../../assets/presentation.css">
+<link rel="stylesheet" href="../../assets/portal-refinement.css">
+@await Html.PartialAsync("_Design")
+<link rel="stylesheet" href="../../assets/wusool-dark-fix-v3.css" data-wusool-dark-fix="v3">
+
+<meta name="wusool-admin-razor" content="compiled">
+}
+
+
+<div class="admin-layout">
+    <div id="adminSidebarContainer"></div>
+
+    <main id="adminManagement" class="main-content" data-admin-reference="recovery-center">
+        <header class="page-header wu-management-hero">
+            <div class="container-fluid px-3 px-md-4 px-xl-5 py-4">
+                <p class="page-label mb-2">DATA SAFETY</p>
+                <h1 class="display-6 fw-bold mb-2">Recovery Center</h1>
+                <p class="text-secondary mb-0">Restore soft-deleted platform data before permanent deletion.</p>
+            </div>
+        <div class="wu-management-art" aria-hidden="true"><i class="bi bi-arrow-repeat wu-banner-symbol"></i></div>
+        </header>
+
+        <div class="container-fluid wu-management-body">
+            <section id="recoveryOverview" class="row g-3" aria-label="Recovery totals"></section>
+            <div class="wu-system-columns">
+                <section class="content-card" aria-labelledby="recoveryListTitle">
+                    <h2 class="h5" id="recoveryListTitle">Recoverable records</h2>
+                    <p class="text-secondary">Find deleted organizations, branches and reviews.</p>
+                    <div class="wu-system-filters">
+                        <input id="recoverySearch" class="form-control" type="search" placeholder="Search recoverable records…" aria-label="Search recoverable records">
+                        <select id="recoveryKind" class="form-select" aria-label="Record type">
+                            <option value="">All types</option><option value="organizations">Organizations</option><option value="branches">Branches</option><option value="reviews">Reviews</option>
+                        </select>
+                    </div>
+                    <div id="recoveryRecords" aria-live="polite"></div>
+                    <div class="wu-list-footer"><span id="recoveryRange"></span><nav id="recoveryPager" class="wu-list-pager" aria-label="Recovery pages"></nav></div>
+                </section>
+                <aside class="content-card">
+                    <h2 class="h5">Restore Data</h2>
+                    <p>Select Restore next to a record to review the action and enter an audit reason.</p>
+                    <p>Organizations and branches return inactive or unpublished. Reviews return hidden.</p>
+                    <h3 class="h6">Backup &amp; Recovery Status</h3>
+                    <p class="text-secondary mb-0">Database backup status and restore points are unavailable in this portal.</p>
+                </aside>
+            </div>
+        </div>
+    </main>
+</div>
+
+<script src="../../assets/vendor/bootstrap-5.3.8/bootstrap.bundle.min.js"></script>
+
+    
+    
+    
+<script src="/migration/frontend/admin-sidebar.js"></script>
+
+    
+    
+    
+    
+    
+<script src="/migration/admin/start.js" asp-append-version="true"></script>

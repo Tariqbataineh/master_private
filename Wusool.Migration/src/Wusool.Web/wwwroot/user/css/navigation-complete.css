@@ -1,0 +1,45 @@
+.completion-section {
+  min-height: calc(100vh - 170px);
+  display: flex;
+  align-items: center;
+  background:
+    radial-gradient(circle at top right, var(--c-25c7bd-a200), transparent 35%),
+    var(--c-f8fbfb);
+}
+
+.completion-card {
+  max-width: 850px;
+  border: 1px solid var(--c-d4e4e2);
+  border-radius: 1.5rem;
+  background: var(--c-ffffff);
+  box-shadow: 0 1.25rem 3rem var(--c-0f2747-a100);
+}
+
+.completion-icon {
+  width: 5rem;
+  height: 5rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--c-ffffff);
+  background: var(--c-0f766e);
+  font-size: 2.5rem;
+}
+
+.completion-summary > div {
+  padding: 1rem;
+  border-radius: 1rem;
+  background: var(--c-edf8f7);
+}
+
+.completion-summary dt {
+  color: var(--c-64748b);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.completion-summary dd {
+  margin-bottom: 0;
+  color: var(--c-0f2747);
+  font-weight: 700;
+}

@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>اختبار دقة الـ AI</title>
+<style>
+:root{--bg:#eef6f5;--card:#fff;--ink:#0b2f2c;--muted:#546e6b;--line:#cfe3e0;--ok:#0a7a4f;--bad:#b42318;--warn:#a15c00;--acc:#0f766e}
+@media (prefers-color-scheme:dark){:root{--bg:#06141a;--card:#0d252d;--ink:#eafffb;--muted:#9fbdb8;--line:#1f4650;--ok:#34d399;--bad:#f87171;--warn:#fbbf24;--acc:#2dd4bf}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Segoe UI",Tahoma,sans-serif}
+main{max-width:640px;margin:0 auto;padding:14px 14px 80px;display:grid;gap:14px}
+h1{font-size:1.3rem;margin:6px 0 0}h2{font-size:1.05rem;margin:0 0 8px}p{margin:0}.muted{color:var(--muted);font-size:.9rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.pick{border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);padding:0;overflow:hidden;font:inherit;cursor:pointer;text-align:start}
+.pick img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}.pick b{display:block;padding:6px 8px;font-size:.92rem}
+.pick[aria-pressed=true]{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 30%,transparent)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.btn.main{background:var(--acc);border-color:var(--acc);color:#04201d}.btn:disabled{opacity:.5}
+.verdict{border-radius:14px;padding:12px;font-weight:700;margin:10px 0}
+.verdict.right{background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok)}
+.verdict.wrong{background:color-mix(in srgb,var(--bad) 18%,transparent);color:var(--bad)}
+.verdict.top3,.verdict.miss{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn)}
+.shots{display:flex;gap:6px;margin:8px 0}.shots img{height:70px;border-radius:10px}
+table{width:100%;border-collapse:collapse;font-size:.9rem}td,th{padding:5px 4px;border-bottom:1px solid var(--line);text-align:start}
+.big{font-size:2rem;font-weight:800}.row{display:flex;gap:8px}.row>*{flex:1}
+textarea{width:100%;min-height:90px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px;font:12px monospace;direction:ltr}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <h1>اختبار دقة الـ AI</h1>
+  <p class="muted">١) اختر المكان اللي واقف فيه فعلاً. ٢) صوّر. ٣) شوف إذا الـ AI عرف. كرر من أماكن وزوايا مختلفة.</p>
+
+  <section class="card"><h2>١) وين واقف هلأ؟</h2><div class="grid" id="places"></div></section>
+
+  <section class="card" id="shoot" hidden>
+    <h2>٢) صوّر المكان</h2>
+    <input type="file" id="file" accept="image/*" capture="environment" hidden>
+    <button class="btn main" id="snap" type="button">📷 صوّر</button>
+    <p class="muted" id="busy" hidden>عم أتعرّف على المكان…</p>
+    <div id="out" hidden></div>
+  </section>
+
+  <section class="card">
+    <h2>النتيجة التراكمية</h2>
+    <div class="row"><div><div class="big" id="pct">—</div><p class="muted">صح لما جاوب لحاله</p></div><div><div class="big" id="top3">—</div><p class="muted">المكان الصح بين أول ٣</p></div></div>
+    <table id="tally"></table>
+    <details style="margin-top:10px"><summary>حسب المكان</summary><table id="byPlace"></table></details>
+    <div class="row" style="margin-top:10px"><button class="btn" id="copy" type="button">انسخ النتائج</button><button class="btn" id="reset" type="button">صفّر</button></div>
+    <textarea id="export" readonly hidden></textarea>
+  </section>
+</main>
+<script>
+"use strict";
+const KEY="oig-accuracy-v1";
+let places=[],truth=null,shots=[],last=null;
+const $=id=>document.getElementById(id);
+const store={get(){try{return JSON.parse(localStorage.getItem(KEY))||[]}catch{return[]}},set(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch{}}};
+const name=id=>(places.find(p=>p.id===id)||{}).name||id;
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+
+async function init(){
+  places=(await (await fetch("/api/places?lang=ar")).json()).filter(p=>p.thumb);
+  const g=$("places");g.replaceChildren(...places.map(p=>{const b=el("button","pick");b.type="button";b.setAttribute("aria-pressed","false");
+    const i=el("img");i.src=p.thumb;i.alt="";b.append(i,el("b","",p.name));b.onclick=()=>{truth=p.id;clearAttempt();g.querySelectorAll(".pick").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));$("shoot").hidden=false;$("shoot").scrollIntoView({behavior:"smooth"});};return b;}));
+  paintStats();
+}
+function clearAttempt(){shots=[];last=null;$("out").hidden=true;$("out").replaceChildren();}
+
+// Photo -> small JPEG as base64 using only long-standing image APIs: some phone browsers (in-app browsers,
+// older Safari) lack the newer ones. Drawing an <img> applies the camera's rotation on current browsers.
+async function photoData(file) {
+  const url = URL.createObjectURL(file);
+  try {
+    const img = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error("لا أستطيع قراءة الصورة")); i.src = url; });
+    const s = Math.min(1, 960 / Math.max(img.naturalWidth, img.naturalHeight));
+    const c = document.createElement("canvas");
+    c.width = Math.max(1, Math.round(img.naturalWidth * s)); c.height = Math.max(1, Math.round(img.naturalHeight * s));
+    c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+    const dataUrl = c.toDataURL("image/jpeg", 0.88);
+    return { b64: dataUrl.split(",")[1], url: dataUrl };
+  } finally { URL.revokeObjectURL(url); }
+}
+
+$("snap").onclick=()=>$("file").click();
+$("file").onchange=async e=>{
+  const f=e.target.files[0];e.target.value="";if(!f||!truth)return;
+  if(shots.length>=3)clearAttempt();
+  $("busy").hidden=false;$("snap").disabled=true;
+  try{
+    shots.push(await photoData(f));
+    const r=await fetch("/api/locate-many",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({photos:shots.map(s=>s.b64)})});
+    if(!r.ok)throw new Error("HTTP "+r.status);
+    last=await r.json();show();
+  }catch(err){shots.pop();$("out").hidden=false;$("out").replaceChildren(el("p","verdict wrong","صار خطأ: "+err.message));}
+  finally{$("busy").hidden=true;$("snap").disabled=false;}
+};
+
+function verdictOf(a){
+  const ids=(a.candidates||[]).map(c=>c.id);
+  if(a.confident&&a.auto)return a.auto===truth?"right":"wrong";
+  return ids.includes(truth)?"top3":"miss";
+}
+function show(){
+  const v=verdictOf(last),ids=(last.candidates||[]).map(c=>c.id);
+  const out=$("out");out.hidden=false;out.replaceChildren();
+  const strip=el("div","shots");for(const s of shots){const i=el("img");i.src=s.url;i.alt="";strip.append(i)}out.append(strip);
+  const text={right:"✅ صح — عرف المكان لحاله: "+name(last.auto),
+    wrong:"❌ غلط — قال: "+name(last.auto)+" (المكان الحقيقي: "+name(truth)+")",
+    top3:"🟡 مش متأكد، بس المكان الصح بين اقتراحاته: "+ids.map(name).join("، "),
+    miss:"🔴 مش متأكد، والمكان الصح مش بين اقتراحاته: "+(ids.map(name).join("، ")||"لا شي")}[v];
+  out.append(el("div","verdict "+v,text));
+  out.append(el("p","muted","عدد الصور: "+shots.length+" من ٣"));
+  const row=el("div","row");row.style.marginTop="10px";
+  if(v!=="right"&&shots.length<3){const m=el("button","btn main","📷 صورة ثانية من زاوية مختلفة ("+(shots.length+1)+" من ٣)");m.type="button";m.onclick=()=>$("file").click();out.append(m);}
+  const save=el("button","btn","سجّل النتيجة وجرّب مرة ثانية");save.type="button";save.style.marginTop="8px";save.onclick=record;out.append(save);
+}
+function record(){
+  if(!last)return;
+  const all=store.get();all.push({truth,photos:shots.length,verdict:verdictOf(last),auto:last.auto||null,top3:(last.candidates||[]).map(c=>c.id),at:new Date().toISOString()});
+  store.set(all);clearAttempt();paintStats();$("shoot").scrollIntoView({behavior:"smooth"});
+}
+const pct=(a,b)=>b?Math.round(100*a/b)+"%":"—";
+function paintStats(){
+  const all=store.get(),c=k=>all.filter(x=>x.verdict===k).length;
+  const right=c("right"),wrong=c("wrong"),top3=c("top3"),miss=c("miss"),answered=right+wrong;
+  $("pct").textContent=pct(right,answered);
+  $("top3").textContent=pct(all.filter(x=>x.verdict==="right"||x.verdict==="top3"||(x.verdict==="wrong"&&x.top3.includes(x.truth))).length,all.length);
+  const rows=[["عدد التجارب",all.length],["عرف لحاله وصح ✅",right],["عرف لحاله وغلط ❌",wrong],["مش متأكد والصح بين الاقتراحات 🟡",top3],["مش متأكد والصح مش بينهم 🔴",miss]];
+  for(const n of [1,2,3]){const g=all.filter(x=>x.photos===n);rows.push(["بـ "+n+" صور: صح/جاوب",g.filter(x=>x.verdict==="right").length+"/"+g.filter(x=>x.verdict==="right"||x.verdict==="wrong").length]);}
+  $("tally").replaceChildren(...rows.map(([a,b])=>{const tr=el("tr");tr.append(el("td","",a),el("td","",String(b)));return tr;}));
+  const bp=places.map(p=>{const g=all.filter(x=>x.truth===p.id);return [p.name,g.length,g.filter(x=>x.verdict==="right").length,g.filter(x=>x.verdict==="wrong").length]}).filter(r=>r[1]);
+  const head=el("tr");head.append(el("th","","المكان"),el("th","","تجارب"),el("th","","صح"),el("th","","غلط"));
+  $("byPlace").replaceChildren(head,...bp.map(r=>{const tr=el("tr");for(const v of r)tr.append(el("td","",String(v)));return tr;}));
+}
+$("reset").onclick=()=>{if(confirm("تصفّر كل النتائج؟")){store.set([]);paintStats();}};
+$("copy").onclick=async()=>{
+  const text=JSON.stringify(store.get());const box=$("export");box.hidden=false;box.value=text;box.select();
+  try{await navigator.clipboard.writeText(text);}catch{try{document.execCommand("copy")}catch{}}
+};
+init();
+</script>
+</body>
+</html>

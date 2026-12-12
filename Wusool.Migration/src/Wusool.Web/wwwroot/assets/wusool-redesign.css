@@ -1,0 +1,799 @@
+/* =====================================================================
+   WUSOOL REDESIGN v1 — premium SaaS layer for the Admin, Organization
+   and User portals plus non-cinematic public pages.
+
+   Source of truth for every value below: the --wu-rd-* tokens declared in
+   wusool-design.css. This file only consumes them (no raw colors / fonts).
+
+   PROTECTED: the Home and Login/Register animation pages never load this
+   file (see _PublicLayout / the layouts' link tags). Nothing here targets
+   the cinematic scene, login-scene, auth-cinematic or wusool-motion.
+
+   Specificity: legacy portal sheets are !important-heavy, so every rule is
+   prefixed with `html:root:root:root:root:root:root body` (+ !important where legacy uses it).
+   ===================================================================== */
+
+/* ---------- 0. Dark-mode token swap (light values live in wusool-design.css) ---------- */
+html[data-wusool-color-mode="dark"]{
+  --wu-rd-canvas:var(--wu-rd-d-canvas);
+  --wu-rd-surface:var(--wu-rd-d-surface);
+  --wu-rd-surface-2:var(--wu-rd-d-surface-2);
+  --wu-rd-text:var(--wu-rd-d-text);
+  --wu-rd-muted:var(--wu-rd-d-muted);
+  --wu-rd-border:var(--wu-rd-d-border);
+  --wu-rd-accent:var(--wu-rd-d-accent);
+  --wu-rd-link:var(--wu-rd-d-link);
+  --wu-rd-hero:var(--wu-rd-d-hero);--wu-rd-hero-border:var(--wu-rd-d-hero-border);
+  --wu-rd-on-hero:var(--wu-rd-d-on-hero);--wu-rd-on-hero-muted:var(--wu-rd-d-on-hero-muted);
+  --wu-rd-border-strong:#2c5058;--wu-rd-primary:#0f766e;--wu-rd-secondary-text:#5eead4;
+  --wu-rd-ok:#86efac;--wu-rd-ok-bg:#12351f;--wu-rd-warn:#fcd34d;--wu-rd-warn-bg:#3a2a0b;--wu-rd-err:#fca5a5;--wu-rd-err-bg:#3b1414;--wu-rd-info:#93c5fd;--wu-rd-info-bg:#14264a;
+  --wu-rd-shadow:0 1px 2px rgb(0 0 0 / .4),0 10px 30px rgb(0 0 0 / .28);
+}
+
+/* ---------- 1. Canvas ---------- */
+html:root:root:root:root:root:root body:not(.wu-rd-skip){
+  background:var(--wu-rd-canvas) !important;
+  color:var(--wu-rd-text);
+}
+
+/* ---------- 2. Sidebar: persistent labelled rail on desktop (reference shell) ---------- */
+@media (min-width:1200px){
+  html:root:root:root:root:root:root{ --wr-collapsed:var(--wu-rd-sidebar-w); --wr-expanded:var(--wu-rd-sidebar-w); --sidebar-width:var(--wu-rd-sidebar-w); --organization-sidebar-width:var(--wu-rd-sidebar-w) }
+  /* labels stay visible even when the legacy hover-rail logic thinks it is collapsed */
+  html:root:root:root:root:root:root body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail:not(:hover):not(:focus-within) :is(.wr-label,.brand-link > div,.sidebar-brand > span:not(.sidebar-brand-icon),.wr-me-text,.badge){opacity:1 !important;transform:none !important;pointer-events:auto !important}
+  html:root:root:root:root:root:root body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail:not(:hover):not(:focus-within) :is(.sidebar-section-title,.sidebar-label){color:var(--wu-rd-side-muted) !important}
+  html:root:root:root:root:root:root body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail:not(:hover):not(:focus-within) :is(.wr-foot > .wusool-preferences,.wr-logout){display:flex !important}
+  html:root:root:root:root:root:root body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail:not(:hover):not(:focus-within) .wo-theme-switch{padding:0 14px !important;justify-content:flex-start !important;gap:12px !important}
+  html:root:root:root:root:root:root body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail:not(:hover):not(:focus-within) .wo-theme-switch span{opacity:1 !important;width:auto !important}
+}
+html:root:root:root:root:root:root body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail{
+  background:linear-gradient(180deg,var(--wu-rd-sidebar) 0%,var(--wu-rd-sidebar-2) 100%) !important;
+  border-inline-end:1px solid var(--wu-rd-side-line) !important;
+  box-shadow:none !important;
+}
+html:root:root:root:root:root:root body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail :is(.nav-link,.sidebar-link){
+  min-height:44px;border-radius:var(--wu-rd-r-md) !important;padding:10px 14px !important;
+  color:var(--wu-rd-side-text) !important;font-weight:600;font-size:.9rem;
+  transition:background-color var(--wu-rd-t),color var(--wu-rd-t) !important;
+}
+html:root:root:root:root:root:root body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail :is(.nav-link,.sidebar-link):hover{background:var(--wu-rd-side-hover) !important}
+html:root:root:root:root:root:root body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail :is(.nav-link,.sidebar-link).active{
+  background:var(--wu-rd-sidebar-active) !important;color:var(--wu-rd-on-primary) !important;box-shadow:0 6px 16px rgb(0 0 0 / .22) !important;
+}
+html:root:root:root:root:root:root body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail :is(.nav-link,.sidebar-link) > i{font-size:1.15rem;opacity:.95}
+html:root:root:root:root:root:root body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail :is(.sidebar-section-title,.sidebar-label){
+  font-size:var(--wu-rd-fs-xs,.75rem) !important;letter-spacing:.12em;font-weight:700;margin-top:18px !important;
+}
+html:root:root:root:root:root:root body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail .wr-logout{border-radius:var(--wu-rd-r-md) !important}
+
+/* ---------- 3. Topbar ---------- */
+html:root:root:root:root:root:root body .wo-topbar{
+  background:var(--wu-rd-surface) !important;color:var(--wu-rd-text) !important;
+  border:0 !important;border-bottom:1px solid var(--wu-rd-border) !important;border-radius:0 !important;
+  box-shadow:0 1px 0 var(--wu-rd-border) !important;min-height:var(--wu-rd-topbar-h);
+}
+html:root:root:root:root:root:root body .wo-topbar .wo-topbar-title{color:var(--wu-rd-text) !important;font-weight:800}
+html:root:root:root:root:root:root body .wo-topbar :is(.wo-org-pill,.wo-bell,.wo-avatar){
+  background:var(--wu-rd-accent) !important;color:var(--wu-rd-link) !important;border:1px solid var(--wu-rd-border) !important;border-radius:var(--wu-rd-r-pill) !important;
+}
+html:root:root:root:root:root:root body .wo-topbar .wo-bell{border-radius:var(--wu-rd-r-md) !important;background:var(--wu-rd-surface) !important}
+html:root:root:root:root:root:root body .wo-topbar .wo-sep{background:var(--wu-rd-border) !important}
+
+/* ---------- 4. Page header: compact light hero (photo + scene chips removed) ---------- */
+html.wo:root:root:root:root:root:root body main :is(.page-header,.wu-primary-heading,.dashboard-hero,.welcome-section){
+  background:var(--wu-rd-hero) !important;background-image:var(--wu-rd-hero) !important;
+  border:1px solid var(--wu-rd-hero-border) !important;border-radius:var(--wu-rd-r-xl) !important;
+  margin:0 0 var(--wu-rd-gap) !important;box-shadow:var(--wu-rd-shadow) !important;
+  color:var(--wu-rd-on-hero) !important;overflow:hidden;min-height:0 !important;position:relative;
+}
+html.wo:root:root:root:root:root:root body main :is(.page-header,.wu-primary-heading,.dashboard-hero,.welcome-section)::before,
+html.wo:root:root:root:root:root:root body main :is(.page-header,.wu-primary-heading,.dashboard-hero,.welcome-section)::after{content:none !important;display:none !important;background:none !important}
+html.wo:root:root:root:root:root:root body main :is(.page-header,.wu-primary-heading,.dashboard-hero,.welcome-section) :is(h1,h2,.page-title,.display-5,.display-6){color:var(--wu-rd-on-hero) !important;-webkit-text-fill-color:currentColor !important;font-weight:800;letter-spacing:-.01em;text-shadow:none !important}
+html.wo:root:root:root:root:root:root body main :is(.page-header,.wu-primary-heading,.dashboard-hero,.welcome-section) :is(p,.page-subtitle,.text-muted,.text-secondary,small,.lead){color:var(--wu-rd-on-hero-muted) !important;-webkit-text-fill-color:currentColor !important;text-shadow:none !important}
+html.wo:root:root:root:root:root:root body main :is(.page-header,.wu-primary-heading,.dashboard-hero,.welcome-section) :is(.page-label,.eyebrow,.hero-eyebrow,.section-kicker){
+  background:var(--wu-rd-accent) !important;color:var(--wu-rd-secondary-text) !important;border:1px solid var(--wu-rd-hero-border) !important;border-radius:var(--wu-rd-r-pill);padding:4px 12px;font-weight:700;letter-spacing:.1em;font-size:var(--wu-rd-fs-xs,.75rem)
+}
+html.wo:root:root:root:root:root:root body main :is(.page-header,.wu-primary-heading,.dashboard-hero,.welcome-section) .container-fluid{padding-block:22px !important}
+html.wo:root:root:root:root:root:root body main :is(.page-header,.wu-primary-heading,.dashboard-hero,.welcome-section) :is(.badge,.pill,.chip){background:var(--wu-rd-surface) !important;color:var(--wu-rd-primary) !important;border:1px solid var(--wu-rd-hero-border) !important}
+
+/* KPI rows: wrapping flex that stretches the last row (no orphan gaps) */
+html:root:root:root:root:root:root body main :is(#statsContainer,#statsGrid,.stats-grid,#kpiContainer).row{display:flex !important;flex-wrap:wrap;gap:var(--wu-rd-gap);margin:0 !important}
+html:root:root:root:root:root:root body main :is(#statsContainer,#statsGrid,.stats-grid,#kpiContainer).row > *{flex:1 1 230px !important;width:auto !important;max-width:none !important;padding:0 !important;margin:0 !important}
+
+/* ---------- 5. Cards (reusable families) ---------- */
+html:root:root:root:root:root:root body main :is(.content-card,.card,.builder-card,.filter-card,.table-card,.panel,.dashboard-card):not(.stat-card){
+  background:var(--wu-rd-surface) !important;color:var(--wu-rd-text);
+  border:1px solid var(--wu-rd-border) !important;border-radius:var(--wu-rd-r-lg) !important;
+  box-shadow:var(--wu-rd-shadow) !important;
+  transition:box-shadow var(--wu-rd-t),transform var(--wu-rd-t),border-color var(--wu-rd-t);
+}
+html:root:root:root:root:root:root body main :is(.content-card,.card):not(.stat-card):hover{border-color:var(--wu-rd-border-strong) !important}
+html:root:root:root:root:root:root body main :is(.content-card,.card) > :is(h2,h3,.card-title){color:var(--wu-rd-text)}
+/* card header eyebrow */
+html:root:root:root:root:root:root body main :is(.content-card,.card) :is(.section-eyebrow,.eyebrow,.card-label){color:var(--wu-rd-secondary-text) !important;letter-spacing:.1em;font-weight:700;font-size:var(--wu-rd-fs-xs,.75rem)}
+
+/* KPI card family */
+html:root:root:root:root:root:root body main .stat-card{
+  background:var(--wu-rd-surface) !important;border:1px solid var(--wu-rd-border) !important;border-radius:var(--wu-rd-r-lg) !important;
+  box-shadow:var(--wu-rd-shadow) !important;padding:18px !important;position:relative;overflow:hidden;
+}
+html:root:root:root:root:root:root body main .stat-card::before{content:none !important}
+html:root:root:root:root:root:root body main .stat-card::after{content:"";position:absolute;inset-inline-end:-24px;inset-block-start:-24px;width:84px;height:84px;border-radius:50%;background:var(--wu-rd-accent);opacity:.65;pointer-events:none}
+html:root:root:root:root:root:root body main .stat-card :is(.stat-icon,.icon,.stat-card-icon){
+  background:var(--wu-rd-accent) !important;color:var(--wu-rd-primary) !important;border-radius:var(--wu-rd-r-md) !important;position:relative;z-index:1;
+}
+html:root:root:root:root:root:root body main .stat-card :is(.stat-value,.value,h3,strong){color:var(--wu-rd-text) !important;font-weight:800;font-size:clamp(1.6rem,1.2rem + 1vw,2.1rem);line-height:1.1}
+html:root:root:root:root:root:root body main .stat-card :is(.stat-label,.label,small,span){color:var(--wu-rd-muted)}
+/* tonal rotation so KPI tiles are not identical */
+html:root:root:root:root:root:root body main :is(.col-xl-3,.col-sm-6,.col-md-4):nth-child(4n+2) .stat-card :is(.stat-icon,.icon,.stat-card-icon){background:var(--wu-rd-tone-2) !important;color:var(--wu-rd-tone-2-ink) !important}
+html:root:root:root:root:root:root body main :is(.col-xl-3,.col-sm-6,.col-md-4):nth-child(4n+3) .stat-card :is(.stat-icon,.icon,.stat-card-icon){background:var(--wu-rd-tone-3) !important;color:var(--wu-rd-tone-3-ink) !important}
+html:root:root:root:root:root:root body main :is(.col-xl-3,.col-sm-6,.col-md-4):nth-child(4n+4) .stat-card :is(.stat-icon,.icon,.stat-card-icon){background:var(--wu-rd-tone-4) !important;color:var(--wu-rd-tone-4-ink) !important}
+
+/* Featured (dark-teal) card: opt-in class, reusable on any card */
+html:root:root:root:root:root:root body main .wu-card--featured{
+  background:linear-gradient(145deg,var(--wu-rd-primary),var(--wu-rd-sidebar)) !important;color:var(--wu-rd-on-primary) !important;border-color:transparent !important;
+}
+html:root:root:root:root:root:root body main .wu-card--featured :is(h1,h2,h3,p,span,small,strong){color:inherit !important}
+
+/* ---------- 6. Tables ---------- */
+html:root:root:root:root:root:root body main .table{
+  --bs-table-bg:transparent;--bs-table-color:var(--wu-rd-text);--bs-table-border-color:var(--wu-rd-border);
+  color:var(--wu-rd-text) !important;margin-bottom:0;
+}
+html:root:root:root:root:root:root body main .table > thead > tr > th{
+  background:var(--wu-rd-surface-2) !important;color:var(--wu-rd-muted) !important;
+  font-size:var(--wu-rd-fs-xs,.75rem);font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  border-bottom:1px solid var(--wu-rd-border) !important;padding:12px 16px;white-space:nowrap;
+}
+html:root:root:root:root:root:root body main .table > tbody > tr > td{padding:13px 16px;vertical-align:middle;border-color:var(--wu-rd-border) !important;background:transparent !important;color:var(--wu-rd-text)}
+html:root:root:root:root:root:root body main .table > tbody > tr:hover > td{background:var(--wu-rd-accent) !important}
+html:root:root:root:root:root:root body main .table-responsive{border-radius:var(--wu-rd-r-md);scrollbar-width:thin}
+
+/* ---------- 7. Buttons ---------- */
+html:root:root:root:root:root:root body main :is(.btn-primary,.btn-success){
+  background:var(--wu-rd-primary) !important;border:1px solid var(--wu-rd-primary) !important;color:var(--wu-rd-on-primary) !important;
+  border-radius:var(--wu-rd-r-md) !important;font-weight:700;min-height:42px;box-shadow:0 4px 12px rgb(6 78 75 / .22) !important;
+  transition:background-color var(--wu-rd-t),transform var(--wu-rd-t),box-shadow var(--wu-rd-t);
+}
+html:root:root:root:root:root:root body main :is(.btn-primary,.btn-success):hover{background:var(--wu-rd-sidebar-active) !important;border-color:var(--wu-rd-sidebar-active) !important;transform:translateY(-1px)}
+html:root:root:root:root:root:root body main :is(.btn-outline-primary,.btn-outline-secondary,.btn-light,.btn-outline-success){
+  background:var(--wu-rd-surface) !important;color:var(--wu-rd-link) !important;border:1px solid var(--wu-rd-border-strong) !important;
+  border-radius:var(--wu-rd-r-md) !important;font-weight:600;min-height:42px;
+}
+html:root:root:root:root:root:root body main :is(.btn-outline-primary,.btn-outline-secondary,.btn-light,.btn-outline-success):hover{background:var(--wu-rd-accent) !important}
+html:root:root:root:root:root:root body main .btn:focus-visible{outline:3px solid var(--wu-rd-focus) !important;outline-offset:2px}
+
+/* ---------- 8. Forms ---------- */
+html:root:root:root:root:root:root body :is(main,.modal) :is(.form-control,.form-select,textarea,input[type=text],input[type=search],input[type=email],input[type=number],input[type=date],input[type=time],input[type=password]):not([type=checkbox]):not([type=radio]){
+  background:var(--wu-rd-surface) !important;color:var(--wu-rd-text) !important;
+  border:1px solid var(--wu-rd-border-strong) !important;border-radius:var(--wu-rd-r-sm) !important;min-height:42px;
+  transition:border-color var(--wu-rd-t),box-shadow var(--wu-rd-t);
+}
+html:root:root:root:root:root:root body :is(main,.modal) :is(.form-control,.form-select,textarea):focus{
+  border-color:var(--wu-rd-secondary) !important;box-shadow:0 0 0 3px var(--wu-rd-focus-ring) !important;outline:0;
+}
+html:root:root:root:root:root:root body :is(main,.modal) label,html:root:root:root:root:root:root body :is(main,.modal) .form-label{color:var(--wu-rd-text);font-weight:600;font-size:.86rem}
+html:root:root:root:root:root:root body :is(main,.modal) :is(.form-text,.invalid-feedback,.text-danger){font-size:.8rem}
+
+/* ---------- 9. Badges / status ---------- */
+html:root:root:root:root:root:root body main .badge{border-radius:var(--wu-rd-r-pill) !important;font-weight:700;padding:.4em .8em;letter-spacing:.01em}
+html:root:root:root:root:root:root body main :is(.badge-soft-success,.bg-success-subtle,.text-bg-success){background:var(--wu-rd-ok-bg) !important;color:var(--wu-rd-ok) !important}
+html:root:root:root:root:root:root body main :is(.badge-soft-warning,.bg-warning-subtle,.text-bg-warning){background:var(--wu-rd-warn-bg) !important;color:var(--wu-rd-warn) !important}
+html:root:root:root:root:root:root body main :is(.badge-soft-danger,.bg-danger-subtle,.text-bg-danger){background:var(--wu-rd-err-bg) !important;color:var(--wu-rd-err) !important}
+html:root:root:root:root:root:root body main :is(.badge-soft-info,.bg-info-subtle,.text-bg-info,.badge-soft-primary){background:var(--wu-rd-info-bg) !important;color:var(--wu-rd-info) !important}
+
+/* ---------- 10. Modals / dialogs / alerts ---------- */
+html:root:root:root:root:root:root body .modal-content{
+  background:var(--wu-rd-surface) !important;color:var(--wu-rd-text) !important;border:1px solid var(--wu-rd-border) !important;
+  border-radius:var(--wu-rd-r-xl) !important;box-shadow:var(--wu-rd-shadow-lg) !important;
+}
+html:root:root:root:root:root:root body .modal-header,html:root:root:root:root:root:root body .modal-footer{border-color:var(--wu-rd-border) !important}
+html:root:root:root:root:root:root body .modal-title{font-weight:800}
+html:root:root:root:root:root:root body .alert{border-radius:var(--wu-rd-r-md) !important;border-width:1px}
+html:root:root:root:root:root:root body .dropdown-menu{border:1px solid var(--wu-rd-border) !important;border-radius:var(--wu-rd-r-md) !important;box-shadow:var(--wu-rd-shadow-lg) !important}
+
+/* ---------- 11. Empty / loading states ---------- */
+html:root:root:root:root:root:root body main :is(.empty-state,.portal-empty,.wu-empty){
+  border:1px dashed var(--wu-rd-border-strong);border-radius:var(--wu-rd-r-lg);background:var(--wu-rd-surface-2);color:var(--wu-rd-muted);padding:28px;text-align:center;
+}
+
+/* ---------- 12. Main content rhythm ---------- */
+@media (min-width:1200px){
+  html:root:root:root:root:root:root body main :is(.container-fluid){--bs-gutter-x:var(--wu-rd-gap)}
+}
+html:root:root:root:root:root:root body main .row{--bs-gutter-y:var(--wu-rd-gap)}
+
+/* ---------- 13. User portal (portal-glass shell) ---------- */
+html:root:root:root:root:root:root.wusool-glass body .header{
+  background:var(--wu-rd-surface) !important;border-bottom:1px solid var(--wu-rd-border) !important;box-shadow:0 1px 0 var(--wu-rd-border) !important;
+}
+html:root:root:root:root:root:root.wusool-glass body .header .main-nav a{color:var(--wu-rd-muted) !important;font-weight:600;border-radius:var(--wu-rd-r-pill)}
+html:root:root:root:root:root:root.wusool-glass body .header .main-nav a:is(:hover,.active,[aria-current]){color:var(--wu-rd-primary) !important;background:var(--wu-rd-accent) !important}
+html:root:root:root:root:root:root.wusool-glass body :is(.wh-category,.wh-shortcuts a){
+  background:var(--wu-rd-surface) !important;border:1px solid var(--wu-rd-border) !important;border-radius:var(--wu-rd-r-lg) !important;box-shadow:var(--wu-rd-shadow) !important;color:var(--wu-rd-text) !important;
+}
+html:root:root:root:root:root:root.wusool-glass body :is(.wh-category,.wh-shortcuts a):hover{border-color:var(--wu-rd-secondary) !important;transform:translateY(-2px)}
+html:root:root:root:root:root:root.wusool-glass body :is(.wh-grid > *,.card,.panel,.glass-card,.surface){
+  background:var(--wu-rd-surface) !important;border:1px solid var(--wu-rd-border) !important;border-radius:var(--wu-rd-r-lg) !important;box-shadow:var(--wu-rd-shadow) !important;
+}
+html:root:root:root:root:root:root.wusool-glass body .page :is(.btn-primary,.primary,button.primary){
+  background:var(--wu-rd-primary) !important;color:var(--wu-rd-on-primary) !important;border-radius:var(--wu-rd-r-md) !important;
+}
+
+/* ---------- 14. Responsive ---------- */
+@media (max-width:767.98px){
+  html:root:root:root:root:root:root body main :is(.page-header,.wu-primary-heading){border-radius:var(--wu-rd-r-lg) !important}
+  html:root:root:root:root:root:root body main .stat-card{padding:14px !important}
+  html:root:root:root:root:root:root body main .table > :is(thead,tbody) > tr > :is(th,td){padding:10px 12px}
+}
+
+/* ---------- 15. Accessibility / motion ---------- */
+html:root:root:root:root:root:root body :is(a,button,input,select,textarea,[tabindex]):focus-visible{outline:3px solid var(--wu-rd-focus);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){
+  html:root:root:root:root:root:root body *{transition-duration:.01ms !important;animation-duration:.01ms !important}
+}
+
+/* ---------- 16. Sidebar polish ---------- */
+html:root:root:root:root:root:root body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail .wo-theme-switch{gap:10px !important;border-radius:var(--wu-rd-r-md) !important;background:var(--wu-rd-side-hover) !important;border:1px solid var(--wu-rd-side-line) !important;color:var(--wu-rd-side-text) !important}
+html:root:root:root:root:root:root body main .stat-card :is(.stat-number){color:var(--wu-rd-text) !important}
+html:root:root:root:root:root:root body main .stat-card .text-secondary{color:var(--wu-rd-muted) !important}
+
+html:root:root:root:root:root:root body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail :is(.nav-link,.sidebar-link){min-height:40px;padding:8px 12px !important}
+html:root:root:root:root:root:root body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail :is(.wr-foot,.wr-foot *):is(button,a,span,small){color:var(--wu-rd-side-text) !important;-webkit-text-fill-color:currentColor !important}
+html:root:root:root:root:root:root body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail .wr-logout{color:#fecaca !important}
+
+/* ---------- 17. Organization dashboard (.wd) — remap its private tokens to the shared system ---------- */
+html:root:root:root:root:root:root body main.wd,
+html:root:root:root:root:root:root body .wd{
+  --wd-bg:var(--wu-rd-canvas);--wd-bg-2:var(--wu-rd-surface-2);--wd-panel:var(--wu-rd-surface);--wd-panel-2:var(--wu-rd-surface);--wd-raise:var(--wu-rd-surface-2);
+  --wd-line:var(--wu-rd-border);--wd-line-soft:var(--wu-rd-border);
+  --wd-ink:var(--wu-rd-text);--wd-ink-strong:var(--wu-rd-text);--wd-muted:var(--wu-rd-muted);--wd-track:var(--wu-rd-border);
+  --wd-teal:var(--wu-rd-secondary);--wd-teal-2:var(--wu-rd-secondary);--wd-teal-3:var(--wu-rd-primary);--wd-teal-soft:var(--wu-rd-accent);
+  --wd-amber:#d97706;--wd-amber-soft:var(--wu-rd-warn-bg);--wd-amber-ink:var(--wu-rd-warn);
+  --wd-blue:#2563eb;--wd-blue-soft:var(--wu-rd-info-bg);--wd-blue-ink:var(--wu-rd-info);
+  --wd-violet:#7c3aed;--wd-violet-soft:var(--wu-rd-tone-2);
+  --wd-shadow:var(--wu-rd-shadow);--wd-shadow-sm:var(--wu-rd-shadow);
+}
+html:root:root:root:root:root:root body main.wd .wd-welcome{
+  background:var(--wu-rd-hero) !important;border:1px solid var(--wu-rd-hero-border) !important;border-radius:var(--wu-rd-r-xl) !important;
+  min-height:clamp(220px,18vw,280px) !important;box-shadow:var(--wu-rd-shadow) !important;align-items:center !important;
+}
+html:root:root:root:root:root:root body main.wd .wd-welcome .wd-welcome-shade{display:none !important}
+html:root:root:root:root:root:root body main.wd .wd-welcome .wd-hero-img{
+  inset:0 0 0 auto !important;width:52% !important;object-position:center 40%;
+  -webkit-mask-image:linear-gradient(to right,transparent 0,#000 55%);mask-image:linear-gradient(to right,transparent 0,#000 55%);opacity:.95;
+}
+html[dir="rtl"]:root:root:root:root:root:root body main.wd .wd-welcome .wd-hero-img{
+  inset:0 auto 0 0 !important;-webkit-mask-image:linear-gradient(to left,transparent 0,#000 55%);mask-image:linear-gradient(to left,transparent 0,#000 55%);
+}
+html:root:root:root:root:root:root body main.wd .wd-welcome h1{color:var(--wu-rd-on-hero) !important;-webkit-text-fill-color:currentColor !important;text-shadow:none !important}
+html:root:root:root:root:root:root body main.wd .wd-welcome :is(p,span,small,.wd-meta,.wd-eyebrow){color:var(--wu-rd-on-hero-muted) !important;text-shadow:none !important}
+html:root:root:root:root:root:root body main.wd .wd-welcome .wd-hero-chip,
+html:root:root:root:root:root:root body main.wd .wd-welcome [class*="chip"]{background:var(--wu-rd-surface) !important;color:var(--wu-rd-primary) !important;border:1px solid var(--wu-rd-hero-border) !important}
+@media (max-width:767.98px){
+  html:root:root:root:root:root:root body main.wd .wd-welcome .wd-hero-img{width:100% !important;inset:0 !important;opacity:.18;-webkit-mask-image:none;mask-image:none}
+}
+/* generic table head on legacy dark-teal heads */
+html:root:root:root:root:root:root body main :is(table.wd-table,.table) thead :is(th,tr){background:var(--wu-rd-surface-2) !important;color:var(--wu-rd-muted) !important}
+
+/* ---------- 18. Org hero controls on the light hero ---------- */
+html:root:root:root:root:root:root body main.wd .wd-welcome .wd-eyebrow{background:var(--wu-rd-accent) !important;color:var(--wu-rd-secondary-text) !important;-webkit-text-fill-color:currentColor !important;border:1px solid var(--wu-rd-hero-border) !important;border-radius:var(--wu-rd-r-pill);padding:4px 12px;font-weight:700;letter-spacing:.1em;font-size:var(--wu-rd-fs-xs,.75rem);width:fit-content}
+html:root:root:root:root:root:root body main.wd .wd-welcome .wd-meta > *{background:var(--wu-rd-surface) !important;color:var(--wu-rd-primary) !important;-webkit-text-fill-color:currentColor !important;border:1px solid var(--wu-rd-hero-border) !important;border-radius:var(--wu-rd-r-pill);font-weight:700}
+html:root:root:root:root:root:root body main.wd .wd-welcome .wd-btn:not(.is-primary){background:var(--wu-rd-surface) !important;color:var(--wu-rd-primary) !important;-webkit-text-fill-color:currentColor !important;border:1px solid var(--wu-rd-border-strong) !important}
+html:root:root:root:root:root:root body main.wd .wd-welcome .wd-btn.is-primary{background:var(--wu-rd-primary) !important;color:var(--wu-rd-on-primary) !important;-webkit-text-fill-color:currentColor !important;box-shadow:0 6px 16px rgb(6 78 75 / .25) !important}
+html:root:root:root:root:root:root body main.wd .wd-welcome .wd-hero-badge{background:rgb(255 255 255 / .92) !important;color:var(--wu-rd-primary) !important;-webkit-text-fill-color:currentColor !important;border:1px solid var(--wu-rd-hero-border) !important}
+html:root:root:root:root:root:root body main.wd .wd-welcome p#wdWelcomeSub{color:var(--wu-rd-on-hero-muted) !important;-webkit-text-fill-color:currentColor !important}
+
+html:root:root:root:root:root:root body main.wd .wd-welcome :is(.wd-eyebrow,.wd-meta,.wd-hero-badge,.wd-btn:not(.is-primary)) *{color:inherit !important;-webkit-text-fill-color:currentColor !important;text-shadow:none !important}
+html:root:root:root:root:root:root body main.wd .wd-welcome .wd-btn.is-primary *{color:inherit !important;-webkit-text-fill-color:currentColor !important}
+html:root:root:root:root:root:root body main.wd .wd-welcome .wd-meta *{background:transparent}
+/* id-level legacy colors on the hero chips */
+html:root:root:root:root:root:root body main.wd .wd-welcome :is(#wdEyebrow,#wdHeroBadge,#wdMeta,.wd-btn:not(.is-primary)),
+html:root:root:root:root:root:root body main.wd .wd-welcome :is(#wdEyebrow,#wdHeroBadge,#wdMeta,.wd-btn:not(.is-primary)) :is(span,i,svg){color:var(--wu-rd-primary) !important;-webkit-text-fill-color:var(--wu-rd-primary) !important}
+html:root:root:root:root:root:root body main.wd .wd-welcome #wdEyebrow{color:var(--wu-rd-secondary-text) !important;-webkit-text-fill-color:var(--wu-rd-secondary-text) !important}
+
+/* ---------- 19. User portal (portal-glass): remap --wh-* to the shared tokens ---------- */
+html.wusool-glass:root:root:root:root:root:root{
+  --wh-page:var(--wu-rd-canvas);--wh-page-2:var(--wu-rd-surface-2);
+  --wh-surface:var(--wu-rd-surface);--wh-surface-solid:var(--wu-rd-surface);--wh-raised:var(--wu-rd-surface);
+  --wh-border:var(--wu-rd-border);--wh-border-strong:var(--wu-rd-border-strong);
+  --wh-text:var(--wu-rd-text);--wh-muted:var(--wu-rd-muted);
+  --wh-accent:var(--wu-rd-secondary);--wh-accent-2:var(--wu-rd-primary);--wh-accent-ink:var(--wu-rd-on-primary);
+  --wh-glow:var(--wu-rd-shadow);--wh-glow-hover:0 1px 2px rgb(23 43 53 / .06),0 14px 32px rgb(6 78 75 / .16);
+  --wh-gloss:none;--wh-radius:var(--wu-rd-r-lg);
+}
+
+/* subtitle / secondary heading fill colors set by legacy heading helpers */
+html.wo:root:root:root:root:root:root body main :is(.page-header,.wu-primary-heading,.dashboard-hero,.welcome-section) :is(.wu-heading-secondary,[class*="wu-heading"],.text-secondary,.page-subtitle){-webkit-text-fill-color:currentColor !important}
+html:root:root:root:root:root:root body .wo-topbar :is(.wo-org-pill,.wo-bell,.wo-avatar) :is(span,i){color:var(--wu-rd-link) !important;-webkit-text-fill-color:currentColor !important}
+html:root:root:root:root:root:root body main :is(.btn-outline-primary,.btn-outline-secondary,.btn-light,.btn-outline-success) :is(span,i){color:inherit !important}
+html:root:root:root:root:root:root body main .btn:disabled{opacity:.55}
+/* user portal header on narrow screens */
+@media (max-width:767.98px){
+  html.wusool-glass:root:root:root:root:root:root body .header .header-tools{flex-wrap:wrap;gap:8px;justify-content:flex-start}
+}
+
+/* ---------- 20. Modal titles, .btn-wusool primary action, dialog polish ---------- */
+html:root:root:root:root:root:root body :is(.modal-title,.modal-header :is(h1,h2,h3,h4,h5)){color:var(--wu-rd-text) !important;-webkit-text-fill-color:currentColor !important}
+html:root:root:root:root:root:root body :is(main,.modal,dialog) .btn-wusool{
+  background:var(--wu-rd-primary) !important;border:1px solid var(--wu-rd-primary) !important;color:var(--wu-rd-on-primary) !important;-webkit-text-fill-color:currentColor !important;
+  border-radius:var(--wu-rd-r-md) !important;font-weight:700;min-height:42px;box-shadow:0 4px 12px rgb(6 78 75 / .22) !important;
+  transition:background-color var(--wu-rd-t),transform var(--wu-rd-t);
+}
+html:root:root:root:root:root:root body :is(main,.modal,dialog) .btn-wusool:hover:not(:disabled){background:var(--wu-rd-sidebar-active) !important;border-color:var(--wu-rd-sidebar-active) !important}
+html:root:root:root:root:root:root body .modal :is(.btn-outline-secondary,.btn-light){background:var(--wu-rd-surface) !important;color:var(--wu-rd-link) !important;border:1px solid var(--wu-rd-border-strong) !important;border-radius:var(--wu-rd-r-md) !important}
+html:root:root:root:root:root:root body .modal :is(.form-control,.form-select,textarea){border:1px solid var(--wu-rd-border-strong) !important;border-radius:var(--wu-rd-r-sm) !important;background:var(--wu-rd-surface) !important;color:var(--wu-rd-text) !important}
+html:root:root:root:root:root:root body .modal-header{padding:20px 24px 12px}
+html:root:root:root:root:root:root body .modal-body{padding:16px 24px}
+html:root:root:root:root:root:root body .modal-footer{padding:12px 24px 20px;gap:10px}
+html:root:root:root:root:root:root body .modal-backdrop.show{--bs-backdrop-opacity:.45}
+html:root:root:root:root:root:root body :is(.modal,dialog,main) .btn.btn-wusool.btn-wusool.btn-wusool:not(:disabled),
+html:root:root:root:root:root:root body :is(.modal,dialog) .btn.btn-wusool.btn-wusool.btn-wusool{background-image:none !important;background-color:var(--wu-rd-primary) !important;color:var(--wu-rd-on-primary) !important}
+html:root:root:root:root:root:root body :is(.modal,dialog,main) .btn.btn-wusool.btn-wusool.btn-wusool:hover:not(:disabled){background-color:var(--wu-rd-sidebar-active) !important}
+/* beat the dialog sheet's id-weighted selectors (html:not(#wu-dlg)) for primary actions */
+html:not(#wu-rd):root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body :is(dialog[open],.modal,.modal-content) :is(.btn-primary,.btn-wusool,.btn-success,.btn.primary,.btn.save,button[type="submit"].btn:not([class*="outline"]):not(.btn-danger):not(.btn-warning):not(.btn-success):not(.btn-secondary):not(.btn-light)){
+  background:var(--wu-rd-primary) !important;background-image:none !important;border-color:var(--wu-rd-primary) !important;color:var(--wu-rd-on-primary) !important;-webkit-text-fill-color:currentColor !important;box-shadow:0 4px 12px rgb(6 78 75 / .22) !important;border-radius:var(--wu-rd-r-md) !important
+}
+html:not(#wu-rd):root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body :is(dialog[open],.modal,.modal-content) :is(.btn-primary,.btn-wusool,.btn.primary,.btn.save):hover:not(:disabled){background:var(--wu-rd-sidebar-active) !important;background-image:none !important}
+
+/* 21 — modal secondary/cancel buttons: neutral outline instead of legacy red gradient */
+html:not(#wu-rd):root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body :is(dialog[open],.modal,.modal-content) :is(.btn-outline-secondary,.btn-secondary,.btn-cancel,.btn.cancel,button[data-bs-dismiss="modal"].btn:not(.btn-close),button[value="cancel"]):not(.btn-close){background:var(--wu-rd-surface) !important;background-image:none !important;color:var(--wu-rd-text) !important;-webkit-text-fill-color:currentColor !important;border:1px solid var(--wu-rd-border) !important;box-shadow:none !important}
+html:not(#wu-rd):root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body :is(dialog[open],.modal,.modal-content) :is(.btn-outline-secondary,.btn-secondary,.btn-cancel,.btn.cancel,button[data-bs-dismiss="modal"].btn):not(.btn-close):hover{background:var(--wu-rd-canvas) !important;border-color:var(--wu-rd-secondary) !important}
+html[data-wusool-color-mode="dark"]:not(#wu-rd):root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body :is(dialog[open],.modal,.modal-content) :is(.btn-outline-secondary,.btn-secondary,.btn-cancel,.btn.cancel,button[data-bs-dismiss="modal"].btn):not(.btn-close){background:transparent !important;color:var(--wu-rd-d-text,#e6eef0) !important;border-color:var(--wu-rd-d-border,#2b4a4f) !important}
+
+/* 22 — beat the id-weighted cancel rule of the legacy sheet (2 ids) */
+html:not(#wu-rd-a):not(#wu-rd-b):not(#wu-rd-c):root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body :is(dialog[open],.modal,.modal-content) :is([data-wu-cancel],.btn-cancel,.btn-outline-secondary,.btn-secondary):not(.btn-close){background:var(--wu-rd-surface) !important;background-image:none !important;color:var(--wu-rd-text) !important;-webkit-text-fill-color:currentColor !important;border:1px solid var(--wu-rd-border) !important;box-shadow:none !important;text-shadow:none !important}
+html[data-wusool-color-mode="dark"]:not(#wu-rd-a):not(#wu-rd-b):not(#wu-rd-c):root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body :is(dialog[open],.modal,.modal-content) :is([data-wu-cancel],.btn-cancel,.btn-outline-secondary,.btn-secondary):not(.btn-close){background:transparent !important;color:var(--wu-rd-d-text) !important;border-color:var(--wu-rd-d-border) !important}
+
+/* 23 — user portal mobile: header tools fit the viewport, booking titles keep whole words */
+@media (max-width:640px){
+html:root:root:root:root:root:root body .header .header-tools{flex-wrap:wrap !important;justify-content:flex-start !important;max-width:100% !important;gap:6px !important}
+html:root:root:root:root:root:root body .header .header-tools .wusool-preferences,html:root:root:root:root:root:root body .header .header-tools .wusool-theme-seg{flex:0 0 auto !important;max-width:100% !important}
+html:root:root:root:root:root:root body .booking-main h3{overflow-wrap:break-word !important;word-break:normal !important;hyphens:none !important}
+html:root:root:root:root:root:root body .booking-card :is(.booking-head,.booking-top,header){flex-wrap:wrap !important}
+html:root:root:root:root:root:root body .booking-card :is(.status-badge,.badge,[class*="status"]){margin-inline-start:auto}
+}
+
+/* 24 — booking rows: two-column grid on phones so titles get the full width */
+@media (max-width:640px){
+html:root:root:root:root:root:root body .booking-row{grid-template-columns:52px minmax(0,1fr) !important;align-items:start}
+html:root:root:root:root:root:root body .booking-row>:nth-child(n+3){grid-column:1 / -1}
+}
+
+/* 25 — named grid areas of the booking row, phones */
+@media (max-width:640px){
+html:root:root:root:root:root:root body .booking-row{grid-template-areas:"logo main" "status status" "actions actions" !important;grid-template-columns:52px minmax(0,1fr) !important}
+html:root:root:root:root:root:root body .booking-row>.badge.status{justify-self:start}
+}
+
+/* 26 — light hero secondary text (eyebrow/description) readable on the light hero */
+html[data-wusool-color-mode="light"]:not(#wu-rd-a):not(#wu-rd-b):root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body :is(.wu-primary-heading,.page-header,.wd-welcome) :is(.wu-heading-secondary,.org-bookings-eyebrow,.wu-ticket-description){color:var(--wu-rd-muted) !important;-webkit-text-fill-color:currentColor !important;opacity:1 !important;text-shadow:none !important}
+html[data-wusool-color-mode="light"]:not(#wu-rd-a):not(#wu-rd-b):root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .org-bookings-eyebrow{color:var(--wu-rd-secondary-text) !important}
+
+/* 27 — in-table / in-card cancel actions: soft destructive outline instead of solid red gradient */
+html:not(#wu-rd-a):not(#wu-rd-b):not(#wu-rd-c):root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body :is(table,.table,main,.content-card) :is([data-wu-cancel],.btn-cancel,[data-cancel]):not(.btn-close){background:var(--wu-rd-surface) !important;background-image:none !important;color:var(--wu-rd-err) !important;-webkit-text-fill-color:currentColor !important;border:1px solid var(--wu-rd-err) !important;box-shadow:none !important;text-shadow:none !important}
+html:not(#wu-rd-a):not(#wu-rd-b):not(#wu-rd-c):root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body :is(table,.table,main,.content-card) :is([data-wu-cancel],.btn-cancel,[data-cancel]):not(.btn-close):hover{background:var(--wu-rd-err-bg) !important}
+
+/* 28 — mixed-language cells: keep stacked text on the same start edge as the page */
+html[dir="ltr"]:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .vt-place :is(strong,small){display:block;text-align:left !important}
+html[dir="rtl"]:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .vt-place :is(strong,small){display:block;text-align:right !important}
+
+/* 29 — visitor bookings table: fit common laptop widths without hiding the action column */
+@media (min-width:768px) and (max-width:1600px){
+html:root:root:root:root:root:root body .table-responsive>.table :is(th,td){padding-inline:8px !important}
+html:root:root:root:root:root:root body .table-responsive>.table .booking-actions{gap:6px !important}
+html:root:root:root:root:root:root body .table-responsive>.table .booking-actions .btn{padding-inline:10px !important}
+}
+@media (min-width:768px) and (max-width:1600px){
+html:root:root:root:root:root:root body .table-responsive>.table :is(th,td){padding-inline:5px !important}
+html:root:root:root:root:root:root body .table-responsive>.table .booking-actions .btn{padding-inline:8px !important}
+html:root:root:root:root:root:root body .table-responsive>.table td:first-child .badge,html:root:root:root:root:root:root body .table-responsive>.table td:first-child code{max-width:112px;overflow:hidden;text-overflow:ellipsis}
+}
+
+/* 30 — admin dashboard rebuilt to the kit's dashboard composition
+   (view: Admin/admin-dashboard.cshtml, renderer: migration/admin/admin-dashboard.js) */
+html:root:root:root:root:root:root body .wu-dash-hero{position:relative;display:grid;grid-template-columns:minmax(0,1fr);align-items:end;gap:16px;margin:24px 32px 0 !important;padding:28px 32px 0 !important;min-height:220px;border:1px solid var(--wu-rd-hero-border) !important;border-radius:var(--wu-rd-r-xl) !important;background:var(--wu-rd-hero) !important;overflow:hidden;box-shadow:var(--wu-rd-shadow) !important}
+@media (min-width:992px){html:root:root:root:root:root:root body .wu-dash-hero{grid-template-columns:minmax(0,1.15fr) minmax(260px,.85fr)}}
+html:root:root:root:root:root:root body .wu-dash-hero-copy{padding-block-end:28px;min-width:0}
+html:root:root:root:root:root:root body .wu-dash-hero h1{color:var(--wu-rd-on-hero) !important;-webkit-text-fill-color:currentColor !important;font-size:clamp(1.75rem,2.4vw,2.25rem) !important;letter-spacing:-.02em}
+html:root:root:root:root:root:root body .wu-dash-hero .page-label{color:var(--wu-rd-secondary-text) !important;letter-spacing:.16em;font-size:.75rem;font-weight:700}
+html:root:root:root:root:root:root body .wu-dash-hero-copy>p.text-secondary{color:var(--wu-rd-on-hero-muted) !important;max-width:56ch}
+html:root:root:root:root:root:root body .wu-dash-hero-tools{display:flex;flex-wrap:wrap;gap:10px;max-width:620px}
+html:root:root:root:root:root:root body .wu-dash-hero-tools .search-box{flex:1 1 280px}
+html:root:root:root:root:root:root body .wu-dash-hero-tools .global-search-input{padding-inline-start:40px !important;min-height:44px;border-radius:var(--wu-rd-r-md) !important;background:var(--wu-rd-surface) !important;border:1px solid var(--wu-rd-border) !important}
+html:root:root:root:root:root:root body .wu-dash-hero-tools .global-search-icon{position:absolute;inset-inline-start:14px;top:50%;transform:translateY(-50%);color:var(--wu-rd-muted)}
+html:root:root:root:root:root:root body .wu-dash-hero-tools .dashboard-range{flex:0 0 auto;inline-size:auto;min-height:44px;border-radius:var(--wu-rd-r-md) !important}
+html:root:root:root:root:root:root body .wu-dash-hero-art{display:none;align-self:end;justify-self:end;block-size:200px}
+@media (min-width:992px){html:root:root:root:root:root:root body .wu-dash-hero-art{display:block}}
+html:root:root:root:root:root:root body .wu-dash-hero-art img{block-size:100%;inline-size:auto;object-fit:contain;object-position:bottom;display:block}
+html:root:root:root:root:root:root body .wu-dash-hero + #woPeriodNote,html:root:root:root:root:root:root body #woPeriodNote{margin:10px 32px 0 !important;font-size:.82rem;color:var(--wu-rd-muted) !important}
+html:root:root:root:root:root:root body .wu-dash-body{padding:20px 32px 32px !important}
+/* KPI cards: 4 large + compact secondary row */
+html:root:root:root:root:root:root body .wu-kpi-grid{display:grid !important;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;margin:0 !important}
+html:root:root:root:root:root:root body .wu-kpi{grid-column:span 12;display:flex !important;align-items:center;gap:14px;padding:18px 20px;border-radius:var(--wu-rd-r-lg);background:var(--wu-rd-surface);border:1px solid var(--wu-rd-border);box-shadow:var(--wu-rd-shadow);color:var(--wu-rd-text) !important;text-decoration:none !important;position:relative;transition:transform var(--wu-rd-t),box-shadow var(--wu-rd-t),border-color var(--wu-rd-t)}
+@media (min-width:640px){html:root:root:root:root:root:root body .wu-kpi{grid-column:span 6}}
+@media (min-width:1200px){html:root:root:root:root:root:root body .wu-kpi-lg{grid-column:span 3}html:root:root:root:root:root:root body .wu-kpi-sm{grid-column:span 4}}
+html:root:root:root:root:root:root body .wu-kpi:hover{transform:translateY(-2px);border-color:var(--wu-rd-border-strong)}
+html:root:root:root:root:root:root body .wu-kpi:focus-visible{outline:3px solid var(--wu-rd-focus);outline-offset:2px}
+html:root:root:root:root:root:root body .wu-kpi-icon{flex:none;display:grid;place-items:center;inline-size:52px;block-size:52px;border-radius:14px;font-size:1.35rem;background:var(--wu-rd-accent);color:var(--wu-rd-primary)}
+html:root:root:root:root:root:root body .wu-kpi-sm .wu-kpi-icon{inline-size:42px;block-size:42px;border-radius:12px;font-size:1.1rem}
+html:root:root:root:root:root:root body .wu-kpi-body{display:flex;flex-direction:column;min-width:0}
+html:root:root:root:root:root:root body .wu-kpi-label{font-size:.875rem;font-weight:600;color:var(--wu-rd-muted)}
+html:root:root:root:root:root:root body .wu-kpi-value{font-size:2rem !important;line-height:1.1;font-weight:800;color:var(--wu-rd-text) !important;-webkit-text-fill-color:currentColor !important;letter-spacing:-.02em;margin:0 !important}
+html:root:root:root:root:root:root body .wu-kpi-sm{padding:14px 18px;border-start-start-radius:var(--wu-rd-r-lg);border-end-end-radius:var(--wu-rd-r-lg);border-start-end-radius:6px;border-end-start-radius:6px}
+html:root:root:root:root:root:root body .wu-kpi-sm .wu-kpi-value{font-size:1.5rem !important}
+html:root:root:root:root:root:root body .wu-kpi-go{margin-inline-start:auto;align-self:flex-start;color:var(--wu-rd-muted);opacity:.55}
+html[dir="rtl"]:root:root:root:root:root:root body .wu-kpi-go{transform:scaleX(-1)}
+html:root:root:root:root:root:root body .wu-tone-violet .wu-kpi-icon{background:var(--wu-rd-tone-2);color:var(--wu-rd-tone-2-ink)}
+html:root:root:root:root:root:root body .wu-tone-amber .wu-kpi-icon,html:root:root:root:root:root:root body .wu-card-icon.wu-tone-warn{background:var(--wu-rd-tone-3);color:var(--wu-rd-tone-3-ink)}
+html:root:root:root:root:root:root body .wu-tone-blue .wu-kpi-icon{background:var(--wu-rd-tone-4);color:var(--wu-rd-tone-4-ink)}
+html:root:root:root:root:root:root body .wu-tone-rose .wu-kpi-icon{background:var(--wu-rd-err-bg);color:var(--wu-rd-err)}
+html:root:root:root:root:root:root body .wu-tone-mint .wu-kpi-icon{background:var(--wu-rd-ok-bg);color:var(--wu-rd-ok)}
+html:root:root:root:root:root:root body .wu-tone-slate .wu-kpi-icon{background:var(--wu-rd-surface-2);color:var(--wu-rd-muted)}
+/* Bento grid */
+html:root:root:root:root:root:root body .wu-dash-bento{display:grid !important;grid-template-columns:minmax(0,1fr);gap:var(--wu-rd-gap);margin-top:var(--wu-rd-gap);align-items:stretch}
+@media (min-width:992px){html:root:root:root:root:root:root body .wu-dash-bento{grid-template-columns:repeat(2,minmax(0,1fr))}html:root:root:root:root:root:root body .wu-dash-side{grid-column:span 2;grid-template-columns:repeat(2,minmax(0,1fr))}html:root:root:root:root:root:root body .wu-dash-activity{grid-column:span 2}}
+@media (min-width:1280px){
+  html:root:root:root:root:root:root body .wu-dash-bento{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr) minmax(300px,.95fr);grid-template-areas:"chart attn side" "act act side"}
+  html:root:root:root:root:root:root body .wu-dash-chart{grid-area:chart}html:root:root:root:root:root:root body .wu-dash-attention{grid-area:attn}html:root:root:root:root:root:root body .wu-dash-side{grid-area:side;grid-template-columns:minmax(0,1fr);align-content:start}html:root:root:root:root:root:root body .wu-dash-activity{grid-area:act}
+}
+html:root:root:root:root:root:root body .wu-dash-side{display:grid;gap:var(--wu-rd-gap)}
+html:root:root:root:root:root:root body .wu-dash-bento>.content-card,html:root:root:root:root:root:root body .wu-dash-side>.content-card{padding:20px 22px !important;margin:0 !important;border-radius:var(--wu-rd-r-lg) !important;min-width:0}
+html:root:root:root:root:root:root body .wu-card-head{display:flex;align-items:flex-start;gap:12px;margin-bottom:16px}
+html:root:root:root:root:root:root body .wu-card-head>div{flex:1 1 auto;min-width:0}
+html:root:root:root:root:root:root body .wu-card-icon{flex:none;display:grid;place-items:center;inline-size:40px;block-size:40px;border-radius:12px;background:var(--wu-rd-accent);color:var(--wu-rd-primary);font-size:1.1rem}
+html:root:root:root:root:root:root body .wu-card-title{font-size:1.05rem !important;font-weight:700 !important;margin:0 !important;color:var(--wu-rd-text) !important;-webkit-text-fill-color:currentColor !important}
+html:root:root:root:root:root:root body .wu-card-sub{margin:2px 0 0 !important;font-size:.84rem;color:var(--wu-rd-muted) !important}
+html:root:root:root:root:root:root body .wu-chip{flex:none;padding:4px 12px;border-radius:var(--wu-rd-r-pill);background:var(--wu-rd-accent);color:var(--wu-rd-primary);font-weight:700;font-size:.85rem}
+html:root:root:root:root:root:root body .wu-card-link{flex:none;border-radius:var(--wu-rd-r-pill) !important;white-space:nowrap}
+html[dir="rtl"]:root:root:root:root:root:root body .wu-card-link .bi-arrow-right{transform:scaleX(-1)}
+/* Bars chart (real per-action counts) */
+html:root:root:root:root:root:root body .wu-bars-list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+html:root:root:root:root:root:root body .wu-bar{display:grid;grid-template-columns:minmax(0,11rem) minmax(0,1fr) 3rem;align-items:center;gap:12px;font-size:.85rem}
+html:root:root:root:root:root:root body .wu-bar-label{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--wu-rd-text)}
+html:root:root:root:root:root:root body .wu-bar-track{block-size:10px;border-radius:var(--wu-rd-r-pill);background:var(--wu-rd-surface-2);overflow:hidden}
+html:root:root:root:root:root:root body .wu-bar-fill{display:block;block-size:100%;border-radius:inherit;background:linear-gradient(90deg,var(--wu-rd-primary),var(--wu-rd-secondary))}
+html[dir="rtl"]:root:root:root:root:root:root body .wu-bar-fill{background:linear-gradient(270deg,var(--wu-rd-primary),var(--wu-rd-secondary))}
+html:root:root:root:root:root:root body .wu-bar-value{text-align:end;font-weight:700;font-variant-numeric:tabular-nums;color:var(--wu-rd-text)}
+/* Attention list */
+html:root:root:root:root:root:root body .wu-attention-list{display:grid;gap:10px}
+html:root:root:root:root:root:root body .wu-dash-attention .attention-item{display:flex !important;align-items:center;gap:12px;padding:12px 14px !important;border:1px solid var(--wu-rd-border) !important;border-radius:var(--wu-rd-r-md) !important;background:var(--wu-rd-surface) !important;color:var(--wu-rd-text) !important;text-decoration:none !important;margin:0 !important}
+html:root:root:root:root:root:root body .wu-dash-attention .attention-item:hover{border-color:var(--wu-rd-border-strong) !important;background:var(--wu-rd-surface-2) !important}
+html:root:root:root:root:root:root body .wu-dash-attention .attention-icon{flex:none;display:grid;place-items:center;inline-size:38px;block-size:38px;border-radius:10px;background:var(--wu-rd-warn-bg) !important;color:var(--wu-rd-warn) !important}
+html:root:root:root:root:root:root body .wu-dash-attention .attention-text{display:flex;flex-direction:column;min-width:0}
+html:root:root:root:root:root:root body .wu-dash-attention .attention-text small{color:var(--wu-rd-muted)}
+html:root:root:root:root:root:root body .wu-dash-attention .attention-go{margin-inline-start:auto;color:var(--wu-rd-muted)}
+html[dir="rtl"]:root:root:root:root:root:root body .wu-dash-attention .attention-go{transform:scaleX(-1)}
+html:root:root:root:root:root:root body .wu-dash-attention{background:var(--wu-rd-surface) !important;border-color:var(--wu-rd-border) !important}
+/* Featured dark-teal quick actions card */
+html:root:root:root:root:root:root body .wu-card-feature{background:linear-gradient(160deg,var(--wu-rd-sidebar) 0%,var(--wu-rd-sidebar-2) 100%) !important;border-color:transparent !important;color:var(--wu-rd-side-text) !important;border-start-end-radius:28px !important}
+html:root:root:root:root:root:root body .wu-card-feature .page-label{color:var(--wu-rd-side-muted) !important;letter-spacing:.14em;font-size:var(--wu-rd-fs-xs,.75rem)}
+html:root:root:root:root:root:root body .wu-card-feature .wu-card-title{color:#fff !important}
+html:root:root:root:root:root:root body .wu-quick-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+html:root:root:root:root:root:root body .wu-card-feature .quick-action{display:flex !important;flex-direction:column;align-items:flex-start;gap:10px;padding:14px !important;min-height:0 !important;border-radius:var(--wu-rd-r-md) !important;background:var(--wu-rd-side-hover) !important;border:1px solid var(--wu-rd-side-line) !important;color:#fff !important;text-decoration:none !important;font-weight:600;font-size:.9rem;box-shadow:none !important}
+html:root:root:root:root:root:root body .wu-card-feature .quick-action:hover{background:var(--wu-rd-sidebar-active) !important}
+html:root:root:root:root:root:root body .wu-card-feature .quick-action:focus-visible{outline:3px solid var(--wu-rd-d-link);outline-offset:2px}
+html:root:root:root:root:root:root body .wu-card-feature .quick-action i{display:grid;place-items:center;inline-size:36px;block-size:36px;border-radius:10px;background:rgb(255 255 255 / .12) !important;color:var(--wu-rd-d-link) !important;font-size:1.05rem;margin:0 !important}
+html:root:root:root:root:root:root body .wu-card-feature .quick-action span{color:#fff !important;-webkit-text-fill-color:currentColor !important}
+/* Recent activity table */
+html:root:root:root:root:root:root body .wu-table-wrap{border:1px solid var(--wu-rd-border);border-radius:var(--wu-rd-r-md)}
+html:root:root:root:root:root:root body .wu-table{--bs-table-bg:transparent;font-size:.875rem}
+html:root:root:root:root:root:root body .wu-table thead th{background:var(--wu-rd-surface-2) !important;color:var(--wu-rd-muted) !important;font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.04em;border-bottom:1px solid var(--wu-rd-border) !important;padding:10px 14px !important;white-space:nowrap}
+html:root:root:root:root:root:root body .wu-table tbody td{padding:12px 14px !important;border-bottom:1px solid var(--wu-rd-border) !important;color:var(--wu-rd-text)}
+html:root:root:root:root:root:root body .wu-table tbody tr:last-child td{border-bottom:0 !important}
+html:root:root:root:root:root:root body .wu-cell-icon{display:inline-grid;place-items:center;inline-size:28px;block-size:28px;border-radius:8px;background:var(--wu-rd-accent);color:var(--wu-rd-primary);margin-inline-end:10px;font-size:.85rem;vertical-align:middle}
+html:root:root:root:root:root:root body .wu-pill{display:inline-block;padding:3px 10px;border-radius:var(--wu-rd-r-pill);background:var(--wu-rd-surface-2);border:1px solid var(--wu-rd-border);font-size:.78rem;font-weight:600;color:var(--wu-rd-text)}
+html:root:root:root:root:root:root body .wu-ref{font-size:.8rem;color:var(--wu-rd-link) !important;background:none;padding:0}
+html:root:root:root:root:root:root body .wu-empty{display:flex;flex-direction:column;align-items:center;gap:6px;padding:24px 12px;text-align:center;color:var(--wu-rd-muted)}
+html:root:root:root:root:root:root body .wu-empty i{font-size:1.6rem;color:var(--wu-rd-secondary)}
+@media (max-width:767.98px){
+  html:root:root:root:root:root:root body .wu-dash-hero{margin:16px 16px 0 !important;padding:20px 18px 0 !important;min-height:0}
+  html:root:root:root:root:root:root body .wu-dash-body{padding:16px !important}
+  html:root:root:root:root:root:root body #woPeriodNote{margin-inline:16px !important}
+  html:root:root:root:root:root:root body .wu-bar{grid-template-columns:minmax(0,7rem) minmax(0,1fr) 2.5rem}
+}
+@media (prefers-reduced-motion:reduce){html:root:root:root:root:root:root body .wu-kpi{transition:none}html:root:root:root:root:root:root body .wu-kpi:hover{transform:none}}
+
+/* 30b — dashboard: beat id-weighted legacy card/priority/input rules */
+html:not(#wu-rd):root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .wu-dash-hero{min-height:0 !important}
+html:not(#wu-rd):root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .wu-dash-hero-tools .dashboard-range{block-size:44px !important;min-height:0 !important;padding-block:0 !important;align-self:flex-start}
+html:not(#wu-rd):root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .wu-dash-hero-tools .search-box{position:relative !important}
+html:not(#wu-rd):root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .wu-dash-hero-tools .global-search-input{block-size:44px !important;margin:0 !important}
+html:not(#wu-rd):root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .wu-dash-hero-tools .global-search-icon{position:absolute !important;inset-inline-start:14px !important;inset-block-start:50% !important;transform:translateY(-50%) !important;margin:0 !important;z-index:2;pointer-events:none}
+html:not(#wu-rd):root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .wu-dash-attention{background:var(--wu-rd-surface) !important;border:1px solid var(--wu-rd-border) !important;box-shadow:var(--wu-rd-shadow) !important}
+html:not(#wu-rd):root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .wu-dash-attention::before,html:not(#wu-rd):root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .wu-dash-attention::after{content:none !important}
+html:not(#wu-rd):root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .wu-card-feature{background:linear-gradient(160deg,var(--wu-rd-sidebar) 0%,var(--wu-rd-sidebar-2) 100%) !important;border:0 !important;color:var(--wu-rd-side-text) !important}
+html:not(#wu-rd):root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .wu-card-feature .wu-card-title{color:#fff !important;-webkit-text-fill-color:#fff !important}
+html:not(#wu-rd):root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .wu-card-feature .page-label{color:var(--wu-rd-side-muted) !important;-webkit-text-fill-color:currentColor !important}
+html:not(#wu-rd):root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .wu-card-feature .page-label::before{background:var(--wu-rd-side-muted) !important}
+html:not(#wu-rd):root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .wu-card-feature .quick-action{display:flex !important;flex-direction:row !important;align-items:center !important;justify-content:flex-start !important;text-align:start !important;gap:10px !important;padding:12px !important;min-height:0 !important;background:var(--wu-rd-side-hover) !important;border:1px solid var(--wu-rd-side-line) !important;border-radius:var(--wu-rd-r-md) !important;box-shadow:none !important}
+html:not(#wu-rd):root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .wu-card-feature .quick-action:hover{background:var(--wu-rd-sidebar-active) !important}
+html:not(#wu-rd):root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .wu-card-feature .quick-action i{flex:none;display:grid !important;place-items:center;inline-size:34px !important;block-size:34px !important;border-radius:10px !important;background:rgb(255 255 255 / .12) !important;color:var(--wu-rd-d-link) !important;-webkit-text-fill-color:currentColor !important;box-shadow:none !important}
+html:not(#wu-rd):root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .wu-card-feature .quick-action span{color:#fff !important;-webkit-text-fill-color:#fff !important;font-size:.88rem;line-height:1.25}
+html:not(#wu-rd):root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .wu-dash-hero{display:grid !important;flex-direction:initial !important;grid-template-columns:minmax(0,1fr) !important;align-items:end !important}
+@media (min-width:992px){html:not(#wu-rd):root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .wu-dash-hero{grid-template-columns:minmax(0,1.2fr) minmax(240px,.8fr) !important}}
+html:not(#wu-rd):root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .wu-dash-hero-copy{display:block !important;align-self:center}
+html:not(#wu-rd):root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .wu-dash-hero-art{block-size:190px !important;margin:0 !important}
+html:not(#wu-rd):root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .wu-dash-hero-tools .global-search-icon{inset-block-start:22px !important}
+html:not(#wu-rd):root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .wu-card-feature .quick-action{flex-direction:column !important;align-items:flex-start !important}
+html:not(#wu-rd):root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .wu-card-feature .quick-action span{overflow-wrap:anywhere}
+html:not(#wu-rd):root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .wu-table tbody td strong{letter-spacing:normal !important;font-weight:600}
+
+/* 31 — management pages (admin + organization portals) aligned to the kit's
+   Bookings reference: compact title band, KPI tiles, one toolbar, tight table, pill pager.
+   Pure presentation: no markup, IDs or behaviour change. */
+html.wo:not(#wu-rd):root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body main .page-header.wu-primary-heading:not(.wu-dash-hero){position:relative;overflow:hidden;margin:20px 32px 0 !important;padding:0 !important;border:1px solid var(--wu-rd-hero-border) !important;border-radius:var(--wu-rd-r-xl) !important;background:var(--wu-rd-hero) !important;box-shadow:var(--wu-rd-shadow) !important}
+html.wo:not(#wu-rd):root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body main .page-header.wu-primary-heading:not(.wu-dash-hero){padding:24px 28px !important}
+html.wo:not(#wu-rd):root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body main .page-header.wu-primary-heading h1{font-size:clamp(1.6rem,2.1vw,2rem) !important;line-height:1.2 !important;margin-bottom:6px !important;letter-spacing:-.015em}
+html.wo:not(#wu-rd):root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body main .page-header.wu-primary-heading p.text-secondary,html.wo:not(#wu-rd):root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body main .page-header.wu-primary-heading .wu-heading-secondary:not(.page-label){font-size:.92rem !important;max-width:62ch}
+html.wo:not(#wu-rd):root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body main .page-header.wu-primary-heading .page-label{margin-bottom:8px !important}
+@media (min-width:1200px){
+  html.wo:not(#wu-rd):root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body main .page-header.wu-primary-heading:not(.wu-dash-hero)::after{content:"" !important;display:block !important;position:absolute !important;inset:auto 28px 0 auto !important;inline-size:180px !important;block-size:140px !important;background:url("images/road-community.png") bottom/contain no-repeat !important;pointer-events:none !important;opacity:1 !important}
+  html[dir="rtl"].wo:not(#wu-rd):root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body main .page-header.wu-primary-heading:not(.wu-dash-hero)::after{inset:auto auto 0 28px !important}
+  html.wo:not(#wu-rd):root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body main .page-header.wu-primary-heading:not(.wu-dash-hero){padding-inline-end:240px !important;min-height:150px}
+}
+html.wo:not(#wu-rd):root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body main>.container-fluid,html.wo:not(#wu-rd):root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body main>div>.container-fluid.py-4{padding:20px 32px 32px !important}
+/* KPI tiles: icon first, value prominent */
+html.wo:not(#wu-rd):root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body main .stat-card{padding:18px 20px !important;border-radius:var(--wu-rd-r-lg) !important;min-height:0 !important}
+html.wo:not(#wu-rd):root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body main .stat-card>.d-flex{flex-direction:row-reverse !important;justify-content:flex-end !important;align-items:center !important;gap:14px}
+html.wo:not(#wu-rd):root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body main .stat-card .stat-icon{inline-size:52px !important;block-size:52px !important;border-radius:14px !important;font-size:1.3rem !important;flex:none}
+html.wo:not(#wu-rd):root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body main .stat-card p.text-secondary{margin-bottom:2px !important;font-size:.875rem !important;font-weight:600}
+html.wo:not(#wu-rd):root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body main .stat-card :is(.metric,.stat-number){font-size:1.9rem !important;line-height:1.1 !important;font-weight:800 !important}
+/* Toolbar inside the list card */
+html.wo:not(#wu-rd):root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body main .content-card>.toolbar{background:transparent !important;border:0 !important;border-bottom:1px solid var(--wu-rd-border) !important;border-radius:0 !important;box-shadow:none !important;padding:0 0 16px !important;margin-bottom:16px !important}
+html.wo:not(#wu-rd):root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body main .content-card>.toolbar :is(.form-control,.form-select){min-height:42px !important;block-size:42px !important;border-radius:var(--wu-rd-r-sm) !important}
+html.wo:not(#wu-rd):root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body main .content-card>.toolbar input:is([type=search],.search-box){padding-inline-start:38px !important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%23526575' viewBox='0 0 16 16'%3E%3Cpath d='M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0'/%3E%3C/svg%3E") !important;background-repeat:no-repeat !important;background-size:15px !important;background-position:left 13px center !important;min-inline-size:260px}
+html[dir="rtl"].wo:not(#wu-rd):root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body main .content-card>.toolbar input:is([type=search],.search-box){background-position:right 13px center !important}
+html.wo:not(#wu-rd):root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body main .content-card{border-radius:var(--wu-rd-r-lg) !important;padding:20px !important}
+/* Tables */
+html.wo:not(#wu-rd):root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body main .table-responsive{border:1px solid var(--wu-rd-border) !important;border-radius:var(--wu-rd-r-md) !important}
+html.wo:not(#wu-rd):root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body main .table-responsive>.table{margin:0 !important}
+html.wo:not(#wu-rd):root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body main .table-responsive>.table>thead>tr>th{background:var(--wu-rd-surface-2) !important;color:var(--wu-rd-muted) !important;-webkit-text-fill-color:currentColor !important;font-size:.75rem !important;font-weight:700 !important;letter-spacing:.05em;text-transform:uppercase;padding:12px 14px !important;border-bottom:1px solid var(--wu-rd-border) !important;white-space:nowrap}
+html.wo:not(#wu-rd):root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body main .table-responsive>.table>tbody>tr>td{padding:12px 14px !important;border-bottom:1px solid var(--wu-rd-border) !important;font-size:.875rem;vertical-align:middle}
+html.wo:not(#wu-rd):root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body main .table-responsive>.table>tbody>tr:last-child>td{border-bottom:0 !important}
+html.wo:not(#wu-rd):root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body main .table-responsive>.table>tbody>tr:hover>td{background:var(--wu-rd-surface-2) !important}
+html.wo:not(#wu-rd):root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body main .table .btn-sm{border-radius:var(--wu-rd-r-sm) !important;min-height:34px}
+/* Pager */
+html.wo:not(#wu-rd):root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body main nav:has(>button.btn-outline-secondary){justify-content:center;margin:18px 0 0 !important}
+html.wo:not(#wu-rd):root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body main nav:has(>button.btn-outline-secondary)>button{border-radius:var(--wu-rd-r-pill) !important;padding:6px 16px !important;border:1px solid var(--wu-rd-border) !important;background:var(--wu-rd-surface) !important;color:var(--wu-rd-text) !important}
+html.wo:not(#wu-rd):root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body main nav:has(>button.btn-outline-secondary)>button:not(:disabled):hover{border-color:var(--wu-rd-primary) !important;color:var(--wu-rd-primary) !important}
+html.wo:not(#wu-rd):root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body main nav:has(>button.btn-outline-secondary)>:not(button){display:inline-grid;place-items:center;min-inline-size:40px;block-size:36px;padding:0 12px;border-radius:var(--wu-rd-r-pill);background:var(--wu-rd-primary);color:var(--wu-rd-on-primary) !important;-webkit-text-fill-color:currentColor !important;font-weight:700;font-size:.875rem}
+@media (max-width:767.98px){
+  html.wo:not(#wu-rd):root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body main .page-header.wu-primary-heading:not(.wu-dash-hero){margin:12px 16px 0 !important}
+  html.wo:not(#wu-rd):root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body main .page-header.wu-primary-heading:not(.wu-dash-hero){padding:18px !important}
+  html.wo:not(#wu-rd):root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body main>.container-fluid,html.wo:not(#wu-rd):root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body main>div>.container-fluid.py-4{padding:16px !important}
+  html.wo:not(#wu-rd):root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body main .content-card>.toolbar input:is([type=search],.search-box){min-inline-size:0}
+}
+@media (min-width:1200px){html.wo:not(#wu-rd):root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body main .page-header.wu-primary-heading:not(.wu-dash-hero)::after{top:auto !important;bottom:0 !important;transform:none !important;border-radius:0 !important;-webkit-mask:none !important;mask:none !important;background-color:transparent !important;box-shadow:none !important;filter:none !important;border:0 !important;outline:0 !important;margin:0 !important;animation:none !important}}
+html.wo:not(#wu-rd):root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body main .content-card>.toolbar .form-select{padding-block:0 !important;line-height:40px !important}
+@media (max-width:639.98px){html:root:root:root:root:root:root body .wu-kpi{grid-column:span 6;flex-direction:column;align-items:flex-start;gap:10px;padding:14px}html:root:root:root:root:root:root body .wu-kpi-icon{inline-size:40px;block-size:40px;font-size:1.05rem}html:root:root:root:root:root:root body .wu-kpi-value{font-size:1.6rem !important}html:root:root:root:root:root:root body .wu-kpi-go{position:absolute;inset-inline-end:12px;inset-block-start:12px}}
+
+/* ---------- 21. DESIGN SYSTEM v2 baseline (Agent A + Agent B) ----------
+   Consumes the v2 tokens in wusool-design.css. Portal pages only (this file never loads on
+   Home / Login / Register). Controls: sm 36 / md 44 / lg 48. Focus: solid 2px ring. */
+html:root:root:root:root:root:root body :is(a,button,input,select,textarea,summary,[tabindex]):focus-visible{
+  outline:var(--wu-rd-focus-outline) !important;outline-offset:var(--wu-rd-focus-offset) !important;
+  box-shadow:0 0 0 calc(var(--wu-rd-focus-offset) + 4px) var(--wu-rd-focus-ring) !important}
+html:root:root:root:root:root:root body main .btn:not(.btn-close):not(.btn-link){
+  min-height:var(--wu-rd-ctl-h-md);padding-inline:var(--wu-rd-ctl-px);gap:var(--wu-rd-s-2);
+  font-weight:var(--wu-rd-fw-semibold);font-size:var(--wu-rd-fs-sm);line-height:var(--wu-rd-lh-tight);
+  border-radius:var(--wu-rd-r-md) !important;display:inline-flex;align-items:center;justify-content:center}
+html:root:root:root:root:root:root body main .btn.btn-sm:not(.btn-close):not(.btn-link){min-height:var(--wu-rd-ctl-h-sm);padding-inline:var(--wu-rd-s-3);font-size:var(--wu-rd-fs-xs)}
+html:root:root:root:root:root:root body main .btn.btn-lg:not(.btn-close):not(.btn-link){min-height:var(--wu-rd-ctl-h-lg);padding-inline:var(--wu-rd-s-6);font-size:var(--wu-rd-fs-base)}
+html:root:root:root:root:root:root body main .btn:disabled,html:root:root:root:root:root:root body main .btn.disabled{opacity:.5 !important;cursor:not-allowed !important;transform:none !important}
+/* secondary teal used as a FILL must meet 4.5:1 */
+html:root:root:root:root:root:root body main :is(.btn-info,.btn-teal,.btn-secondary-fill){background:var(--wu-rd-secondary-fill) !important;border-color:var(--wu-rd-secondary-fill) !important;color:var(--wu-rd-on-secondary) !important}
+/* forms */
+html:root:root:root:root:root:root body main :is(.form-control,.form-select):not(textarea):not([type="file"]){min-height:var(--wu-rd-ctl-h-md);border-radius:var(--wu-rd-r-md) !important;border-color:var(--wu-rd-border-strong);font-size:var(--wu-rd-fs-sm)}
+html:root:root:root:root:root:root body main .form-label{font-size:var(--wu-rd-fs-sm);font-weight:var(--wu-rd-fw-semibold);margin-bottom:6px;color:var(--wu-rd-text)}
+html:root:root:root:root:root:root body main :is(.form-text,.invalid-feedback,.valid-feedback){font-size:var(--wu-rd-fs-xs);line-height:1.5}
+html:root:root:root:root:root:root body main :is(.form-control,.form-select).is-invalid{border-color:var(--wu-rd-err) !important}
+/* tables */
+html:root:root:root:root:root:root body main .table > :not(caption) > * > *{padding:var(--wu-rd-s-3) var(--wu-rd-s-4)}
+html:root:root:root:root:root:root body main .table thead th{font-size:var(--wu-rd-fs-xs);font-weight:var(--wu-rd-fw-semibold);color:var(--wu-rd-muted);background:var(--wu-rd-surface-2);white-space:nowrap}
+html:lang(en):root:root:root:root:root:root body main .table thead th{text-transform:uppercase;letter-spacing:.04em}
+html:root:root:root:root:root:root body main .table td.num,html:root:root:root:root:root:root body main .table th.num{font-variant-numeric:tabular-nums;text-align:end}
+/* badges */
+html:root:root:root:root:root:root body main .badge{min-height:24px;display:inline-flex;align-items:center;gap:4px;padding:2px 10px;font-size:var(--wu-rd-fs-xs);font-weight:var(--wu-rd-fw-semibold);border-radius:var(--wu-rd-r-pill);line-height:1.2}
+/* directional icons mirror in RTL */
+html[dir="rtl"] body :is(main,dialog,.modal) :is(.bi-arrow-right,.bi-arrow-left,.bi-chevron-right,.bi-chevron-left,.bi-arrow-right-short,.bi-arrow-left-short,.bi-box-arrow-right):not(.no-flip)::before{display:inline-block;transform:scaleX(-1)}
+/* shared empty state */
+html:root:root:root:root:root:root body .wu-empty{display:grid;justify-items:center;gap:var(--wu-rd-s-2);padding:var(--wu-rd-s-7) var(--wu-rd-s-5);text-align:center;color:var(--wu-rd-muted);font-size:var(--wu-rd-fs-sm)}
+html:root:root:root:root:root:root body .wu-empty > :is(i,svg,.wu-empty-icon){font-size:2rem;color:var(--wu-rd-secondary);width:56px;height:56px;display:grid;place-items:center;border-radius:var(--wu-rd-r-lg);background:var(--wu-rd-accent)}
+html:root:root:root:root:root:root body .wu-empty :is(h3,h4,.wu-empty-title){font-size:var(--wu-rd-fs-lg);font-weight:var(--wu-rd-fw-bold);color:var(--wu-rd-text);margin:0}
+@media (prefers-reduced-motion:reduce){html body *{animation-duration:.01ms !important;transition-duration:.01ms !important}}
+
+/* ---------- 22. User portal header v2: compact tools, single row on wide screens, tab row below 1500px ---------- */
+html:root:root:root:root:root:root body[data-page] .header{flex-wrap:wrap;row-gap:0;min-height:64px;padding-block:8px}
+html:root:root:root:root:root:root body[data-page] .header .brand{display:inline-flex !important;flex-direction:row !important;align-items:center;gap:8px;flex:0 0 auto}
+html:root:root:root:root:root:root body[data-page] .header .brand > span{font-size:var(--wu-rd-fs-xs);font-weight:var(--wu-rd-fw-semibold);color:var(--wu-rd-secondary-text);background:var(--wu-rd-accent);padding:2px 8px;border-radius:var(--wu-rd-r-pill);line-height:1.5;margin:0}
+html:root:root:root:root:root:root body[data-page] .header .main-nav{flex-wrap:nowrap !important;gap:2px !important;min-width:0}
+html:root:root:root:root:root:root body[data-page] .header .main-nav > a{white-space:nowrap;font-size:var(--wu-rd-fs-sm);font-weight:var(--wu-rd-fw-semibold);padding:8px 12px;border-radius:var(--wu-rd-r-md);line-height:1.25;color:var(--wu-rd-muted)}
+html:root:root:root:root:root:root body[data-page] .header .main-nav > a:hover{background:var(--wu-rd-surface-2);color:var(--wu-rd-text)}
+html:root:root:root:root:root:root body[data-page] .header .main-nav > a[aria-current="page"]{background:var(--wu-rd-accent);color:var(--wu-rd-primary)}
+html:root:root:root:root:root:root body[data-page] .header .header-tools{gap:6px;flex:0 0 auto;margin-inline-start:auto;flex-wrap:nowrap}
+html:root:root:root:root:root:root body[data-page] .header .header-tools :is(.icon-btn,button.icon-btn,a.icon-btn){width:40px;height:40px;min-width:40px;min-height:40px;border-radius:var(--wu-rd-r-md)}
+html:root:root:root:root:root:root body[data-page] .header .header-tools .wusool-preferences{gap:6px}
+html:root:root:root:root:root:root body[data-page] .header .header-tools .wusool-lang-pill{min-height:40px;padding:0 12px !important}
+@media (max-width:1499.98px) and (min-width:601px){
+  html:root:root:root:root:root:root body[data-page] .header .main-nav{order:4;flex:1 0 100% !important;overflow-x:auto;scrollbar-width:none;border-top:1px solid var(--wu-rd-border);margin-top:8px;padding-top:6px}
+  html:root:root:root:root:root:root body[data-page] .header .main-nav::-webkit-scrollbar{display:none}
+}
+html[data-wusool-color-mode="dark"]:root:root:root:root:root body[data-page] .header .brand > span{color:var(--wu-rd-d-link);background:var(--wu-rd-d-accent)}
+
+/* ---------- 23. Mobile stacked tables (labels from assets/wu-table-labels.js) ---------- */
+@media (max-width:767.98px){
+  html:root:root:root:root:root:root body table.wu-stackable{display:block !important;border:0 !important;min-width:0 !important;width:100% !important}
+  html:root:root:root:root:root:root body table.wu-stackable thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  html:root:root:root:root:root:root body table.wu-stackable,
+  html:root:root:root:root:root:root body table.wu-stackable :is(tbody,tr,td){display:block !important;width:100% !important}
+  html:root:root:root:root:root:root body table.wu-stackable tbody tr{background:var(--wu-rd-surface);border:1px solid var(--wu-rd-border) !important;border-radius:var(--wu-rd-r-lg);padding:var(--wu-rd-s-2) var(--wu-rd-s-4);margin-bottom:var(--wu-rd-s-3);box-shadow:var(--wu-rd-shadow)}
+  html:root:root:root:root:root:root body table.wu-stackable tbody td{display:grid !important;grid-template-columns:minmax(96px,38%) 1fr;gap:var(--wu-rd-s-3);align-items:center;padding:var(--wu-rd-s-2) 0 !important;border:0 !important;border-bottom:1px solid var(--wu-rd-border) !important;text-align:start !important;background:transparent !important;font-size:var(--wu-rd-fs-sm)}
+  html:root:root:root:root:root:root body table.wu-stackable tbody td:last-child{border-bottom:0 !important}
+  html:root:root:root:root:root:root body table.wu-stackable tbody td[data-label]::before{content:attr(data-label);font-size:var(--wu-rd-fs-xs);font-weight:var(--wu-rd-fw-semibold);color:var(--wu-rd-muted);text-transform:none;letter-spacing:0}
+  html:root:root:root:root:root:root body table.wu-stackable tbody td:not([data-label]),html:root:root:root:root:root:root body table.wu-stackable tbody td[data-label=""]{grid-template-columns:1fr}
+  html:root:root:root:root:root:root body table.wu-stackable tbody td[colspan]{grid-template-columns:1fr}
+  html:root:root:root:root:root:root body table.wu-stackable tbody td[colspan]::before{content:none}
+  html:root:root:root:root:root:root body :is(.table-responsive,.table-wrap,.table-container):has(> table.wu-stackable){overflow:visible !important;border:0 !important;box-shadow:none !important;background:transparent !important}
+}
+@media (max-width:899.98px){
+  html:root:root:root:root:root:root body[data-page] .header .brand > span{display:none}
+  html:root:root:root:root:root:root body[data-page] .header .header-tools{gap:4px}
+  html:root:root:root:root:root:root body[data-page] .header .header-tools :is(.icon-btn,button.icon-btn,a.icon-btn){width:36px;height:36px;min-width:36px;min-height:36px}
+  html:root:root:root:root:root:root body[data-page] .header .header-tools .wusool-lang-pill{font-size:0 !important;gap:0 !important;width:40px;padding:0 !important;justify-content:center}
+  html:root:root:root:root:root:root body[data-page] .header .header-tools .wusool-lang-pill svg{width:18px;height:18px}
+}
+
+/* ---------- 24. User portal components v2 ---------- */
+/* grid / list segmented switch */
+html:root:root:root:root:root:root body[data-page] .institution-view-switch{display:inline-flex !important;width:auto !important;flex:0 0 auto !important;gap:2px;padding:3px !important;border-radius:var(--wu-rd-r-md) !important;background:var(--wu-rd-surface-2) !important;border:1px solid var(--wu-rd-border) !important;align-self:center}
+html:root:root:root:root:root:root body[data-page] .institution-view-switch > button{width:36px !important;height:36px !important;padding:0 !important;display:grid !important;place-items:center;border-radius:calc(var(--wu-rd-r-md) - 3px) !important;background:transparent !important;color:var(--wu-rd-muted) !important;border:0 !important}
+html:root:root:root:root:root:root body[data-page] .institution-view-switch > button[aria-pressed="true"]{background:var(--wu-rd-surface) !important;color:var(--wu-rd-primary) !important;box-shadow:0 1px 2px rgb(23 43 53 / .12) !important}
+html[data-wusool-color-mode="dark"]:root:root:root:root:root body[data-page] .institution-view-switch > button[aria-pressed="true"]{background:var(--wu-rd-d-accent) !important;color:var(--wu-rd-d-link) !important}
+html:root:root:root:root:root:root body[data-page] .glass-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:var(--wu-rd-s-3)}
+html:root:root:root:root:root:root body[data-page] .glass-toolbar > .search-box{flex:1 1 320px;min-width:0}
+html:root:root:root:root:root:root body[data-page] .institution-grid:not([data-view="list"]){display:grid !important;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr)) !important;gap:var(--wu-rd-s-5) !important}
+/* hero primary action: content width, standard control height */
+html:root:root:root:root:root:root body[data-page] .glass-hero-actions{display:flex;flex-wrap:wrap;gap:var(--wu-rd-s-3);justify-content:flex-start}
+html:root:root:root:root:root:root body[data-page] .glass-hero-actions > :is(a,button).glass-cta{width:auto !important;flex:0 0 auto !important;min-height:var(--wu-rd-ctl-h-md) !important;padding:0 var(--wu-rd-s-6) !important;font-size:var(--wu-rd-fs-sm) !important;font-weight:var(--wu-rd-fw-semibold) !important;border-radius:var(--wu-rd-r-md) !important;gap:var(--wu-rd-s-2)}
+@media (max-width:575.98px){html:root:root:root:root:root:root body[data-page] .glass-hero-actions > :is(a,button).glass-cta{width:100% !important;flex:1 1 100% !important}}
+@media (max-width:767.98px){
+  /* stacked cards: values keep their natural width (avatars, pills, buttons never stretch) */
+  html:root:root:root:root:root:root body table.wu-stackable tbody td > *{justify-self:start;max-width:100%;min-width:0}
+  html:root:root:root:root:root:root body table.wu-stackable tbody td[data-label] > :is(.badge,.pill,.chip,[class*="status"]){width:auto !important;flex:none !important}
+}
+@media (max-width:767.98px){
+  /* flex instead of grid: bare text next to an icon/avatar stays on the same line as its label */
+  html:root:root:root:root:root:root body table.wu-stackable tbody td[data-label]:not([data-label=""]){display:flex !important;flex-wrap:wrap;align-items:center;column-gap:var(--wu-rd-s-2);row-gap:4px}
+  html:root:root:root:root:root:root body table.wu-stackable tbody td[data-label]:not([data-label=""])::before{flex:0 0 min(38%,140px);margin-inline-end:var(--wu-rd-s-1)}
+}
+/* chips read in both modes: link token = #064e4b light / #5eead4 dark */
+html:root:root:root:root:root:root body .wu-chip{color:var(--wu-rd-link) !important}
+/* v2 a11y: field focus survives forced-colors */
+html:root:root:root:root:root:root body :is(main,.modal) :is(.form-control,.form-select,textarea):focus{outline:2px solid transparent !important;outline-offset:2px}
+@media (forced-colors:active){html body :is(.form-control,.form-select,textarea,input):focus{outline:2px solid CanvasText !important}}
+/* Arabic: spacing letters apart breaks letter joining; uppercase is meaningless */
+html[dir="rtl"] body :is(main,aside,nav,header,.modal,dialog) *{letter-spacing:normal !important;text-transform:none !important}
+/* rail footer readable in dark (was 4.41:1) */
+html:root:root:root:root:root:root:root[data-wusool-color-mode] body :is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar):is(#adminSidebar,#organizationSidebar).wr-rail .wr-foot-wrap :is(small,.wusool-lang-text,.wr-logout,.wr-label){color:#fff !important}
+html[data-wusool-color-mode="dark"] body :is(#adminSidebar,#organizationSidebar).wr-rail .wr-foot small{opacity:1 !important}
+/* active header link readable in both modes (primary-on-accent was 2.07:1 in dark) */
+html:root:root:root:root:root:root:root body .header .main-nav a:is(.active,[aria-current]){color:var(--wu-rd-link) !important}
+/* skip link: solid, high-contrast when it appears */
+html:root:root:root:root:root:root body .skip-link{background:var(--wu-rd-secondary-fill,#0f766e) !important;color:#fff !important}
+/* dark mode: User portal status pill + booking stepper (legacy colours were tuned for light only) */
+html[data-wusool-color-mode="dark"] body .mr-status{color:var(--wu-rd-d-ok,#86efac) !important}
+html[data-wusool-color-mode="dark"] body[data-page] .step{color:var(--wu-rd-d-muted,#9db8b4) !important}
+html[data-wusool-color-mode="dark"] body[data-page] .step span{background:var(--wu-rd-d-surface-2,#0e2227) !important;color:var(--wu-rd-d-muted,#9db8b4) !important;border:1px solid var(--wu-rd-d-border,#1f3d44)}
+html[data-wusool-color-mode="dark"] body[data-page] .step:is(.active,.complete){color:var(--wu-rd-d-link,#5eead4) !important}
+html[data-wusool-color-mode="dark"] body[data-page] .step:is(.active,.complete) span{background:var(--wu-rd-d-link,#5eead4) !important;color:#062b28 !important;border-color:transparent}
+/* User portal: grid main never grows past the viewport (hero content was forcing 426px at 375) */
+html:root:root:root:root:root:root body[data-page] main.page{grid-template-columns:minmax(0,1fr) !important}
+html:root:root:root:root:root:root body[data-page] main.page > *{min-width:0;max-width:100%}
+/* bookings tab row: wraps instead of clipping */
+@media (max-width:575.98px){
+  html:root:root:root:root:root:root body[data-page] .bookings-tabs{flex-wrap:wrap !important;max-width:100%;min-width:0;row-gap:var(--wu-rd-s-2)}
+  html:root:root:root:root:root:root body[data-page] .bookings-tabs .tabs{max-width:100%;min-width:0;overflow-x:auto;scrollbar-width:none}
+  html:root:root:root:root:root:root body[data-page] .bookings-tabs .sort-control{max-width:100%;min-width:0}
+}
+/* User portal header on phones: 2 tidy rows (brand + menu, then one tool row) instead of 3 stacked rows */
+@media (max-width:600px){
+  html:root:root:root:root:root:root:root body[data-page] header.header{display:grid !important;grid-template-columns:auto 1fr auto;grid-template-areas:"brand . menu" "tools tools tools";align-items:center;row-gap:var(--wu-rd-s-2);column-gap:var(--wu-rd-s-2)}
+  html:root:root:root:root:root:root:root body[data-page] header.header > .brand{grid-area:brand}
+  html:root:root:root:root:root:root:root body[data-page] header.header > .brand img{height:36px !important;width:auto !important}
+  html:root:root:root:root:root:root:root body[data-page] header.header > .mobile-menu{grid-area:menu;margin:0 !important}
+  html:root:root:root:root:root:root:root body[data-page] header.header > .header-tools{grid-area:tools;display:flex !important;flex-wrap:nowrap !important;align-items:center;gap:4px !important;width:100%;min-width:0}
+  html:root:root:root:root:root:root:root body[data-page] header.header > .header-tools > :is(.icon-btn,.user-link){flex:none;width:36px !important;min-width:36px !important;height:36px !important;padding:0 !important;justify-content:center}
+  html:root:root:root:root:root:root:root body[data-page] header.header > .header-tools > .wusool-preferences{order:9;margin-inline-start:auto !important;flex:none;gap:4px !important}
+}
+/* the screen-reader-only theme <select> must not take layout width (it was 112px wide in the header row) */
+html body .wusool-preferences .wusool-sr-only{position:absolute !important;width:1px !important;height:1px !important;overflow:hidden !important;clip-path:inset(50%) !important;white-space:nowrap !important;margin:-1px !important;padding:0 !important;border:0 !important}
+@media (max-width:600px){html:root:root:root:root:root:root:root body[data-page] header.header > .header-tools > .wusool-preferences{padding:0 !important}}
+@media (max-width:600px){
+  html:root:root:root:root:root:root:root body[data-page] header.header > .header-tools > .wusool-preferences .wusool-theme-seg > button{width:30px !important;min-width:30px !important}
+  html:root:root:root:root:root:root:root body[data-page] header.header > .header-tools > .wusool-preferences .wusool-lang-pill{width:36px !important;min-width:36px !important;height:36px !important}
+}
+@media (max-width:600px){
+  html:root:root:root:root:root:root:root body[data-page] header.header > .header-tools{gap:2px !important}
+  /* long category names ("Telecommunications") wrap inside their tile */
+  html:root:root:root:root:root:root body[data-page] .wh-categories a{min-width:0;overflow-wrap:anywhere;hyphens:auto;text-align:center}
+}
+/* dashboard hero copy + search shrink to the viewport on phones */
+@media (max-width:767.98px){
+  html:root:root:root:root:root:root body[data-page] .wh-hero-copy{min-width:0 !important;width:auto !important;max-width:100% !important;flex:1 1 auto !important}
+  html:root:root:root:root:root:root body[data-page] .wh-search{max-width:100%;min-width:0}
+  html:root:root:root:root:root:root body[data-page] .wh-search input{min-width:0 !important;width:auto !important}
+}
+@media (max-width:600px){
+  html:root:root:root:root:root:root body[data-page] .wh-categories a{overflow-wrap:normal !important;font-size:var(--wu-rd-fs-sm) !important}
+}
+/* tablet: all 7 portal tabs fit without a cut-off last item */
+@media (min-width:601px) and (max-width:991.98px){
+  html:root:root:root:root:root:root:root body[data-page] .header .main-nav > a{padding-inline:5px !important;font-size:var(--wu-rd-fs-sm) !important}
+}
+/* light mode: inactive booking steps reach AA */
+html:not([data-wusool-color-mode="dark"]) body[data-page] .step:not(.active):not(.complete){color:var(--wu-rd-muted,#526575) !important}
+html:not([data-wusool-color-mode="dark"]) body[data-page] .step:not(.active):not(.complete) span{color:var(--wu-rd-muted,#526575) !important}
+/* Track Visit window is dark in both themes: keep its title light */
+html:root:root:root:root:root:root body .modal.tv-modal :is(.modal-title,.modal-header :is(h1,h2,h3,h4,h5)){color:#f1fbf9 !important;-webkit-text-fill-color:#f1fbf9 !important}
+
+/* Organization tables: primary action + "⋯" menu (wu-table-labels.js), equal widths, no stacking */
+html body .wu-row-actions{display:flex;flex-wrap:nowrap;align-items:center;gap:6px}
+html:root:root:root body .wu-row-actions > .wu-row-primary,html:root:root:root body td .wu-row-primary{flex:0 0 auto;width:var(--wu-primary-w,auto) !important;min-width:152px !important;justify-content:center;text-align:center;white-space:nowrap !important;overflow:visible;text-overflow:clip;padding-inline:8px !important;margin:0 !important}
+html body .wu-row-menu{position:relative;flex:0 0 auto}
+html body .wu-row-menu > summary{list-style:none;cursor:pointer;display:grid;place-items:center;min-width:32px;min-height:32px;border-radius:8px;border:1px solid transparent;font-weight:800;line-height:1}
+html body .wu-row-menu > summary::-webkit-details-marker{display:none}
+html body .wu-row-menu > summary:hover{border-color:var(--wu-rd-border,#d6e2e0)}
+html body .wu-row-menu > summary:focus-visible{outline:var(--wu-rd-focus-outline,2px solid #0f766e);outline-offset:2px}
+html:root:root:root body .wu-row-menu-list{position:absolute;inset-inline-end:0;top:calc(100% + 4px);z-index:40;display:flex !important;flex-direction:column;gap:4px;min-width:190px;padding:6px;border-radius:12px;background:var(--wu-rd-surface,#fff);border:1px solid var(--wu-rd-border,#d6e2e0);box-shadow:0 10px 28px rgba(6,40,50,.16)}
+html:root:root:root body .wu-row-menu-list > :is(button,a){width:100% !important;min-width:0 !important;justify-content:flex-start;text-align:start;white-space:nowrap !important;margin:0 !important}
+html[data-wusool-color-mode="dark"] body .wu-row-menu-list{background:var(--wu-rd-d-surface,#112a30) !important;border-color:var(--wu-rd-d-border,#1f3d44) !important;box-shadow:0 10px 28px rgba(0,0,0,.45) !important}
+html body main :is(.table-responsive,.table-wrap):has(.wu-row-menu[open]){overflow:visible}
+
+/* Organization portal, desktop/laptop: tables fit their card — no sideways scroll.
+   Cells may wrap; pills, badges and the primary action stay on one line. */
+@media (min-width:992px){
+  html:root:root:root body:has(#organizationSidebar) main table:not(#bookingTicketsPanel table){min-width:0 !important;width:100% !important;table-layout:auto !important}
+  html:root:root:root body:has(#organizationSidebar) main table:not(#bookingTicketsPanel table) :is(th,td){min-width:0 !important;white-space:normal !important;overflow-wrap:anywhere}
+  html:root:root:root body:has(#organizationSidebar) main table:not(#bookingTicketsPanel table) th{overflow-wrap:normal;word-break:normal}
+  html:root:root:root body:has(#organizationSidebar) main table:not(#bookingTicketsPanel table) td :is(.badge,[class*=status],[class*=pill],[class*=chip],.wu-row-primary,.btn,time){white-space:nowrap !important;overflow-wrap:normal !important}
+  html:root:root:root body:has(#organizationSidebar) main table:not(#bookingTicketsPanel table) td :is(div,span,strong,a):not(.btn):not(.badge):not(.wu-row-menu-list):not(.wu-row-menu-list *){min-width:0 !important;max-width:100%}
+}
+html:root:root:root body:has(#organizationSidebar) main .vt-ref,html:root:root:root body:has(#organizationSidebar) main .vt-ref bdi{white-space:nowrap !important;overflow-wrap:normal !important;word-break:keep-all !important}
+/* Org dashboard: Branch Overview table needs the full row below very wide screens (no sideways scroll) */
+@media (min-width:992px) and (max-width:1679.98px){html:root:root:root body:has(#organizationSidebar) .wd-grid > .wd-overview{grid-column:1 / -1 !important}}
+html:root:root:root:root body .wu-row-menu-list{min-width:190px !important;max-width:none !important;width:max-content !important}
+/* ⋯ menu items: plain rows (outranks the portal-wide button skins) */
+html:root:root:root:root:root:root:root:root:root body .wu-row-menu-list > :is(button,a,.btn){display:flex !important;align-items:center;min-height:36px !important;height:auto !important;padding:8px 12px !important;border:0 !important;border-radius:8px !important;background:transparent !important;box-shadow:none !important;color:var(--wu-rd-text,#16323a) !important;font-weight:600 !important}
+html:root:root:root:root:root:root:root:root:root body .wu-row-menu-list > :is(button,a,.btn):is(:hover,:focus-visible){background:rgba(15,118,110,.10) !important}
+html:root:root:root:root:root:root:root:root:root body .wu-row-menu-list > :is([data-action*=cancel],[data-action=closed],[data-action*=close],[data-wu-cancel],.btn-outline-danger){color:#b42318 !important}
+html[data-wusool-color-mode="dark"]:root:root:root:root:root:root:root:root body .wu-row-menu-list > :is(button,a,.btn){color:var(--wu-rd-d-text,#e6f4f2) !important}
+html[data-wusool-color-mode="dark"]:root:root:root:root:root:root:root:root body .wu-row-menu-list > :is([data-action*=cancel],[data-action=closed],[data-action*=close],[data-wu-cancel],.btn-outline-danger){color:#fda29b !important}
+/* Org tables fit their card on desktop, so their wrappers need no inner scroll box:
+   no vertical scroll strip, and the "⋯" menu can float above neighbouring rows. */
+@media (min-width:992px){
+  html:root:root:root:root body:has(#organizationSidebar) main :has(> table):not(td):not(th){overflow:visible !important;max-height:none !important}
+}
+html:root:root:root:root body:has(#organizationSidebar) main :has(> table):has(.wu-row-menu[open]){overflow:visible !important;max-height:none !important}
+/* Phone: row actions inside stacked table cards (proposed by Designer B) */
+@media (max-width:767.98px){
+  html:root:root:root:root:root:root body table.wu-stackable tbody td:has(.wu-row-actions){display:block !important;padding-block:var(--wu-rd-s-3,12px) 0 !important}
+  html:root:root:root:root:root:root body table.wu-stackable tbody td:has(.wu-row-actions)::before{content:none !important}
+  html:root:root:root:root:root:root body table.wu-stackable tbody td:has(.wu-row-actions) :is(.wu-row-actions,div:has(> .wu-row-actions)){width:100%;max-width:100%}
+  html:root:root:root:root:root:root:root body table.wu-stackable .wu-row-actions > .wu-row-primary{flex:1 1 auto !important;width:auto !important;min-width:0 !important;min-height:44px}
+  html:root:root:root:root:root:root body table.wu-stackable .wu-row-menu{margin-inline-start:auto}
+  html:root:root:root:root:root:root body table.wu-stackable .wu-row-menu > summary{min-width:44px;min-height:44px}
+  html:root:root:root:root:root:root:root:root:root:root body .wu-row-menu-list{max-width:calc(100vw - 32px) !important}
+  html:root:root:root:root:root:root body .wu-row-menu-list > :is(button,a){white-space:normal !important}
+}
+/* My Bookings: status pill always wraps its text (never narrower than the label), clear colours, no glow */
+html:root:root:root:root:root:root:root body #main-content #booking-results > .booking-row > :is(.badge,.status){display:inline-flex !important;align-items:center;justify-content:center;width:max-content !important;min-width:0 !important;max-width:100% !important;justify-self:start !important;
+  padding:4px 12px !important;border-radius:999px !important;font-size:var(--wu-rd-fs-xs,.75rem) !important;font-weight:700 !important;line-height:1.3 !important;white-space:nowrap !important;box-shadow:none !important;text-shadow:none !important;filter:none !important;overflow:visible !important}
+html:root:root:root:root:root:root:root body #main-content #booking-results > .booking-row[data-status="pending"] > :is(.badge,.status){color:#8a5300 !important;background:#fff4e0 !important;border:1px solid #f1c27d !important}
+html:root:root:root:root:root:root:root body #main-content #booking-results > .booking-row[data-status="confirmed"] > :is(.badge,.status),html:root:root:root:root:root:root:root body #main-content #booking-results > .booking-row[data-status="completed"] > :is(.badge,.status){color:#0b6b4f !important;background:#e3f6ee !important;border:1px solid #9edcc3 !important}
+html:root:root:root:root:root:root:root body #main-content #booking-results > .booking-row[data-status="in-progress"] > :is(.badge,.status){color:#0b5c8a !important;background:#e3f1fb !important;border:1px solid #a7d1ef !important}
+html:root:root:root:root:root:root:root body #main-content #booking-results > .booking-row:is([data-status="cancelled"],[data-status="no-show"]) > :is(.badge,.status){color:#a8261b !important;background:#fdecea !important;border:1px solid #f3b4ad !important}
+html[data-wusool-color-mode="dark"]:root:root:root:root:root:root:root body #main-content #booking-results > .booking-row[data-status="pending"] > :is(.badge,.status){color:#fcd38d !important;background:rgba(245,158,11,.16) !important;border-color:rgba(245,158,11,.45) !important}
+html[data-wusool-color-mode="dark"]:root:root:root:root:root:root:root body #main-content #booking-results > .booking-row:is([data-status="confirmed"],[data-status="completed"]) > :is(.badge,.status){color:#86efac !important;background:rgba(34,197,94,.14) !important;border-color:rgba(34,197,94,.4) !important}
+html[data-wusool-color-mode="dark"]:root:root:root:root:root:root:root body #main-content #booking-results > .booking-row[data-status="in-progress"] > :is(.badge,.status){color:#93c5fd !important;background:rgba(59,130,246,.15) !important;border-color:rgba(59,130,246,.4) !important}
+html[data-wusool-color-mode="dark"]:root:root:root:root:root:root:root body #main-content #booking-results > .booking-row:is([data-status="cancelled"],[data-status="no-show"]) > :is(.badge,.status){color:#fca5a5 !important;background:rgba(239,68,68,.14) !important;border-color:rgba(239,68,68,.4) !important}

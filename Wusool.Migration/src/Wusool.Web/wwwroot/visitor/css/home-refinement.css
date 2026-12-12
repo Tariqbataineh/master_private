@@ -1,0 +1,51 @@
+/* Presentation only. Scene meshes, scroll clocks and application hooks stay intact. */
+.wusool-journey .journey-brand,
+.wusool-journey .journey-bottom,
+.wusool-journey .showcase-disclaimer,
+.wusool-journey #searchForm {display:none}
+/* Keep this chapter's footprint so removing its presentation cannot retime the road. */
+.wusool-journey #featuredPlaces > .container {visibility:hidden;pointer-events:none}
+.wusool-journey .journey-intro {align-items:center;direction:inherit}
+.wusool-journey .journey-copy {width:min(880px,100%);max-width:880px;margin-inline:auto;text-align:center}
+.wusool-journey .journey-copy p {margin-inline:auto;max-width:560px}
+.wusool-journey .journey-copy h1 {font-size:clamp(2.5rem,5.2vw,4.75rem);text-wrap:balance}
+.wusool-journey .journey-top {justify-content:center}
+.wusool-journey .journey-stops-nav {max-width:none;gap:8px;justify-content:center;flex:1}
+.wusool-journey .journey-stops-nav a {font-size:.75rem;font-weight:650;min-height:44px;padding:11px 13px;display:inline-flex;align-items:center;justify-content:center;line-height:1.4;background:var(--c-123b3a-a900);border-color:var(--c-9cc0bc);color:var(--c-ffffff);text-align:center;transition:background-color 180ms ease,border-color 180ms ease}
+.wusool-journey .journey-stops-nav a:hover {background:var(--c-0f766e);border-color:var(--c-d2f2e5)}
+.wusool-journey .journey-stops-nav a[aria-current] {background:var(--c-d8f1bb);color:var(--c-193a31);border-color:var(--c-d8f1bb)}
+/* Remove the large backing plates; keep content and existing action groups. */
+.wusool-journey .journey-road-chapter > .container,
+html[data-wusool-color-mode=dark] .wusool-journey .journey-road-chapter > .container {background:transparent;border-color:transparent;box-shadow:none;backdrop-filter:none}
+.wusool-journey .journey-road-chapter > .container::before {visibility:hidden}
+.wusool-journey .journey-road-chapter :is(.premium-ai-shell,.story-shell,.premium-accessibility-shell,.premium-stats-shell,.website-accessibility) {background:transparent;border-color:transparent;box-shadow:none}
+.wusool-journey .journey-road-chapter :is(.process-card,.feature-card,.organization-card,.stat-card,.accessibility-item,.story-step,.ai-vision-demo,.story-phone,.home-cta) {background-color:var(--c-f7fcf8-a900);border-color:var(--c-cbd9ce);box-shadow:0 8px 28px var(--c-0b3033-a100);backdrop-filter:blur(10px);transition:background-color 180ms ease,border-color 180ms ease,box-shadow 180ms ease}
+.wusool-journey .journey-road-chapter :is(.process-card,.feature-card,.organization-card,.stat-card,.accessibility-item,.story-step,.ai-vision-demo,.story-phone,.home-cta):is(:hover,:focus-within) {background-color:var(--c-ffffff);border-color:var(--c-07867e);box-shadow:0 12px 30px var(--c-0b3033-a140)}
+.wusool-journey .journey-road-chapter :is(.section-title,.story-title,.premium-ai-title,.premium-organization-title) {color:var(--c-153d37);text-shadow:0 1px 8px var(--c-ffffff-a700);text-wrap:balance}
+.wusool-journey .journey-road-chapter :is(.section-description,.story-lead,.premium-ai-copy,.premium-organization-copy,.section-small-title) {color:var(--c-153d37);text-shadow:0 1px 6px var(--c-ffffff)}
+.wusool-journey #aiAnalysis :is(.premium-ai-title,.premium-ai-copy,.ai-feature-list strong,.ai-feature-list small),
+.wusool-journey #experience :is(.story-title,.story-lead,.story-step strong,.story-step small),
+.wusool-journey .home-cta :is(h2,p) {color:var(--c-153d37)}
+.wusool-journey .journey-road-chapter :is(.story-step,.accessibility-item) {color:var(--c-153d37)}
+html[data-wusool-color-mode=dark] .wusool-journey .journey-road-chapter :is(.process-card,.feature-card,.organization-card,.stat-card,.accessibility-item,.story-step,.ai-vision-demo,.story-phone,.home-cta) {background-color:var(--c-10342f-a900);border-color:var(--c-567d77);color:var(--c-eef9f4)}
+html[data-wusool-color-mode=dark] .wusool-journey .journey-road-chapter :is(.process-card,.feature-card,.organization-card,.stat-card,.accessibility-item,.story-step,.ai-vision-demo,.story-phone,.home-cta):is(:hover,:focus-within) {background-color:var(--c-153d37);border-color:var(--c-a8e1ce)}
+html[data-wusool-color-mode=dark] .wusool-journey .journey-road-chapter :is(h2,h3,p,strong,small,.section-small-title,.section-description,.story-lead,.premium-ai-copy) {color:var(--c-eef9f4);text-shadow:0 2px 8px var(--c-04201d-a800)}
+.wusool-journey .journey-road-chapter a:focus-visible {outline:3px solid var(--c-ffb648);outline-offset:4px}
+@media(max-width:750px) {
+ .wusool-journey .journey-top {gap:8px;flex-wrap:wrap;align-items:center}
+ .wusool-journey .journey-stops-nav {max-width:100%;gap:6px}
+ .wusool-journey .journey-stops-nav a {font-size:.6875rem;padding:8px 10px;min-height:40px}
+ .wusool-journey .journey-copy h1 {font-size:clamp(2rem,7.5vw,3rem)}
+ .wusool-journey .journey-copy {max-width:100%}
+}
+@media(prefers-reduced-motion:reduce) {
+ .wusool-journey .journey-road-chapter *, .wusool-journey .journey-stops-nav a {transition:none}
+ .wusool-journey.journey-static #featuredPlaces {display:none}
+}
+
+.wusool-journey .story-shell::before {background:none}
+.wusool-journey .journey-road-chapter .home-cta {background-image:none}
+.wusool-journey .home-cta :is(h2,p) {color:var(--c-153d37)}
+.wusool-journey #aiAnalysis .ai-feature-list :is(strong,small) {color:var(--c-153d37)}
+.wusool-journey .home-cta .btn-outline-light {border-color:var(--c-0f766e);color:var(--c-115c52)}
+html[data-wusool-color-mode=dark] .wusool-journey .home-cta .btn-outline-light {border-color:var(--c-a8e1ce);color:var(--c-eef9f4)}

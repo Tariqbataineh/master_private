@@ -1,0 +1,498 @@
+#adminManagement {
+  --management-surface: var(--wu-rd-surface);
+  --management-border: var(--wu-rd-border);
+  --management-ink: var(--wu-rd-text);
+  --management-hero-art: var(--dashboard-art);
+  color: var(--management-ink);
+}
+#adminManagement[data-admin-reference="organizations"] {
+  --management-hero-art: url('../../assets/images/admin-organizations-city.png');
+}
+#adminManagement:is([data-admin-reference="users"],[data-admin-reference="subscriptions"]) {
+  --management-hero-art: url('../../assets/images/road-community.png');
+}
+#adminManagement[data-admin-reference="reviews"] {
+  --management-hero-art: url('../../assets/images/admin-reports-illustration.png');
+}
+#adminManagement > .wu-management-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin: var(--admin-banner-top) var(--dashboard-gutter) 0 !important;
+  border: 1px solid var(--wu-rd-hero-border) !important;
+  border-radius: 18px !important;
+  background: var(--wu-rd-hero) !important;
+  box-shadow: var(--wu-rd-shadow);
+}
+#adminManagement > .wu-management-hero > .container-fluid {
+  position: relative;
+  z-index: 1;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+#adminManagement .wu-management-hero .page-label {
+  display: inline-block;
+  padding: 2px 11px;
+  border-radius: 30px;
+  background: var(--wu-rd-accent);
+  color: var(--wu-rd-link) !important;
+  letter-spacing: .045em;
+  font-size: .76rem;
+  font-weight: 750;
+  margin-bottom: 5px !important;
+}
+#adminManagement .wu-management-hero h1 {
+  font-size: clamp(1.65rem, 2.25vw, 2.2rem) !important;
+  line-height: 1.1;
+  margin-bottom: 4px !important;
+}
+#adminManagement .wu-management-hero p.text-secondary { max-width: 72ch; line-height: 1.35; }
+#adminManagement .wu-management-art {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 48%;
+  background: var(--management-hero-art) right center / cover no-repeat;
+  mask-image: linear-gradient(to right, transparent, black 26%);
+  pointer-events: none;
+}
+#adminManagement:is([data-admin-reference="branches"],[data-admin-reference="tickets"],[data-admin-reference="media-library"]) .wu-management-art {
+  background-position: right -46px bottom;
+  background-size: auto 147%;
+}
+#adminManagement:is([data-admin-reference="users"],[data-admin-reference="subscriptions"]) .wu-management-art {
+  width: 34%;
+  mask-image: none;
+  background-position: 82% 4px;
+  background-size: min(82%, 330px) auto;
+}
+#adminManagement[data-admin-reference="reviews"] .wu-management-art {
+  width: 32%;
+  mask-image: none;
+  background-position: 95% 12px;
+  background-size: auto 134%;
+}
+#adminManagement[data-admin-reference="reviews"] .wu-management-art::before {
+  content: '★★★★☆';
+  position: absolute;
+  inset: 24px auto auto 2%;
+  padding: 8px 14px;
+  border-radius: 10px;
+  color: var(--wu-rd-warn);
+  background: var(--wu-rd-warn-bg);
+  font-size: clamp(.9rem, 2vw, 1.6rem);
+  letter-spacing: .08em;
+}
+[dir="rtl"] #adminManagement .wu-management-art { inset: 0 auto 0 0; transform: scaleX(-1); }
+.wu-management-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 11px; }
+#adminManagement .wu-management-body { padding: 14px var(--dashboard-gutter) 24px !important; }
+#adminManagement .wu-management-body > .row, #adminManagement [data-booking-stats], #adminManagement [data-journey-stats] {
+  --bs-gutter-x: 14px;
+  --bs-gutter-y: 12px;
+  margin-bottom: 13px !important;
+}
+#adminManagement .wu-management-body :is(.stat-card,.booking-stat,.wu-management-stat) {
+  min-height: 75px;
+  display: flex !important;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 10px 16px !important;
+  border: 1px solid var(--management-border) !important;
+  border-radius: 16px !important;
+  color: var(--management-ink) !important;
+  background: var(--management-surface) !important;
+  box-shadow: var(--wu-rd-shadow) !important;
+}
+#adminManagement .stat-card > .d-flex { width: 100%; justify-content: flex-start !important; gap: 16px; }
+#adminManagement :is(.stat-card,.booking-stat) > .stat-icon,
+#adminManagement .stat-card .stat-icon,
+#adminManagement .booking-stat .booking-stat-icon { order: -1; }
+#adminManagement :is(.stat-icon,.booking-stat-icon,.wu-management-stat-icon) {
+  flex: none;
+  width: 55px !important;
+  height: 46px !important;
+  display: grid !important;
+  place-items: center;
+  border-radius: 13px !important;
+  background: var(--wu-stat-tint, var(--wu-rd-accent)) !important;
+  color: var(--wu-stat-ink, var(--wu-rd-link)) !important;
+  box-shadow: none !important;
+  font-size: 1.45rem !important;
+}
+#adminManagement .row > :nth-child(2) { --wu-stat-tint: #ece8fb; --wu-stat-ink: #4934ad; }
+#adminManagement .row > :nth-child(3) { --wu-stat-tint: #fff2d0; --wu-stat-ink: #8b5100; }
+#adminManagement .row > :nth-child(4) { --wu-stat-tint: #dceffd; --wu-stat-ink: #075889; }
+#adminManagement :is(.stat-card,.booking-stat) p { margin: 0 0 2px !important; }
+#adminManagement .booking-stat { gap: 15px; }
+#adminManagement [data-journey-stats] .booking-stat { min-height: 46px; justify-content: space-between; }
+#adminManagement [data-journey-stats] .booking-metric { font-size: 1.4rem; }
+#adminManagement .wu-management-stat { gap: 13px; height: 100%; }
+#adminManagement .wu-management-stat strong { display: block; font-size: 1.65rem; line-height: 1.14; }
+#adminManagement .wu-management-stat small { font-size: .82rem; font-weight: 650; }
+
+#adminManagement :is(.wu-management-body > .content-card,.booking-table-card,.wu-registration-panel) {
+  padding: 12px 17px 16px !important;
+  border: 1px solid var(--management-border) !important;
+  border-radius: 17px !important;
+  background: var(--management-surface) !important;
+  box-shadow: var(--wu-rd-shadow) !important;
+}
+#adminManagement :is(.toolbar,.booking-toolbar) {
+  gap: 12px;
+  margin-bottom: 14px !important;
+  align-items: center;
+}
+#adminManagement :is(.toolbar,.booking-toolbar) > :first-child { flex: 1 1 auto; }
+#adminManagement :is(.toolbar,.booking-toolbar) input[type="search"] { flex: 1 1 220px; width: auto; min-width: 0; max-width: 560px; }
+#adminManagement :is(.toolbar,.booking-toolbar,.wu-media-toolbar) :is(select,input[type="search"]) {
+  min-height: var(--wu-rd-ctl-h-sm);
+  border: 1px solid var(--management-border) !important;
+  border-radius: 9px !important;
+  background-color: var(--management-surface) !important;
+}
+#adminManagement .toolbar select { width: auto; min-width: 142px; }
+#adminManagement .table-responsive {
+  border: 1px solid var(--management-border);
+  border-radius: 12px;
+}
+#adminManagement table { margin-bottom: 0 !important; --bs-table-bg: transparent; font-size: .88rem; }
+#adminManagement table thead th {
+  background: var(--wu-rd-surface-2) !important;
+  color: var(--wu-rd-muted) !important;
+  text-transform: uppercase;
+  font-size: .76rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+#adminManagement .table-responsive > .table :is(td,th) { padding: 8px 11px !important; border-color: var(--management-border) !important; }
+#adminManagement table tr:last-child td { border-bottom: 0; }
+#adminManagement table tbody tr:hover > td { background: color-mix(in srgb,var(--wu-rd-accent),transparent 40%); }
+#adminManagement .badge { border-radius: 999px !important; padding: 5px 12px !important; }
+#adminManagement .action-menu { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 5px; }
+#adminManagement .action-menu :is(.btn,summary) { border-radius: 9px !important; white-space: normal; }
+.wu-list-footer, .wu-list-pager { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.wu-list-footer { justify-content: space-between; margin-top: 13px; font-size: .86rem; }
+.wu-list-pager button { min-width: 34px; }
+#adminManagement #hoursApprovalCenter {
+  margin: 0 var(--dashboard-gutter) 28px !important;
+  padding: 17px 23px !important;
+  background: var(--management-surface) !important;
+  border-color: var(--management-border) !important;
+  box-shadow: var(--wu-rd-shadow);
+}
+#adminManagement #hoursApprovalCenter .hours-toolbar { justify-content: flex-end; align-items: end; }
+#adminManagement #hoursApprovalCenter .hours-toolbar label { flex: 0 1 400px; }
+#adminManagement #hoursApprovalCenter .hours-heading p { margin-bottom: 8px; }
+.wu-user-avatar {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  inline-size: 32px;
+  block-size: 32px;
+  border-radius: 50%;
+  font-size: var(--wu-rd-fs-xs);
+  line-height: 1;
+  margin-inline-end: 9px;
+  background: var(--wu-rd-accent);
+  color: var(--wu-rd-link);
+  font-weight: 700;
+}
+#adminManagement .wu-registration-panel > summary { cursor: pointer; color: var(--management-ink); }
+#adminManagement .wu-registration-panel > summary strong { font-size: 1.1rem; }
+#adminManagement .wu-registration-panel > summary small { display: block; margin-inline-start: 19px; }
+#adminManagement progress.wu-branch-capacity { width: 100%; min-width: 100px; max-width: 210px; height: 8px; display: block; accent-color: var(--wu-rd-secondary-text); }
+#adminManagement progress.wu-branch-capacity.is-full { accent-color: var(--wu-rd-warn); }
+#adminManagement .wu-media-drop {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 76px;
+  text-align: start;
+  border: 1px dashed var(--wu-rd-primary);
+  border-radius: 10px;
+  background: color-mix(in srgb,var(--wu-rd-accent),var(--management-surface) 45%);
+  color: var(--management-ink);
+}
+#adminManagement .wu-media-drop i { color: var(--wu-rd-link); font-size: 2rem; }
+#adminManagement .wu-media-drop small { display: block; }
+#adminManagement .wu-media-drop:is(:hover,.is-dragging) { background: var(--wu-rd-accent); }
+#adminManagement .wu-upload-button:focus-within { outline: 2px solid var(--wu-rd-focus); outline-offset: 2px; }
+#adminManagement #mediaGrid { margin-top: 5px; --bs-gutter-x: 14px; }
+#adminManagement #mediaGrid .media-preview { aspect-ratio: 16 / 9; height: auto; }
+#adminManagement #mediaGrid .media-card { height: 100%; border-radius: 11px; overflow: hidden; }
+#adminManagement #mediaGrid .media-card-body { padding: 9px; }
+#adminManagement .wu-public-media { margin-top: 14px; }
+#adminManagement :focus-visible { outline: 2px solid var(--wu-rd-focus); outline-offset: 2px; }
+@media (min-width: 1200px) {
+  #adminManagement #hoursApprovalCenter { display: grid; grid-template-columns: 1fr 1fr; column-gap: 18px; }
+  #adminManagement #hoursApprovalCenter > :not(.hours-heading,.hours-toolbar) { grid-column: 1 / -1; }
+}
+@media (max-width: 1199.98px) {
+  #adminManagement .wu-management-hero p.text-secondary { max-width: 55ch; }
+  #adminManagement .wu-management-art { opacity: .67; }
+}
+@media (max-width: 767.98px) {
+  #adminManagement .wu-management-art { opacity: .18; }
+  #adminManagement .wu-management-body { padding-top: 12px !important; }
+  #adminManagement .toolbar select { min-width: min(142px, 100%); }
+  #adminManagement :is(.toolbar,.booking-toolbar) > :first-child { flex-basis: 100%; }
+  #adminManagement :is(.toolbar,.booking-toolbar) input[type="search"] { flex-basis: 100%; }
+  #adminManagement .wu-management-body :is(.stat-card,.booking-stat,.wu-management-stat) { padding: 9px !important; }
+  #adminManagement :is(.stat-icon,.booking-stat-icon,.wu-management-stat-icon) { width: 36px !important; height: 36px !important; font-size: 1.05rem !important; }
+}
+#adminManagement .wu-unfilled-stars { color: var(--wu-rd-muted); opacity: .48; }
+#adminManagement .wu-org-type-icon, #adminManagement .wu-journey-icon { color: var(--wu-rd-link); margin-inline-end: 7px; }
+#adminManagement .wu-journey-icon { font-size: 1.3rem; }
+#adminManagement [data-journey-stats] .booking-stat p { flex: 1; }
+#adminManagement #hoursApprovalCenter .hours-week > div {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 9px;
+  padding: 10px;
+  background: var(--management-surface);
+  border-color: var(--management-border);
+}
+#adminManagement #hoursApprovalCenter .hours-week > div > i {
+  grid-row: 1 / span 2;
+  align-self: start;
+  padding: 4px 6px;
+  border-radius: 8px;
+  background: var(--wu-rd-accent);
+  color: var(--wu-rd-link);
+}
+#adminManagement #hoursApprovalCenter .hours-week .is-closed {
+  background: var(--wu-rd-surface-2);
+  color: var(--wu-rd-muted);
+}
+#adminManagement #hoursApprovalCenter .hours-week .is-closed i {
+  background: var(--wu-rd-surface);
+  color: var(--wu-rd-muted);
+}
+#adminManagement #mediaGrid .media-card { position: relative; }
+#adminManagement .wu-media-actions summary {
+  position: absolute;
+  inset: 6px 6px auto auto;
+  padding: 0 7px;
+  border: 1px solid var(--management-border);
+  border-radius: 7px;
+  background: var(--management-surface);
+  color: var(--management-ink);
+  line-height: 1.3;
+  cursor: pointer;
+  list-style: none;
+  font-weight: 800;
+}
+#adminManagement .wu-media-actions summary::-webkit-details-marker { display: none; }
+#adminManagement .wu-media-actions > :not(summary) { display: block; width: 100%; white-space: normal; }
+#adminManagement .wu-public-media p { font-size: .875rem; color: var(--wu-rd-muted); }
+#adminManagement .wu-management-body .wa-ledger-row { border-color: var(--management-border); }
+@media (min-width: 992px) and (max-width: 1199px) {
+  html body:has(#adminManagement) #adminSidebar#adminSidebar#adminSidebar.wr-rail .nav-link { padding-inline: 9px !important; gap: 7px !important; }
+  html body:has(#adminManagement) #adminSidebar#adminSidebar#adminSidebar.wr-rail .sidebar-brand { padding-inline: 12px !important; }
+}
+
+#adminManagement .wu-management-art {
+  background-position: right -36px bottom;
+  background-size: auto 150%;
+}
+#adminManagement[data-admin-reference="organizations"] .wu-management-art { background-size: cover; background-position: right bottom; }
+#adminManagement[data-admin-reference="maintenance"] .wu-management-art {
+  --management-hero-art: url('../../assets/images/road-community.png');
+  background-position: right 32px bottom;
+  background-size: auto 93%;
+}
+.wu-banner-symbol {
+  position: absolute;
+  inset: auto 6% 10% auto;
+  display: grid;
+  place-items: center;
+  width: clamp(48px, 8vw, 116px);
+  aspect-ratio: 1;
+  border: 5px solid var(--wu-rd-secondary-fill);
+  border-radius: 18px;
+  background: var(--wu-rd-accent);
+  color: var(--wu-rd-secondary-text);
+  font-size: clamp(24px, 4vw, 58px);
+  box-shadow: 5px 8px 0 var(--wu-rd-primary);
+}
+#adminManagement #mediaGrid :is(.media-card,.media-card-body) {
+  background: var(--management-surface) !important;
+  color: var(--management-ink) !important;
+}
+#adminManagement #mediaGrid .media-preview { background: var(--wu-rd-accent) !important; }
+#adminManagement .stat-card .stat-icon { order: -1 !important; }
+#adminManagement[data-admin-reference="announcements"] .wu-management-body > .row {
+  --bs-gutter-x: 16px;
+}
+#adminManagement :is(.wa-list,.wh-list,.wh-summary,.recruitment-panel) {
+  border: 1px solid var(--management-border) !important;
+  border-radius: 15px !important;
+  background: var(--management-surface) !important;
+  box-shadow: var(--wu-rd-shadow);
+}
+#adminManagement .recruitment-shell { padding: var(--admin-banner-top) var(--dashboard-gutter) 26px; }
+#adminManagement .recruit-v2-hero {
+  background: var(--dashboard-art) right bottom / auto 155% no-repeat, var(--wu-rd-hero) !important;
+  border: 1px solid var(--wu-rd-hero-border) !important;
+  border-radius: 18px !important;
+}
+#adminManagement .recruit-v2-hero h1,
+#adminManagement .recruit-v2-hero p { color: var(--wu-rd-on-hero) !important; }
+#adminManagement .recruit-v2-hero-art { visibility: hidden; }
+#adminManagement .recruitment-nav { background: var(--management-surface); border-radius: 13px; }
+#adminManagement :is(.recruitment-table,.wa-table) { color: var(--management-ink); }
+@media (max-width: 767.98px) {
+  #adminManagement .recruit-v2-hero { background: var(--wu-rd-hero) !important; }
+}
+
+#adminManagement .wu-announcement-filters { display:flex; flex-wrap:wrap; }
+#adminManagement .wu-announcement-filters input { min-width:140px; }
+#adminManagement .wu-announcement-preview { max-width:190px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+@media(min-width:1200px){
+  #adminManagement[data-admin-reference="announcements"] .wu-management-body > .row > :first-child { width:30%; }
+  #adminManagement[data-admin-reference="announcements"] .wu-management-body > .row > :nth-child(2) { width:70%; }
+}
+#adminManagement .wu-report-distribution { display:grid; grid-template-columns:minmax(100px, 175px) minmax(0,1fr); gap:14px; align-items:center; }
+#adminManagement .wu-report-donut { position:relative; display:grid; place-items:center; width:min(132px, 100%); aspect-ratio:1; border-radius:50%; margin-inline:auto; }
+#adminManagement .wu-report-donut::before { content:''; position:absolute; inset:18%; border-radius:50%; background:var(--management-surface); }
+#adminManagement .wu-report-donut strong { position:relative; font-size:1.5rem; }
+#adminManagement .wu-health-overview { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:15px; }
+#adminManagement .wu-health-overview > article { padding:17px; }
+#adminManagement .wu-health-value { display:block; font-size:1.45rem; }
+#adminManagement .wu-health-overview .wu-report-donut { margin-top:12px; }
+@media(max-width:767.98px){
+ #adminManagement .wu-report-distribution,#adminManagement .wu-health-overview { grid-template-columns:1fr; }
+}
+
+#adminManagement:is(#adminManagement) > .wu-management-hero,
+#adminManagement:is(#adminManagement) .recruit-v2-hero {
+  box-sizing: border-box;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  min-height: var(--admin-banner-height) !important;
+  padding: var(--admin-banner-padding-block) var(--admin-banner-padding-inline) !important;
+}
+#adminManagement:is(#adminManagement) > .wu-management-hero {
+  margin: var(--admin-banner-top) var(--dashboard-gutter) 0 !important;
+}
+#adminManagement:is(#adminManagement) > .wu-management-hero > .container-fluid,
+#adminManagement:is(#adminManagement) .recruit-v2-hero > .recruit-v2-hero-copy {
+  display: block !important;
+  min-width: 0;
+  margin: 0 !important;
+  padding: 0 !important;
+  text-align: start !important;
+}
+#adminManagement:is(#adminManagement) :is(.wu-management-hero,.recruit-v2-hero) h1 {
+  font-size: clamp(1.65rem, 2.15vw, 2rem) !important;
+  line-height: 1.15 !important;
+  margin: 0 0 5px !important;
+}
+#adminManagement:is(#adminManagement) :is(.wu-management-hero,.recruit-v2-hero) :is(.page-label,.recruit-v2-hero-kicker) {
+  display: inline-flex !important;
+  align-items: center;
+  padding: 2px 10px !important;
+  min-height: 0 !important;
+  line-height: 1.25 !important;
+  margin: 0 0 7px !important;
+}
+#adminManagement:is(#adminManagement) :is(.wu-management-hero,.recruit-v2-hero) p:not(.page-label) {
+  margin: 0 !important;
+  line-height: 1.35 !important;
+}
+#adminManagement:is(#adminManagement) .recruitment-shell {
+  padding: var(--admin-banner-top) var(--dashboard-gutter) 26px !important;
+}
+#adminManagement:is(#adminManagement) .recruit-v2-hero { margin: 0 !important; }
+#adminManagement .recruit-v2-hero-art { position: absolute; }
+#adminManagement[data-admin-reference="account-data-review"] .wu-management-hero p { max-width: 78ch; }
+@media (min-width:1200px) {
+  #adminManagement:is(#adminManagement):is([data-admin-reference="organizations"],[data-admin-reference="branches"]) > .wu-management-hero {
+    padding-block: 9px !important;
+  }
+  #adminManagement :is(.wu-management-hero,.recruit-v2-hero) .wu-management-actions { margin-top: 8px; }
+}
+#adminManagement:is(#adminManagement) > .wu-management-hero.wu-primary-heading::after { display: none !important; content: none !important; }
+#adminManagement .wu-management-body .stat-card > .d-flex > .stat-icon { order: 0 !important; }
+@media (min-width: 1200px) {
+  #adminManagement[data-admin-reference="organizations"] .wu-management-hero p.text-secondary { max-width: 75ch; }
+}
+
+.wu-report-activity { display:grid; grid-template-columns:minmax(0,1.65fr) minmax(0,1fr); gap:20px; align-items:start; }
+.wu-report-activity-plot { min-width:0; }
+.wu-report-activity-plot svg { width:100%; height:auto; display:block; overflow:visible; }
+.wu-report-activity-plot svg text { fill:var(--wu-rd-muted); font:12px sans-serif; }
+.wu-report-chart-guide { stroke:var(--wu-rd-border); }
+.wu-report-chart-area { opacity:.15; }
+.wu-report-chart-line { fill:none; stroke-width:2.5; stroke-linecap:round; stroke-linejoin:round; }
+.wu-report-activity-plot .is-audit { --chart-color:var(--wu-rd-secondary-fill); }
+.wu-report-activity-plot .is-security { --chart-color:var(--wu-rd-secondary-fill); }
+.wu-report-chart-area { fill:var(--chart-color); }
+.wu-report-chart-line { stroke:var(--chart-color); }
+.wu-report-activity-legend { display:flex; justify-content:center; flex-wrap:wrap; gap:13px; font-size:.82rem; }
+.wu-report-activity-legend span::before { content:''; display:inline-block; width:9px; height:9px; border-radius:50%; margin-inline-end:5px; background:var(--chart-color); }
+@media(max-width:1199.98px){ .wu-report-activity { grid-template-columns:1fr; } }
+
+.wu-system-columns { display:grid; grid-template-columns:minmax(0,1.65fr) minmax(0,1fr); gap:16px; align-items:start; }
+.wu-system-columns > .content-card { min-width:0; padding:18px; }
+.wu-system-filters { display:flex; gap:9px; flex-wrap:wrap; margin:0 0 13px; }
+.wu-system-filters input { flex:1 1 230px; width:auto; min-width:0; }
+.wu-system-filters select { flex:0 1 auto; min-width:138px; width:auto; }
+#adminManagement #sessionOverview .wu-management-stat strong { font-size:clamp(.95rem,1.5vw,1.5rem); }
+#adminManagement #maintenanceGrid .table-responsive td:nth-child(5) { min-width:130px; overflow-wrap:anywhere; }
+@media(max-width:991.98px){.wu-system-columns{grid-template-columns:1fr}}
+
+#adminManagement .wu-security-events { min-width:710px; }
+.wu-security-events time { white-space:nowrap; }
+.wu-security-events code { padding:3px 6px; color:var(--wu-rd-text); background:var(--wu-rd-surface-2); border-radius:6px; }
+#adminManagement .wu-security-pages { justify-content:flex-end; margin:0 !important; }
+#adminManagement .wu-security-pages [aria-current="page"] { background:var(--wu-rd-secondary-fill) !important; color:var(--wu-rd-on-primary) !important; }
+
+@media (min-width:1200px) {
+  #adminManagement .wu-settings-panels > div { display:flex; }
+  #adminManagement .wu-settings-panels > div > .content-card { flex:1 1 auto; min-width:0; }
+}
+
+#adminManagement:is(#adminManagement) :is(.wu-management-hero,.recruit-v2-hero) {
+  flex-direction: row !important;
+  text-align: left !important;
+}
+#adminManagement:is(#adminManagement) :is(.wu-management-hero,.recruit-v2-hero) > :is(.container-fluid,.recruit-v2-hero-copy) {
+  width: 100% !important;
+  text-align: left !important;
+}
+#adminManagement:is(#adminManagement) :is(.wu-management-hero,.recruit-v2-hero) :is(h1,p,.recruit-v2-hero-kicker) {
+  text-align: left !important;
+}
+@media (min-width:1200px) {
+  #adminManagement:is(#adminManagement) :is(.wu-management-hero,.recruit-v2-hero) {
+    padding-block: 14px !important;
+  }
+  #adminManagement:is(#adminManagement):is([data-admin-reference="organizations"],[data-admin-reference="branches"]) > .wu-management-hero {
+    padding-block: 5px !important;
+  }
+  #adminManagement:is(#adminManagement):is([data-admin-reference="organizations"],[data-admin-reference="branches"]) .wu-management-intro > div:first-child > p.text-secondary {
+    max-width: min(92ch, 76%) !important;
+  }
+  #adminManagement:is(#adminManagement) .wu-management-actions { gap: 10px; margin-top: 6px; }
+  #adminManagement:is(#adminManagement) .wu-management-actions .btn { padding-block: 6px !important; }
+}
+
+@media (min-width:1200px) {
+  #adminManagement:is(#adminManagement)[data-admin-reference="account-data-review"] .wu-management-hero .wu-heading-secondary:not(.page-label) {
+    max-width: min(112ch, 76%) !important;
+  }
+}
+
+/* v2 (Agent B): admin tickets: status pills never break mid-word; the reference reads like the org .vt-ref chip */
+#adminManagement[data-admin-reference="tickets"] [data-booking-host] table td .badge { white-space: nowrap; }
+#adminManagement[data-admin-reference="tickets"] [data-booking-host] table td:has(> .badge) { min-width: max-content; }
+#adminManagement[data-admin-reference="tickets"] [data-booking-host] table td:nth-child(2) {
+  font-family: var(--wu-font-mono, ui-monospace, monospace);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--wu-rd-fs-sm);
+  max-inline-size: 16ch;
+  overflow-wrap: anywhere;
+}

@@ -1,0 +1,36 @@
+@model Wusool.Web.Models.AdminPages.AdminPageViewModel
+@{ Layout = null; }
+<!doctype html>
+<html organization-page-attributes="@Model.HtmlAttributes" data-wu-unified="@(ViewData["Unified"] is true ? "1" : "0")">
+<head>
+@if (ViewData["Unified"] is not true)
+{
+    @await Html.PartialAsync("_Design")
+}
+@Html.Raw(Wusool.Web.Configuration.MvcPageRouting.PageHead(Context))
+<script src="/migration/frontend/request-sharing.js"></script>
+<script src="/migration/frontend/ui-storage.js"></script>
+<script src="/migration/frontend/catalog-capacity.js"></script>
+<script src="/migration/frontend/catalog-images.js"></script>
+@await RenderSectionAsync("Head",required:true)
+<link rel="stylesheet" href="/org/portal/org-portal.css" asp-append-version="true">
+<link rel="stylesheet" href="/org/portal/admin-portal.css" asp-append-version="true">
+<script defer src="/org/portal/org-portal.js" asp-append-version="true"></script>
+<link rel="stylesheet" href="/assets/wusool-dialogs.css" asp-append-version="true" data-wusool-dialogs>
+<link rel="stylesheet" href="/assets/wusool-rail.css" asp-append-version="true" data-wusool-rail>
+@if (Model.Route is not ("/admin/html/admin-login.html")) {
+<link rel="stylesheet" href="/assets/wusool-redesign.css" asp-append-version="true" data-wusool-redesign>
+<script defer src="/assets/wu-table-labels.js" asp-append-version="true"></script>
+}
+<script src="/assets/wusool-rail.js" defer asp-append-version="true"></script>
+@await RenderSectionAsync("PortalStyles", required: false)
+</head>
+<body organization-page-attributes="@Model.BodyAttributes">
+@if (Model.UserId != null) { <template id="wusool-portal-sidebar">@Html.Raw(Wusool.Web.Configuration.PortalSidebarMarkup.AdminSidebar)</template> }
+@RenderBody()
+@if(Model.Route is "/admin/html/admin-security-center.html" or "/admin/html/admin-roles.html"){
+<script src="/account/security.js"></script>
+}
+<script defer src="/migration/public/announcements.js"></script>
+</body>
+</html>

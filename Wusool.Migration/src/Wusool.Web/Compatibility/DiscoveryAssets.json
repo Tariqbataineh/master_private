@@ -1,0 +1,10 @@
+[
+  "assets/google-map.js",
+  "assets/map-place-cards.css",
+  "visitor/css/accessibility-map.css",
+  "visitor/css/community-reviews.css",
+  "visitor/css/place-details.css",
+  "visitor/js/accessibility-map.js",
+  "visitor/js/community-reviews.js",
+  "visitor/js/place-details.js"
+]

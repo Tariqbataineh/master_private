@@ -1,0 +1,141 @@
+/* ========================================
+   My Accessibility Reports
+   ======================================== */
+
+.reports-hero {
+    background:
+        radial-gradient(
+            circle at top right,
+            var(--c-25c7bd-a200),
+            transparent 35%
+        ),
+        var(--c-f8fbfb);
+
+    border-bottom: 1px solid var(--c-d6e6e4);
+}
+
+/* Statistics */
+
+.report-stat {
+    border: 1px solid var(--c-d6e6e4);
+    border-radius: 1rem;
+    background-color: var(--c-ffffff);
+    box-shadow: 0 0.75rem 2rem var(--c-0f2747-a60);
+}
+
+/* Filter Toolbar */
+
+.report-toolbar {
+    border: 1px solid var(--c-d6e6e4);
+    border-radius: 1rem;
+    background-color: var(--c-ffffff);
+}
+
+/* Report Cards */
+
+.report-card {
+    border: 1px solid var(--c-d6e6e4);
+    border-radius: 1.25rem;
+    background-color: var(--c-ffffff);
+    box-shadow: 0 1rem 2.5rem var(--c-0f2747-a80);
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+#reportsContainer .report-card:hover {
+    transform: translateY(-0.25rem);
+    box-shadow: 0 1.25rem 3rem var(--c-0f2747-a120);
+}
+
+/* Report Description */
+
+.report-description {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+}
+
+/* Empty State Icon */
+
+.report-info-icon {
+    width: 4rem;
+    height: 4rem;
+    display: grid;
+    place-items: center;
+    border-radius: 1rem;
+    color: var(--c-0f766e);
+    background-color: var(--c-e6f4f2);
+    font-size: 1.6rem;
+}
+
+/* Severity */
+
+.severity-critical {
+    color: var(--c-ffffff);
+    background-color: var(--c-7f1d1d);
+}
+
+/* Status Badges */
+
+.badge {
+    padding: 0.55rem 0.75rem;
+    font-weight: 600;
+}
+
+.text-bg-warning {
+    color: var(--c-684600) !important;
+    background-color: var(--c-fff0cc) !important;
+}
+
+.text-bg-success {
+    color: var(--c-0f5132) !important;
+    background-color: var(--c-cae8d8) !important;
+}
+
+.text-bg-danger {
+    color: var(--c-842029) !important;
+    background-color: var(--c-ffd6da) !important;
+}
+
+/* Form Controls */
+
+.form-control,
+.form-select {
+    border-color: var(--c-d4e4e2);
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--c-0f766e);
+    box-shadow: 0 0 0 0.2rem var(--c-0f766e-a140);
+}
+
+/* Report Details Modal */
+
+#reportDetailsContent dt {
+    color: var(--c-64748b);
+    font-weight: 600;
+}
+
+#reportDetailsContent dd {
+    color: var(--c-0f2747);
+    font-weight: 600;
+}
+
+/* Responsive */
+
+@media (max-width: 767.98px) {
+    .reports-hero {
+        text-align: center;
+    }
+
+    .report-card {
+        border-radius: 1rem;
+    }
+
+    .report-card footer .btn {
+        width: 100%;
+    }
+}

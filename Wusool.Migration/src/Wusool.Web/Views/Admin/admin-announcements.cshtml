@@ -1,0 +1,153 @@
+@model Wusool.Web.Models.AdminPages.AdminPageViewModel
+@{ Layout = "~/Views/Shared/_AdminLayout.cshtml"; ViewData["Unified"] = true; }
+@section PortalStyles {
+    <link rel="stylesheet" href="/admin/css/dashboard-reference.css" asp-append-version="true">
+    <link rel="stylesheet" href="/admin/css/management-reference.css" asp-append-version="true">
+}
+@section Head {
+<script src="/migration/public/incidents.js"></script><link rel="icon" href="/migration/admin/favicon.ico"><meta name="wusool-server-portal" content="Admin"><script src="/migration/admin/preferences-memory.js"></script><script defer src="/migration/frontend/presentation-fixes.js"></script>
+<script src="../../assets/interaction-theme.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Announcements | Wusool</title>
+
+    <link href="../../assets/vendor/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
+    <link href="../../assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/admin-sidebar.css">
+    <link rel="stylesheet" href="../css/admin-common.css">
+    <link rel="stylesheet" href="../css/admin-announcements.css">
+<script src="../../assets/api-config.js"></script>
+<script src="../../assets/interaction-policy.js"></script>
+
+
+<script src="../../assets/service-registry.js"></script>
+
+<script src="/migration/admin/mvc-http.js"></script><script src="/migration/management/validation.js"></script><script src="/migration/management/boundary.js"></script><script src="/migration/admin/boundary.js"></script><script src="/migration/management/page-runtime.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+<script src="/migration/frontend/legacy-live.js"></script>
+
+
+
+
+<link rel="stylesheet" href="../../assets/interactions.css"/>
+<script src="../../assets/interaction-i18n.js"></script>
+<script defer src="../../assets/interactions.js"></script>
+<link rel="stylesheet" href="../../assets/form-surfaces.css"/>
+<link rel="stylesheet" href="../../assets/theme-surfaces.css"/>
+<link rel="stylesheet" href="../../assets/preferences.css">
+<script defer src="../../assets/preferences.js"></script>
+<link rel="stylesheet" href="../../assets/presentation.css">
+<link rel="stylesheet" href="../../assets/portal-refinement.css">
+@await Html.PartialAsync("_Design")
+<link rel="stylesheet" href="../../assets/wusool-dark-fix-v3.css" data-wusool-dark-fix="v3">
+
+<meta name="wusool-admin-razor" content="compiled">
+}
+
+
+<div class="admin-layout">
+    <div id="adminSidebarContainer"></div>
+
+    <main id="adminManagement" class="main-content" data-admin-reference="announcements">
+        <header class="page-header wu-management-hero">
+            <div class="container-fluid px-3 px-md-4 px-xl-5 py-4">
+                <p class="page-label mb-2">COMMUNICATION</p>
+                <h1 class="display-6 fw-bold mb-2">Announcements</h1>
+                <p class="text-secondary mb-0">Create scheduled messages for Users, Organizations, Visitors or everyone.</p>
+            </div>
+        <div class="wu-management-art" aria-hidden="true"><i class="bi bi-megaphone wu-banner-symbol"></i></div>
+        </header>
+
+        <div class="container-fluid wu-management-body">
+            
+<div class="row g-4">
+    <div class="col-12 col-xl-5">
+        <article class="content-card">
+            <p class="page-label mb-1">CREATE ANNOUNCEMENT</p>
+            <h2 class="h4 fw-bold mb-4">Audience Message</h2>
+
+            <label class="form-label fw-semibold">Title</label>
+            <input class="form-control mb-3" id="announcementTitle">
+
+            <label class="form-label fw-semibold">Message</label>
+            <textarea class="form-control mb-3" rows="4" id="announcementMessage"></textarea>
+
+            <label class="form-label fw-semibold">Audience</label>
+            <select class="form-select mb-3" id="announcementAudience">
+                <option value="all">Everyone</option>
+                <option value="user">Users</option>
+                <option value="organization">Organizations</option>
+                <option value="visitor">Visitors</option>
+            </select>
+
+            <div class="row g-3 mb-3">
+                <div class="col-6">
+                    <label class="form-label fw-semibold">Start</label>
+                    <input type="datetime-local" class="form-control" id="announcementStart">
+                </div>
+
+                <div class="col-6">
+                    <label class="form-label fw-semibold">End</label>
+                    <input type="datetime-local" class="form-control" id="announcementEnd">
+                </div>
+            </div>
+
+            <button class="btn btn-wusool w-100" id="publishAnnouncement" data-wu-confirm="Publish this announcement now? It becomes visible to the selected audience." data-wu-confirm-ar="نشر هذا الإعلان الآن؟ سيظهر للجمهور المحدد." data-wu-confirm-title="Publish announcement" data-wu-confirm-title-ar="نشر الإعلان" data-wu-confirm-ok="Publish" data-wu-confirm-ok-ar="نشر" data-wu-confirm-danger="false">
+                Publish Announcement
+            </button>
+        </article>
+    </div>
+
+    <div class="col-12 col-xl-7">
+        <section class="row g-3 mb-3" id="announcementOverview" aria-label="Announcement overview"></section>
+        <article class="content-card">
+            <p class="page-label mb-1">PUBLISHED</p>
+            <h2 class="h4 fw-bold mb-4">Announcement Schedule</h2>
+
+            <div class="toolbar wu-announcement-filters">
+                <input class="form-control" id="announcementSearch" type="search" aria-label="Search announcements" placeholder="Search announcements...">
+                <select class="form-select" id="announcementStatus" aria-label="Announcement status">
+                    <option value="">All Statuses</option><option value="live">Live now</option><option value="upcoming">Upcoming</option><option value="ended">Ended</option><option value="disabled">Disabled</option>
+                </select>
+                <select class="form-select" id="announcementAudienceFilter" aria-label="Announcement audience"><option value="">All Audiences</option></select>
+            </div>
+            <div id="announcementsList"></div>
+            <div class="wu-list-footer" id="announcementPages" aria-live="polite"></div>
+        </article>
+    </div>
+</div>
+
+        </div>
+    </main>
+</div>
+
+<script src="../../assets/vendor/bootstrap-5.3.8/bootstrap.bundle.min.js"></script>
+
+
+
+
+<script src="/migration/frontend/admin-sidebar.js"></script>
+
+    
+    
+    
+<script src="/migration/admin/start.js"></script>

@@ -1,0 +1,26 @@
+'use strict';
+// SQL-backed support inbox; booking content on this page remains independent.
+const host=document.getElementById('support-inbox');
+if(host){
+ const ar=()=>document.documentElement.lang==='ar',t=(en,a)=>ar()?a:en;
+ const make=(tag,text,cls)=>{const n=document.createElement(tag);if(text)n.textContent=text;if(cls)n.className=cls;return n;};
+ const title=make('h2',t('My support tickets','طلبات الدعم الخاصة بي')),
+ status=make('p',null,'alert alert-info'),rows=make('div'),thread=make('section',null,'card card-body mt-3');
+ status.setAttribute('role','status');thread.hidden=true;
+ const create=make('a',t('New support request','طلب دعم جديد'),'btn btn-primary mb-3');create.href='/user/html/support-request.html';
+ const refresh=make('button',t('Refresh','تحديث'),'btn btn-outline-primary mb-3 ms-2');refresh.type='button';
+ const previous=make('button',t('Previous','السابق'),'btn btn-outline-secondary'),next=make('button',t('Next','التالي'),'btn btn-outline-secondary ms-2');previous.type=next.type='button';
+ host.append(title,create,refresh,status,rows,previous,next,thread);let page=1,selected=null,generation=0;
+ const path='/users/me/support-requests';const http=window.WusoolHttp;
+ const error=e=>{status.textContent=e.status===412?t('This case changed. Reload the conversation before sending again; your text is preserved.','تغير الطلب. أعد تحميل المحادثة قبل الإرسال؛ نصك محفوظ.'):e.status===409?t('The case is closed or this retry differs. Reload and contact support if needed.','الطلب مغلق أو بيانات إعادة المحاولة مختلفة. أعد التحميل.'):e.message||t('Support is unavailable. No successful action is implied.','الدعم غير متاح؛ لم تتأكد العملية.');};
+ async function load(){refresh.disabled=true;try{const r=await http.request(path+'?page='+page+'&pageSize=20');if(!Array.isArray(r.items))throw Error('Invalid support response');rows.replaceChildren();for(const item of r.items){const b=make('button',item.subject+' · '+item.status,'btn btn-outline-secondary d-block w-100 text-start mb-2');b.type='button';b.onclick=()=>open(item.id);rows.append(b);}status.textContent=r.total?t('Support requests: ','طلبات الدعم: ')+r.total:t('No support requests yet.','لا توجد طلبات دعم.');previous.disabled=page===1;next.disabled=page*20>=r.total;}catch(e){error(e);}finally{refresh.disabled=false;}}
+ async function open(id,messagePage=1){selected=id;const current=++generation;thread.hidden=false;thread.setAttribute('aria-busy','true');try{const r=await http.request(path+'/'+id+'/messages?page='+messagePage);if(current!==generation)return;thread.replaceChildren();const heading=make('h3',r.request.subject,'h5'),summary=make('p',r.request.description),state=make('p',r.request.status),messages=make('div');summary.className='text-break';thread.append(heading,summary,state,messages);for(const m of r.items){messages.append(make('p',(m.fromRequester?t('You: ','أنت: '):t('Support: ','الدعم: '))+m.body+' · '+new Date(m.sentAt).toLocaleString()));}
+ const back=make('button',t('Earlier messages','رسائل سابقة'),'btn btn-link'),forward=make('button',t('More messages','رسائل أخرى'),'btn btn-link');back.type=forward.type='button';back.disabled=messagePage===1;forward.disabled=messagePage*50>=r.total;back.onclick=()=>open(id,messagePage-1);forward.onclick=()=>open(id,messagePage+1);thread.append(back,forward);
+ const form=make('form'),label=make('label',t('Follow-up message','رسالة متابعة'),'form-label'),input=make('textarea',null,'form-control'),send=make('button',t('Send follow-up','إرسال المتابعة'),'btn btn-primary mt-2'),reload=make('button',t('Refresh version (keep draft)','تحديث الإصدار مع حفظ المسودة'),'btn btn-link');input.required=true;input.maxLength=10000;label.append(input);send.type='submit';reload.type='button';let version=r.request.version,command=crypto.randomUUID(),snapshot=null;input.disabled=send.disabled=r.request.status==='Closed';
+ reload.onclick=async()=>{try{const fresh=await http.request(path+'/'+id+'/messages?page='+messagePage);version=fresh.request.version;state.textContent=fresh.request.status;input.disabled=send.disabled=fresh.request.status==='Closed';status.textContent=t('Version refreshed; your draft is preserved.','حُدّث الإصدار مع الاحتفاظ بالمسودة.');}catch(e){error(e);}};
+ form.onsubmit=async event=>{event.preventDefault();if(!form.reportValidity()||selected!==id)return;const body=input.value.trim();if(!body)return;if(snapshot!==null&&snapshot!==body){command=crypto.randomUUID();}snapshot=body;send.disabled=true;input.readOnly=true;try{await http.request(path+'/'+id+'/messages',{method:'POST',headers:{'If-Match':'"'+version.replaceAll('-','')+'"','Idempotency-Key':command},body:{body}});await open(id,Math.ceil((r.total+1)/50));await load();}catch(e){error(e);}finally{send.disabled=r.request.status==='Closed';input.readOnly=false;}};
+ form.append(label,send,reload);thread.append(form);thread.scrollIntoView({block:'nearest'});
+ }catch(e){error(e);}finally{if(current===generation)thread.removeAttribute('aria-busy');}}
+ refresh.onclick=load;previous.onclick=()=>{page--;load();};next.onclick=()=>{page++;load();};await load();
+ const requested=new URLSearchParams(location.search).get('support');if(requested&&/^[0-9a-f-]{36}$/i.test(requested))await open(requested);
+}

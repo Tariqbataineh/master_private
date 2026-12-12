@@ -1,0 +1,174 @@
+:root {
+    --wusool-navy: var(--c-082744);
+    --wusool-teal: var(--c-07867e);
+    --wusool-light-teal: var(--c-edf8f7);
+    --wusool-border: var(--c-d4e4e2);
+    --wusool-background: var(--c-f8fbfb);
+    --wusool-secondary: var(--c-64748b);
+}
+
+body {
+    color: var(--wusool-navy);
+    background-color: var(--wusool-background);
+}
+
+.organization-content {
+    min-height: 100vh;
+}
+
+.organization-header {
+    min-height: 72px;
+    padding: 1rem 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background-color: var(--c-ffffff);
+    border-bottom: 1px solid var(--wusool-border);
+}
+
+.page-heading {
+    background: linear-gradient(
+        110deg,
+        var(--c-edf8f7) 0%,
+        var(--c-edf8f7) 55%,
+        var(--c-ccf2ed) 100%
+    );
+    border-bottom: 1px solid var(--wusool-border);
+}
+
+.breadcrumb a {
+    color: var(--wusool-teal);
+    text-decoration: none;
+}
+
+.section-label {
+    color: var(--wusool-teal);
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 0.08rem;
+}
+
+.form-card {
+    padding: 1.5rem;
+    background-color: var(--c-ffffff);
+    border: 1px solid var(--wusool-border);
+    border-radius: 1rem;
+    box-shadow: 0 0.75rem 2rem var(--c-082744-a60);
+}
+
+.card-heading {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.heading-icon {
+    width: 3.25rem;
+    height: 3.25rem;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    color: var(--wusool-teal);
+    background-color: var(--wusool-light-teal);
+    border-radius: 0.9rem;
+    font-size: 1.35rem;
+}
+
+.form-label {
+    color: var(--wusool-navy);
+    font-weight: 700;
+}
+
+.form-control,
+.form-select {
+    min-height: var(--wu-rd-ctl-h-md);
+    border-color: var(--wusool-border);
+}
+
+textarea.form-control {
+    min-height: 120px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--wusool-teal);
+    box-shadow: 0 0 0 0.2rem var(--c-07867e-a140);
+}
+
+.form-check-input {
+    width: 3rem !important;
+    height: 1.5rem;
+    cursor: pointer;
+}
+
+.form-check-input:checked {
+    background-color: var(--wusool-teal);
+    border-color: var(--wusool-teal);
+}
+
+.btn-wusool {
+    color: var(--c-ffffff);
+    background-color: var(--wusool-teal);
+    border-color: var(--wusool-teal);
+    font-weight: 700;
+}
+
+.btn-wusool:hover {
+    color: var(--c-ffffff);
+    background-color: var(--c-0f766e);
+    border-color: var(--c-0f766e);
+}
+
+.btn-outline-wusool {
+    color: var(--wusool-teal);
+    border-color: var(--wusool-teal);
+    font-weight: 700;
+}
+
+.btn-outline-wusool:hover {
+    color: var(--c-ffffff);
+    background-color: var(--wusool-teal);
+}
+
+.branch-actions {
+    top: 1.5rem;
+}
+
+.branch-status-box {
+    padding: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--wusool-light-teal);
+    border-radius: 0.8rem;
+}
+
+.branch-status-box span {
+    color: var(--wusool-secondary);
+}
+
+.branch-status-box strong {
+    color: var(--wusool-teal);
+}
+
+@media (min-width: 992px) {
+    .organization-content {
+        margin-left: 280px;
+    }
+}
+
+@media (max-width: 991.98px) {
+    .organization-header {
+        padding: 1rem;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .form-card {
+        padding: 1rem;
+    }
+
+    .card-heading {
+        align-items: flex-start;
+    }
+}

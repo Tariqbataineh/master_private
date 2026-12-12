@@ -1,0 +1,242 @@
+/* Wusool register pages (user + organization): the same look as the sign-in pages.
+   Night-building photo panel, frosted glass card, soft aurora light behind the page. Pure CSS, scoped to pages whose
+   body holds main.register-page, so nothing else is touched. */
+body:has(>main.register-page){
+  --rg-glass:var(--c-ffffff-a600);--rg-strong:var(--c-ffffff-a800);--rg-line:var(--c-ffffff-a750);--rg-edge:var(--c-0d9488-a180);
+  --rg-shadow:0 30px 80px var(--c-08343c-a160),0 2px 0 var(--c-ffffff-a700) inset;--rg-text:var(--c-0b2f2c);--rg-muted:var(--c-526b65);--rg-accent:var(--c-0f766e);
+  --rg-a:var(--c-14b8a6-a600);--rg-b:var(--c-0ea5e9-a500);--rg-c:var(--c-a78bfa-a400);--rg-base:var(--c-e6f4f2);
+  background:var(--rg-base)!important;position:relative;isolation:isolate;
+}
+html[data-wusool-color-mode="dark"] body:has(>main.register-page){
+  --rg-glass:var(--c-071e25-a550);--rg-strong:var(--c-071e25-a700);--rg-line:var(--c-5eead4-a160);--rg-edge:var(--c-5eead4-a200);
+  --rg-shadow:0 30px 80px var(--c-000000-a450),0 1px 0 var(--c-ffffff-a60) inset;--rg-text:var(--c-f1fffd);--rg-muted:var(--c-9cc0bc);--rg-accent:var(--c-5eead4);
+  --rg-a:var(--c-14b8a6-a550);--rg-b:var(--c-0ea5e9-a400);--rg-c:var(--c-8b5cf6-a400);--rg-base:var(--c-031218);
+}
+/* aurora light (wusool-motion draws a 420px ring on these pseudo elements; this replaces it) */
+body:has(>main.register-page)::before{content:""!important;position:fixed!important;top:-20vmax!important;right:-20vmax!important;bottom:-20vmax!important;left:-20vmax!important;width:auto!important;height:auto!important;border:0!important;border-radius:0!important;box-shadow:none!important;z-index:-1!important;pointer-events:none;opacity:1!important;filter:blur(4px) saturate(1.25);
+  background:radial-gradient(38vmax 30vmax at 12% 18%,var(--rg-a),transparent 62%),radial-gradient(34vmax 28vmax at 88% 12%,var(--rg-b),transparent 60%),radial-gradient(40vmax 32vmax at 70% 92%,var(--rg-c),transparent 62%),radial-gradient(30vmax 26vmax at 20% 88%,var(--rg-b),transparent 60%)!important}
+body:has(>main.register-page)::after{content:""!important;position:fixed!important;top:0!important;right:0!important;bottom:0!important;left:0!important;width:auto!important;height:auto!important;border:0!important;border-radius:0!important;box-shadow:none!important;z-index:-1!important;pointer-events:none;opacity:.3!important;
+  background-image:linear-gradient(var(--c-0d9488-a80) 1px,transparent 1px),linear-gradient(90deg,var(--c-0d9488-a80) 1px,transparent 1px)!important;background-size:46px 46px!important;-webkit-mask-image:radial-gradient(ellipse at center,var(--c-000000) 30%,transparent 78%);mask-image:radial-gradient(ellipse at center,var(--c-000000) 30%,transparent 78%)}
+@media (prefers-reduced-motion:no-preference){body:has(>main.register-page)::before{animation:rg-aurora 22s ease-in-out infinite alternate}}
+@keyframes rg-aurora{0%{transform:translate3d(0,0,0) rotate(0)}50%{transform:translate3d(3vmax,-2vmax,0) rotate(6deg)}100%{transform:translate3d(-3vmax,2vmax,0) rotate(-4deg)}}
+
+/* frosted bars, no heavy footer (same as sign-in) */
+body:has(>main.register-page) :is(nav.navbar:not(.main-navbar),.accessibility-toolbar){background:var(--c-ffffff-a450)!important;-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);border-color:var(--rg-line)!important;box-shadow:0 10px 30px var(--c-08343c-a80)!important}
+html[data-wusool-color-mode="dark"] body:has(>main.register-page) :is(nav.navbar:not(.main-navbar),.accessibility-toolbar){background:var(--c-071e25-a500)!important}
+body:has(>main.register-page) nav.navbar:not(.main-navbar){margin:6px 8px!important;padding-top:4px!important;padding-bottom:4px!important}
+body:has(>main.register-page) .accessibility-toolbar{padding:5px 0!important}
+body:has(>main.register-page) .accessibility-toolbar .accessibility-button{padding:5px 12px!important;min-height:34px!important;font-size:.85rem}
+body:has(>main.register-page) :is(footer.site-footer,footer.page-footer){display:none!important}
+html body:has(>main.register-page) main.register-page{background:transparent!important;padding:18px 0 28px!important;min-height:0!important}
+
+/* organization page top row: logo + log in, on glass */
+html body:has(>main.register-page) .register-container>header{margin-bottom:14px!important}
+html body:has(>main.register-page) .register-container>header .btn-outline-wusool{background:var(--rg-glass)!important;border:1px solid var(--rg-line)!important;color:var(--rg-accent)!important;border-radius:14px!important;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+html body:has(>main.register-page) .register-container>header .logo-text{color:var(--rg-text)!important}
+html body:has(>main.register-page) .register-container>header .logo-icon{background:linear-gradient(135deg,var(--c-14b8a6),var(--c-0e7490))!important;color:var(--c-ffffff)!important;border-radius:14px!important}
+
+/* the card: one glass frame */
+html body:has(>main.register-page) :is(div.register-container:not(.container),section.register-card){background:linear-gradient(140deg,var(--c-ffffff-a600),var(--c-ffffff-a350))!important;-webkit-backdrop-filter:blur(26px) saturate(1.7);backdrop-filter:blur(26px) saturate(1.7);border:1px solid var(--rg-line)!important;box-shadow:var(--rg-shadow)!important;border-radius:30px!important;overflow:hidden!important}
+html[data-wusool-color-mode="dark"] body:has(>main.register-page) :is(div.register-container:not(.container),section.register-card){background:linear-gradient(140deg,var(--c-062832-a650),var(--c-05181e-a400))!important}
+html body:has(>main.register-page) section.register-card>.row{margin:0!important}
+html body:has(>main.register-page) :is(.register-form-section,section.register-card .bg-white){background:transparent!important}
+
+/* the photo panel: night building, white text, stays in view while the form scrolls */
+html body:has(>main.register-page) :is(section.register-hero,aside.register-information){position:relative!important;overflow:hidden!important;color:var(--c-ffffff)!important;padding:0!important;min-height:0!important;
+  background:linear-gradient(180deg,var(--c-031218-a550) 0%,var(--c-031218-a350) 38%,var(--c-031218-a800) 100%),url("/migration/accounts/login-scene/driveway.webp") 50% 50%/cover no-repeat,var(--c-071e25)!important}
+html body:has(>main.register-page) :is(section.register-hero,aside.register-information)::before,
+html body:has(>main.register-page) :is(section.register-hero,aside.register-information)::after{display:none!important}
+html body:has(>main.register-page) section.register-hero :is(.hero-circle){display:none!important}
+html body:has(>main.register-page) :is(section.register-hero>.hero-content,aside.register-information>div){position:sticky!important;top:0;z-index:1;width:100%;max-width:none!important;margin:0!important;padding:clamp(28px,3.4vw,48px)!important;background:none!important;border:0!important;box-shadow:none!important;opacity:1!important;filter:none!important;transform:none!important;align-self:flex-start}
+html body:has(>main.register-page) aside.register-information :is(*){background-color:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
+html body:has(>main.register-page) aside.register-information *:not(.step-number):not(.information-icon):not(i){background-image:none!important;box-shadow:none!important}
+html body:has(>main.register-page) :is(section.register-hero,aside.register-information) :is(h1,h2,h3,p,span,strong,div,li){color:var(--c-ffffff)!important;-webkit-text-fill-color:var(--c-ffffff)!important;opacity:1!important;filter:none!important;text-shadow:0 2px 18px var(--c-000000-a350)}
+html body:has(>main.register-page) :is(.hero-label,.information-label){display:inline-block;color:var(--c-99f6e4)!important;-webkit-text-fill-color:var(--c-99f6e4)!important;font-size:.76rem!important;font-weight:800!important;letter-spacing:.14em;padding:6px 12px!important;border:1px solid var(--c-99f6e4-a450)!important;border-radius:999px;background:var(--c-031218-a450)!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);margin-bottom:16px!important}
+html body:has(>main.register-page) :is(section.register-hero h1,.information-title){font-size:clamp(1.9rem,2.5vw,2.6rem)!important;line-height:1.12!important;margin:0 0 14px!important;word-break:normal!important;overflow-wrap:normal!important;hyphens:none!important;letter-spacing:-.01em}
+html body:has(>main.register-page) section.register-hero h1 *{color:var(--c-5eead4)!important;-webkit-text-fill-color:var(--c-5eead4)!important}
+html body:has(>main.register-page) :is(section.register-hero>.hero-content>p,.information-description){font-size:1rem!important;line-height:1.6!important;color:var(--c-ffffff-a850)!important;-webkit-text-fill-color:var(--c-ffffff-a850)!important;margin-bottom:22px!important}
+/* user benefits and org steps: small glass rows */
+html body:has(>main.register-page) section.register-hero .benefits-list{display:grid;gap:10px}
+html body:has(>main.register-page) section.register-hero .benefits-list>*{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:14px;background:var(--c-031218-a400)!important;border:1px solid var(--c-ffffff-a140)!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+html body:has(>main.register-page) section.register-hero .benefits-list i{color:var(--c-5eead4)!important;-webkit-text-fill-color:var(--c-5eead4)!important}
+html body:has(>main.register-page) section.register-hero .hero-brand{display:none!important}
+html body:has(>main.register-page) .information-icon{width:56px!important;height:56px!important;border-radius:16px!important;background:var(--c-14b8a6-a300)!important;border:1px solid var(--c-99f6e4-a400)!important;color:var(--c-99f6e4)!important;margin-bottom:18px!important;font-size:1.5rem}
+html body:has(>main.register-page) .information-icon i{color:var(--c-99f6e4)!important;-webkit-text-fill-color:var(--c-99f6e4)!important}
+html body:has(>main.register-page) .registration-steps{display:grid!important;gap:10px!important;margin-top:8px!important}
+html body:has(>main.register-page) .registration-step{display:flex!important;gap:12px!important;align-items:flex-start!important;padding:12px 14px!important;margin:0!important;border-radius:14px!important;background:var(--c-031218-a500)!important;border:1px solid var(--c-ffffff-a140)!important;-webkit-backdrop-filter:blur(10px)!important;backdrop-filter:blur(10px)!important;opacity:1!important;transform:none!important}
+html body:has(>main.register-page) .registration-step::before,html body:has(>main.register-page) .registration-step::after{display:none!important}
+html body:has(>main.register-page) .registration-step .step-number{flex:0 0 30px;width:30px!important;height:30px!important;display:grid!important;place-items:center;border-radius:50%!important;background:linear-gradient(135deg,var(--c-14b8a6),var(--c-0e7490))!important;border:0!important;color:var(--c-ffffff)!important;-webkit-text-fill-color:var(--c-ffffff)!important;font-size:.85rem!important;font-weight:800}
+html body:has(>main.register-page) .registration-step h2{font-size:.98rem!important;margin:2px 0 2px!important;line-height:1.3!important}
+html body:has(>main.register-page) .registration-step p{font-size:.84rem!important;margin:0!important;line-height:1.45!important;color:var(--c-ffffff-a800)!important;-webkit-text-fill-color:var(--c-ffffff-a800)!important}
+
+/* the form: same rhythm and controls as the sign-in form */
+html body:has(>main.register-page) .register-form-section{padding:clamp(26px,3vw,44px)!important}
+html body:has(>main.register-page) .register-form-section :is(.form-label-top,.section-label,.form-section-label){color:var(--rg-accent)!important;-webkit-text-fill-color:var(--rg-accent)!important}
+html body:has(>main.register-page) .register-form-section :is(h1,h2){color:var(--rg-text)!important;-webkit-text-fill-color:var(--rg-text)!important}
+html body:has(>main.register-page) .register-form-section :is(.form-description,.form-text,.text-secondary){color:var(--rg-muted)!important;-webkit-text-fill-color:var(--rg-muted)!important}
+html body:has(>main.register-page) .register-form-section .form-label{color:var(--rg-text)!important;font-weight:700;margin-bottom:6px!important}
+html body:has(>main.register-page) .register-form-section :is(.input-group,.form-control:not(.input-group .form-control),.form-select){background-color:var(--rg-strong)!important;border:1px solid var(--rg-edge)!important;border-radius:14px!important;box-shadow:0 6px 18px var(--c-08343c-a60),inset 0 1px 0 var(--c-ffffff-a700)!important;min-height:50px;color:var(--rg-text)!important}
+html body:has(>main.register-page) .register-form-section .input-group{overflow:hidden}
+html body:has(>main.register-page) .register-form-section .input-group :is(.form-control,.input-group-text,.btn){background:transparent!important;border:0!important;box-shadow:none!important;color:var(--rg-text)!important}
+html body:has(>main.register-page) .register-form-section :is(.input-group:focus-within,.form-control:not(.input-group .form-control):focus,.form-select:focus){border-color:var(--c-14b8a6)!important;box-shadow:0 0 0 4px var(--c-14b8a6-a160)!important}
+html body:has(>main.register-page) .register-form-section ::placeholder{color:var(--rg-muted)!important;opacity:.85}
+/* password rules: one tidy, compact box */
+html body:has(>main.register-page) .register-form-section .wxi-password{margin-top:10px!important;padding:12px 14px!important;border-radius:14px!important;background:var(--rg-glass)!important;border:1px solid var(--rg-edge)!important;font-size:.8rem!important}
+html body:has(>main.register-page) .register-form-section .wxi-password :is(ul,ol){display:grid!important;grid-template-columns:1fr 1fr;gap:2px 14px;margin:6px 0!important;padding:0!important;list-style:none!important}
+html body:has(>main.register-page) .register-form-section .wxi-password li{padding:0!important;margin:0!important;list-style:none!important}
+html body:has(>main.register-page) .register-form-section .wxi-password li::marker{content:none}
+html body:has(>main.register-page) .register-form-section .wxi-password *{color:var(--rg-muted)!important;-webkit-text-fill-color:var(--rg-muted)!important}
+/* confirm / terms box and upload box */
+html body:has(>main.register-page) .register-form-section :is(.terms-check,.upload-box,.document-upload,.file-upload){background:var(--rg-glass)!important;border:1px solid var(--rg-edge)!important;border-radius:16px!important;color:var(--rg-text)!important}
+html body:has(>main.register-page) .register-form-section .terms-check{padding:14px 16px 14px 2.6rem!important}
+html[dir="rtl"] body:has(>main.register-page) .register-form-section .terms-check{padding:14px 2.6rem 14px 16px!important}
+html body:has(>main.register-page) .register-form-section .form-check-label{color:var(--rg-text)!important;-webkit-text-fill-color:var(--rg-text)!important}
+html body:has(>main.register-page) .register-form-section .form-check-input{border:1.5px solid var(--c-0d9488-a550)!important;background-color:var(--c-ffffff)!important}
+html body:has(>main.register-page) .register-form-section .form-check-input:checked{background-color:var(--c-0d9488)!important;border-color:var(--c-0d9488)!important}
+html body:has(>main.register-page) .register-form-section a:not(.btn){color:var(--rg-accent)!important;-webkit-text-fill-color:var(--rg-accent)!important;font-weight:700}
+/* main action = the sign-in button */
+html body:has(>main.register-page) .register-form-section :is([type=submit],.btn-wusool){min-height:50px;border-radius:16px!important;border:0!important;background:linear-gradient(135deg,var(--c-14b8a6),var(--c-0e7490))!important;color:var(--c-ffffff)!important;-webkit-text-fill-color:var(--c-ffffff)!important;box-shadow:0 14px 30px var(--c-0e7490-a300),inset 0 1px 0 var(--c-ffffff-a350)!important;font-weight:800}
+html body:has(>main.register-page) .register-form-section :is([type=submit],.btn-wusool):hover:not(:disabled){filter:brightness(1.07);transform:translateY(-1px)}
+html body:has(>main.register-page) .register-form-section .btn-outline-wusool{min-height:50px;border-radius:16px!important;background:var(--rg-glass)!important;border:1px solid var(--rg-edge)!important;color:var(--rg-accent)!important;-webkit-text-fill-color:var(--rg-accent)!important}
+html body:has(>main.register-page) .register-form-section .privacy-message{display:none!important}
+/* dark inputs */
+html[data-wusool-color-mode="dark"] body:has(>main.register-page) .register-form-section .form-check-input:not(:checked){background-color:transparent!important}
+html[data-wusool-color-mode="dark"] body:has(>main.register-page) .register-form-section :is(.input-group,.form-control:not(.input-group .form-control),.form-select){box-shadow:0 6px 18px var(--c-000000-a250)!important}
+html[data-wusool-color-mode="dark"] body:has(>main.register-page) .register-form-section .form-select option{background:var(--c-071e25);color:var(--c-f1fffd)}
+
+/* phone / tablet: the photo becomes a short banner above the form */
+@media (max-width:991.98px){
+  html body:has(>main.register-page) div.register-container:not(.container){display:block!important}
+  html body:has(>main.register-page) section.register-hero{min-height:0!important}
+  html body:has(>main.register-page) section.register-hero>.hero-content{position:relative!important;padding:24px 20px!important}
+  html body:has(>main.register-page) section.register-hero .benefits-list{display:none!important}
+  html body:has(>main.register-page) section.register-hero>.hero-content>p{margin-bottom:0!important;font-size:.92rem!important}
+  html body:has(>main.register-page) .register-form-section .wxi-password :is(ul,ol){grid-template-columns:1fr}
+  html body:has(>main.register-page) :is(div.register-container:not(.container),section.register-card){border-radius:24px!important}
+  html body:has(>main.register-page) main.register-page{padding:12px 0 20px!important}
+}
+
+/* ---- organization page: beat organization-register.css and the shared org banner (":not(#rg-x)" adds id weight) ---- */
+html body:not(#rg-x):has(>main.register-page) div.container.register-container{background:none!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html body:not(#rg-x):has(>main.register-page) aside.register-information{background:linear-gradient(180deg,var(--c-031218-a550) 0%,var(--c-031218-a350) 38%,var(--c-031218-a800) 100%),url("/migration/accounts/login-scene/driveway.webp") 50% 50%/cover no-repeat,var(--c-071e25)!important}
+html body:not(#rg-x):has(>main.register-page) aside.register-information :is(.wu-primary-heading,section,header){background:none!important;border:0!important;box-shadow:none!important;min-height:0!important;padding:0!important;margin:0 0 18px!important;border-radius:0!important;overflow:visible!important}
+html body:not(#rg-x):has(>main.register-page) aside.register-information .wu-primary-heading::before,
+html body:not(#rg-x):has(>main.register-page) aside.register-information .wu-primary-heading::after{display:none!important}
+html body:not(#rg-x):has(>main.register-page) aside.register-information :is(.information-title,.information-description,.information-label){max-width:none!important;width:auto!important}
+html body:not(#rg-x):has(>main.register-page) aside.register-information .information-label{color:var(--c-99f6e4)!important;-webkit-text-fill-color:var(--c-99f6e4)!important}
+html body:not(#rg-x):has(>main.register-page) aside.register-information .information-title{color:var(--c-ffffff)!important;-webkit-text-fill-color:var(--c-ffffff)!important;font-size:clamp(1.8rem,2.3vw,2.35rem)!important}
+html body:not(#rg-x):has(>main.register-page) aside.register-information .information-description{color:var(--c-ffffff-a850)!important;-webkit-text-fill-color:var(--c-ffffff-a850)!important}
+html body:not(#rg-x):has(>main.register-page) aside.register-information .registration-steps{margin-top:6px!important}
+/* org: wider photo column so the title fits on two lines */
+@media (min-width:992px){
+  html body:not(#rg-x):has(>main.register-page) section.register-card aside.register-information{flex:0 0 38%!important;max-width:38%!important}
+  html body:not(#rg-x):has(>main.register-page) section.register-card aside.register-information+section{flex:0 0 62%!important;max-width:62%!important}
+}
+/* org top bar on the page: same glass logo row */
+html body:not(#rg-x):has(>main.register-page) .register-container>header{padding:0 4px}
+
+/* ===== One screen on desktop (same as sign-in): page never scrolls; the form panel scrolls only if the window is very short ===== */
+/* password rules: a small card that appears only while the password box is in use */
+html body:not(#rg-x):has(>main.register-page) .register-form-section :is(.col-md-6,.col-12,div):has(>.wxi-password){position:relative}
+html body:not(#rg-x):has(>main.register-page) .register-form-section .wxi-password{display:none!important;position:absolute!important;top:calc(100% + 6px);left:0;right:0;z-index:30;margin:0!important;background:var(--c-ffffff-a950)!important;box-shadow:0 18px 40px var(--c-08343c-a180)!important}
+html[data-wusool-color-mode="dark"] body:not(#rg-x):has(>main.register-page) .register-form-section .wxi-password{background:var(--c-071e25-a950)!important}
+html body:not(#rg-x):has(>main.register-page) .register-form-section :is(.col-md-6,.col-12,div):has(>.wxi-password):focus-within>.wxi-password{display:block!important}
+/* user: compact account-type switch */
+html body:not(#rg-x):has(>main.register-page) .account-type-card{padding:10px 14px!important;min-height:0!important;gap:10px!important}
+html body:not(#rg-x):has(>main.register-page) .account-type-card :is(small,p,.account-type-description){display:none!important}
+html body:not(#rg-x):has(>main.register-page) #registerForm fieldset{margin-bottom:12px!important}
+html body:not(#rg-x):has(>main.register-page) #registerForm fieldset legend{margin-bottom:6px!important}
+/* org: short upload row and confirm box */
+html body:not(#rg-x):has(>main.register-page) .document-upload-section{padding:10px 14px!important;gap:12px!important;align-items:center!important}
+html body:not(#rg-x):has(>main.register-page) .document-upload-section p{font-size:.78rem!important;margin:0 0 6px!important}
+html body:not(#rg-x):has(>main.register-page) .terms-check{padding:10px 14px 10px 2.4rem!important;font-size:.88rem}
+html[dir="rtl"] body:not(#rg-x):has(>main.register-page) .terms-check{padding:10px 2.4rem 10px 14px!important}
+html body:not(#rg-x):has(>main.register-page) .register-footer{margin-top:12px!important;padding-top:10px!important}
+html body:not(#rg-x):has(>main.register-page) .register-form-section>header{margin-bottom:14px!important}
+html body:not(#rg-x):has(>main.register-page) .register-form-section :is(.register-title,.register-form-wrapper>h2){font-size:clamp(1.5rem,2vw,1.9rem)!important;margin:2px 0 4px!important;line-height:1.2!important}
+html body:not(#rg-x):has(>main.register-page) .register-form-section :is(.register-description,.form-description){margin-bottom:12px!important;font-size:.93rem!important}
+
+@media (min-width:992px) and (min-height:600px){
+  html body:not(#rg-x):has(>main.register-page){height:100dvh!important;max-height:100dvh;overflow:hidden!important;display:flex!important;flex-direction:column}
+  html body:not(#rg-x):has(>main.register-page)>:is(nav,header,section.accessibility-toolbar){flex:0 0 auto}
+  html body:not(#rg-x):has(>main.register-page)>main.register-page{flex:1 1 0!important;min-height:0!important;padding:12px 16px 16px!important;display:flex!important}
+  html body:not(#rg-x):has(>main.register-page)>main.register-page>.container{display:flex;flex-direction:column;height:100%;max-width:1320px;padding:0!important}
+  html body:not(#rg-x):has(>main.register-page) .register-container>header{display:none!important}
+  /* user: hero | form */
+  html body:not(#rg-x):has(>main.register-page) div.register-container:not(.container){height:100%;min-height:0!important;margin:0!important;grid-template-rows:minmax(0,1fr)}
+  html body:not(#rg-x):has(>main.register-page) section.register-hero{min-height:0!important;height:100%;display:flex!important;align-items:center}
+  html body:not(#rg-x):has(>main.register-page) section.register-hero>.hero-content{position:relative!important}
+  /* org: card fills the space */
+  html body:not(#rg-x):has(>main.register-page) section.register-card{flex:1 1 auto;min-height:0;height:100%}
+  html body:not(#rg-x):has(>main.register-page) section.register-card>.row{height:100%;flex-wrap:nowrap}
+  html body:not(#rg-x):has(>main.register-page) aside.register-information{height:100%;align-items:center}
+  html body:not(#rg-x):has(>main.register-page) aside.register-information>div{padding:28px 32px!important}
+  html body:not(#rg-x):has(>main.register-page) section.register-card .row>section,
+  html body:not(#rg-x):has(>main.register-page) section.register-form-section{min-height:0;height:100%;overflow:auto;scrollbar-width:thin}
+  html body:not(#rg-x):has(>main.register-page) .register-form-section{display:flex!important;flex-direction:column;justify-content:center;padding:22px 36px!important;min-height:100%}
+  html body:not(#rg-x):has(>main.register-page) .register-form-wrapper{margin:auto 0;width:100%;max-width:none!important}
+  /* user form rhythm */
+  html body:not(#rg-x):has(>main.register-page) #registerForm .row.g-3{--bs-gutter-y:10px;margin-top:0!important}
+  html body:not(#rg-x):has(>main.register-page) #registerForm>.mt-3{margin-top:10px!important}
+  html body:not(#rg-x):has(>main.register-page) #registerForm .terms-section{margin:14px 0 12px!important}
+  html body:not(#rg-x):has(>main.register-page) .login-link{margin-top:12px!important}
+  /* org form: three columns */
+  html body:not(#rg-x):has(>main.register-page) #organizationRegisterForm{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 14px;margin:0!important}
+  html body:not(#rg-x):has(>main.register-page) #organizationRegisterForm>*{width:auto!important;max-width:none!important;padding:0!important;margin:0!important;flex:none!important}
+  html body:not(#rg-x):has(>main.register-page) #organizationRegisterForm>.col-12{grid-column:1/-1}
+  html body:not(#rg-x):has(>main.register-page) #organizationRegisterForm>.col-12:has(#address){grid-column:auto}
+  html body:not(#rg-x):has(>main.register-page) #organizationRegisterForm>.col-12:has(#verificationDocument){grid-column:span 1}
+  html body:not(#rg-x):has(>main.register-page) #organizationRegisterForm .document-upload-section>i,
+  html body:not(#rg-x):has(>main.register-page) #organizationRegisterForm .document-upload-section strong,
+  html body:not(#rg-x):has(>main.register-page) #organizationRegisterForm .document-upload-section p{display:none!important}
+  html body:not(#rg-x):has(>main.register-page) #organizationRegisterForm .document-upload-section{padding:0!important;border:0!important;background:none!important}
+  html body:not(#rg-x):has(>main.register-page) #organizationRegisterForm .document-upload-section input[type=file]{min-height:46px!important;padding:10px 12px!important;border-radius:14px!important;background-color:var(--rg-strong)!important;border:1px dashed var(--c-0d9488-a450)!important}
+  html body:not(#rg-x):has(>main.register-page) #organizationRegisterForm .form-label{font-size:.85rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+  html body:not(#rg-x):has(>main.register-page) #organizationRegisterForm :is(.form-control,.form-select,.input-group){min-height:46px!important}
+}
+
+/* centre the form without clipping its top when the panel is short */
+@media (min-width:992px) and (min-height:600px){
+  html body:not(#rg-x):has(>main.register-page) .register-form-section{justify-content:flex-start!important}
+  html body:not(#rg-x):has(>main.register-page) .register-form-section>:first-child{margin-top:auto!important}
+  html body:not(#rg-x):has(>main.register-page) .register-form-section>:last-child{margin-bottom:auto!important}
+}
+/* shorter laptop screens: tighter rhythm so everything still fits */
+@media (min-width:992px) and (min-height:600px) and (max-height:860px){
+  html body:not(#rg-x):has(>main.register-page)>main.register-page{padding:8px 14px 10px!important}
+  html body:not(#rg-x):has(>main.register-page) .register-form-section{padding:14px 30px!important}
+  html body:not(#rg-x):has(>main.register-page) .register-form-section :is(.form-label-top,.section-label){font-size:.72rem!important;margin:0!important}
+  html body:not(#rg-x):has(>main.register-page) .register-form-section :is(.register-title,.register-form-wrapper>h2){font-size:1.45rem!important;margin:0 0 2px!important}
+  html body:not(#rg-x):has(>main.register-page) .register-form-section :is(.register-description,.form-description){font-size:.85rem!important;margin-bottom:8px!important}
+  html body:not(#rg-x):has(>main.register-page) .register-form-section>header{margin-bottom:8px!important}
+  html body:not(#rg-x):has(>main.register-page) .register-form-section .form-label{font-size:.8rem!important;margin-bottom:3px!important}
+  html body:not(#rg-x):has(>main.register-page) .register-form-section :is(.input-group,.form-control:not(.input-group .form-control),.form-select){min-height:42px!important}
+  html body:not(#rg-x):has(>main.register-page) .register-form-section .input-group .form-control{padding-top:6px!important;padding-bottom:6px!important}
+  html body:not(#rg-x):has(>main.register-page) #organizationRegisterForm{gap:7px 12px!important}
+  html body:not(#rg-x):has(>main.register-page) #organizationRegisterForm :is(.form-control,.form-select,.input-group){min-height:42px!important}
+  html body:not(#rg-x):has(>main.register-page) #organizationRegisterForm .document-upload-section input[type=file]{min-height:42px!important;padding:8px 10px!important}
+  html body:not(#rg-x):has(>main.register-page) .account-type-card{padding:6px 12px!important}
+  html body:not(#rg-x):has(>main.register-page) .account-type-card :is(.account-type-icon,span:first-child){width:34px!important;height:34px!important}
+  html body:not(#rg-x):has(>main.register-page) #registerForm fieldset{margin-bottom:8px!important}
+  html body:not(#rg-x):has(>main.register-page) #registerForm .row.g-3{--bs-gutter-y:6px}
+  html body:not(#rg-x):has(>main.register-page) #registerForm>.mt-3{margin-top:6px!important}
+  html body:not(#rg-x):has(>main.register-page) #registerForm .terms-section{margin:10px 0 8px!important}
+  html body:not(#rg-x):has(>main.register-page) .terms-check{padding:7px 12px 7px 2.3rem!important;font-size:.82rem!important}
+  html body:not(#rg-x):has(>main.register-page) .register-form-section :is([type=submit],.btn-wusool,.btn-outline-wusool,.btn-outline-secondary){min-height:44px!important;padding-top:8px!important;padding-bottom:8px!important}
+  html body:not(#rg-x):has(>main.register-page) :is(.login-link,.register-footer){margin-top:8px!important;padding-top:6px!important;font-size:.88rem}
+  html body:not(#rg-x):has(>main.register-page) aside.register-information>div{padding:20px 26px!important}
+  html body:not(#rg-x):has(>main.register-page) aside.register-information .information-icon{display:none!important}
+  html body:not(#rg-x):has(>main.register-page) aside.register-information .registration-step{padding:9px 12px!important}
+}
+/* dark mode: light dropdown arrows */
+html[data-wusool-color-mode="dark"] body:has(>main.register-page) .register-form-section .form-select{background-image:url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%235eead4' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e")!important;background-repeat:no-repeat!important;background-position:right .75rem center!important;background-size:14px 10px!important}
+html[dir="rtl"][data-wusool-color-mode="dark"] body:has(>main.register-page) .register-form-section .form-select{background-position:left .75rem center!important}
+/* password rules card: wide enough for two short columns, solid background */
+html body:not(#rg-x):has(>main.register-page) .register-form-section .wxi-password{right:auto!important;width:max(100%,380px)!important;background:var(--c-ffffff)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html[dir="rtl"] body:not(#rg-x):has(>main.register-page) .register-form-section .wxi-password{left:auto!important;right:0!important}
+html[data-wusool-color-mode="dark"] body:not(#rg-x):has(>main.register-page) .register-form-section .wxi-password{background:var(--c-071e25)!important}
+html body:not(#rg-x):has(>main.register-page) .register-form-section .wxi-password li{white-space:nowrap}
+/* organization photo panel: title only, no description and no steps */
+html body:not(#rg-x):has(>main.register-page) aside.register-information :is(.information-description,.registration-steps){display:none!important}
+/* user photo panel: label and title only, same as the organization page */
+html body:not(#rg-x):has(>main.register-page) section.register-hero>.hero-content>:is(p,.benefits-list){display:none!important}

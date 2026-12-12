@@ -1,0 +1,84 @@
+/* Inside Orange Coding Academy Irbid - visitor guide. Wusool look: teal on soft glass, light/dark/high-contrast. */
+:root{
+  --og-bg:var(--c-e6f4f2);--og-bg2:var(--c-d8ebe8);--og-card:var(--c-ffffff-a800);--og-card-solid:var(--c-ffffff);--og-ink:var(--c-0b2f2c);--og-muted:var(--c-526b65);--og-line:var(--c-0d9488-a200);
+  --og-accent:var(--c-0f766e);--og-accent2:var(--c-0e7490);--og-on-accent:var(--c-ffffff);--og-or:var(--c-ff7900);--og-bad:var(--c-b42318);--og-focus:var(--c-0e7490);--og-shadow:0 24px 60px var(--c-08343c-a120);
+}
+@media (prefers-color-scheme:dark){html:not([data-wusool-color-mode="light"]){--og-bg:var(--c-031218);--og-bg2:var(--c-071e25);--og-card:var(--c-071e25-a700);--og-card-solid:var(--c-071e25);--og-ink:var(--c-f1fffd);--og-muted:var(--c-9cc0bc);--og-line:var(--c-5eead4-a200);--og-accent:var(--c-14b8a6);--og-accent2:var(--c-38bdf8);--og-on-accent:var(--c-031218);--og-shadow:0 24px 60px var(--c-000000-a450)}}
+html[data-wusool-color-mode="dark"]{--og-bg:var(--c-031218);--og-bg2:var(--c-071e25);--og-card:var(--c-071e25-a700);--og-card-solid:var(--c-071e25);--og-ink:var(--c-f1fffd);--og-muted:var(--c-9cc0bc);--og-line:var(--c-5eead4-a200);--og-accent:var(--c-14b8a6);--og-accent2:var(--c-38bdf8);--og-on-accent:var(--c-031218);--og-shadow:0 24px 60px var(--c-000000-a450)}
+body.high-contrast{--og-bg:var(--c-000000);--og-bg2:var(--c-000000);--og-card:var(--c-000000);--og-card-solid:var(--c-000000);--og-ink:var(--c-ffffff);--og-muted:var(--c-ffffff);--og-line:var(--c-ffffff);--og-accent:var(--c-ffdd00);--og-accent2:var(--c-ffdd00);--og-on-accent:var(--c-000000)}
+
+*{box-sizing:border-box}
+html{background:var(--og-bg2)}
+body.og{margin:0;min-height:100vh;color:var(--og-ink);font:16px/1.6 var(--wu-font);
+  background:radial-gradient(40vmax 30vmax at 10% 8%,var(--c-14b8a6-a300),transparent 62%),radial-gradient(34vmax 28vmax at 92% 6%,var(--c-38bdf8-a250),transparent 60%),linear-gradient(180deg,var(--og-bg),var(--og-bg2))}
+.og-skip{position:absolute;inset-inline-start:12px;top:-60px;background:var(--og-accent);color:var(--og-on-accent);padding:10px 16px;border-radius:12px;z-index:50;font-weight:700}
+.og-skip:focus{top:12px}
+.og-top{display:flex;align-items:center;justify-content:flex-start;gap:12px;max-width:760px;margin:0 auto;padding:18px 16px 0}
+.og-brand{font-weight:800;font-size:1.35rem;color:var(--og-ink);text-decoration:none;letter-spacing:-.02em}.og-brand span{color:var(--og-or)}
+.og-back{color:var(--og-accent);font-weight:700;text-decoration:none;font-size:.95rem}.og-back:hover{text-decoration:underline}
+.og-main{max-width:760px;margin:0 auto;padding:8px 16px 72px;display:grid;gap:16px}
+.og-hero{padding:22px 4px 4px}
+.og-eyebrow{margin:0 0 8px;color:var(--og-accent);font-weight:800;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase}
+.og-hero h1{margin:0 0 8px;font-size:clamp(1.8rem,5vw,2.5rem);line-height:1.15;letter-spacing:-.02em}
+.og-lead{margin:0;color:var(--og-muted);max-width:60ch}
+.og-card{background:var(--og-card);border:1px solid var(--og-line);border-radius:24px;padding:20px;box-shadow:var(--og-shadow);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5)}
+.og-card h2{margin:0 0 4px;font-size:1.2rem}
+.og-sub{margin:0 0 14px;color:var(--og-muted);font-size:.95rem}
+.og-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:10px 22px;border-radius:16px;border:1px solid var(--og-line);background:var(--og-card-solid);color:var(--og-ink);font:inherit;font-weight:800;cursor:pointer}
+.og-btn:hover:not(:disabled){border-color:var(--og-accent)}
+.og-btn:disabled{opacity:.65;cursor:wait}
+.og-primary{background:linear-gradient(135deg,var(--c-14b8a6),var(--c-0e7490));border:0;color:var(--c-ffffff);box-shadow:0 14px 30px var(--c-0e7490-a300)}
+.og-primary:hover:not(:disabled){filter:brightness(1.07)}
+body.high-contrast .og-primary{background:var(--og-accent);color:var(--c-000000)}
+.og-block{width:100%}
+.og-btn:focus-visible,.og-pick:focus-visible,.og-manual summary:focus-visible{outline:3px solid var(--og-focus);outline-offset:3px}
+.og-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.og-pick{display:block;padding:0;border:1px solid var(--og-line);border-radius:16px;overflow:hidden;background:var(--og-card-solid);color:var(--og-ink);font:inherit;text-align:start;cursor:pointer}
+.og-pick img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--og-bg2)}
+.og-pick b{display:block;padding:9px 11px 2px;font-size:.95rem}
+.og-pick small{display:block;padding:0 11px 10px;color:var(--og-muted);font-size:.8rem;line-height:1.35}
+.og-pick:hover{border-color:var(--og-accent)}
+.og-manual{margin-top:16px}
+.og-manual summary{cursor:pointer;font-weight:800;color:var(--og-accent);padding:6px 0}
+.og-manual .og-grid{margin-top:12px}
+.og-dest{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.og-dest .og-btn{min-height:62px;font-size:1.02rem}
+#routeMode{font:inherit;color:var(--og-ink);background:var(--og-card-solid);border:1px solid var(--og-line);border-radius:10px;padding:6px 10px;margin:0 6px 12px;max-width:100%}
+#routeMode:focus-visible{outline:3px solid var(--og-focus);outline-offset:3px}
+#rampNote{margin:0 0 12px}
+.og-found{display:flex;gap:14px;align-items:center;margin-top:6px}.og-found img{width:120px;aspect-ratio:4/3;object-fit:cover;border-radius:14px}
+.og-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}
+.og-shot{max-width:100%;max-height:230px;border-radius:16px;display:block;margin:14px 0 10px}
+.og-shots{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px}
+.og-shots .og-shot{max-height:96px;margin:0;border-radius:12px}
+.og-steps{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;gap:12px}
+.og-steps li{counter-increment:s;display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border:1px solid var(--og-line);border-radius:18px;font-size:1.06rem;background:var(--og-card-solid)}
+.og-steps li::before{content:counter(s);flex:0 0 32px;height:32px;border-radius:50%;background:var(--og-or);color:var(--c-111111);display:grid;place-items:center;font-weight:800}
+.og-note{margin:12px 0 0;font-size:.9rem;color:var(--og-muted)}.og-warn{color:var(--og-bad)}
+body.high-contrast .og-warn{color:var(--c-ffdd00)}
+.og-foot{margin:4px 4px 0;color:var(--og-muted);font-size:.85rem}
+[hidden]{display:none!important}
+@media (max-width:480px){.og-dest{grid-template-columns:1fr}.og-found img{width:96px}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+/* the shared preferences bar (language + theme) follows this page's light/dark/high-contrast colors */
+.wusool-public-preferences-bar{background:var(--og-card)!important;border-bottom:1px solid var(--og-line)!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.wusool-public-preferences-bar a,.wusool-public-preferences-bar .wusool-lang-text{color:var(--og-ink)!important}
+.wusool-public-preferences-bar .wusool-lang-pill{background:var(--og-card-solid)!important;border-color:var(--og-line)!important}
+.wusool-public-preferences-bar .wusool-theme-seg{background:var(--og-card-solid)!important;border-color:var(--og-line)!important}
+
+/* very narrow phones (320px): the shared bar is 226px wide plus its own padding, so let it wrap instead of pushing the page sideways */
+html,body.og{overflow-x:clip}
+.wusool-public-preferences-bar{padding-inline:8px!important;flex-wrap:wrap!important;gap:6px!important}
+.wusool-public-preferences-bar .wusool-preferences{max-width:100%;flex-wrap:wrap;justify-content:flex-end}
+#liveVideo:not([hidden]) {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 42vh;
+  margin-top: 0.75rem;
+  border-radius: 0.75rem;
+  background: #101b20;
+  object-fit: contain;
+}
+.og-dest .og-btn:disabled{opacity:.45;cursor:not-allowed}

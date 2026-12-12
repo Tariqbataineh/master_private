@@ -1,0 +1,31 @@
+.page-hero {
+  background: linear-gradient(135deg, var(--c-edf8f7) 0%, var(--c-d9f4f1) 100%);
+  border-bottom: 1px solid var(--c-d4e4e2);
+}
+
+.content-card {
+  border: 1px solid var(--c-d6e6e4);
+  border-radius: 1.25rem;
+  background: var(--c-ffffff);
+  box-shadow: 0 1rem 2.5rem var(--c-0f2747-a80);
+}
+
+.notification-item {
+  border-left: 0.25rem solid transparent;
+}
+
+.notification-item.is-unread {
+  border-left-color: var(--c-0f766e);
+  background: var(--c-edf8f7);
+}
+
+.page-icon {
+  width: 3.25rem;
+  height: 3.25rem;
+  display: grid;
+  place-items: center;
+  border-radius: 1rem;
+  color: var(--c-0f766e);
+  background: var(--c-e6f4f2);
+  font-size: 1.4rem;
+}

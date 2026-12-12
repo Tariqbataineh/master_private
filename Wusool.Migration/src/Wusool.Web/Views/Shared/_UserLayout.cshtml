@@ -1,0 +1,29 @@
+@model Wusool.Web.Models.UserPages.UserPageViewModel
+@{ Layout = null; }
+<!doctype html>
+<html user-page-attributes="@Model.HtmlAttributes">
+<head>
+@await Html.PartialAsync("_Design")
+@Html.Raw(Wusool.Web.Configuration.MvcPageRouting.PageHead(Context))
+<script src="/migration/frontend/request-sharing.js"></script>
+<script src="/migration/frontend/ui-storage.js"></script>
+@* Server-backed display/accessibility preferences (language, theme) for every visitor page. *@
+<script src="/migration/accounts/user-preferences.js"></script>
+@await RenderSectionAsync("Head", required: true)
+<link rel="stylesheet" href="/migration/frontend/portal/portal-glass.css">
+<link rel="stylesheet" href="/assets/track-visit.css">
+<link rel="stylesheet" href="/assets/wusool-dialogs.css" asp-append-version="true" data-wusool-dialogs>
+<link rel="stylesheet" href="/assets/wusool-redesign.css" asp-append-version="true" data-wusool-redesign>
+<script defer src="/assets/wu-table-labels.js" asp-append-version="true"></script>
+<link rel="stylesheet" href="/migration/frontend/portal/visitor-reference.css" asp-append-version="true">
+</head>
+<body user-page-attributes="@Model.BodyAttributes">
+@RenderBody()
+@if(Model.Route=="/user/html/account-settings.html"){
+<script src="/account/security.js"></script>
+}
+<script src="/migration/outdoor/live.js"></script>
+<script src="/migration/frontend/public-images.js"></script>
+<script defer src="/migration/public/announcements.js"></script>
+</body>
+</html>

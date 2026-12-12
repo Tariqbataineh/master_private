@@ -1,0 +1,183 @@
+@model Wusool.Web.Models.AdminPages.AdminPageViewModel
+@{ Layout = "~/Views/Shared/_AdminLayout.cshtml"; ViewData["Unified"] = true; }
+@section PortalStyles {
+    <link rel="stylesheet" href="/admin/css/dashboard-reference.css" asp-append-version="true">
+}
+@section Head {
+<script src="/migration/public/incidents.js"></script><link rel="icon" href="/migration/admin/favicon.ico"><meta name="wusool-server-portal" content="Admin"><script src="/migration/admin/preferences-memory.js"></script><script defer src="/migration/frontend/presentation-fixes.js"></script>
+<script src="../../assets/interaction-theme.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard | Wusool</title>
+
+    <link href="../../assets/vendor/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
+    <link href="../../assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/admin-sidebar.css">
+    <link rel="stylesheet" href="../css/admin-common.css">
+    <link rel="stylesheet" href="../css/admin-dashboard.css">
+<script src="../../assets/api-config.js"></script>
+<script src="../../assets/interaction-policy.js"></script>
+
+
+<script src="../../assets/service-registry.js"></script>
+
+<script src="/migration/admin/mvc-http.js"></script><script src="/migration/management/validation.js"></script><script src="/migration/management/boundary.js"></script><script src="/migration/admin/boundary.js"></script><script src="/migration/management/page-runtime.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+<script src="/migration/frontend/legacy-live.js"></script>
+
+
+
+
+<link rel="stylesheet" href="../../assets/interactions.css"/>
+<script src="../../assets/interaction-i18n.js"></script>
+<script defer src="../../assets/interactions.js"></script>
+<link rel="stylesheet" href="../../assets/form-surfaces.css"/>
+<link rel="stylesheet" href="../../assets/theme-surfaces.css"/>
+<link rel="stylesheet" href="../../assets/preferences.css">
+<script defer src="../../assets/preferences.js"></script>
+<link rel="stylesheet" href="../../assets/presentation.css">
+<link rel="stylesheet" href="../../assets/portal-refinement.css">
+@await Html.PartialAsync("_Design")
+
+<link rel="stylesheet" href="../../assets/wusool-dashboard-studio.css" data-wusool-dashboard-studio="v2">
+
+<link rel="stylesheet" href="../../assets/wusool-dark-fix-v3.css" data-wusool-dark-fix="v3">
+
+<meta name="wusool-admin-dashboard" content="reference-layout">
+<meta name="wusool-admin-razor" content="compiled">
+}
+
+
+<div class="admin-layout">
+
+    <div id="adminSidebarContainer"></div>
+
+    <main class="main-content" id="wusoolDashboard">
+
+        <header id="dashboardWelcome" class="page-header wu-dash-hero">
+            <div class="wu-dash-hero-copy">
+                <p class="page-label mb-2">CONTROL CENTER</p>
+                <h1 class="display-6 fw-bold mb-2">Wusool Dashboard</h1>
+                <p class="text-secondary mb-0" data-wusool-en="Monitor, manage and grow your platform operations." data-wusool-ar="راقب عمليات منصتك وأدِرها وطوّرها.">Monitor, manage and grow your platform operations.</p>
+            </div>
+            <div class="wu-dash-hero-art" aria-hidden="true"><i class="bi bi-person-vcard wu-banner-symbol"></i></div>
+        </header>
+
+        <div class="container-fluid wu-dash-body">
+
+            <section class="wu-dash-stats" aria-labelledby="dashOverviewTitle">
+                <h2 class="visually-hidden" id="dashOverviewTitle">Platform Overview</h2>
+                <div class="wu-kpi-grid" id="statsContainer"></div>
+            </section>
+
+            <div class="wu-dashboard-overview wu-dashboard-priority">
+                <article class="content-card" aria-labelledby="dashboardActionsTitle">
+                    <div class="wu-dashboard-card-heading">
+                        <h2 id="dashboardActionsTitle"><i class="bi bi-bar-chart-line" aria-hidden="true"></i> Platform Activity</h2>
+                        <strong id="dashboardActionTotal" class="wu-chip" aria-live="polite"></strong>
+                    </div>
+                    <p class="text-secondary small" data-wusool-en="Audit events by action for the selected period." data-wusool-ar="أحداث التدقيق حسب الإجراء للفترة المحددة.">Audit events by action for the selected period.</p>
+                    <div id="dashboardActions" aria-live="polite"></div>
+                </article>
+                <div class="wu-dashboard-priority-side">
+                    <article class="content-card" aria-labelledby="dashboardAttentionTitle">
+                        <div class="wu-dashboard-card-heading">
+                            <h2 id="dashboardAttentionTitle"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i> Needs Your Attention</h2>
+                            <strong id="dashboardAttentionCount" class="wu-chip" aria-live="polite"></strong>
+                        </div>
+                        <p class="text-secondary small">Items waiting for an admin decision.</p>
+                        <div id="dashboardAttention" aria-live="polite"></div>
+                    </article>
+                    <article class="content-card wu-dashboard-quick" aria-labelledby="dashboardQuickTitle">
+                        <h2 id="dashboardQuickTitle"><i class="bi bi-lightning" aria-hidden="true"></i> Quick Actions</h2>
+                        <div class="wu-dashboard-quick-links">
+                            <a href="./admin-organizations.html?action=add"><i class="bi bi-building-add" aria-hidden="true"></i> Add Organization</a>
+                            <a href="./admin-branches.html?action=add"><i class="bi bi-geo-alt" aria-hidden="true"></i> Add Branch</a>
+                            <a href="./admin-subscriptions.html"><i class="bi bi-credit-card" aria-hidden="true"></i> Subscriptions</a>
+                            <a href="./admin-tickets.html"><i class="bi bi-ticket-perforated" aria-hidden="true"></i> Tickets</a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+
+            <div class="wu-dashboard-overview">
+                <article class="content-card">
+                    <p class="page-label mb-1">Recent Activity</p>
+                    <h2 data-wusool-en="Daily activity" data-wusool-ar="النشاط اليومي">Daily activity</h2>
+                    <div id="dashboardDailyActivity" aria-live="polite"></div>
+                </article>
+                <article class="content-card">
+                    <p class="page-label mb-1" data-wusool-en="System Status" data-wusool-ar="حالة النظام">System Status</p>
+                    <h2 data-wusool-en="Platform health" data-wusool-ar="سلامة المنصة">Platform health</h2>
+                    <div id="dashboardServices" aria-live="polite"></div>
+                    <div class="d-flex flex-wrap gap-2 mt-3">
+                        <a href="./admin-system-health.html" class="btn btn-sm btn-outline-secondary">System Health</a>
+                        <a href="./admin-error-center.html" class="btn btn-sm btn-outline-secondary">Error Center <span id="dashboardRecordedIncidents"></span></a>
+                    </div>
+                </article>
+            </div>
+            <div class="wu-dashboard-overview wu-dashboard-recent">
+                <article class="content-card" aria-labelledby="dashboardRecentTitle">
+                    <div class="wu-dashboard-card-heading">
+                        <h2 id="dashboardRecentTitle"><i class="bi bi-clock-history" aria-hidden="true"></i> Recent Activity</h2>
+                        <a href="./admin-audit-log.html" class="btn btn-sm btn-outline-secondary">View Audit Log <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+                    </div>
+                    <p class="text-secondary small">Latest recorded events across the platform.</p>
+                    <div id="dashboardRecentEvents" aria-live="polite"></div>
+                </article>
+                <a class="content-card wu-dash-help" href="./admin-reports.html">
+                    <span class="wu-help-art" aria-hidden="true"></span>
+                    <span><strong data-wusool-en="Manage Wusool Efficiently" data-wusool-ar="أدِر وصول بكفاءة">Manage Wusool Efficiently</strong><small data-wusool-en="Review platform reports and export data." data-wusool-ar="راجع تقارير المنصة وصدّر البيانات.">Review platform reports and export data.</small></span>
+                </a>
+            </div>
+        </div>
+
+        <details class="wu-dashboard-tools" id="dashboardTools">
+            <summary aria-label="Search and activity filters" title="Search and activity filters"><i class="bi bi-sliders" aria-hidden="true"></i></summary>
+            <div class="wu-dashboard-tool-panel">
+                <label for="globalSearch">Search Wusool</label>
+                <input type="search" class="form-control" id="globalSearch" placeholder="Search Wusool...">
+                <label for="dashboardRange">Activity period</label>
+                <select class="form-select" id="dashboardRange" aria-describedby="woPeriodNote">
+                    <option value="7">Last 7 Days</option>
+                    <option value="30" selected>Last 30 Days</option>
+                    <option value="365">This Year</option>
+                </select>
+                <small id="woPeriodNote" data-wusool-en="The period filters recorded audit events. Overview counts are current." data-wusool-ar="تُصفّي الفترة أحداث التدقيق المسجّلة، أما أرقام النظرة العامة فهي الحالية.">The period filters recorded audit events. Overview counts are current.</small>
+            </div>
+        </details>
+    </main>
+</div>
+
+<script src="../../assets/vendor/bootstrap-5.3.8/bootstrap.bundle.min.js"></script>
+
+    
+    
+    
+<script src="/migration/frontend/admin-sidebar.js"></script>
+
+    
+    
+    
+    
+    
+<script src="/migration/admin/start.js" asp-append-version="true"></script>

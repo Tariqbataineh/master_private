@@ -1,0 +1,6 @@
+@model string
+@{
+    var variant = Model is "full" or "icon" ? Model : "horizontal";
+    var asset = "~/" + Wusool.Web.Configuration.MvcPageRouting.BrandingDirectory + "/wusool-" + variant + ".png";
+}
+<span data-wusool-branded="@variant"><img class="wu-brand-image" src="@Url.Content(asset)" alt="وصول | Wusool"></span>

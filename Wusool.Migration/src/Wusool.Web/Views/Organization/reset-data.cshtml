@@ -1,0 +1,31 @@
+@model Wusool.Web.Models.OrganizationPages.OrganizationPageViewModel
+@{ Layout = "~/Views/Shared/_OrganizationLayout.cshtml"; ViewData["Unified"] = true; }
+@section Head {
+<meta name="wusool-server-portal" content="Organization"><script src="/migration/public/incidents.js"></script><script defer src="/migration/frontend/presentation-fixes.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Data management | Wusool</title>
+  <script src="../../assets/interaction-theme.js"></script>
+  <link rel="stylesheet" href="../../assets/vendor/bootstrap-5.3.8/bootstrap.min.css">
+  <link rel="stylesheet" href="../../assets/interactions.css">
+  <link rel="stylesheet" href="../../assets/theme-surfaces.css">
+<link rel="stylesheet" href="../../assets/preferences.css">
+<script defer src="../../assets/preferences.js"></script>
+<link rel="stylesheet" href="../../assets/presentation.css">
+<link rel="stylesheet" href="../../assets/portal-refinement.css">
+@await Html.PartialAsync("_Design")
+<link rel="stylesheet" href="../../assets/wusool-dark-fix-v3.css" data-wusool-dark-fix="v3">
+
+<meta name="wusool-renderer" content="organization-razor-mvc">
+<meta name="wusool-host-identity" content="@Model.IdentityJson">
+
+}
+
+  <main class="container py-5">
+    <section class="card p-4 mx-auto" style="max-width:640px">
+      <h1>Data management</h1>
+      <p>Reset must be requested explicitly from an administrator. Opening this page does not delete data.</p>
+      <a class="btn btn-outline-primary align-self-start" href="./organization-settings.html">Return to settings</a>
+    </section>
+  </main>
+<script src="/migration/organization/start.js"></script>

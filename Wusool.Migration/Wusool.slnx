@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Wusool.Application/Wusool.Application.csproj" />
+    <Project Path="src/Wusool.Domain/Wusool.Domain.csproj" />
+    <Project Path="src/Wusool.Infrastructure/Wusool.Infrastructure.csproj" />
+    <Project Path="src/Wusool.Web/Wusool.Web.csproj" />
+  </Folder>
+</Solution>

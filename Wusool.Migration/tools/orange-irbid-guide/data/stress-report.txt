@@ -1,0 +1,16 @@
+held-out frames: 74; photos are altered before matching
+damage           | 1 photo: answered  wrong  top3 | 3 photos: cases answered  wrong  top3
+original         |  40/ 74     2  70/ 74 |    34      27      0  34/ 34
+dark             |  36/ 74     2  68/ 74 |    34      26      0  34/ 34
+bright           |  34/ 74     3  67/ 74 |    34      24      0  34/ 34
+blur             |  36/ 74     2  67/ 74 |    34      29      0  34/ 34
+shaky            |  32/ 74     4  64/ 74 |    34      25      0  34/ 34
+jpeg-crushed     |  33/ 74     2  69/ 74 |    34      27      0  34/ 34
+low-resolution   |  35/ 74     1  70/ 74 |    34      26      0  34/ 34
+zoomed-in        |  37/ 74     4  68/ 74 |    34      27      0  34/ 34
+tilted-12deg     |  41/ 74     3  70/ 74 |    34      28      0  34/ 34
+landscape        |  39/ 74     2  68/ 74 |    34      27      0  34/ 34
+noisy            |  36/ 74     3  68/ 74 |    34      24      0  34/ 34
+partial-view     |  37/ 74     4  67/ 74 |    34      26      0  34/ 34
+dark+blur+jpeg   |  29/ 74     2  66/ 74 |    34      23      0  34/ 34
+done in 1265s

@@ -1,0 +1,122 @@
+@model Wusool.Web.Models.AdminPages.AdminPageViewModel
+@{ Layout = "~/Views/Shared/_AdminLayout.cshtml"; ViewData["Unified"] = true; }
+@section PortalStyles {
+    <link rel="stylesheet" href="/admin/css/dashboard-reference.css" asp-append-version="true">
+    <link rel="stylesheet" href="/admin/css/management-reference.css" asp-append-version="true">
+}
+@section Head {
+<script src="/migration/public/incidents.js"></script><link rel="icon" href="/migration/admin/favicon.ico"><meta name="wusool-server-portal" content="Admin"><script src="/migration/admin/preferences-memory.js"></script><script defer src="/migration/frontend/presentation-fixes.js"></script>
+<script src="../../assets/interaction-theme.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Security Center | Wusool</title>
+
+    <link href="../../assets/vendor/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
+    <link href="../../assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/admin-sidebar.css">
+    <link rel="stylesheet" href="../css/admin-common.css">
+    <link rel="stylesheet" href="../css/admin-security-center.css">
+<script src="../../assets/api-config.js"></script>
+<script src="../../assets/interaction-policy.js"></script>
+
+
+<script src="../../assets/service-registry.js"></script>
+
+<script src="/migration/admin/mvc-http.js"></script><script src="/migration/management/validation.js"></script><script src="/migration/management/boundary.js"></script><script src="/migration/admin/boundary.js"></script><script src="/migration/management/page-runtime.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+<script src="/migration/frontend/legacy-live.js"></script>
+
+
+
+
+<link rel="stylesheet" href="../../assets/interactions.css"/>
+<script src="../../assets/interaction-i18n.js"></script>
+<script defer src="../../assets/interactions.js"></script>
+<link rel="stylesheet" href="../../assets/form-surfaces.css"/>
+<link rel="stylesheet" href="../../assets/theme-surfaces.css"/>
+<link rel="stylesheet" href="../../assets/preferences.css">
+<script defer src="../../assets/preferences.js"></script>
+<link rel="stylesheet" href="../../assets/presentation.css">
+<link rel="stylesheet" href="../../assets/portal-refinement.css">
+@await Html.PartialAsync("_Design")
+<link rel="stylesheet" href="../../assets/wusool-dark-fix-v3.css" data-wusool-dark-fix="v3">
+
+<meta name="wusool-admin-razor" content="compiled">
+}
+
+
+<div class="admin-layout">
+    <div id="adminSidebarContainer"></div>
+
+    <main id="adminManagement" class="main-content" data-admin-reference="security-center">
+        <header class="page-header wu-management-hero">
+            <div class="container-fluid px-3 px-md-4 px-xl-5 py-4">
+                <p class="page-label mb-2">SYSTEM SECURITY</p>
+                <h1 class="display-6 fw-bold mb-2">Security Center</h1>
+                <p class="text-secondary mb-0">Review frontend authentication events and admin security context.</p>
+            </div>
+        <div class="wu-management-art" aria-hidden="true"></div>
+        </header>
+
+        <div class="container-fluid wu-management-body">
+            
+<section class="row g-3 mb-4" id="securityStats"></section>
+
+<article class="content-card">
+    <p class="page-label mb-1">FAILED LOGINS</p>
+    <h2 class="h4 fw-bold mb-4">Recent Attempts</h2>
+    <div id="failedLogins"></div>
+</article>
+<article class="content-card mt-3" aria-labelledby="securityEventsTitle">
+    <h2 class="h4 fw-bold" id="securityEventsTitle">Authentication Events</h2>
+    <p class="text-secondary small">Recorded since security event tracking began.</p>
+    <div class="table-responsive">
+        <table class="table align-middle wu-security-events">
+            <thead><tr>
+                <th scope="col">#</th>
+                <th scope="col">Event</th>
+                <th scope="col">Account ID</th>
+                <th scope="col">Date &amp; time</th>
+                <th scope="col">Correlation ID</th>
+            </tr></thead>
+            <tbody id="securityEventRows"></tbody>
+        </table>
+    </div>
+    <div class="wu-list-footer">
+        <span id="securityEventRange" role="status" aria-live="polite"></span>
+        <nav id="securityEventPages" class="wu-list-pager wu-security-pages" aria-label="Authentication event pages"></nav>
+    </div>
+</article>
+
+        </div>
+    </main>
+</div>
+
+<script src="../../assets/vendor/bootstrap-5.3.8/bootstrap.bundle.min.js"></script>
+
+
+
+
+
+
+<script src="/migration/frontend/admin-sidebar.js"></script>
+
+<script src="/migration/admin/start.js" asp-append-version="true"></script>

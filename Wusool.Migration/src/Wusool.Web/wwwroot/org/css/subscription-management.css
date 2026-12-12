@@ -1,0 +1,571 @@
+:root {
+    --wusool-navy: var(--c-0f2747);
+    --wusool-primary: var(--c-0f766e);
+    --wusool-primary-dark: var(--c-0f766e);
+    --wusool-light: var(--c-edf8f7);
+    --wusool-border: var(--c-d4e4e2);
+    --wusool-muted: var(--c-64748b);
+    --wusool-background: var(--c-f8fbfb);
+    --wusool-white: var(--c-ffffff);
+    --wusool-success: var(--c-198754);
+    --wusool-warning: var(--c-f59e0b);
+    --wusool-danger: var(--c-cf3f4f);
+    --sidebar-width: 270px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    color: var(--wusool-navy);
+    background-color: var(--wusool-background);
+    font-family: var(--wu-font);
+}
+
+a {
+    color: var(--wusool-primary);
+    text-decoration: none;
+}
+
+/* Sidebar */
+
+.organization-sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 1040;
+    display: flex;
+    flex-direction: column;
+    width: var(--sidebar-width);
+    height: 100vh;
+    padding: 24px 18px;
+    overflow-y: auto;
+    color: var(--wusool-white);
+    background-color: var(--wusool-navy);
+    transition: transform 0.3s ease;
+}
+
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 32px;
+    padding: 0 12px;
+    color: var(--wusool-white);
+    font-size: 1.5rem;
+    font-weight: 800;
+}
+
+.brand-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--c-16b6b0), var(--c-168ee5));
+}
+
+.sidebar-navigation {
+    flex: 1;
+}
+
+.sidebar-label {
+    margin: 0 12px 10px;
+    color: var(--c-8da4bd);
+    font-size: var(--wu-rd-fs-xs);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+}
+
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    margin-bottom: 6px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    color: var(--c-d9e5ef);
+    background-color: transparent;
+    text-align: start;
+    transition: 0.2s ease;
+}
+
+.sidebar-link:hover,
+.sidebar-link.active {
+    color: var(--wusool-white);
+    background-color: var(--c-ffffff-a120);
+}
+
+.sidebar-link.active {
+    border-inline-start: 3px solid var(--c-16b6b0);
+}
+
+.sidebar-footer {
+    padding-top: 18px;
+    border-top: 1px solid var(--c-ffffff-a140);
+}
+
+/* Layout */
+
+.organization-content {
+    min-height: 100vh;
+    margin-left: var(--sidebar-width);
+}
+
+.organization-header {
+    position: sticky;
+    top: 0;
+    z-index: 1020;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 78px;
+    padding: 14px 32px;
+    border-bottom: 1px solid var(--wusool-border);
+    background-color: var(--c-ffffff-a950);
+}
+
+.header-eyebrow,
+.section-label {
+    color: var(--wusool-primary);
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.09em;
+}
+
+.organization-account {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.account-avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    color: var(--wusool-primary);
+    background-color: var(--wusool-light);
+}
+
+.organization-main {
+    width: 100%;
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 32px;
+}
+
+.page-title {
+    font-weight: 800;
+}
+
+/* Active Plan */
+
+.active-plan-card {
+    padding: 30px;
+    border: 1px solid var(--c-b9e6e2);
+    border-radius: 20px;
+    background:
+        radial-gradient(
+            circle at right,
+            var(--c-16b6b0-a200),
+            transparent 42%
+        ),
+        var(--wusool-white);
+    box-shadow: 0 14px 38px var(--c-0f2747-a80);
+}
+
+.plan-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 66px;
+    width: 66px;
+    height: 66px;
+    border-radius: 18px;
+    color: var(--wusool-white);
+    background: linear-gradient(
+        135deg,
+        var(--wusool-primary),
+        var(--c-16b6b0)
+    );
+    font-size: 1.7rem;
+}
+
+.active-badge {
+    padding: 6px 11px;
+    border-radius: 50rem;
+    color: var(--c-146c43);
+    background-color: var(--c-e6f6ed);
+    font-size: var(--wu-rd-fs-xs);
+    font-weight: 800;
+}
+
+.plan-detail-badge {
+    padding: 7px 11px;
+    border-radius: 50rem;
+    color: var(--c-37615b);
+    background-color: var(--c-edf8f7);
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.plan-price-panel {
+    padding: 22px;
+    border: 1px solid var(--c-0f766e-a200);
+    border-radius: 16px;
+    background-color: var(--c-ffffff-a800);
+}
+
+.plan-price-panel > span,
+.plan-price-panel p {
+    color: var(--wusool-muted);
+    font-size: 0.8rem;
+}
+
+.plan-price-panel #planPrice:not(.descriptive-price) {
+    font-size: 2rem;
+}
+
+.plan-price-panel small {
+    color: var(--wusool-muted);
+}
+
+/* Cards */
+
+.content-card,
+.stat-card {
+    border: 1px solid var(--wusool-border);
+    border-radius: 18px;
+    background-color: var(--wusool-white);
+    box-shadow: 0 12px 35px var(--c-0f2747-a60);
+}
+
+.content-card {
+    padding: 26px;
+}
+
+.stat-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    height: 100%;
+    padding: 20px;
+}
+
+.stat-icon,
+.heading-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 50px;
+    height: 50px;
+    border-radius: 13px;
+    color: var(--wusool-primary);
+    background-color: var(--wusool-light);
+    font-size: 1.25rem;
+}
+
+.remaining-icon {
+    color: var(--wusool-success);
+    background-color: var(--c-e6f6ed);
+}
+
+.payment-icon {
+    color: var(--c-5e47a1);
+    background-color: var(--c-eeeafb);
+}
+
+.renewal-icon {
+    color: var(--wusool-warning);
+    background-color: var(--c-fff3d7);
+}
+
+.stat-card small {
+    display: block;
+    margin-bottom: 3px;
+    color: var(--wusool-muted);
+}
+
+.stat-card strong {
+    display: block;
+    font-size: 1.5rem;
+}
+
+.payment-method-text {
+    font-size: 1rem !important;
+}
+
+.card-heading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 22px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--c-e3eceb);
+}
+
+/* Usage */
+
+.branch-progress {
+    height: 13px;
+    border-radius: 50rem;
+    background-color: var(--c-e3eceb);
+}
+
+.branch-progress .progress-bar {
+    border-radius: 50rem;
+    background-color: var(--wusool-primary);
+}
+
+.branch-progress .progress-bar.warning {
+    background-color: var(--wusool-warning);
+}
+
+.branch-progress .progress-bar.full {
+    background-color: var(--subscription-danger);
+}
+
+.usage-alert,
+.renewal-alert {
+    border: 1px solid var(--c-b9e6e2);
+    border-radius: 12px;
+    color: var(--c-115c52);
+    background-color: var(--c-edf8f7);
+}
+
+.usage-alert.warning {
+    border-color: var(--c-f5dfae);
+    color: var(--c-7c5a16);
+    background-color: var(--c-fffaeb);
+}
+
+.usage-alert.full {
+    border-color: var(--subscription-danger);
+    color: var(--subscription-alert-text);
+    background-color: var(--subscription-alert-surface);
+}
+
+/* Billing Table */
+
+.billing-table thead th {
+    padding: 13px;
+    border-bottom-color: var(--wusool-border);
+    color: var(--wusool-muted);
+    font-size: var(--wu-rd-fs-xs);
+    text-transform: uppercase;
+}
+
+.billing-table tbody td {
+    padding: 15px 13px;
+    border-bottom-color: var(--c-e3eceb);
+}
+
+.payment-status {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 50rem;
+    color: var(--c-146c43);
+    background-color: var(--c-e6f6ed);
+    font-size: var(--wu-rd-fs-xs);
+    font-weight: 700;
+}
+
+.receipt-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 35px;
+    height: 35px;
+    border: 1px solid var(--wusool-border);
+    border-radius: 9px;
+    color: var(--wusool-primary);
+    background-color: var(--wusool-white);
+}
+
+.receipt-button:hover {
+    color: var(--wusool-white);
+    background-color: var(--wusool-primary);
+}
+
+.empty-billing {
+    padding: 40px 20px;
+    color: var(--wusool-muted);
+    text-align: center;
+}
+
+/* Plan Features */
+
+.plan-features {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.plan-features li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 13px;
+    color: var(--wusool-muted);
+}
+
+.plan-features li:last-child {
+    margin-bottom: 0;
+}
+
+.plan-features i {
+    color: var(--wusool-success);
+}
+
+/* Payment Card */
+
+.saved-payment-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    border-radius: 13px;
+    background-color: var(--c-f8fbfb);
+}
+
+.card-brand-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 45px;
+    height: 45px;
+    border-radius: 11px;
+    color: var(--wusool-primary);
+    background-color: var(--wusool-light);
+    font-size: 1.3rem;
+}
+
+.saved-payment-card strong,
+.saved-payment-card small {
+    display: block;
+}
+
+.saved-payment-card small {
+    color: var(--wusool-muted);
+}
+
+/* Forms and Buttons */
+
+.form-check-input:checked {
+    border-color: var(--wusool-primary);
+    background-color: var(--wusool-primary);
+}
+
+.form-control:focus {
+    border-color: var(--wusool-primary);
+    box-shadow: 0 0 0 0.2rem var(--c-0f766e-a140);
+}
+
+.btn-wusool {
+    border-color: var(--wusool-primary);
+    color: var(--wusool-white);
+    background-color: var(--wusool-primary);
+    font-weight: 700;
+}
+
+.btn-wusool:hover {
+    border-color: var(--wusool-primary-dark);
+    color: var(--wusool-white);
+    background-color: var(--wusool-primary-dark);
+}
+
+.btn-outline-wusool {
+    border-color: var(--wusool-primary);
+    color: var(--wusool-primary);
+    font-weight: 700;
+}
+
+.btn-outline-wusool:hover {
+    border-color: var(--wusool-primary);
+    color: var(--wusool-white);
+    background-color: var(--wusool-primary);
+}
+
+.payment-modal {
+    border: 0;
+    border-radius: 18px;
+}
+
+/* Sidebar Mobile */
+
+.sidebar-toggle {
+    color: var(--wusool-navy);
+    font-size: 1.5rem;
+}
+
+.sidebar-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1035;
+    display: none;
+    background-color: var(--c-08182c-a550);
+}
+
+.sidebar-backdrop.show {
+    display: block;
+}
+
+/* Responsive */
+
+@media (max-width: 991.98px) {
+    .organization-sidebar {
+        transform: translateX(-100%);
+    }
+
+    .organization-sidebar.show {
+        transform: translateX(0);
+    }
+
+    .organization-content {
+        margin-left: 0;
+    }
+
+    .organization-header {
+        padding-inline: 20px;
+    }
+
+    .organization-main {
+        padding: 24px 20px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .organization-main {
+        padding: 20px 14px;
+    }
+
+    .active-plan-card,
+    .content-card {
+        padding: 18px;
+        border-radius: 14px;
+    }
+
+    .plan-price-panel #planPrice:not(.descriptive-price) {
+        font-size: 1.6rem;
+    }
+}
+.org-subscription-management #planPrice.descriptive-price { display: block; font-size: 1rem; line-height: 1.6; }
+.org-subscription-management #nextPaymentDate { font-size: inherit; font-weight: 600; }
+.org-subscription-management .subscription-status { background: var(--wt-raised); color: var(--wt-text); border: 1px solid var(--wt-muted); font-size: .8125rem; }
+.org-subscription-management .subscription-status[data-status="active"] { border-color: var(--wt-accent); }
+.org-subscription-management .subscription-status[data-status="expired"], .org-subscription-management .subscription-status[data-status="cancelled"] { border-style: dashed; }
+.org-subscription-management #capacityUpgradePreview { margin-block: 8px 0; }
+.org-subscription-management #subscriptionHistorySection { min-inline-size: 0; }
+.org-subscription-management #subscriptionHistorySection td { overflow-wrap: anywhere; }
+.org-subscription-management #updatePaymentButton:disabled { opacity: 1; color: var(--wt-muted); border-color: var(--wt-muted); background: var(--wt-disabled); }
+
+.org-subscription-management { --subscription-danger: var(--c-b42318); --subscription-alert-surface: var(--c-fef3f2); --subscription-alert-text: var(--c-842029); }
+html[data-wusool-color-mode="dark"] .org-subscription-management { --subscription-danger: var(--c-ffb4ab); --subscription-alert-surface: var(--c-3b2525); --subscription-alert-text: var(--c-f1d2cc); }
+.org-subscription-management #capacityUpgradePreview { color: inherit !important; }

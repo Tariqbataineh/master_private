@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Orange Irbid Guide</title>
+<style>
+:root{--bg:#f6f4f1;--card:#fff;--ink:#16181d;--muted:#5d6470;--line:#e4dfd8;--or:#ff7900;--or-d:#d65f00;--ok:#13795b;--bad:#b42318;--r:18px}
+@media (prefers-color-scheme:dark){:root{--bg:#101215;--card:#1a1d22;--ink:#f2f2f0;--muted:#a3a9b3;--line:#2b3038;--or:#ff8a1f;--or-d:#ffa04a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Segoe UI",Tahoma,system-ui,sans-serif}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;background:#000;color:#fff}
+header b{font-size:1.05rem}header b i{display:inline-block;width:14px;height:14px;background:var(--or);margin-inline-end:8px;border-radius:3px;vertical-align:-1px}
+header button{background:transparent;color:#fff;border:1px solid #555;border-radius:999px;padding:6px 14px;font:inherit;cursor:pointer}
+main{max-width:720px;margin:0 auto;padding:16px 16px 60px;display:grid;gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+h2{margin:0 0 4px;font-size:1.15rem}p.sub{margin:0 0 14px;color:var(--muted);font-size:.92rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:10px 20px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.btn.primary{background:var(--or);border-color:var(--or);color:#111}
+.btn.primary:hover{background:var(--or-d)}
+.btn.block{width:100%}
+.btn:focus-visible,.pick:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.pick{display:block;padding:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card);color:var(--ink);font:inherit;text-align:start;cursor:pointer}
+.pick img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#ddd}
+.pick span{display:block;padding:8px 10px;font-weight:700;font-size:.92rem}
+.pick:hover{border-color:var(--or)}
+.dest{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.dest .btn{min-height:58px}
+.found{display:flex;gap:14px;align-items:center}.found img{width:120px;aspect-ratio:4/3;object-fit:cover;border-radius:12px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+ol.steps{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;gap:10px}
+ol.steps li{counter-increment:s;display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1px solid var(--line);border-radius:14px;font-size:1.05rem}
+ol.steps li::before{content:counter(s);flex:0 0 30px;height:30px;border-radius:50%;background:var(--or);color:#111;display:grid;place-items:center;font-weight:800}
+.note{font-size:.88rem;color:var(--muted)}.warn{color:var(--bad)}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;background:var(--or);color:#111;font-size:.8rem;font-weight:800}
+.shots{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 6px}.shots .shot{max-height:90px;margin:0}
+.shot{max-width:100%;max-height:220px;border-radius:12px;display:block;margin-bottom:10px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><b><i></i><span id="title"></span></b><button id="lang" type="button"></button></header>
+<main>
+  <section class="card" id="where">
+    <h2 id="q1"></h2><p class="sub" id="s1"></p>
+    <input id="file" type="file" accept="image/*" capture="environment" hidden>
+    <button class="btn primary block" id="snap" type="button"></button>
+    <p class="note" id="busy" hidden></p>
+    <div id="result" hidden></div>
+    <details style="margin-top:14px"><summary id="manual" style="cursor:pointer;font-weight:700"></summary><div class="grid" id="all" style="margin-top:10px"></div></details>
+  </section>
+
+  <section class="card" id="going" hidden>
+    <h2 id="q2"></h2><p class="sub" id="here"></p>
+    <label for="routeMode" id="routeModeLabel"></label>
+    <select id="routeMode"><option value="walking" id="routeWalking"></option><option value="wheelchair" id="routeWheelchair"></option></select>
+    <p class="note" id="rampNote" hidden></p>
+    <div class="dest" id="dest"></div>
+  </section>
+
+  <section class="card" id="route" hidden>
+    <h2 id="q3"></h2><p class="sub" id="to"></p>
+    <ol class="steps" id="steps"></ol>
+    <div class="row">
+      <button class="btn primary" id="speak" type="button"></button>
+      <button class="btn" id="stop" type="button"></button>
+      <button class="btn" id="again" type="button"></button>
+    </div>
+    <audio id="photoVoice" controls hidden></audio>
+    <p class="note warn" id="novoice" hidden></p>
+  </section>
+</main>
+<script>
+"use strict";
+const T={
+ ar:{title:"دليل أكاديمية أورنج للبرمجة - إربد",lang:"English",q1:"وين إنت هلأ؟",s1:"صوّر المكان اللي واقف فيه وبعرفك وين إنت، أو اختره بإيدك.",snap:"📷 صوّر مكانك",busy:"عم أتعرّف على المكان...",
+  manual:"أو اختر مكانك يدوياً",likely:"يبدو إنك عند:",yes:"صح، كمّل",no:"لا، مش هون",unsure:"مش متأكد من المكان. اختار أقرب صورة لمكانك:",none:"ما قدرت أتعرّف على المكان. اختره من القائمة تحت.",
+  q2:"وين بدك تروح؟",here:p=>"إنت هلأ عند: "+p,q3:"الطريق",to:p=>"إلى: "+p,speak:"🔊 اسمع الطريق",stop:"⏹ وقف",again:"مكان جديد",
+  novoice:"جهازك ما فيه صوت عربي، فالشرح مكتوب فوق.",err:"صار خطأ، جرّب مرة ثانية.",more:"لسا مش متأكد. ابقَ بنفس المكان، لفّ شوي أو تحرّك لجنب، وصوّر صورة ثانية.",another:"📷 صوّر صورة ثانية",count:n=>"("+n+" من 3)",pickNow:"أو اختر أقرب صورة هلأ:"},
+ en:{title:"Orange Coding Academy Irbid - Visitor Guide",lang:"العربية",q1:"Where are you now?",s1:"Take a photo of where you are standing and I will find out where you are, or pick it yourself.",snap:"📷 Take a photo",busy:"Finding your place...",
+  manual:"Or choose your place manually",likely:"You seem to be at:",yes:"Yes, continue",no:"No, not here",unsure:"I am not sure where you are. Pick the photo closest to your spot:",none:"I could not recognise the place. Please choose it below.",
+  q2:"Where do you want to go?",here:p=>"You are at: "+p,q3:"Directions",to:p=>"To: "+p,speak:"🔊 Read it aloud",stop:"⏹ Stop",again:"New location",
+  novoice:"Your device has no English voice, so please read the steps above.",err:"Something went wrong, please try again.",more:"I am not sure yet. Stay in the same spot, turn a little or step to the side, and take another photo.",another:"📷 Take another photo",count:n=>"(Photo "+n+" of 3)",pickNow:"Or pick the closest photo now:"}
+};
+const store={get:k=>{try{return localStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}}};
+let lang=store.get("oig-lang")||"ar",places=[],origin=null,dest=null,lastSteps=[],shots=[];
+const $=id=>document.getElementById(id);
+const t=k=>T[lang][k];
+let voiceUrl = null, voiceRequest = 0;
+function cancelSpeech(){
+  voiceRequest++;
+  const audio = $("photoVoice");
+  audio.pause();
+  audio.removeAttribute("src");
+  audio.hidden = true;
+  if (voiceUrl) URL.revokeObjectURL(voiceUrl);
+  voiceUrl = null;
+}
+const name=id=>(places.find(p=>p.id===id)||{}).name||id;
+
+async function loadPlaces(){places=await (await fetch("/api/places?lang="+lang)).json();}
+function paint(){
+ document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";document.title=t("title");
+ for(const [id,k] of [["title","title"],["lang","lang"],["q1","q1"],["s1","s1"],["snap","snap"],["busy","busy"],["manual","manual"],["q2","q2"],["q3","q3"],["speak","speak"],["stop","stop"],["again","again"]])$(id).textContent=t(k);
+ $("routeModeLabel").textContent=lang==="ar"?"نوع المسار":"Route type";
+ $("routeWalking").textContent=lang==="ar"?"مشاة":"Walking";
+ $("routeWheelchair").textContent=lang==="ar"?"كرسي متحرك":"Wheelchair";
+ $("rampNote").textContent=lang==="ar"?"أبعاد المنحدر وميله غير مقاسة.":"Ramp dimensions and slope have not been measured.";
+ $("all").replaceChildren(...places.map(p=>pick(p,()=>setOrigin(p.id))));
+ $("dest").replaceChildren(...places.filter(p=>p.destination).map(p=>{const b=document.createElement("button");b.type="button";b.className="btn";b.textContent=p.name;b.onclick=()=>go(p.id);return b;}));
+ if(origin)$("here").textContent=t("here")(name(origin));
+ if(dest)$("to").textContent=t("to")(name(dest));
+}
+function pick(p,fn){const b=document.createElement("button");b.type="button";b.className="pick";if(p.thumb){const i=document.createElement("img");i.src=p.thumb;i.alt="";i.loading="lazy";b.append(i);}const s=document.createElement("span");s.textContent=p.name;b.append(s);b.onclick=fn;return b;}
+function setOrigin(id){origin=id;dest=null;shots=[];$("result").hidden=true;$("route").hidden=true;$("going").hidden=false;$("here").textContent=t("here")(name(id));$("going").scrollIntoView({behavior:"smooth"});}
+
+async function photoData(file){
+ const url=URL.createObjectURL(file);
+ try{
+  const img=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>no(new Error("image"));i.src=url;});
+  const sc=Math.min(1,960/Math.max(img.naturalWidth,img.naturalHeight));
+  const c=document.createElement("canvas");c.width=Math.max(1,Math.round(img.naturalWidth*sc));c.height=Math.max(1,Math.round(img.naturalHeight*sc));
+  c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+  const d=c.toDataURL("image/jpeg",.88);return {b64:d.split(",")[1],url:d};
+ }finally{URL.revokeObjectURL(url);}
+}
+$("snap").onclick=()=>$("file").click();
+$("file").onchange=async e=>{
+ const f=e.target.files[0];if(!f)return;e.target.value="";
+ if(shots.length>=3)shots=[];
+ $("busy").hidden=false;$("snap").disabled=true;
+ try{
+  shots.push(await photoData(f));
+  const r=await fetch("/api/locate-many",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({photos:shots.map(x=>x.b64)})});
+  if(!r.ok)throw new Error("HTTP "+r.status);
+  showResult(await r.json());
+ }catch(err){shots.pop();const box=$("result");box.hidden=false;box.replaceChildren();const p=document.createElement("p");p.className="warn";p.textContent=t("err")+" ("+err.message+")";box.append(p);}
+ finally{$("busy").hidden=true;$("snap").disabled=false;}
+};
+function showResult(res){
+ const box=$("result");box.hidden=false;box.replaceChildren();
+ const strip=document.createElement("div");strip.className="shots";for(const x of shots){const im=document.createElement("img");im.className="shot";im.src=x.url;im.alt="";strip.append(im);}box.append(strip);
+ const cands=(res.candidates||[]);
+ if(res.confident&&res.auto){
+  const p=places.find(x=>x.id===res.auto);
+  const d=document.createElement("div");d.className="found";const im=document.createElement("img");im.src=p.thumb;im.alt="";
+  const tx=document.createElement("div");const s=document.createElement("div");s.className="note";s.textContent=t("likely");const n=document.createElement("b");n.textContent=p.name;tx.append(s,n);d.append(im,tx);box.append(d);
+  const row=document.createElement("div");row.className="row";
+  const y=document.createElement("button");y.type="button";y.className="btn primary";y.textContent=t("yes");y.onclick=()=>setOrigin(p.id);
+  const no=document.createElement("button");no.type="button";no.className="btn";no.textContent=t("no");no.onclick=()=>showResult({confident:false,candidates:cands.filter(c=>c.id!==p.id)});
+  row.append(y,no);box.append(row);
+ }else{
+  const more=shots.length>0&&shots.length<3;
+  const m=document.createElement("p");m.textContent=more?t("more"):(cands.length?t("unsure"):t("none"));box.append(m);
+  if(more){const row=document.createElement("div");row.className="row";const b=document.createElement("button");b.type="button";b.className="btn primary";b.textContent=t("another")+" "+t("count")(shots.length+1);b.onclick=()=>$("file").click();row.append(b);box.append(row);
+   if(cands.length){const n=document.createElement("p");n.className="note";n.textContent=t("pickNow");box.append(n);}}
+  if(cands.length){const g=document.createElement("div");g.className="grid";
+   g.append(...cands.filter(c=>places.some(x=>x.id===c.id)).map(c=>pick(places.find(x=>x.id===c.id),()=>setOrigin(c.id))));box.append(g);}
+  else $("manual").parentElement.open=true;
+ }
+}
+
+async function go(id){
+ cancelSpeech();
+ dest=id;
+ const from=origin,mode=$("routeMode").value,requestLang=lang;
+ const r=await (await fetch("/api/route",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({from,to:id,lang:requestLang,mode})})).json();
+ if(origin!==from||dest!==id||lang!==requestLang||$("routeMode").value!==mode)return;
+ const ol=$("steps");ol.replaceChildren();
+ lastSteps=r.ok?r.steps:[r.message||t("err")];
+ for(const s of lastSteps){const li=document.createElement("li");li.textContent=s;ol.append(li);}
+ $("to").textContent=t("to")(name(id));$("route").hidden=false;$("route").scrollIntoView({behavior:"smooth"});
+ $("speak").disabled=!r.ok||lang!=="ar";
+ $("novoice").hidden=lang==="ar";
+ $("novoice").textContent="The Laith voice is Arabic.";
+}
+async function speak(){
+ cancelSpeech();
+ const request=voiceRequest;
+ try{
+  const reply=await fetch("/api/photo/audio",{method:"POST",headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({from:origin,to:dest,mode:$("routeMode").value,lang})});
+  if(!reply.ok)throw new Error("voice unavailable");
+  const blob=await reply.blob();
+  if(request!==voiceRequest)return;
+  const audio=$("photoVoice");
+  voiceUrl=URL.createObjectURL(blob);
+  audio.src=voiceUrl;
+  audio.hidden=false;
+  $("novoice").hidden=true;
+  audio.play().catch(()=>{});
+ }catch{
+  if(request!==voiceRequest)return;
+  $("novoice").hidden=false;
+  $("novoice").textContent="تعذّر تشغيل صوت ليث. الخطوات ظاهرة بالنص.";
+ }
+}
+$("speak").onclick=speak;$("stop").onclick=cancelSpeech;
+$("routeMode").onchange=()=>{cancelSpeech();$("route").hidden=true;lastSteps=[];$("rampNote").hidden=$("routeMode").value!=="wheelchair";if(dest)go(dest);};
+$("again").onclick=()=>{cancelSpeech();shots=[];origin=dest=null;$("going").hidden=$("route").hidden=$("result").hidden=true;scrollTo({top:0,behavior:"smooth"});};
+$("lang").onclick=async()=>{cancelSpeech();lang=lang==="ar"?"en":"ar";store.set("oig-lang",lang);await loadPlaces();paint();if(dest)go(dest);};
+loadPlaces().then(paint);
+</script>
+</body>
+</html>

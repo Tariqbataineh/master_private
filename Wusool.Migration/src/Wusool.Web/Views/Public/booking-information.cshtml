@@ -1,0 +1,397 @@
+@model Wusool.Web.Models.PublicPages.PublicPageViewModel
+@{ Layout="~/Views/Shared/_PublicLayout.cshtml"; ViewData["Unified"] = true; }
+@section Head {
+<script src="/migration/public/visitor/boundary.js"></script>
+<script src="../../assets/interaction-theme.js"></script>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Visit Booking | Wusool</title>
+
+    <link
+      href="../../assets/vendor/bootstrap-5.3.3/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <link
+      href="../../assets/vendor/bootstrap-icons/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="../../assets/site.css" />
+    <link rel="stylesheet" href="../css/booking-information.css" />
+      <!-- Dynamic Platform Runtime -->
+    <link rel="stylesheet" href="../../assets/platform-runtime.css">
+<script src="../../assets/api-config.js"></script>
+<script src="../../assets/interaction-policy.js"></script>
+
+
+<script src="../../assets/service-registry.js"></script><script src="/migration/public/visitor/runtime.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+<link rel="stylesheet" href="../../assets/interactions.css"/>
+<script src="../../assets/interaction-i18n.js"></script>
+<script defer src="../../assets/interactions.js"></script>
+<link rel="stylesheet" href="../../assets/form-surfaces.css"/>
+<link rel="stylesheet" href="../../assets/theme-surfaces.css"/>
+<link rel="stylesheet" href="../../assets/preferences.css">
+<script defer src="../../assets/preferences.js"></script>
+<link rel="stylesheet" href="../../assets/presentation.css">
+<link rel="stylesheet" href="../../assets/portal-refinement.css">
+@await Html.PartialAsync("_Design")
+<link rel="stylesheet" href="../../assets/wusool-dark-fix-v3.css" data-wusool-dark-fix="v3">
+
+}
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-xl bg-white border-bottom sticky-top">
+      <div class="container">
+        <a class="navbar-brand" href="./home.html">
+          <span class="brand-icon">
+            <i class="bi bi-universal-access"></i>
+          </span>
+
+          Wusool
+        </a>
+
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#mainNavbar"
+          aria-controls="mainNavbar"
+          aria-expanded="false"
+          aria-label="Open navigation menu"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNavbar">
+          <ul class="navbar-nav mx-auto gap-lg-4">
+            <li class="nav-item">
+              <a class="nav-link" href="./home.html"> Home </a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="./accessibility-map.html">
+                Accessibility Map
+              </a>
+            </li>
+
+
+            <li class="nav-item">
+              <a class="nav-link" href="./home.html#aboutWusool"> About Us </a>
+            </li>
+          </ul>
+
+          <div class="d-flex gap-2">
+            <a href="./login.html" class="btn btn-outline-wusool"> Log In </a>
+
+            <a href="./register.html" class="btn btn-wusool"> Get Started </a>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Accessibility Toolbar -->
+    <section class="accessibility-toolbar">
+      <div class="container d-flex flex-wrap align-items-center gap-2">
+        <strong class="me-2">
+          <i class="bi bi-universal-access me-1"></i>
+          Accessibility Tools
+        </strong>
+
+        <button
+          class="btn accessibility-button"
+          id="decreaseText"
+          type="button"
+        >
+          A-
+        </button>
+
+        <button
+          class="btn accessibility-button"
+          id="increaseText"
+          type="button"
+        >
+          A+
+        </button>
+
+        <button
+          class="btn accessibility-button"
+          id="contrastButton"
+          type="button"
+        >
+          <i class="bi bi-circle-half me-1"></i>
+          High Contrast
+        </button>
+
+        <button class="btn accessibility-button" id="readPage" type="button">
+          <i class="bi bi-volume-up me-1"></i>
+          Read Page
+        </button>
+      </div>
+    </section>
+
+    <main>
+      <!-- Hero -->
+      <section class="booking-hero">
+        <div class="container">
+          <div class="row align-items-center g-5">
+            <div class="col-lg-7">
+              <span class="hero-label"> VISIT BOOKING </span>
+
+              <h1>
+                Plan an
+                <span>Accessible Visit</span>
+              </h1>
+
+              <p>
+                Choose a branch, visit time, assistance and available equipment
+                in advance.
+              </p>
+
+              <div class="hero-buttons">
+                <a href="./login.html" class="btn btn-light btn-lg">
+                  Log In to Book
+                </a>
+
+                <a href="./register.html" class="btn btn-outline-light btn-lg">
+                  Create Account
+                </a>
+              </div>
+            </div>
+
+            <div class="col-lg-5">
+              <div class="calendar-preview">
+                <div class="calendar-header">
+                  <div>
+                    <span>Booking Calendar</span>
+                    <strong>September 2026</strong>
+                  </div>
+
+                  <i class="bi bi-calendar-check"></i>
+                </div>
+
+                <div class="calendar-days">
+                  <span>Sun</span>
+                  <span>Mon</span>
+                  <span>Tue</span>
+                  <span>Wed</span>
+                  <span>Thu</span>
+                  <span>Fri</span>
+                  <span>Sat</span>
+
+                  <span>20</span>
+                  <span class="available-day">21</span>
+                  <span class="selected-day">22</span>
+                  <span class="available-day">23</span>
+                  <span>24</span>
+                  <span class="disabled-day">25</span>
+                  <span class="disabled-day">26</span>
+                </div>
+
+                <div class="calendar-footer">
+                  <i class="bi bi-clock"></i>
+
+                  <span> Date · Time · Visit </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- How Booking Works -->
+      <section id="booking" class="booking-steps">
+        <div class="container">
+          <div class="section-heading text-center">
+            <span>HOW IT WORKS</span>
+
+            <h2>How Visit Booking Works</h2>
+
+            <p>
+              Registered users can prepare their visit in four simple steps.
+            </p>
+          </div>
+
+          <div class="row g-4">
+            <div class="col-md-6 col-lg-3">
+              <article class="step-card">
+                <div class="step-number">1</div>
+
+                <div class="step-icon">
+                  <i class="bi bi-building"></i>
+                </div>
+
+                <h3>Choose a Branch</h3>
+
+                <p>Select a verified bank or government branch.</p>
+              </article>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+              <article class="step-card">
+                <div class="step-number">2</div>
+
+                <div class="step-icon">
+                  <i class="bi bi-calendar3"></i>
+                </div>
+
+                <h3>Select Date &amp; Time</h3>
+
+                <p>Pick an available visit slot that fits your schedule.</p>
+              </article>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+              <article class="step-card">
+                <div class="step-number">3</div>
+
+                <div class="step-icon">
+                  <i class="bi bi-person-heart"></i>
+                </div>
+
+                <h3>Request Support</h3>
+
+                <p>
+                  Add staff assistance, wheelchair or another available item.
+                </p>
+              </article>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+              <article class="step-card">
+                <div class="step-number">4</div>
+
+                <div class="step-icon">
+                  <i class="bi bi-patch-check"></i>
+                </div>
+
+                <h3>Get Confirmation</h3>
+
+                <p>Receive booking details and status notifications.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Booking Preview -->
+      <section class="booking-preview-section">
+        <div class="container">
+          <div class="section-heading">
+            <span>BOOKING PREVIEW</span>
+
+            <h2>Preview Your Accessible Visit</h2>
+
+            <p>Explore the information you can provide after signing in.</p>
+          </div>
+
+          <div class="booking-preview-card">
+            <form id="bookingPreviewForm" action="/visitor/actions/continue" method="get" class="row g-4">
+              <input type="hidden" name="kind" value="booking" />
+              <div id="assistance" class="col-md-8">
+                <label for="branch" class="form-label">Place or Branch</label>
+                <select class="form-select" id="branch" name="id" required>
+                  <option value="">Select a verified branch</option>
+                </select>
+              </div>
+              <div class="col-md-4 align-self-end">
+                <button type="submit" class="btn btn-wusool w-100 booking-button">
+                  Continue to Booking
+                </button>
+              </div>
+            </form>
+
+            <div class="locked-message">
+              <i class="bi bi-lock-fill"></i>
+
+              <div>
+                <strong> Sign in to unlock visit booking </strong>
+
+                <p>
+                  Exploring is free. Booking and support requests require
+                  signing in.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Place Details Link -->
+      <section class="place-details-cta">
+        <div class="container text-center">
+          <h2>Want to Check Accessibility Before Booking?</h2>
+
+          <p>
+            View verified entrances, parking, pathways, elevators and
+            accessibility scores.
+          </p>
+
+          <a
+            href="./accessibility-map.html"
+            class="btn btn-outline-wusool btn-lg"
+          >
+            <i class="bi bi-map me-2"></i>
+            Explore Accessible Places
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="row align-items-center g-4">
+          <div class="col-md-6">
+            <h2>Wusool</h2>
+            <p>Accessible visits start with reliable information.</p>
+          </div>
+
+          <div class="col-md-6 text-md-end">
+            <p>© 2026 Wusool</p>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="../../assets/vendor/bootstrap-5.3.3/bootstrap.bundle.min.js"></script>
+
+    <script src="../../assets/site.js"></script>
+    
+      <!-- Dynamic Platform Runtime -->
+    
+    
+    
+    
+    
+    
+    
+    
+    
+<script defer src="/migration/public/visitor/start.js"></script>

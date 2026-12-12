@@ -1,0 +1,105 @@
+.review-hero {
+    background:
+        radial-gradient(
+            circle at top right,
+            var(--c-25c7bd-a200),
+            transparent 35%
+        ),
+        var(--c-f8fbfb);
+
+    border-bottom: 1px solid var(--c-d6e6e4);
+}
+
+.review-card {
+    border: 1px solid var(--c-d6e6e4);
+    border-radius: 1.25rem;
+    background-color: var(--c-ffffff);
+    box-shadow: 0 1rem 2.5rem var(--c-0f2747-a80);
+}
+
+.review-summary {
+    top: 6rem;
+}
+
+.rating-star {
+    padding: 0;
+    border: 0;
+    color: var(--c-d8e0e8);
+    background-color: transparent;
+    font-size: 2rem;
+    line-height: 1;
+    transition:
+        color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.rating-star:hover,
+.rating-star:focus-visible {
+    color: var(--c-f2a52a);
+    transform: scale(1.1);
+}
+
+.rating-star.is-selected {
+    color: var(--c-f2a52a);
+}
+
+.rating-message {
+    color: var(--c-64748b);
+    font-size: 0.9rem;
+}
+
+.feature-option {
+    border: 1px solid var(--c-d6e6e4);
+    border-radius: 0.75rem;
+    background-color: var(--c-f8fbfb);
+    cursor: pointer;
+}
+
+.feature-option:has(input:checked) {
+    border-color: var(--c-0f766e);
+    background-color: var(--c-edf8f7);
+}
+
+.photo-upload-box {
+    border: 2px dashed var(--c-b9d7d2);
+    border-radius: 1rem;
+    background-color: var(--c-f8fbfb);
+}
+
+.photo-preview img {
+    width: 100%;
+    max-height: 350px;
+    object-fit: cover;
+}
+
+.summary-icon,
+.success-icon {
+    display: grid;
+    place-items: center;
+    color: var(--c-ffffff);
+    background-color: var(--c-0f766e);
+}
+
+.summary-icon {
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 1rem;
+    font-size: 1.4rem;
+}
+
+.success-icon {
+    width: 5rem;
+    height: 5rem;
+    border-radius: 50%;
+    font-size: 2.5rem;
+}
+
+.text-wusool {
+    color: var(--c-0f766e);
+}
+
+@media (max-width: 991.98px) {
+    .review-summary {
+        position: static !important;
+    }
+}

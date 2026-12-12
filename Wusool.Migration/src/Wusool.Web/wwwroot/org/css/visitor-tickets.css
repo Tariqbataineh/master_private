@@ -1,0 +1,475 @@
+:root {
+    --wusool-primary: var(--c-0f766e);
+    --wusool-primary-dark: var(--c-115c52);
+    --wusool-navy: var(--c-0f2747);
+    --wusool-light: var(--c-edf8f7);
+    --wusool-border: var(--c-d4e4e2);
+    --wusool-muted: var(--c-64748b);
+    --wusool-white: var(--c-ffffff);
+}
+
+body {
+    min-height: 100vh;
+    color: var(--wusool-navy);
+    background-color: var(--c-f8fbfb);
+}
+
+.organization-content {
+    min-height: 100vh;
+}
+
+.organization-header {
+    position: sticky;
+    top: 0;
+    z-index: 1020;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    min-height: 78px;
+    padding: 0.875rem 2rem;
+    background-color: var(--c-ffffff-a950);
+    border-bottom: 1px solid var(--wusool-border);
+    backdrop-filter: blur(12px);
+}
+
+.organization-header > div {
+    flex-grow: 1;
+}
+
+.header-label,
+.modal-label {
+    color: var(--wusool-primary);
+    font-size: var(--wu-rd-fs-xs);
+    font-weight: 800;
+    letter-spacing: 0.1em;
+}
+
+.sidebar-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    color: var(--wusool-primary);
+    background-color: var(--wusool-light);
+    border: 1px solid var(--wusool-border);
+    border-radius: 0.75rem;
+}
+
+.page-heading {
+    padding: 1.75rem;
+    background:
+        radial-gradient(
+            circle at top right,
+            var(--c-16b6b0-a200),
+            transparent 38%
+        ),
+        var(--wusool-white);
+    border: 1px solid var(--wusool-border);
+    border-radius: 1.25rem;
+}
+
+.breadcrumb-item a {
+    color: var(--wusool-primary);
+}
+
+.btn-wusool {
+    color: var(--c-ffffff);
+    background-color: var(--wusool-primary);
+    border-color: var(--wusool-primary);
+    font-weight: 700;
+}
+
+.btn-wusool:hover,
+.btn-wusool:focus {
+    color: var(--c-ffffff);
+    background-color: var(--wusool-primary-dark);
+    border-color: var(--wusool-primary-dark);
+}
+
+.btn-outline-wusool {
+    color: var(--wusool-primary);
+    background-color: transparent;
+    border-color: var(--wusool-primary);
+    font-weight: 700;
+}
+
+.btn-outline-wusool:hover,
+.btn-outline-wusool:focus {
+    color: var(--c-ffffff);
+    background-color: var(--wusool-primary);
+    border-color: var(--wusool-primary);
+}
+
+.stat-card {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.25rem;
+    background-color: var(--wusool-white);
+    border: 1px solid var(--wusool-border);
+    border-radius: 1rem;
+    box-shadow: 0 12px 30px var(--c-0f2747-a60);
+}
+
+.stat-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 52px;
+    width: 52px;
+    height: 52px;
+    color: var(--wusool-primary);
+    background-color: var(--wusool-light);
+    border-radius: 0.9rem;
+    font-size: 1.3rem;
+}
+
+.stat-icon.confirmed {
+    color: var(--c-0d6efd);
+    background-color: var(--c-eaf2ff);
+}
+
+.stat-icon.active {
+    color: var(--c-a56300);
+    background-color: var(--c-fff4dd);
+}
+
+.stat-icon.completed {
+    color: var(--c-198754);
+    background-color: var(--c-e6f6ed);
+}
+
+.stat-value {
+    display: block;
+    font-size: 1.65rem;
+    line-height: 1;
+}
+
+.filter-card {
+    padding: 1.25rem;
+    background-color: var(--wusool-white);
+    border: 1px solid var(--wusool-border);
+    border-radius: 1rem;
+}
+
+.input-group-text {
+    color: var(--wusool-primary);
+    background-color: var(--wusool-light);
+    border-color: var(--wusool-border);
+}
+
+.form-control,
+.form-select {
+    min-height: var(--wu-rd-ctl-h-md);
+    border-color: var(--wusool-border);
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--wusool-primary);
+    box-shadow: 0 0 0 0.2rem var(--c-0f766e-a120);
+}
+
+.tickets-table-card {
+    overflow: hidden;
+    background-color: var(--wusool-white);
+    border: 1px solid var(--wusool-border);
+    border-radius: 1rem;
+    box-shadow: 0 14px 35px var(--c-0f2747-a60);
+}
+
+.table thead th {
+    padding: 1rem;
+    color: var(--wusool-muted);
+    background-color: var(--c-f8fbfb);
+    border-bottom-color: var(--wusool-border);
+    font-size: var(--wu-rd-fs-xs);
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+    text-transform: uppercase;
+}
+
+.table tbody td {
+    padding: 1rem;
+    border-color: var(--c-edf2f2);
+}
+
+.visitor-avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 42px;
+    width: 42px;
+    height: 42px;
+    color: var(--wusool-primary-dark);
+    background-color: var(--c-d9f4f1);
+    border-radius: 50%;
+    font-size: 0.78rem;
+    font-weight: 800;
+}
+
+.ticket-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.42rem 0.7rem;
+    border-radius: 2rem;
+    font-size: var(--wu-rd-fs-xs);
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.ticket-status.confirmed {
+    color: var(--c-075a9c);
+    background-color: var(--c-eaf2ff);
+}
+
+.ticket-status.in-progress {
+    color: var(--c-8b5e0c);
+    background-color: var(--c-fff3d7);
+}
+
+.ticket-status.completed {
+    color: var(--c-146c43);
+    background-color: var(--c-e6f6ed);
+}
+
+.ticket-status.cancelled {
+    color: var(--c-b4232f);
+    background-color: var(--c-fdebed);
+}
+
+.ticket-card {
+    padding: 1.25rem;
+    background-color: var(--wusool-white);
+    border: 1px solid var(--wusool-border);
+    border-radius: 1rem;
+    box-shadow: 0 12px 30px var(--c-0f2747-a60);
+}
+
+.ticket-information {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+}
+
+.ticket-information div {
+    padding: 0.75rem;
+    background-color: var(--c-f8fbfb);
+    border-radius: 0.75rem;
+}
+
+.ticket-information small,
+.ticket-information strong {
+    display: block;
+}
+
+.ticket-information small {
+    margin-bottom: 0.25rem;
+    color: var(--wusool-muted);
+}
+
+.ticket-reference-card,
+.details-section {
+    padding: 1rem;
+    background-color: var(--c-f8fbfb);
+    border: 1px solid var(--wusool-border);
+    border-radius: 0.9rem;
+}
+
+.details-list div {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.65rem 0;
+    border-bottom: 1px solid var(--c-e3eceb);
+}
+
+.details-list div:last-child {
+    border-bottom: 0;
+}
+
+.details-list dt {
+    color: var(--wusool-muted);
+    font-weight: 500;
+}
+
+.details-list dd {
+    margin: 0;
+    font-weight: 700;
+    text-align: end;
+}
+
+.empty-state {
+    padding: 4rem 1.5rem;
+    background-color: var(--wusool-white);
+    border: 1px dashed var(--wusool-border);
+    border-radius: 1rem;
+}
+
+.empty-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 72px;
+    height: 72px;
+    color: var(--wusool-primary);
+    background-color: var(--wusool-light);
+    border-radius: 50%;
+    font-size: 2rem;
+}
+
+@media (max-width: 991.98px) {
+    .organization-header {
+        padding-inline-end: 1rem;
+        padding-inline-start: 1rem;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .page-heading {
+        padding: 1.25rem;
+    }
+
+    .ticket-information {
+        grid-template-columns: 1fr;
+    }
+}
+/* Organization visitor-bookings presentation: scoped to the real shared booking host.
+   Booking actions, permission checks, and storage stay in assets/booking-tickets.js. */
+body.org-bookings-page .org-bookings-main {min-width:0;overflow-x:clip;background:var(--wt-background,var(--c-f8fbfb));color:var(--wt-text,var(--c-16323a))}
+body.org-bookings-page .org-bookings-content {width:100%;max-width:1800px;margin-inline:auto;padding:clamp(16px,2vw,30px)}
+body.org-bookings-page .org-bookings-intro {padding:clamp(20px,2.3vw,32px);margin-bottom:20px;border:1px solid var(--wt-border,var(--c-d4e4e2));border-radius:var(--wu-radius-card,18px);background:var(--wt-surface,var(--c-ffffff));box-shadow:var(--wu-shadow,0 4px 20px var(--c-0f2747-a60))}
+body.org-bookings-page .org-bookings-intro h1 {margin:0 0 8px;color:var(--wt-text,var(--c-16323a));font-size:clamp(1.6rem,2vw,2.15rem);line-height:1.2;font-weight:750}
+body.org-bookings-page .org-bookings-intro p:last-child {margin:0;color:var(--wt-muted,var(--c-5b7380));max-width:70ch}
+body.org-bookings-page .org-bookings-eyebrow {font-size:.75rem;letter-spacing:.09em;font-weight:750;color:var(--wt-accent,var(--c-167b63));margin:0 0 8px}
+body.org-bookings-page [data-booking-host],body.org-bookings-page #bookingTicketsPanel {min-width:0;width:100%;max-width:100%}
+body.org-bookings-page #bookingTicketsPanel {padding:0!important;margin:0!important}
+/* The shared widget already renders its own heading; use the page h1 instead. */
+body.org-bookings-page #bookingTicketsPanel>h2 {display:none}
+body.org-bookings-page #bookingTicketsPanel .booking-table-card {padding:clamp(14px,2vw,26px)}
+body.org-bookings-page #bookingTicketsPanel .booking-toolbar {align-items:end;gap:14px}
+body.org-bookings-page #bookingTicketsPanel .booking-filters {grid-template-columns:minmax(0,1fr);width:min(100%,820px);gap:12px}
+body.org-bookings-page #bookingTicketsPanel .booking-filters>div {align-items:center;gap:10px!important}
+body.org-bookings-page #bookingTicketsPanel .booking-filters select {flex:1 1 170px;min-width:150px;width:auto}
+/* Organization data is already scoped to the signed-in organization in the shared service. */
+body.org-bookings-page #bookingTicketsPanel .booking-filters select:not([data-status]):not([data-branch]) {display:none}
+body.org-bookings-page #bookingTicketsPanel .booking-stat {height:100%;border-radius:16px}
+body.org-bookings-page #bookingTicketsPanel .booking-actions .btn:focus-visible,
+body.org-bookings-page #bookingTicketsPanel .booking-toolbar .btn:focus-visible {outline:3px solid var(--wt-accent,var(--c-167b63));outline-offset:3px}
+@media (max-width:767.98px) {
+  body.org-bookings-page .org-bookings-content {padding:16px}
+  body.org-bookings-page #bookingTicketsPanel .booking-toolbar {align-items:stretch;flex-direction:column}
+  body.org-bookings-page #bookingTicketsPanel .booking-filters {width:100%}
+  body.org-bookings-page #bookingTicketsPanel .booking-filters>div {flex-wrap:wrap}
+  body.org-bookings-page #bookingTicketsPanel .booking-filters select {min-width:130px}
+  body.org-bookings-page #bookingTicketsPanel .booking-toolbar>button {align-self:stretch}
+}
+@media (prefers-reduced-motion: reduce) {
+  body.org-bookings-page :is(.org-bookings-intro,.booking-stat) {transition:none}
+}
+
+body.org-bookings-page .org-bookings-content {
+  max-width: none;
+  padding: 20px clamp(16px,1.8vw,28px) 24px;
+}
+body.org-bookings-page #mainContent#mainContent .org-bookings-intro {
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+  min-height: 156px !important;
+  padding: 15px 32px !important;
+  margin: 0 0 16px !important;
+  border-radius: 17px;
+  overflow: hidden;
+  isolation: isolate;
+  direction: ltr;
+  text-align: left !important;
+  background: radial-gradient(ellipse at 75% 0%, #b2ecea, transparent 75%), linear-gradient(120deg,#effafb,#d8f5f2) !important;
+}
+body.org-bookings-page #mainContent#mainContent .org-bookings-intro::before,
+body.org-bookings-page #mainContent#mainContent .org-bookings-intro::after { content: none !important; }
+body.org-bookings-page .org-bookings-copy { position: relative; z-index: 1; text-align: left; }
+body.org-bookings-page .org-bookings-copy > * { text-align: left !important; unicode-bidi: plaintext; }
+body.org-bookings-page #mainContent#mainContent .org-bookings-copy h1 {
+  color: var(--wu-rd-text) !important;
+  font-size: clamp(1.65rem,2.15vw,2rem) !important;
+  margin: 3px 0 5px !important;
+}
+body.org-bookings-page #mainContent#mainContent .org-bookings-copy p { color: var(--wu-rd-text) !important; margin: 0 !important; }
+body.org-bookings-page #mainContent#mainContent .org-bookings-intro .org-bookings-art {
+  position: absolute !important;
+  inset: 0 0 0 auto !important;
+  width: 60% !important;
+  height: 100% !important;
+  max-width: none !important;
+  display: block !important;
+  object-fit: contain;
+  object-position: right bottom;
+  pointer-events: none;
+}
+body.org-bookings-page #bookingTicketsPanel [data-booking-stats] { margin-bottom: 16px !important; }
+body.org-bookings-page #bookingTicketsPanel .vt-kpi { min-height: 76px; padding: 10px 16px; box-shadow: 0 5px 14px #15384518; }
+body.org-bookings-page #bookingTicketsPanel .vt-kpi-body small { display: none; }
+body.org-bookings-page #bookingTicketsPanel .booking-table-card {
+  padding: 14px 16px;
+  border-radius: 17px;
+  box-shadow: 0 6px 18px #123b5416;
+}
+body.org-bookings-page #bookingTicketsPanel .booking-toolbar { display: grid; align-items: stretch; gap: 12px; }
+body.org-bookings-page #bookingTicketsPanel .booking-filters { width: 100%; grid-template-columns: minmax(200px,2fr) minmax(0,3fr); }
+body.org-bookings-page #bookingTicketsPanel .booking-filters > div { display: grid !important; grid-template-columns: repeat(3,minmax(0,1fr)); }
+body.org-bookings-page #bookingTicketsPanel .booking-filters :is(input,select) { min-width: 0; min-height: var(--wu-rd-ctl-h-md); width: 100%; }
+body.org-bookings-page #bookingTicketsPanel .booking-filters select:not([data-status]):not([data-branch]) { display: none; }
+body.org-bookings-page #bookingTicketsPanel .booking-filters select[data-date-filter] { display: block !important; }
+body.org-bookings-page #bookingTicketsPanel table { margin-bottom: 0; }
+body.org-bookings-page #bookingTicketsPanel table :is(th, td) { padding-block: 7px !important; }
+body.org-bookings-page #bookingTicketsPanel .vt-when { display: flex; align-items: baseline; flex-wrap: wrap; gap: 5px; }
+body.org-bookings-page #bookingTicketsPanel .vt-when small { display: none; }
+body.org-bookings-page #bookingTicketsPanel .booking-actions { align-items: flex-start; }
+.vt-row-menu > summary { list-style: none; cursor: pointer; padding: 0 7px; line-height: 28px; font-weight: 800; }
+.vt-row-menu > summary::-webkit-details-marker { display: none; }
+.vt-row-menu > div { display: flex; flex-wrap: wrap; gap: 5px; }
+.vt-pagination { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 0 0; }
+.vt-pagination nav { display: flex; align-items: center; gap: 7px; }
+.vt-pagination nav :is(button,span) {
+  min-width: 32px; height: var(--wu-rd-ctl-h-sm); display: grid; place-content: center;
+  border: 1px solid var(--wt-border,var(--wu-rd-border-strong)); border-radius: 11px;
+  color: var(--wt-text,var(--wu-rd-text)); background: var(--wt-surface,var(--wu-rd-accent));
+}
+.vt-pagination nav button:disabled { opacity: .48; }
+.vt-pagination nav span { background: var(--wu-rd-secondary-fill); color: white; font-weight: 750; }
+.vt-booking-tools { margin-top: 12px; border: 1px solid var(--wt-border,var(--wu-rd-border-strong)); border-radius: 12px; padding: 9px 12px; }
+.vt-booking-tools > summary { cursor: pointer; font-size: .85rem; }
+.vt-booking-tools[open] > summary { margin-bottom: 10px; }
+.vt-booking-tools [data-jordan-clock] { display: inline-block; margin-inline-end: 10px; }
+@media (max-width: 991.98px) {
+  body.org-bookings-page #bookingTicketsPanel .booking-filters { grid-template-columns: minmax(0,1fr); }
+  body.org-bookings-page #mainContent#mainContent .org-bookings-intro { padding-inline: 20px !important; }
+  body.org-bookings-page #mainContent#mainContent .org-bookings-intro .org-bookings-art { opacity: .35; }
+}
+
+/* v2 (Agent B): filters stack on phones so option text is never cut */
+@media (max-width: 575.98px) {
+  body.org-bookings-page #bookingTicketsPanel .booking-filters { grid-template-columns: minmax(0,1fr); }
+  body.org-bookings-page #bookingTicketsPanel .booking-filters > div { grid-template-columns: minmax(0,1fr); }
+}
+
+/* v2 (Agent B): on tablets the hero copy stays clear of the illustration */
+@media (min-width: 768px) and (max-width: 1199.98px) {
+  body.org-bookings-page #mainContent#mainContent .org-bookings-copy { max-inline-size: 52% !important; }
+  body.org-bookings-page #mainContent#mainContent .org-bookings-copy > * { white-space: normal !important; overflow: visible !important; text-overflow: clip !important; }
+  body.org-bookings-page #mainContent#mainContent .org-bookings-intro .org-bookings-art { width: 46% !important; }
+}
+
+/* v2 (Agent B): on tablets the bookings table fits its card; cells wrap instead of forcing a 1020px table (no columns hidden: the Assistant column is accessibility-relevant) */
+@media (min-width: 768px) and (max-width: 1199.98px) {
+  body.org-bookings-page #bookingTicketsPanel table { min-width: 0 !important; width: 100% !important; }
+  body.org-bookings-page #bookingTicketsPanel table :is(th, td) { white-space: normal !important; padding-inline: 8px !important; }
+  body.org-bookings-page #bookingTicketsPanel table :is(.vt-status, .vt-chip-entity, .vt-when, .vt-place strong) { white-space: normal !important; overflow-wrap: anywhere; }
+}
+
+/* v2 (Agent B): dark mode keeps the header dark (no light plate) */
+html[data-wusool-color-mode="dark"] body.org-bookings-page #mainContent#mainContent .org-bookings-intro { background: var(--wu-rd-hero) !important; background-image: var(--wu-rd-hero) !important; border-color: var(--wu-rd-hero-border) !important; }

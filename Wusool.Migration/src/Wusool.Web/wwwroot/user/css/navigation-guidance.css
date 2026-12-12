@@ -1,0 +1,555 @@
+/* =========================================
+   Navigation Guidance
+   ========================================= */
+
+.guidance-heading {
+    background: var(--c-f8fbfb);
+}
+
+
+/* =========================================
+   AI Status
+   ========================================= */
+
+.guidance-status {
+    display: inline-flex;
+    align-items: center;
+
+    padding: 10px 16px;
+
+    border-radius: 999px;
+
+    background: var(--c-e9f5ff);
+
+    color: var(--c-0875d1);
+
+    font-size: 0.9rem;
+
+    font-weight: 600;
+
+    white-space: nowrap;
+}
+
+
+/* =========================================
+   Navigation Progress
+   ========================================= */
+
+.navigation-progress {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 12px;
+
+    padding: 0;
+
+    margin: 0;
+
+    list-style: none;
+}
+
+
+.progress-step {
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    color: var(--c-8a96a3);
+
+    font-size: 0.85rem;
+
+    font-weight: 600;
+
+    white-space: nowrap;
+}
+
+
+.step-number {
+    width: 32px;
+
+    height: 32px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: var(--c-f2f4f7);
+
+    color: var(--c-6f7885);
+
+    font-size: 0.8rem;
+}
+
+
+.progress-step.completed {
+    color: var(--c-1687e8);
+}
+
+
+.progress-step.completed .step-number {
+    background: var(--c-1687e8);
+
+    color: var(--c-ffffff);
+}
+
+
+.progress-step.active {
+    color: var(--c-0b2d4a);
+}
+
+
+.progress-step.active .step-number {
+    background: var(--c-0b2d4a);
+
+    color: var(--c-ffffff);
+}
+
+
+.progress-line {
+    width: 50px;
+
+    height: 2px;
+
+    background: var(--c-d8e0e8);
+}
+
+
+/* =========================================
+   Main Cards
+   ========================================= */
+
+.navigation-card {
+    background: var(--c-ffffff);
+
+    border: 1px solid var(--c-e6ebf0);
+
+    border-radius: 18px;
+
+    padding: 28px;
+
+    box-shadow:
+        0 8px 24px var(--c-0b2d4a-a60);
+}
+
+
+.navigation-card h2 {
+    color: var(--c-0b2d4a);
+}
+
+
+/* =========================================
+   Section Icon
+   ========================================= */
+
+.section-icon {
+    width: 48px;
+
+    height: 48px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    margin-bottom: 16px;
+
+    border-radius: 14px;
+
+    background: var(--c-e9f5ff);
+
+    color: var(--c-1687e8);
+
+    font-size: 1.35rem;
+}
+
+
+/* =========================================
+   Route Steps
+   ========================================= */
+
+.route-steps {
+    display: flex;
+
+    flex-direction: column;
+
+    margin-top: 24px;
+}
+
+
+.route-step {
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 16px;
+
+    position: relative;
+
+    padding-bottom: 24px;
+}
+
+
+.route-step:last-child {
+    padding-bottom: 0;
+}
+
+
+.route-step:not(:last-child)::before {
+    content: "";
+
+    position: absolute;
+
+    left: 18px;
+
+    top: 38px;
+
+    bottom: 0;
+
+    width: 2px;
+
+    background: var(--c-d8e0e8);
+}
+
+
+.route-step-icon {
+    position: relative;
+
+    z-index: 1;
+
+    width: 38px;
+
+    height: 38px;
+
+    flex-shrink: 0;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: var(--c-e9f5ff);
+
+    color: var(--c-1687e8);
+
+    border: 4px solid var(--c-ffffff);
+
+    box-shadow: 0 2px 8px var(--c-0b2d4a-a80);
+}
+
+
+.route-step-content {
+    padding-top: 3px;
+}
+
+
+.route-step-title {
+    margin-bottom: 4px;
+
+    color: var(--c-0b2d4a);
+
+    font-size: 1rem;
+
+    font-weight: 700;
+}
+
+
+.route-step-description {
+    margin: 0;
+
+    color: var(--c-64748b);
+
+    font-size: 0.9rem;
+}
+
+
+/* =========================================
+   Current Instruction
+   ========================================= */
+
+.instruction-card {
+    display: flex;
+
+    align-items: center;
+
+    gap: 24px;
+
+    padding: 30px;
+
+    border-radius: 18px;
+
+    background: var(--c-e9f5ff);
+
+    border: 1px solid var(--c-cfe8fb);
+}
+
+
+.instruction-icon {
+    width: 72px;
+
+    height: 72px;
+
+    flex-shrink: 0;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 18px;
+
+    background: var(--c-1687e8);
+
+    color: var(--c-ffffff);
+
+    font-size: 2rem;
+}
+
+
+.instruction-card h2 {
+    color: var(--c-0b2d4a);
+
+    margin-bottom: 8px;
+}
+
+
+/* =========================================
+   Hazard
+   ========================================= */
+
+.hazard-card {
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 16px;
+
+    padding: 20px;
+
+    border-radius: 16px;
+
+    background: var(--c-fff6e6);
+
+    border: 1px solid var(--c-f4d69b);
+}
+
+
+.hazard-icon {
+    width: 44px;
+
+    height: 44px;
+
+    flex-shrink: 0;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 12px;
+
+    background: var(--c-fff0cc);
+
+    color: var(--c-aa700d);
+
+    font-size: 1.2rem;
+}
+
+
+/* =========================================
+   Destination Summary
+   ========================================= */
+
+.navigation-summary {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 20px;
+}
+
+
+.navigation-summary > div {
+    padding-bottom: 18px;
+
+    border-bottom: 1px solid var(--c-f2f4f7);
+}
+
+
+.navigation-summary > div:last-child {
+    padding-bottom: 0;
+
+    border-bottom: 0;
+}
+
+
+.navigation-summary dt {
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    margin-bottom: 5px;
+
+    color: var(--c-64748b);
+
+    font-size: 0.82rem;
+
+    font-weight: 600;
+}
+
+
+.navigation-summary dt i {
+    color: var(--c-1687e8);
+}
+
+
+.navigation-summary dd {
+    margin: 0;
+
+    color: var(--c-0b2d4a);
+
+    font-weight: 700;
+}
+
+
+/* =========================================
+   AI Analysis
+   ========================================= */
+
+.ai-analysis-list {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 12px;
+}
+
+
+.ai-analysis-item {
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 12px;
+
+    border-radius: 12px;
+
+    background: var(--c-f8fbfb);
+}
+
+
+.ai-analysis-item i {
+    color: var(--c-1687e8);
+}
+
+
+.ai-analysis-item span {
+    color: var(--c-344054);
+
+    font-size: 0.9rem;
+
+    font-weight: 600;
+}
+
+
+/* =========================================
+   Arrival Card
+   ========================================= */
+
+.arrival-card {
+    padding: 28px;
+
+    border-radius: 18px;
+
+    background: var(--c-0b2d4a);
+
+    color: var(--c-ffffff);
+
+    box-shadow:
+        0 8px 24px var(--c-0b2d4a-a120);
+}
+
+
+.arrival-card .section-icon {
+    background: var(--c-ffffff-a120);
+
+    color: var(--c-ffffff);
+}
+
+
+.arrival-card h2 {
+    color: var(--c-ffffff);
+}
+
+
+.arrival-card .text-secondary {
+    color: var(--c-d8e0e8) !important;
+}
+
+
+/* =========================================
+   Responsive
+   ========================================= */
+
+@media (max-width: 768px) {
+
+    .navigation-progress {
+        justify-content: flex-start;
+
+        overflow-x: auto;
+
+        padding-bottom: 5px;
+    }
+
+
+    .progress-line {
+        width: 25px;
+
+        flex-shrink: 0;
+    }
+
+
+    .step-name {
+        display: none;
+    }
+
+
+    .navigation-card {
+        padding: 22px;
+    }
+
+
+    .instruction-card {
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        padding: 24px;
+    }
+
+
+    .instruction-icon {
+        width: 60px;
+
+        height: 60px;
+    }
+
+}

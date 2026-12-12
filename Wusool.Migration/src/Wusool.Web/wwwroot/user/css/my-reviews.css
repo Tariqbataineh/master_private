@@ -1,0 +1,82 @@
+.reviews-hero {
+    background:
+        radial-gradient(
+            circle at top right,
+            var(--c-25c7bd-a200),
+            transparent 35%
+        ),
+        var(--c-f8fbfb);
+
+    border-bottom: 1px solid var(--c-d6e6e4);
+}
+
+.stat-card,
+.review-toolbar,
+.review-card,
+.empty-reviews {
+    border: 1px solid var(--c-d6e6e4);
+    border-radius: 1.25rem;
+    background-color: var(--c-ffffff);
+}
+
+.stat-card,
+.review-card {
+    box-shadow: 0 1rem 2.5rem var(--c-0f2747-a80);
+}
+
+.stat-icon,
+.empty-icon {
+    display: grid;
+    place-items: center;
+    color: var(--c-0f766e);
+    background-color: var(--c-e6f4f2);
+}
+
+.stat-icon {
+    width: 3.25rem;
+    height: 3.25rem;
+    border-radius: 1rem;
+    font-size: 1.35rem;
+}
+
+.empty-icon {
+    width: 4.5rem;
+    height: 4.5rem;
+    border-radius: 50%;
+    font-size: 2rem;
+}
+
+.review-stars {
+    color: var(--c-f2a52a);
+}
+
+.review-stars .empty-star {
+    color: var(--c-d8e0e8);
+}
+
+.review-feature {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.4rem 0.7rem;
+    border-radius: 50rem;
+    color: var(--c-0f766e);
+    background-color: var(--c-edf8f7);
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.review-card {
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.review-card:hover {
+    transform: translateY(-0.25rem);
+    box-shadow: 0 1.25rem 3rem var(--c-0f2747-a120);
+}
+
+.recommendation-badge {
+    color: var(--c-0f766e);
+    background-color: var(--c-edf8f7);
+}

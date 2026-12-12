@@ -1,0 +1,38 @@
+/* The original bilingual lockup remains unchanged in either theme. */
+html body [data-wusool-branded] > .wu-brand-image {
+  display: block !important;
+  object-fit: contain !important;
+  width: auto !important;
+  max-width: 100%;
+  height: 2.5rem !important;
+  flex: 0 0 auto;
+}
+html body [data-wusool-branded="icon"] > .wu-brand-image { width: 75% !important; height: 75% !important; }
+html body [data-wusool-branded="full"] > .wu-brand-image { height: clamp(6rem, 18vw, 11rem) !important; }
+html body [data-wusool-branded="horizontal"] { min-width: 0; gap: .45rem; }
+html body :is(.sidebar-brand,.brand-link) [data-wusool-branded="icon"] {
+  background: #eaf8f3 !important;
+  color: inherit !important;
+}
+html body #organizationSidebar .sidebar-brand {
+  min-width: 0;
+}
+html body #organizationSidebar .sidebar-brand > span:not(.sidebar-brand-icon) {
+  min-width: 0;
+}
+html body #organizationSidebar .sidebar-brand small {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+html body :is(#organizationSidebar .sidebar-brand-icon, #adminSidebar .brand-icon)[data-wusool-branded="icon"] > .wu-brand-image {
+  width: 86% !important;
+  height: 86% !important;
+}
+html[data-wusool-color-mode="dark"] body [data-wusool-branded] > .wu-brand-image,
+html[data-bs-theme="dark"] body [data-wusool-branded] > .wu-brand-image {
+  /* light-ink dark logo is swapped in by branding.js, so no light plate is needed */
+  background: transparent;
+  border-radius: 0;
+  padding: 0;
+}
+.wu-report-brand { display: flex; justify-content: start; margin-block-end: .75rem; }

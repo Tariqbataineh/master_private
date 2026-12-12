@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UserSecretsId>wusool-migration-foundation-web</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="wwwroot/admin/components/admin-sidebar.html" LogicalName="Wusool.AdminSidebar.html" />
+    <EmbeddedResource Include="wwwroot/org/components/organization-sidebar.html" LogicalName="Wusool.OrganizationSidebar.html" />
+    <!-- Development-only settings never ship in a production package. -->
+    <Content Update="appsettings.Development.json" CopyToPublishDirectory="Never" />
+    <Content Update="Compatibility/DiscoveryAssets.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Update="Compatibility/AuthAssets.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Update="Compatibility/HomeAssets.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <ProjectReference Include="../Wusool.Application/Wusool.Application.csproj" />
+    <ProjectReference Include="../Wusool.Infrastructure/Wusool.Infrastructure.csproj" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" PrivateAssets="all" />
+  </ItemGroup>
+  <!-- Registration terms pages are hashed at runtime to record the consent document version.
+       The Razor SDK compiles views and does not publish their sources, so copy these two explicitly. -->
+  <Target Name="PublishConsentDocuments" AfterTargets="Publish">
+    <Copy SourceFiles="Views/Public/register.cshtml" DestinationFolder="$(PublishDir)Views/Public" />
+    <Copy SourceFiles="Views/Organization/organization-register.cshtml" DestinationFolder="$(PublishDir)Views/Organization" />
+  </Target>
+</Project>

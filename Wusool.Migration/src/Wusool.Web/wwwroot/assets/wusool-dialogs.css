@@ -1,0 +1,895 @@
+/* Wusool dialogs — one look for every popup, modal, confirmation and preview in all roles
+   (visitor, Organization, Admin, public). Visual reference: the Track Visit modal
+   (/assets/track-visit.css): midnight-teal glass, bright cyan rim + top highlight, clear text.
+   Targets:  native <dialog> (all role scripts) · the portal modal component (.modal-backdrop > .modal)
+             · Bootstrap modals (.modal .modal-content).  Track Visit keeps its own file.
+   The :is(html.wo, html) prefix keeps these rules ahead of the role themes without !important wars. */
+
+:root {
+  --wdlg-text: var(--c-f2fdff);
+  --wdlg-muted: var(--c-d4e4e2);
+  --wdlg-accent: var(--c-37eef4);
+  --wdlg-rim: var(--c-60c4ce-a600);
+  --wdlg-rim-top: var(--c-aaf5fc-a950);
+  --wdlg-field: var(--c-08343c);
+  --wdlg-field-rim: var(--c-3b878d);
+  --wdlg-surface:
+    radial-gradient(40% 12px at 50% 0, var(--c-beffff-a850), transparent 100%),
+    radial-gradient(700px 320px at 85% -10%, var(--c-005961-a400), transparent 65%),
+    linear-gradient(180deg, var(--c-ffffff-a60) 0, transparent 24%),
+    linear-gradient(0deg, var(--c-60c4ce-a80) 0, transparent 20%),
+    linear-gradient(180deg, var(--c-0c3c46) 0%, var(--c-062832) 60%, var(--c-062832) 100%);
+  --wdlg-glow:
+    inset 0 1px 0 var(--c-beffff-a600),
+    inset 0 -1px 0 var(--c-60c4ce-a450),
+    0 0 0 1px var(--c-000a0e-a600),
+    0 0 40px var(--c-37eef4-a250),
+    0 26px 60px var(--c-000000-a550);
+}
+
+/* ---------- Containers ---------- */
+:is(html.wo, html) body dialog[open]:not(.tv-modal),
+:is(html.wo, html) body .modal-backdrop > .modal:not(.tv-modal),
+:is(html.wo, html) body .modal.show .modal-content,
+:is(html.wo, html) body .modal[style*="display: block"] .modal-content {
+  box-sizing: border-box;
+  max-width: calc(100vw - 24px) !important;
+  max-height: calc(100dvh - 24px) !important;
+  overflow: auto;
+  color: var(--wdlg-text) !important;
+  background: var(--wdlg-surface) !important;
+  border: 1px solid var(--wdlg-rim) !important;
+  border-top-color: var(--wdlg-rim-top) !important;
+  border-radius: 22px !important;
+  box-shadow: var(--wdlg-glow) !important;
+  color-scheme: dark;
+  scrollbar-color: var(--c-37eef4-a550) transparent;
+}
+:is(html.wo, html) body dialog[open]:not(.tv-modal) { padding: clamp(18px, 2.4vw, 26px) !important; }
+:is(html.wo, html) body dialog:not(.tv-modal)::backdrop { background: var(--c-020c14-a700); backdrop-filter: blur(5px); }
+:is(html.wo, html) body .modal-backdrop:has(> .modal:not(.tv-modal)) { background: var(--c-020c14-a700) !important; backdrop-filter: blur(5px); }
+:is(html.wo, html) body .modal-backdrop.show { background: var(--c-000a0e); }
+:is(html.wo, html) body .modal-backdrop.show.fade { opacity: .72; }
+
+/* Every inner block shares the glass — no stray white cards inside a dialog. */
+:is(html.wo, html) body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) :is(form, .modal-header, .modal-body, .modal-footer, section, article, header, footer, fieldset, .card, .content-card, .card-body, .panel, .bg-white, .bg-light, .bg-body, .bg-body-tertiary, .list-group-item, .table, .table > :not(caption) > * > *, details, .accordion-item, .accordion-button) {
+  background-color: transparent !important;
+  color: inherit !important;
+}
+:is(html.wo, html) body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) :is(.card, .content-card, .panel, fieldset, details, .list-group-item, .visit-pass, .notice) {
+  background: linear-gradient(180deg, var(--c-ffffff-a60), transparent 55%), var(--c-032f3a-a750) !important;
+  border: 1px solid var(--c-60c4ce-a450) !important;
+  border-top-color: var(--c-96ecf8-a700) !important;
+  border-radius: 14px !important;
+}
+:is(html.wo, html) body :is(.modal-header, .modal-footer) { border-color: var(--c-60c4ce-a300) !important; }
+
+/* ---------- Text ---------- */
+:is(html.wo, html) body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) :is(h1, h2, h3, h4, h5, h6, strong, b, legend, .modal-title, summary, th) { color: var(--c-ffffff) !important; }
+:is(html.wo, html) body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) :is(h2, .modal-title):first-of-type {
+  margin-top: 0;
+  padding-inline-start: 14px;
+  border-inline-start: 4px solid var(--wdlg-accent);
+  font-weight: 800;
+  line-height: 1.2;
+}
+:is(html.wo, html) body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) :is(p, li, dd, dt, span, td, label, small, .form-text, .text-muted, .text-secondary, .muted, time, div) { color: inherit !important; }
+:is(html.wo, html) body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) :is(small, .form-text, .text-muted, .text-secondary, .muted, .text-body-secondary) { color: var(--wdlg-muted) !important; }
+:is(html.wo, html) body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) :is(.text-dark, .text-black, .text-body) { color: var(--wdlg-text) !important; }
+:is(html.wo, html) body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) a:not(.btn) { color: var(--c-68eef0) !important; }
+:is(html.wo, html) body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) :is(.text-danger, .validation, [data-error], [role="alert"], .invalid-feedback, .error) { color: var(--c-ffb4bf) !important; }
+:is(html.wo, html) body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) :is(.text-success, .valid-feedback) { color: var(--c-8ff5c9) !important; }
+:is(html.wo, html) body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) .text-warning { color: var(--c-ffd36b) !important; }
+:is(html.wo, html) body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) :is(p, li, label, td, th, dd, small) { overflow-wrap: anywhere; }
+:is(html.wo, html) body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) :is(p, li, label, h2, h3, h4, td, th, small, span):empty { display: none; }
+
+/* Arabic: no Latin letter-spacing/caps tricks (they break joined letters), Arabic-capable font. */
+html[lang="ar"] body :is(dialog[open], .modal-backdrop > .modal, .modal-content),
+html[lang="ar"] body :is(dialog[open], .modal-backdrop > .modal, .modal-content) * {
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  font-family: var(--wu-font);
+}
+html[lang="ar"] body :is(dialog[open], .modal-backdrop > .modal, .modal-content) :is(.bi, [class^="bi-"], [class*=" bi-"]) { font-family: bootstrap-icons !important; }
+html[lang="ar"] body :is(dialog[open], .modal-backdrop > .modal, .modal-content) { line-height: 1.6; }
+
+/* ---------- Fields ---------- */
+:is(html.wo, html) body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="color"]), select, textarea, .form-control, .form-select) {
+  color: var(--c-ffffff) !important;
+  background-color: var(--wdlg-field) !important;
+  background-image: none;
+  border: 1px solid var(--wdlg-field-rim) !important;
+  border-bottom-color: var(--c-5da0a7) !important;
+  border-radius: 12px !important;
+  box-shadow: inset 0 1px 0 var(--c-b0ffff-a200) !important;
+  min-height: 44px;
+}
+:is(html.wo, html) body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) select:is(.form-select, :not([multiple])) {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23c3dfe4' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e") !important;
+  background-repeat: no-repeat !important;
+  background-position: right 12px center !important;
+  background-size: 14px 10px !important;
+  padding-inline-end: 34px !important;
+}
+html[dir="rtl"] body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) select:is(.form-select, :not([multiple])) { background-position: left 12px center !important; }
+:is(html.wo, html) body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) :is(input, select, textarea, .form-control, .form-select)::placeholder { color: var(--c-9cc0bc) !important; opacity: 1; }
+:is(html.wo, html) body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) :is(input, select, textarea, .form-control, .form-select):focus {
+  outline: none !important;
+  border-color: var(--wdlg-accent) !important;
+  box-shadow: 0 0 0 3px var(--c-37eef4-a300), 0 0 16px var(--c-37eef4-a300) !important;
+}
+:is(html.wo, html) body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) :is(input, select, textarea):disabled,
+:is(html.wo, html) body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) :is(input, textarea)[readonly] { opacity: .75; }
+:is(html.wo, html) body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) select option { color: var(--c-062832); background: var(--c-ffffff); }
+:is(html.wo, html) body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) :is(input[type="checkbox"], input[type="radio"]) { accent-color: var(--c-14c5c9); width: 18px; height: 18px; }
+:is(html.wo, html) body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) input[type="file"] { color: var(--wdlg-muted); }
+:is(html.wo, html) body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) input[type="file"]::file-selector-button {
+  margin-inline-end: 10px; padding: 8px 14px; border-radius: 10px; color: var(--c-eafdff); cursor: pointer;
+  background: linear-gradient(180deg, var(--c-005961), var(--c-00494f) 50%, var(--c-087c81)); border: 1px solid var(--c-138e91); border-top-color: var(--c-68eef0);
+}
+
+/* ---------- Buttons ---------- */
+:is(html.wo, html) body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) :is(.btn, button.primary, button.outline) {
+  min-height: 44px;
+  border-radius: 12px !important;
+  font-weight: 700 !important;
+}
+/* primary: cyan glass with focused top highlight */
+:is(html.wo, html) body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) :is(.btn-primary, .btn-wusool, .btn-success, .btn.primary, button[type="submit"].btn:not([class*="outline"]):not([class*="danger"]):not(.soft)) {
+  color: var(--c-062a2d) !important;
+  background:
+    radial-gradient(50% 7px at 50% 0, var(--c-ffffff-a850), transparent 100%),
+    linear-gradient(180deg, var(--c-68eef0) 0%, var(--c-2fd6df) 46%, var(--c-13b2bd) 78%, var(--c-2fd6df) 100%) !important;
+  border: 1px solid var(--c-8ff8fb) !important;
+  border-bottom-color: var(--c-13a0aa) !important;
+  box-shadow: inset 0 1px 0 var(--c-ffffff-a750), 0 0 16px var(--c-37eef4-a500) !important;
+  text-shadow: 0 1px 0 var(--c-ffffff-a350);
+}
+/* secondary / outline / close: dark teal glass with cyan rim */
+:is(html.wo, html) body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) :is(.btn-secondary, .btn-light, .btn-outline-secondary, .btn-outline-primary, .btn-outline-wusool, .btn-outline-success, .btn-outline-dark, .btn-outline-light, .btn-link, .btn.outline, .btn.soft, .btn.white) {
+  color: var(--c-f2fdff) !important;
+  background:
+    radial-gradient(50% 6px at 50% 0, var(--c-beffff-a600), transparent 100%),
+    linear-gradient(180deg, var(--c-005961) 0%, var(--c-00494f) 48%, var(--c-005961) 82%, var(--c-087c81) 100%) !important;
+  border: 1px solid var(--c-138e91) !important;
+  border-top-color: var(--c-68eef0) !important;
+  box-shadow: inset 0 1px 0 var(--c-c8ffff-a450), 0 0 12px var(--c-37eef4-a250) !important;
+  text-decoration: none !important;
+}
+:is(html.wo, html) body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) :is(.btn-danger, .btn-outline-danger, .btn.danger) {
+  color: var(--c-ffffff) !important;
+  background: radial-gradient(50% 6px at 50% 0, var(--c-ffdce1-a700), transparent 100%), linear-gradient(180deg, var(--c-cf3f4f), var(--c-9b1c31)) !important;
+  border: 1px solid var(--c-ffb4bf-a800) !important;
+  box-shadow: inset 0 1px 0 var(--c-ffffff-a450), 0 0 14px var(--c-e2646f-a350) !important;
+}
+:is(html.wo, html) body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) :is(.btn-warning, .btn-outline-warning) {
+  color: var(--c-2b1d00) !important; background: linear-gradient(180deg, var(--c-ffe08a), var(--c-f4b942)) !important; border: 1px solid var(--c-ffe7a8) !important;
+}
+:is(html.wo, html) body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) :is(.btn, button):is(:disabled, [disabled], [aria-disabled="true"]) { opacity: .55 !important; cursor: not-allowed; filter: saturate(.6); }
+:is(html.wo, html) body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) :is(.btn, button):focus-visible { outline: 3px solid var(--wdlg-accent) !important; outline-offset: 2px; }
+:is(html.wo, html) body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) :is(.btn-close) { filter: invert(1) grayscale(1) brightness(1.6); opacity: .9; }
+:is(html.wo, html) body .modal-backdrop > .modal:not(.tv-modal) .modal-header .icon-btn {
+  width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50% !important; color: var(--c-ffffff) !important;
+  background: linear-gradient(180deg, var(--c-ffffff-a120), var(--c-ffffff-a20)), var(--c-08343c) !important;
+  border: 1.5px solid var(--c-dcfaff-a700) !important;
+}
+:is(html.wo, html) body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) :is(.initial-actions, .form-actions, .modal-footer, .dialog-actions, .wusool-confirm-actions) {
+  display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end; align-items: center;
+}
+
+/* ---------- Tables, badges, alerts, previews ---------- */
+:is(html.wo, html) body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) table { --bs-table-bg: transparent; --bs-table-color: var(--wdlg-text); border-color: var(--c-60c4ce-a300) !important; }
+:is(html.wo, html) body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) :is(th, td) { border-color: var(--c-60c4ce-a250) !important; }
+:is(html.wo, html) body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) .badge {
+  color: var(--c-dcfaff) !important; background: var(--c-37eef4-a120) !important; border: 1px solid var(--c-68eef0-a550); border-radius: 999px;
+}
+:is(html.wo, html) body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) .alert {
+  color: var(--wdlg-text) !important; background: var(--c-37eef4-a80) !important; border: 1px solid var(--c-68eef0-a400) !important; border-radius: 12px;
+}
+:is(html.wo, html) body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) :is(.alert-danger) { background: var(--c-ff6478-a100) !important; border-color: var(--c-ff8c9b-a600) !important; color: var(--c-fecaca) !important; }
+:is(html.wo, html) body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) :is(.alert-warning, .notice) { background: var(--c-ffc94d-a100) !important; border-color: var(--c-f4b942-a550) !important; color: var(--c-ffe7ad) !important; }
+:is(html.wo, html) body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) :is(.alert-success) { background: var(--c-4de1af-a100) !important; border-color: var(--c-8ff5c9-a500) !important; color: var(--c-b8fbe0) !important; }
+:is(html.wo, html) body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) :is(img, video, canvas, iframe):not(.bi) { max-width: 100%; border-radius: 12px; }
+:is(html.wo, html) body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) :is(pre, code) { color: var(--c-dcfaff); background: var(--c-000000-a250); border-radius: 8px; }
+:is(html.wo, html) body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) hr { border-color: var(--c-60c4ce-a300); opacity: 1; }
+:is(html.wo, html) body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) :is(.leaflet-container) { border-radius: 14px; border: 1px solid var(--c-96ecf8-a600); }
+
+/* ---------- Phones ---------- */
+@media (max-width: 600px) {
+  :is(html.wo, html) body dialog[open]:not(.tv-modal),
+  :is(html.wo, html) body .modal-backdrop > .modal:not(.tv-modal) { width: calc(100vw - 16px) !important; max-height: calc(100dvh - 16px) !important; padding: 16px !important; border-radius: 18px !important; }
+  :is(html.wo, html) body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) :is(.initial-actions, .form-actions, .modal-footer, .dialog-actions) > :is(.btn, button) { flex: 1 1 140px; }
+}
+@media (forced-colors: active) {
+  :is(dialog[open], .modal-backdrop > .modal, .modal-content) { border: 1px solid CanvasText !important; }
+}
+
+/* ======================================================================
+   LIGHT SKIN for user + public pages (html:not(.wo)): popups follow the light mode.
+   Admin/Organization (html.wo) already carry their own light skin in their portal CSS.
+   Every color is a token from wusool-design.css.
+   ====================================================================== */
+html[data-wusool-color-mode="light"]:not(.wo) {
+  --wdlg-text: var(--c-0b2545);
+  --wdlg-muted: var(--c-4b5f73);
+  --wdlg-accent: var(--c-14b8a6);
+  --wdlg-rim: var(--c-cfe2e0);
+  --wdlg-rim-top: var(--c-cfe2e0);
+  --wdlg-field: var(--c-ffffff);
+  --wdlg-field-rim: var(--c-b9d3d0);
+  --wdlg-surface: linear-gradient(180deg, var(--c-eef8f7) 0, var(--c-ffffff) 96px);
+  --wdlg-glow: 0 24px 60px var(--c-0b2545-a220), 0 0 0 1px var(--c-cfe2e0);
+}
+html[data-wusool-color-mode="light"]:not(.wo) body dialog:not(.tv-modal)::backdrop {
+  background: var(--c-06161c-a550); backdrop-filter: blur(4px);
+}
+html[data-wusool-color-mode="light"]:not(.wo) body .modal-backdrop:has(> .modal:not(.tv-modal)) {
+  background: var(--c-06161c-a550) !important; backdrop-filter: blur(4px);
+}
+html[data-wusool-color-mode="light"]:not(.wo) body .modal-backdrop.show {
+  background: var(--c-06161c);
+}
+html[data-wusool-color-mode="light"]:not(.wo) body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal.show .modal-content, .modal[style*="display: block"] .modal-content) {
+  color-scheme: light; scrollbar-color: var(--c-b9d3d0) transparent; border-top-color: var(--wdlg-rim) !important;
+}
+html[data-wusool-color-mode="light"]:not(.wo) body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) :is(.card, .content-card, .panel, fieldset, details, .list-group-item, .visit-pass, .notice) {
+  background: var(--c-f6fbfa) !important; border: 1px solid var(--c-cfe2e0) !important; border-radius: 14px !important;
+}
+html[data-wusool-color-mode="light"]:not(.wo) body :is(.modal-header, .modal-footer) {
+  border-color: var(--c-cfe2e0) !important;
+}
+html[data-wusool-color-mode="light"]:not(.wo) body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) :is(h1, h2, h3, h4, h5, h6, strong, b, legend, .modal-title, summary, th) {
+  color: var(--c-0b2545) !important;
+}
+html[data-wusool-color-mode="light"]:not(.wo) body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) :is(p, li, dd, dt, span, td, label, time) {
+  color: var(--c-243b53) !important;
+}
+html[data-wusool-color-mode="light"]:not(.wo) body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) :is(small, .form-text, .text-muted, .text-secondary, .muted, .text-body-secondary) {
+  color: var(--c-4b5f73) !important;
+}
+html[data-wusool-color-mode="light"]:not(.wo) body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) :is(.text-dark, .text-black, .text-body) {
+  color: var(--c-0b2545) !important;
+}
+html[data-wusool-color-mode="light"]:not(.wo) body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) a:not(.btn) {
+  color: var(--c-0f766e) !important;
+}
+html[data-wusool-color-mode="light"]:not(.wo) body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) :is(.text-danger, .validation, [data-error], [role="alert"], .invalid-feedback, .error) {
+  color: var(--c-b42318) !important;
+}
+html[data-wusool-color-mode="light"]:not(.wo) body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) :is(.text-success, .valid-feedback) {
+  color: var(--c-166534) !important;
+}
+html[data-wusool-color-mode="light"]:not(.wo) body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) .text-warning {
+  color: var(--c-92400e) !important;
+}
+html[data-wusool-color-mode="light"]:not(.wo) body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="color"]), select, textarea, .form-control, .form-select) {
+  color: var(--c-0b2545) !important; background-color: var(--c-ffffff) !important; border: 1px solid var(--c-b9d3d0) !important; box-shadow: none !important;
+}
+html[data-wusool-color-mode="light"]:not(.wo) body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) select:is(.form-select, :not([multiple])) {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23516b78' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e") !important;
+}
+html[data-wusool-color-mode="light"]:not(.wo) body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) :is(input, select, textarea, .form-control, .form-select)::placeholder {
+  color: var(--c-6b7f8f) !important; opacity: 1;
+}
+html[data-wusool-color-mode="light"]:not(.wo) body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) :is(input, select, textarea, .form-control, .form-select):focus {
+  border-color: var(--c-0f766e) !important; box-shadow: 0 0 0 3px var(--c-0f766e-a250) !important;
+}
+html[data-wusool-color-mode="light"]:not(.wo) body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) select option {
+  color: var(--c-0b2545); background: var(--c-ffffff);
+}
+html[data-wusool-color-mode="light"]:not(.wo) body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) input[type="file"] {
+  color: var(--c-243b53) !important;
+}
+html[data-wusool-color-mode="light"]:not(.wo) body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) input[type="file"]::file-selector-button {
+  color: var(--c-ffffff); background: var(--c-0f766e); border: 1px solid var(--c-0b5f58);
+}
+html[data-wusool-color-mode="light"]:not(.wo) body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) :is(.btn-primary, .btn-wusool, .btn-success, .btn.primary, button[type="submit"].btn:not([class*="outline"]):not(.btn-danger):not(.btn-secondary):not(.btn-light)) {
+  color: var(--c-ffffff) !important; background: linear-gradient(180deg, var(--c-14948a), var(--c-0f766e)) !important; border: 1px solid var(--c-0b5f58) !important; box-shadow: 0 6px 16px var(--c-0f766e-a250) !important; text-shadow: none !important;
+}
+html[data-wusool-color-mode="light"]:not(.wo) body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) :is(.btn-secondary, .btn-light, .btn-outline-secondary, .btn-outline-primary, .btn-outline-wusool, .btn.outline, button.outline) {
+  color: var(--c-0f766e) !important; background: var(--c-ffffff) !important; border: 1px solid var(--c-b9d3d0) !important; box-shadow: none !important;
+}
+html[data-wusool-color-mode="light"]:not(.wo) body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) :is(.btn-danger, .btn-outline-danger, .btn.danger) {
+  color: var(--c-ffffff) !important; background: linear-gradient(180deg, var(--c-c9372a), var(--c-b42318)) !important; border: 1px solid var(--c-8f1d14) !important; box-shadow: 0 6px 16px var(--c-b42318-a250) !important;
+}
+html[data-wusool-color-mode="light"]:not(.wo) body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) :is(.btn-close) {
+  filter: none !important; opacity: .65;
+}
+html[data-wusool-color-mode="light"]:not(.wo) body .modal-backdrop > .modal:not(.tv-modal) .modal-header .icon-btn {
+  color: var(--c-0b2545) !important; background: var(--c-ffffff) !important; border: 1.5px solid var(--c-cfe2e0) !important;
+}
+html[data-wusool-color-mode="light"]:not(.wo) body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) table {
+  --bs-table-color: var(--c-243b53); border-color: var(--c-cfe2e0);
+}
+html[data-wusool-color-mode="light"]:not(.wo) body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) :is(th, td) {
+  border-color: var(--c-cfe2e0) !important;
+}
+html[data-wusool-color-mode="light"]:not(.wo) body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) .badge {
+  color: var(--c-0f766e) !important; background: var(--c-e6f4f2) !important; border: 1px solid var(--c-cfe2e0);
+}
+html[data-wusool-color-mode="light"]:not(.wo) body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) .alert {
+  color: var(--c-0b2545) !important; background: var(--c-e6f4f2) !important; border: 1px solid var(--c-cfe2e0) !important;
+}
+html[data-wusool-color-mode="light"]:not(.wo) body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) :is(.alert-danger) {
+  background: var(--c-fee4e2) !important; border-color: var(--c-f5c0bb) !important; color: var(--c-b42318) !important;
+}
+html[data-wusool-color-mode="light"]:not(.wo) body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) :is(.alert-warning, .notice) {
+  background: var(--c-fef3c7) !important; border-color: var(--c-f5dc9a) !important; color: var(--c-92400e) !important;
+}
+html[data-wusool-color-mode="light"]:not(.wo) body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) :is(.alert-success) {
+  background: var(--c-dcfce7) !important; border-color: var(--c-b6e4c3) !important; color: var(--c-166534) !important;
+}
+html[data-wusool-color-mode="light"]:not(.wo) body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) :is(pre, code) {
+  color: var(--c-0b2545); background: var(--c-eef5f4);
+}
+html[data-wusool-color-mode="light"]:not(.wo) body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) hr {
+  border-color: var(--c-cfe2e0);
+}
+html[data-wusool-color-mode="light"]:not(.wo) body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) :is(.leaflet-container) {
+  border: 1px solid var(--c-cfe2e0);
+}
+
+/* ======================================================================
+   WusoolDialog (assets/wusool-dialog.js): confirm / alert / prompt in the same popup skin.
+   ====================================================================== */
+dialog.wu-dialog { width: min(460px, calc(100vw - 24px)); margin: auto; }
+.wu-dialog__head { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.wu-dialog .wu-dialog__title { margin: 0 !important; padding: 0 !important; border: 0 !important; font-size: 1.15rem; }
+.wu-dialog__icon { display: grid; place-items: center; width: 40px; height: 40px; flex: none; border-radius: 12px; color: var(--wdlg-accent); background: var(--c-37eef4-a120); }
+.wu-dialog--v-danger .wu-dialog__icon { color: var(--c-ff8c9b); background: var(--c-ff6478-a100); }
+.wu-dialog .wu-dialog__message { margin: 0 0 14px; white-space: pre-line; line-height: 1.6; }
+.wu-dialog .wu-dialog__field { width: 100%; margin-bottom: 14px; }
+.wu-dialog .wu-dialog__actions { margin-top: 6px; }
+html[data-wusool-color-mode="light"]:not(.wo) .wu-dialog__icon { color: var(--c-0f766e); background: var(--c-e6f4f2); }
+html[data-wusool-color-mode="light"]:not(.wo) .wu-dialog--v-danger .wu-dialog__icon { color: var(--c-b42318); background: var(--c-fee4e2); }
+@media (max-width: 600px) { dialog.wu-dialog { width: calc(100vw - 16px); } .wu-dialog .wu-dialog__actions > :is(.btn, button) { flex: 1 1 0; } }
+
+/* ======================================================================
+   POPUP ACTION COLORS (all roles, light + dark): delete = red, warning = orange, confirm = green, save = navy.
+   ====================================================================== */
+html:not(#wu-dlg)[data-wusool-color-mode] body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) .btn-danger,
+html:not(#wu-dlg)[data-wusool-color-mode] body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) .btn-outline-danger,
+html:not(#wu-dlg)[data-wusool-color-mode] body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) .btn.danger {
+  color: var(--c-ffffff) !important;
+  background: linear-gradient(180deg, var(--c-d9453a), var(--c-b42318)) !important;
+  border: 1px solid var(--c-8f1d14) !important;
+  box-shadow: 0 6px 16px var(--c-b42318-a280) !important;
+  text-shadow: none !important;
+}
+html:not(#wu-dlg)[data-wusool-color-mode] body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) .btn-danger:hover:not(:disabled),
+html:not(#wu-dlg)[data-wusool-color-mode] body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) .btn-outline-danger:hover:not(:disabled),
+html:not(#wu-dlg)[data-wusool-color-mode] body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) .btn.danger:hover:not(:disabled) { filter: brightness(1.08); }
+html:not(#wu-dlg)[data-wusool-color-mode] body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) .btn-warning,
+html:not(#wu-dlg)[data-wusool-color-mode] body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) .btn-outline-warning,
+html:not(#wu-dlg)[data-wusool-color-mode] body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) .btn.warning {
+  color: var(--c-ffffff) !important;
+  background: linear-gradient(180deg, var(--c-f2851d), var(--c-c2410c)) !important;
+  border: 1px solid var(--c-9a3412) !important;
+  box-shadow: 0 6px 16px var(--c-c2410c-a280) !important;
+  text-shadow: none !important;
+}
+html:not(#wu-dlg)[data-wusool-color-mode] body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) .btn-warning:hover:not(:disabled),
+html:not(#wu-dlg)[data-wusool-color-mode] body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) .btn-outline-warning:hover:not(:disabled),
+html:not(#wu-dlg)[data-wusool-color-mode] body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) .btn.warning:hover:not(:disabled) { filter: brightness(1.08); }
+html:not(#wu-dlg)[data-wusool-color-mode] body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) .btn-success,
+html:not(#wu-dlg)[data-wusool-color-mode] body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) .btn.success,
+html:not(#wu-dlg)[data-wusool-color-mode] body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) .btn.confirm {
+  color: var(--c-ffffff) !important;
+  background: linear-gradient(180deg, var(--c-27a85f), var(--c-15803d)) !important;
+  border: 1px solid var(--c-166534) !important;
+  box-shadow: 0 6px 16px var(--c-15803d-a280) !important;
+  text-shadow: none !important;
+}
+html:not(#wu-dlg)[data-wusool-color-mode] body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) .btn-success:hover:not(:disabled),
+html:not(#wu-dlg)[data-wusool-color-mode] body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) .btn.success:hover:not(:disabled),
+html:not(#wu-dlg)[data-wusool-color-mode] body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) .btn.confirm:hover:not(:disabled) { filter: brightness(1.08); }
+html:not(#wu-dlg)[data-wusool-color-mode] body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) .btn-primary,
+html:not(#wu-dlg)[data-wusool-color-mode] body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) .btn-wusool,
+html:not(#wu-dlg)[data-wusool-color-mode] body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) .btn.primary,
+html:not(#wu-dlg)[data-wusool-color-mode] body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) .btn.save,
+html:not(#wu-dlg)[data-wusool-color-mode] body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) button[type="submit"].btn:not([class*="outline"]):not(.btn-danger):not(.btn-warning):not(.btn-success):not(.btn-secondary):not(.btn-light) {
+  color: var(--c-ffffff) !important;
+  background: linear-gradient(180deg, var(--c-1f4a85), var(--c-0b2545)) !important;
+  border: 1px solid var(--c-0b2545) !important;
+  box-shadow: 0 6px 16px var(--c-0b2545-a280) !important;
+  text-shadow: none !important;
+}
+html:not(#wu-dlg)[data-wusool-color-mode] body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) .btn-primary:hover:not(:disabled),
+html:not(#wu-dlg)[data-wusool-color-mode] body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) .btn-wusool:hover:not(:disabled),
+html:not(#wu-dlg)[data-wusool-color-mode] body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) .btn.primary:hover:not(:disabled),
+html:not(#wu-dlg)[data-wusool-color-mode] body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) .btn.save:hover:not(:disabled),
+html:not(#wu-dlg)[data-wusool-color-mode] body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) button[type="submit"].btn:not([class*="outline"]):not(.btn-danger):not(.btn-warning):not(.btn-success):not(.btn-secondary):not(.btn-light):hover:not(:disabled) { filter: brightness(1.08); }
+html[data-wusool-color-mode="dark"] body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) :is(.btn-primary, .btn-wusool, .btn.primary, .btn.save) { border-color: var(--c-6d92cc) !important; box-shadow: 0 0 0 1px var(--c-6d92cc-a350), 0 6px 16px var(--c-000000-a400) !important; }
+html:not(#wu-dlg)[data-wusool-color-mode="light"] body dialog.wu-dialog.wu-dialog--v-danger .wu-dialog__icon { color: var(--c-b42318) !important; background: var(--c-fee4e2) !important; }
+html:not(#wu-dlg)[data-wusool-color-mode="dark"] body dialog.wu-dialog.wu-dialog--v-danger .wu-dialog__icon { color: var(--c-ff8c9b) !important; background: var(--c-ff6478-a160) !important; }
+html:not(#wu-dlg)[data-wusool-color-mode="light"] body dialog.wu-dialog.wu-dialog--v-warning .wu-dialog__icon { color: var(--c-c2410c) !important; background: var(--c-ffedd5) !important; }
+html:not(#wu-dlg)[data-wusool-color-mode="dark"] body dialog.wu-dialog.wu-dialog--v-warning .wu-dialog__icon { color: var(--c-ffb454) !important; background: var(--c-f59e0b-a160) !important; }
+html:not(#wu-dlg)[data-wusool-color-mode="light"] body dialog.wu-dialog.wu-dialog--v-confirm .wu-dialog__icon { color: var(--c-15803d) !important; background: var(--c-dcfce7) !important; }
+html:not(#wu-dlg)[data-wusool-color-mode="dark"] body dialog.wu-dialog.wu-dialog--v-confirm .wu-dialog__icon { color: var(--c-7bf0a5) !important; background: var(--c-4ade80-a160) !important; }
+html:not(#wu-dlg)[data-wusool-color-mode="light"] body dialog.wu-dialog.wu-dialog--v-save .wu-dialog__icon { color: var(--c-0b2545) !important; background: var(--c-e0e9f7) !important; }
+html:not(#wu-dlg)[data-wusool-color-mode="dark"] body dialog.wu-dialog.wu-dialog--v-save .wu-dialog__icon { color: var(--c-b5cdf5) !important; background: var(--c-5b82bd-a160) !important; }
+
+/* A centered shell with a scrollable body and persistent actions. */
+html body dialog.wu-dialog[open] {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(30rem, calc(100% - 24px)) !important;
+  height: fit-content;
+}
+html body dialog.wu-dialog[open] > form {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  margin: 0;
+  max-block-size: calc(100dvh - 84px);
+}
+.wu-dialog__head, .wu-dialog__actions { flex: 0 0 auto; }
+.wu-dialog__body {
+  min-block-size: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding-block: 3px;
+  padding-inline: 3px;
+}
+.wu-dialog .wu-dialog__message { margin: 0 0 8px; }
+.wu-dialog .wu-dialog__actions {
+  margin-block-start: 12px;
+  padding-block-start: 12px;
+  border-block-start: 1px solid color-mix(in srgb, currentColor 15%, transparent);
+}
+.wu-dialog .wu-dialog__actions > .btn { min-inline-size: 100px; }
+
+html.wusool-glass body .wusool-server-backdrop:has(> .wusool-server-dialog) {
+  position: fixed;
+  inset: 0;
+  display: grid !important;
+  place-items: center;
+  padding: 12px;
+  overflow: hidden;
+}
+html.wusool-glass body .wusool-server-backdrop > .wusool-server-dialog {
+  --portal-dialog-width: 36rem;
+  display: grid !important;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  position: relative;
+  inset: auto;
+  width: min(calc(100vw - 24px), var(--portal-dialog-width)) !important;
+  height: auto;
+  min-width: 0;
+  min-height: 0;
+  max-height: calc(100dvh - 24px) !important;
+  margin: 0;
+  padding: 0 !important;
+  overflow: hidden;
+}
+html.wusool-glass body .wusool-server-backdrop > .wusool-server-dialog.landscape {
+  --portal-dialog-width: 56rem;
+}
+html.wusool-glass body .wusool-server-dialog > :is(.modal-header, .modal-body, .modal-footer) {
+  margin: 0;
+  padding: clamp(14px, 2vw, 24px);
+  min-width: 0;
+}
+html.wusool-glass body .wusool-server-dialog > .modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-block-end: 1px solid color-mix(in srgb, currentColor 15%, transparent);
+}
+html.wusool-glass body .wusool-server-dialog > .modal-header h2 { margin: 0 !important; }
+html.wusool-glass body .wusool-server-dialog > .modal-header button { flex: none; }
+html.wusool-glass body .wusool-server-dialog > .modal-body {
+  min-height: 0;
+  max-height: none;
+  overscroll-behavior: contain;
+  overflow: auto;
+}
+html.wusool-glass body .wusool-server-dialog > .modal-footer {
+  border-block-start: 1px solid color-mix(in srgb, currentColor 15%, transparent);
+}
+@media (max-width: 480px) {
+  html.wusool-glass body .wusool-server-dialog > .modal-footer > .btn { flex: 1 1 auto; }
+}
+
+/* Bootstrap dialogs share a viewport-sized shell. Preserve Bootstrap's show/hide handlers. */
+html body .modal > .modal-dialog {
+  --wusool-modal-gutter: clamp(12px, 3vw, 28px);
+  display: grid !important;
+  place-items: center;
+  inline-size: min(var(--bs-modal-width, 560px), calc(100% - 2 * var(--wusool-modal-gutter)));
+  max-inline-size: none;
+  min-block-size: calc(100dvh - 2 * var(--wusool-modal-gutter));
+  block-size: auto;
+  margin: var(--wusool-modal-gutter) auto;
+  pointer-events: none;
+}
+html body .modal > .modal-dialog > .modal-content {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-height: calc(100dvh - 2 * var(--wusool-modal-gutter)) !important;
+  overflow: hidden;
+  pointer-events: auto;
+}
+html body .modal.show:has(> .modal-dialog) {
+  background: rgb(12 34 44 / 30%);
+}
+html body .modal-dialog > .modal-content > form:has(> .modal-body) {
+  display: flex;
+  flex-direction: column;
+  min-block-size: 0;
+  margin: 0;
+}
+html body .modal-dialog > .modal-content :is(.modal-header, .modal-footer) {
+  flex: 0 0 auto;
+}
+html body .modal-dialog > .modal-content :is(.modal-header, .modal-body, .modal-footer) {
+  padding-inline: clamp(16px, 3vw, 26px);
+}
+html body .modal-dialog > .modal-content .modal-body {
+  min-block-size: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+html body .modal-dialog > .modal-content .modal-header {
+  gap: 10px;
+  align-items: center;
+  border-block-end: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+}
+html body .modal-dialog > .modal-content .modal-header :is(h2, h3, .modal-title) {
+  margin-block: 0;
+  overflow-wrap: anywhere;
+}
+html body .modal-dialog > .modal-content .modal-header .btn-close {
+  flex: 0 0 auto;
+  margin-inline-start: auto;
+  margin-inline-end: 0;
+}
+html body .modal-dialog > .modal-content .modal-footer {
+  gap: 8px;
+  border-block-start: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+}
+html body .modal-dialog > .modal-content .modal-footer > :is(button, .btn) {
+  margin: 0;
+  min-inline-size: min(100%, 100px);
+}
+
+/* Native media and tracking overlays retain their full interactive content. */
+html body dialog:is(.academy-dialog, .media-editor-dialog, .media-camera-dialog, .wps, .tv-modal)[open] {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  max-width: calc(100vw - 24px) !important;
+  max-height: calc(100dvh - 24px) !important;
+  height: fit-content;
+  overscroll-behavior: contain;
+}
+html body dialog.media-editor-dialog[open] > form {
+  margin: 0;
+  min-inline-size: 0;
+}
+html body dialog:is(.media-editor-dialog, .media-camera-dialog)[open] .branch-dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding-block: 10px;
+  position: sticky;
+  bottom: 0;
+  background: var(--wdlg-surface) !important;
+}
+html body dialog:is(.academy-dialog, .media-camera-dialog, .wps)[open] :is(img, video) {
+  max-inline-size: 100%;
+  max-block-size: min(48dvh, 430px);
+  object-fit: contain;
+}
+@media (max-width: 480px) {
+  html body .modal-dialog > .modal-content .modal-footer > :is(button, .btn) { flex: 1 1 110px; }
+}
+
+/* Shared dialog palette across public, user and management layouts. */
+html[data-wusool-color-mode] {
+  --wdlg-action: #086554;
+  --wdlg-action-ink: #fff;
+  --wdlg-action-hover: #064b40;
+  --wdlg-hairline: #cee2dd;
+  --wdlg-heading-surface: #eaf6f3;
+}
+html[data-wusool-color-mode="dark"] {
+  --wdlg-action: #7ee4c7;
+  --wdlg-action-ink: #082e28;
+  --wdlg-action-hover: #a4f2dc;
+  --wdlg-hairline: #37615e;
+  --wdlg-heading-surface: #123a3a;
+}
+html:not(#wu-dlg)[data-wusool-color-mode] body:not(.high-contrast)
+  :is(dialog[open], .modal.show > .modal-dialog > .modal-content, .wusool-server-dialog)
+  :is(.btn-primary, .btn-wusool, .btn-success, .btn.primary, .btn.save, .btn.confirm, .wps-btn.primary):not(.btn-danger):not(.btn-warning) {
+  color: var(--wdlg-action-ink) !important;
+  -webkit-text-fill-color: currentColor !important;
+  background: var(--wdlg-action) !important;
+  border-color: var(--wdlg-action) !important;
+  box-shadow: none !important;
+  text-shadow: none;
+}
+html:not(#wu-dlg)[data-wusool-color-mode] body:not(.high-contrast)
+  :is(dialog[open], .modal.show > .modal-dialog > .modal-content, .wusool-server-dialog)
+  :is(.btn-primary, .btn-wusool, .btn-success, .btn.primary, .btn.save, .btn.confirm, .wps-btn.primary):not(.btn-danger):not(.btn-warning):hover:not(:disabled) {
+  background: var(--wdlg-action-hover) !important;
+  filter: none;
+}
+html:not(#wu-dlg)[data-wusool-color-mode] body:not(.high-contrast)
+  :is(dialog[open], .modal.show > .modal-dialog > .modal-content, .wusool-server-dialog)
+  :is(button, a)[data-wu-cancel]:is([data-close], [data-bs-dismiss], .btn-outline-secondary) {
+  color: inherit !important;
+  -webkit-text-fill-color: currentColor !important;
+  background: transparent !important;
+  border-color: var(--wdlg-hairline) !important;
+  box-shadow: none !important;
+  text-shadow: none;
+}
+html[data-wusool-color-mode] body:not(.high-contrast)
+  :is(.modal.show:not(.tv-modal) > .modal-dialog > .modal-content, .wusool-server-dialog:not(.tv-modal)) .modal-header {
+  background: var(--wdlg-heading-surface) !important;
+  border-block-end-color: var(--wdlg-hairline) !important;
+}
+html[data-wusool-color-mode] body
+  :is(.modal.show > .modal-dialog > .modal-content, .wusool-server-dialog) .modal-footer {
+  border-block-start-color: var(--wdlg-hairline) !important;
+}
+html body :is(.modal-dialog > .modal-content, .wusool-server-dialog) :is(.modal-header, .modal-footer) {
+  padding-block: 12px !important;
+}
+html body :is(.modal-dialog > .modal-content, .wusool-server-dialog) .modal-body {
+  padding-block: clamp(12px, 2vw, 18px) !important;
+}
+html body :is(.modal-dialog > .modal-content, .wusool-server-dialog) .modal-body > :first-child {
+  margin-block-start: 0;
+}
+html body :is(.modal-dialog > .modal-content, .wusool-server-dialog) .modal-body > :last-child {
+  margin-block-end: 0;
+}
+
+.recruitment-dialog .vacancy-template-form .vacancy-template-field {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  min-width: 0;
+}
+.recruitment-dialog .vacancy-template-field textarea {
+  min-height: 60px;
+  resize: vertical;
+}
+@media (max-width: 660px) {
+  .recruitment-dialog .vacancy-template-form .vacancy-template-field { grid-column: 1 / -1; }
+}
+
+html.wusool-glass body .wusool-server-backdrop:has(> .wusool-server-dialog) { z-index: 5000 !important; }
+html.wusool-glass body .wusool-server-backdrop > .wusool-server-dialog:has(.vacancy-details) {
+  --portal-dialog-width: 62rem;
+}
+.vacancy-details-meta, .vacancy-details-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.vacancy-details-meta { margin-block-end: 14px; }
+.vacancy-details-meta > span {
+  padding: 4px 10px;
+  border: 1px solid var(--wdlg-hairline);
+  border-radius: 999px;
+}
+.vacancy-details-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.vacancy-detail-section {
+  min-width: 0;
+  padding: 13px 15px;
+  border: 1px solid var(--wdlg-hairline);
+  border-radius: 12px;
+}
+.vacancy-detail-section:first-child { grid-column: 1 / -1; }
+.vacancy-detail-section h3 { margin: 0 0 5px; font-size: 1rem; }
+.vacancy-detail-section p { margin: 0; line-height: 1.55; white-space: pre-line; text-align: start; }
+@media (max-width: 650px) {
+  .vacancy-details-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+html.wusool-glass body .wusool-server-backdrop > .wusool-server-dialog:has(.application-tracking) {
+  --portal-dialog-width: 58rem;
+}
+.application-tracking-summary {
+  padding: 12px 16px;
+  border: 1px solid var(--wdlg-hairline);
+  border-radius: 12px;
+  background: var(--wdlg-heading-surface) !important;
+}
+.application-tracking-summary :is(h3,p) { margin: 0; }
+.application-tracking .application-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  list-style: none;
+  padding: 0;
+  margin: 16px 0;
+}
+.application-tracking .application-step {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid var(--wdlg-hairline);
+  border-radius: 12px;
+  background: transparent;
+}
+.application-tracking .application-step > span { flex: 0 0 34px; }
+.application-tracking .application-step:is(.done, .current) > span {
+  background: var(--wdlg-action) !important;
+  color: var(--wdlg-action-ink) !important;
+}
+.application-tracking .application-step.current {
+  border-color: var(--wdlg-action);
+  background: var(--wdlg-heading-surface);
+}
+.application-tracking .application-step p { margin: 2px 0 0; }
+.application-tracking .notice:empty,
+.application-tracking .form-actions:empty { display: none !important; }
+@media (max-width: 720px) {
+  .application-tracking .application-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 460px) {
+  .application-tracking .application-steps { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ======================================================================
+   DESIGN SYSTEM v2 — modal spec (Agent A owns; role sheets must not override).
+   Widths sm 420 / md 560 / lg 800 · padding 20/24 · footer end-aligned, primary last
+   (logical, so RTL mirrors) · full-screen sheet under 576px · 44px actions.
+   ====================================================================== */
+html body .modal > .modal-dialog { --bs-modal-width: var(--wu-rd-dialog-md, 560px); }
+html body .modal > .modal-dialog.modal-sm { --bs-modal-width: var(--wu-rd-dialog-sm, 420px); }
+html body .modal > .modal-dialog:is(.modal-lg, .modal-xl) { --bs-modal-width: var(--wu-rd-dialog-lg, 800px); }
+html body .modal-dialog > .modal-content { border-radius: var(--wu-rd-r-xl, 20px) !important; }
+html body .modal-dialog > .modal-content .modal-header { padding-block: var(--wu-rd-s-5, 20px); padding-inline: var(--wu-rd-s-6, 24px); }
+html body .modal-dialog > .modal-content .modal-body { padding: var(--wu-rd-s-5, 20px) var(--wu-rd-s-6, 24px); line-height: var(--wu-rd-lh-body, 1.6); }
+html body .modal-dialog > .modal-content .modal-footer { padding: var(--wu-rd-s-4, 16px) var(--wu-rd-s-6, 24px); justify-content: flex-end; flex-wrap: wrap; }
+html body .modal-dialog > .modal-content .modal-header :is(h2, h3, h4, h5, .modal-title) { font-size: var(--wu-rd-fs-lg, 1.125rem); font-weight: var(--wu-rd-fw-bold, 700); line-height: var(--wu-rd-lh-tight, 1.25); }
+html body .modal-dialog > .modal-content .modal-footer > :is(button, .btn) { min-block-size: var(--wu-rd-ctl-h-md, 44px); border-radius: var(--wu-rd-r-md, 12px); }
+/* primary action sits last in reading order (end side in both LTR and RTL) */
+html body .modal-dialog > .modal-content .modal-footer > :is(.btn-primary, .btn-wusool, .btn-success, .btn-danger, [type="submit"]):not([data-wu-cancel]):not([data-bs-dismiss]) { order: 2; }
+html body .modal-dialog > .modal-content .modal-header .btn-close { inline-size: 36px; block-size: 36px; padding: 0; border-radius: var(--wu-rd-r-sm, 10px); background-size: 12px; }
+dialog.wu-dialog, html body dialog[open]:not(.tv-modal):not(.academy-dialog):not(.media-editor-dialog):not(.media-camera-dialog):not(.wps) { border-radius: var(--wu-rd-r-xl, 20px); }
+@media (max-width: 575.98px) {
+  html body .modal > .modal-dialog:not(.modal-fullscreen-keep) { --wusool-modal-gutter: 0px; inline-size: 100%; min-block-size: 100dvh; margin: 0; align-items: end; }
+  html body .modal > .modal-dialog:not(.modal-fullscreen-keep) > .modal-content { border-radius: var(--wu-rd-r-xl, 20px) var(--wu-rd-r-xl, 20px) 0 0 !important; max-height: 92dvh !important; padding-bottom: env(safe-area-inset-bottom); }
+  html body .modal-dialog > .modal-content .modal-footer > :is(button, .btn) { flex: 1 1 0; }
+}
+
+/* v2 a11y: readable placeholders on light dialogs; dark keeps the soft teal */
+:is(html.wo, html) body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) :is(input, select, textarea, .form-control, .form-select)::placeholder { color: var(--wu-rd-muted, #526575) !important; }
+html[data-wusool-color-mode="dark"] body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) :is(input, select, textarea, .form-control, .form-select)::placeholder { color: var(--c-9cc0bc) !important; }
+/* focus stays visible in Windows High Contrast (box-shadow is dropped there; a transparent outline is painted) */
+:is(html.wo, html) body :is(dialog[open]:not(.tv-modal), .modal-backdrop > .modal:not(.tv-modal), .modal-content) :is(input, select, textarea, .form-control, .form-select):focus-visible { outline: 2px solid transparent !important; outline-offset: 2px; }
+
+/* Track Visit is a dark-designed window in both themes: its header stays dark with light text */
+html body .modal.tv-modal .modal-header :is(h1,h2,h3,.modal-title){color:#f1fbf9 !important;-webkit-text-fill-color:#f1fbf9 !important}
+html body .modal.tv-modal .modal-header :is(p,small,.text-muted,.modal-subtitle){color:#b9d7d2 !important}
+
+/* ===== Recruitment dialogs: calm, structured details window (Designer A) ===== */
+html:root:root:root:root body dialog.recruitment-dialog.recruitment-dialog[open]{
+  --rd-surface:var(--wu-rd-surface,#fff);--rd-soft:#f4f8f8;--rd-line:var(--wu-rd-border,#dbe6e4);
+  --rd-text:var(--wu-rd-text,#16323a);--rd-muted:var(--wu-rd-muted,#526575);--rd-accent:var(--wu-rd-secondary-fill,#0f766e);
+  width:min(760px,calc(100vw - 32px)) !important;max-width:none !important;max-height:calc(100dvh - 40px) !important;
+  padding:0 !important;border-radius:20px !important;overflow:hidden !important;display:flex !important;flex-direction:column;
+  background:var(--rd-surface) !important;border:1px solid var(--rd-line) !important;box-shadow:0 24px 60px rgba(4,30,38,.28) !important;color:var(--rd-text) !important}
+html[data-wusool-color-mode="dark"]:root:root:root:root body dialog.recruitment-dialog.recruitment-dialog[open]{
+  --rd-surface:var(--wu-rd-d-surface,#112a30);--rd-soft:var(--wu-rd-d-surface-2,#0e2227);--rd-line:var(--wu-rd-d-border,#1f3d44);
+  --rd-text:var(--wu-rd-d-text,#e6f4f2);--rd-muted:var(--wu-rd-d-muted,#9db8b4);--rd-accent:var(--wu-rd-d-link,#5eead4)}
+/* header */
+html:root:root:root:root body dialog.recruitment-dialog[open] > header{flex:0 0 auto;display:flex !important;align-items:center;justify-content:space-between;gap:12px;
+  padding:14px 18px 14px 22px !important;margin:0 !important;border:0 !important;border-radius:0 !important;
+  background:linear-gradient(115deg,#0b2a43,#076c6c) !important;box-shadow:none !important}
+html:root:root:root:root body dialog.recruitment-dialog[open] > header h2{margin:0 !important;font-size:1.125rem !important;font-weight:700 !important;color:#fff !important;-webkit-text-fill-color:#fff !important;
+  display:flex;align-items:center;gap:10px;padding:0 !important;border:0 !important}
+html:root:root:root:root body dialog.recruitment-dialog[open] > header h2::before{content:"";width:4px;height:18px;border-radius:2px;background:#5eead4;flex:0 0 auto}
+html:root:root:root:root body dialog.recruitment-dialog[open] > header [data-action=close]{
+  width:36px !important;height:36px !important;min-width:36px !important;min-height:36px !important;padding:0 !important;border-radius:50% !important;
+  font-size:0 !important;color:#fff !important;background:rgba(255,255,255,.12) !important;border:1px solid rgba(255,255,255,.28) !important;box-shadow:none !important;
+  display:grid !important;place-items:center;flex:0 0 auto}
+html:root:root:root:root body dialog.recruitment-dialog[open] > header [data-action=close]::before{content:"\2715";font-size:15px;line-height:1;font-weight:700}
+html:root:root:root:root body dialog.recruitment-dialog[open] > header [data-action=close]:hover{background:rgba(255,255,255,.22) !important}
+html:root:root:root:root body dialog.recruitment-dialog[open] > header [data-action=close]:focus-visible{outline:2px solid #5eead4 !important;outline-offset:2px}
+/* body */
+html:root:root:root:root body dialog.recruitment-dialog[open] > :is(.recruitment-detail,form){flex:1 1 auto;min-height:0;overflow:auto !important;padding:20px 22px 22px !important;background:transparent !important}
+html:root:root:root:root body dialog.recruitment-dialog[open] .recruitment-detail > dl{
+  display:grid !important;grid-template-columns:minmax(150px,34%) 1fr !important;gap:0 !important;margin:0 !important;
+  border:1px solid var(--rd-line);border-radius:14px;overflow:hidden;background:var(--rd-surface)}
+html:root:root:root:root body dialog.recruitment-dialog[open] .recruitment-detail > dl > :is(dt,dd){margin:0 !important;padding:11px 16px !important;border-top:1px solid var(--rd-line);font-size:var(--wu-rd-fs-sm,.875rem) !important;line-height:1.55}
+html:root:root:root:root body dialog.recruitment-dialog[open] .recruitment-detail > dl > :is(dt:first-of-type,dt:first-of-type + dd){border-top:0}
+html:root:root:root:root body dialog.recruitment-dialog[open] .recruitment-detail > dl > dt{background:var(--rd-soft);color:var(--rd-muted) !important;font-weight:600 !important}
+html:root:root:root:root body dialog.recruitment-dialog[open] .recruitment-detail > dl > dd{color:var(--rd-text) !important;white-space:pre-line;overflow-wrap:anywhere}
+html:root:root:root:root body dialog.recruitment-dialog[open] .recruitment-detail > dl > dd:empty::before{content:"—";color:var(--rd-muted)}
+/* notes & callouts under the list */
+html:root:root:root:root body dialog.recruitment-dialog[open] .recruitment-detail > :is(.alert,.recruitment-note,.recruit-note,blockquote,[class*=notice],[class*=callout]){
+  margin:14px 0 0 !important;padding:10px 14px !important;border:0 !important;border-inline-start:3px solid var(--rd-accent) !important;border-radius:10px !important;
+  background:var(--rd-soft) !important;color:var(--rd-text) !important;font-size:var(--wu-rd-fs-sm,.875rem) !important}
+html:root:root:root:root body dialog.recruitment-dialog[open] .recruitment-detail > p:not(.recruitment-danger){margin:10px 0 0 !important;color:var(--rd-muted) !important;font-size:var(--wu-rd-fs-sm,.875rem) !important}
+/* footer actions: one tidy row at the end */
+html:root:root:root:root body dialog.recruitment-dialog[open] .recruitment-detail > .recruitment-actions{
+  display:flex !important;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:8px;grid-template-columns:none !important;
+  margin:18px 0 0 !important;padding:16px 0 0 !important;border-top:1px solid var(--rd-line)}
+html:root:root:root:root body dialog.recruitment-dialog[open] .recruitment-detail > .recruitment-actions > :is(.btn,button,a){min-width:152px !important;width:auto !important;white-space:nowrap !important;justify-content:center;margin:0 !important}
+/* update history */
+html:root:root:root:root body dialog.recruitment-dialog[open] .recruitment-detail > details{margin:16px 0 0 !important;padding:0 !important;border:1px solid var(--rd-line) !important;border-radius:12px !important;background:var(--rd-soft) !important;box-shadow:none !important}
+html:root:root:root:root body dialog.recruitment-dialog[open] .recruitment-detail > details > summary{padding:11px 16px;cursor:pointer;font-weight:600;font-size:var(--wu-rd-fs-sm,.875rem);color:var(--rd-text);list-style-position:inside}
+html:root:root:root:root body dialog.recruitment-dialog[open] .recruitment-detail > details[open] > :not(summary){padding:0 16px 12px}
+html:root:root:root:root body dialog.recruitment-dialog[open] #recruitmentDialogError:empty{display:none !important}
+html:root:root:root:root body dialog.recruitment-dialog[open] #recruitmentDialogError:not(:empty){margin:0 22px 16px !important}
+@media (max-width:575.98px){
+  html:root:root:root:root body dialog.recruitment-dialog.recruitment-dialog[open]{width:calc(100vw - 16px) !important;border-radius:16px !important}
+  html:root:root:root:root body dialog.recruitment-dialog[open] .recruitment-detail > dl{grid-template-columns:1fr !important}
+  html:root:root:root:root body dialog.recruitment-dialog[open] .recruitment-detail > dl > dt{padding-bottom:2px !important;background:transparent;font-size:var(--wu-rd-fs-xs,.75rem) !important}
+  html:root:root:root:root body dialog.recruitment-dialog[open] .recruitment-detail > dl > dd{border-top:0;padding-top:0 !important}
+  html:root:root:root:root body dialog.recruitment-dialog[open] .recruitment-detail > .recruitment-actions > :is(.btn,button,a){flex:1 1 100%}
+}
+/* ⋯ row-menu items: plain full-width rows (no pill backgrounds) */
+html:root:root:root:root body .wu-row-menu-list > :is(button,a,.btn){display:flex !important;align-items:center;min-height:36px !important;height:auto !important;padding:8px 12px !important;
+  border:0 !important;border-radius:8px !important;background:transparent !important;box-shadow:none !important;color:var(--wu-rd-text,#16323a) !important;font-weight:600 !important;font-size:var(--wu-rd-fs-sm,.875rem) !important}
+html:root:root:root:root body .wu-row-menu-list > :is(button,a,.btn)::before,html:root:root:root:root body .wu-row-menu-list > :is(button,a,.btn)::after{content:none !important;display:none !important}
+html:root:root:root:root body .wu-row-menu-list > :is(button,a,.btn):is(:hover,:focus-visible){background:rgba(15,118,110,.10) !important}
+html:root:root:root:root body .wu-row-menu-list > :is([data-action*=cancel],[data-action*=close],[data-wu-cancel],.btn-outline-danger){color:#b42318 !important}
+html[data-wusool-color-mode="dark"] body .wu-row-menu-list > :is(button,a,.btn){color:var(--wu-rd-d-text,#e6f4f2) !important}
+html[data-wusool-color-mode="dark"] body .wu-row-menu-list > :is([data-action*=cancel],[data-action*=close],[data-wu-cancel],.btn-outline-danger){color:#fda29b !important}
+html:root:root:root:root body dialog.recruitment-dialog[open] .recruitment-detail > .recruitment-actions{width:100% !important;max-width:none !important;box-sizing:border-box}
+html:root:root:root:root body dialog.recruitment-dialog[open] .recruitment-detail > details > summary{color:var(--rd-text) !important;-webkit-text-fill-color:var(--rd-text) !important;background:transparent !important}
+html:root:root:root:root:root body dialog.recruitment-dialog[open] form label:has(> input[type=checkbox]){background:transparent !important;border:0 !important;box-shadow:none !important;padding:4px 0 !important;color:var(--rd-text) !important;display:flex !important;align-items:center;gap:10px;font-weight:600}
+html:root:root:root:root:root body dialog.recruitment-dialog[open] form label > input[type=checkbox]{width:18px !important;height:18px !important;accent-color:var(--rd-accent);margin:0 !important;flex:0 0 auto}
+
+/* Close button: crisp, centred X drawn with CSS (no font glyph offset) */
+html:root:root:root:root:root body dialog.recruitment-dialog[open] > header [data-action=close]::before{content:"" !important;width:14px;height:14px;display:block;
+  background:linear-gradient(45deg,transparent calc(50% - 1px),#fff calc(50% - 1px),#fff calc(50% + 1px),transparent calc(50% + 1px)),
+             linear-gradient(-45deg,transparent calc(50% - 1px),#fff calc(50% - 1px),#fff calc(50% + 1px),transparent calc(50% + 1px))}
+
+/* ===== Application tracking (recruit-v2-tracker) ===== */
+html:root:root:root:root body dialog.recruitment-dialog[open]:has(.recruit-v2-tracker){width:min(880px,calc(100vw - 32px)) !important}
+html:root:root:root:root body dialog.recruitment-dialog[open] .recruit-v2-tracker{display:grid !important;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) !important;gap:18px 22px !important;align-items:start}
+html:root:root:root:root body dialog.recruitment-dialog[open] .recruit-v2-tracking-head{grid-column:1 / -1;display:grid !important;grid-template-columns:1fr auto;align-items:center;gap:4px 16px;
+  margin:0 !important;padding:16px 18px !important;border:1px solid var(--rd-line) !important;border-radius:14px !important;background:var(--rd-soft) !important;box-shadow:none !important}
+html:root:root:root:root body dialog.recruitment-dialog[open] .recruit-v2-tracking-head > .recruit-v2-eyebrow{grid-column:1 / -1;margin:0 !important;font-size:var(--wu-rd-fs-xs,.75rem) !important;font-weight:700;color:var(--rd-muted) !important;letter-spacing:.04em}
+html:root:root:root:root body dialog.recruitment-dialog[open] .recruit-v2-tracking-head > h3{grid-column:1;margin:0 !important;font-size:1.125rem !important;font-weight:700;color:var(--rd-text) !important}
+html:root:root:root:root body dialog.recruitment-dialog[open] .recruit-v2-tracking-head > span{grid-column:2;grid-row:2;align-self:center;padding:3px 10px;border-radius:999px;background:var(--rd-surface);border:1px solid var(--rd-line);font-size:var(--wu-rd-fs-xs,.75rem) !important;font-weight:700;color:var(--rd-text) !important;white-space:nowrap}
+html:root:root:root:root body dialog.recruitment-dialog[open] .recruit-v2-tracking-head > p{grid-column:1 / -1;margin:0 !important;font-size:var(--wu-rd-fs-sm,.875rem) !important;color:var(--rd-muted) !important}
+html:root:root:root:root body dialog.recruitment-dialog[open] .recruit-v2-tracking-progress{grid-column:1 / -1;height:6px !important;margin:8px 0 0 !important;border-radius:999px;background:var(--rd-line) !important;overflow:hidden}
+html:root:root:root:root body dialog.recruitment-dialog[open] .recruit-v2-tracking-progress > div{height:100%;border-radius:inherit;background:var(--rd-accent) !important}
+html[dir=rtl]:root:root:root:root body dialog.recruitment-dialog[open] .recruit-v2-tracking-head > .recruit-v2-eyebrow{letter-spacing:normal}
+/* timeline */
+html:root:root:root:root body dialog.recruitment-dialog[open] .recruit-v2-timeline{list-style:none;margin:0 !important;padding:4px 0 0 !important;display:grid;gap:0}
+html:root:root:root:root body dialog.recruitment-dialog[open] .recruit-v2-timeline > li{position:relative;display:grid !important;grid-template-columns:32px 1fr;gap:12px;align-items:start;padding:0 0 18px !important;margin:0 !important;background:none !important;border:0 !important}
+html:root:root:root:root body dialog.recruitment-dialog[open] .recruit-v2-timeline > li:not(:last-child)::after{content:"";position:absolute;inset-inline-start:15px;top:34px;bottom:2px;width:2px;border-radius:2px;background:var(--rd-line)}
+html:root:root:root:root body dialog.recruitment-dialog[open] .recruit-v2-timeline > li.is-complete:not(:last-child)::after{background:var(--rd-accent)}
+html:root:root:root:root body dialog.recruitment-dialog[open] .recruit-v2-step-symbol{width:32px !important;height:32px !important;border-radius:50% !important;display:grid !important;place-items:center;font-size:14px;
+  background:var(--rd-surface) !important;border:2px solid var(--rd-line) !important;color:var(--rd-muted) !important;box-shadow:none !important}
+html:root:root:root:root body dialog.recruitment-dialog[open] li.is-complete .recruit-v2-step-symbol{background:var(--rd-accent) !important;border-color:var(--rd-accent) !important;color:#fff !important}
+html:root:root:root:root body dialog.recruitment-dialog[open] li.is-active .recruit-v2-step-symbol{border-color:var(--rd-accent) !important;color:var(--rd-accent) !important;box-shadow:0 0 0 4px rgba(15,118,110,.14) !important}
+html:root:root:root:root body dialog.recruitment-dialog[open] li.is-active .recruit-v2-step-symbol i{font-size:10px}
+html:root:root:root:root body dialog.recruitment-dialog[open] li.is-future .recruit-v2-step-symbol i{opacity:0}
+html:root:root:root:root body dialog.recruitment-dialog[open] .recruit-v2-step-content{display:grid;gap:2px;padding-top:5px}
+html:root:root:root:root body dialog.recruitment-dialog[open] .recruit-v2-step-content > strong{font-size:var(--wu-rd-fs-sm,.875rem) !important;font-weight:700;color:var(--rd-text) !important}
+html:root:root:root:root body dialog.recruitment-dialog[open] li.is-future .recruit-v2-step-content > strong{color:var(--rd-muted) !important;font-weight:600}
+html:root:root:root:root body dialog.recruitment-dialog[open] .recruit-v2-step-content > small{font-size:var(--wu-rd-fs-xs,.75rem) !important;color:var(--rd-muted) !important}
+html:root:root:root:root body dialog.recruitment-dialog[open] li.is-active .recruit-v2-step-content > small{justify-self:start;padding:2px 8px;border-radius:999px;background:rgba(15,118,110,.12);color:var(--rd-accent) !important;font-weight:700}
+/* side cards */
+html:root:root:root:root body dialog.recruitment-dialog[open] .recruit-v2-tracker-aside{display:grid !important;gap:12px;margin:0 !important}
+html:root:root:root:root body dialog.recruitment-dialog[open] .recruit-v2-track-side{margin:0 !important;padding:14px 16px !important;border:1px solid var(--rd-line) !important;border-radius:14px !important;background:var(--rd-surface) !important;box-shadow:none !important}
+html:root:root:root:root body dialog.recruitment-dialog[open] .recruit-v2-track-side > h3{display:flex;align-items:center;gap:8px;margin:0 0 8px !important;font-size:var(--wu-rd-fs-sm,.875rem) !important;font-weight:700;color:var(--rd-text) !important}
+html:root:root:root:root body dialog.recruitment-dialog[open] .recruit-v2-track-side > h3 > i{color:var(--rd-accent) !important;font-size:1rem}
+html:root:root:root:root body dialog.recruitment-dialog[open] .recruit-v2-track-side :is(p,.recruit-v2-muted){margin:0 !important;font-size:var(--wu-rd-fs-sm,.875rem) !important;color:var(--rd-muted) !important}
+html:root:root:root:root body dialog.recruitment-dialog[open] .recruit-v2-track-side > :not(h3):not(p){display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 10px;padding:8px 0 !important;margin:0 !important;border:0 !important;border-top:1px solid var(--rd-line) !important;background:none !important;box-shadow:none !important;font-size:var(--wu-rd-fs-sm,.875rem)}
+html:root:root:root:root body dialog.recruitment-dialog[open] .recruit-v2-track-side > h3 + :not(p){border-top:0 !important;padding-top:0 !important}
+@media (max-width:767.98px){html:root:root:root:root body dialog.recruitment-dialog[open] .recruit-v2-tracker{grid-template-columns:1fr !important}}

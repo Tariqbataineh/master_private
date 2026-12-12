@@ -1,0 +1,114 @@
+@model Wusool.Web.Models.UserPages.UserPageViewModel
+@{ Layout = "~/Views/Shared/_UserLayout.cshtml"; }
+@section Head {
+<script src="/migration/public/incidents.js"></script><script src="/migration/frontend/boundary.js"></script><script src="/migration/frontend/shell.js"></script><script defer src="/migration/frontend/presentation-fixes.js"></script>
+  <meta charset="UTF-8">
+
+  <script src="../../assets/interaction-theme.js"></script>
+  <script src="../../assets/preferences.js"></script>
+
+  <meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  >
+
+  <meta
+    name="description"
+    content="Wusool User Portal — Manage your visits, appointments, and accessibility services."
+  >
+
+  <meta name="theme-color" content="#006653">
+
+  <title>My Reviews | Wusool</title>
+
+  <link
+    rel="preload"
+    href="../../assets/wusool/cairo.ttf"
+    as="font"
+    type="font/ttf"
+    crossorigin
+  >
+
+  <link
+    rel="stylesheet"
+    href="../../assets/vendor/bootstrap-icons/bootstrap-icons.css"
+  >
+
+  <link
+    rel="stylesheet"
+    href="../../assets/vendor/leaflet/leaflet.css"
+  >
+
+  <link
+    rel="stylesheet"
+    href="../../assets/wusool/styles.css"
+  >
+
+  <link
+    rel="stylesheet"
+    href="../../assets/preferences.css"
+  >
+
+  <script src="../../assets/api-config.js"></script>
+  <script src="../../assets/interaction-policy.js"></script>
+  
+  
+  <script src="../../assets/service-registry.js"></script>
+  
+  <script src="/migration/frontend/portal/mvc-http.js"></script>
+
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+
+  <script src="../../assets/recruitment-policy.js"></script>
+  <script src="../../assets/recruitment-meetings.js"></script>
+  
+  
+  
+  
+
+  <script src="../../assets/vendor/leaflet/leaflet.js"></script>
+  <script src="../../assets/vendor/qrcode.js"></script>
+
+  <script type="module" src="/migration/frontend/portal/app.js"></script>
+
+  <link
+    rel="stylesheet"
+    href="../../assets/theme-surfaces.css"
+  >
+
+  <link
+    rel="stylesheet"
+    href="../../assets/wusool/user-portal-repair.css"
+  >
+  <link rel="stylesheet" href="../../assets/wusool/unified-ui.css">
+@await Html.PartialAsync("~/Views/Shared/_Context.cshtml", Model)
+
+}
+
+
+  <a
+    class="skip-link"
+    href="#main-content"
+    data-wusool-en="Skip to main content"
+    data-wusool-ar="انتقل إلى المحتوى"
+  >
+    Skip to main content
+  </a>
+
+  <div id="app"></div>
+
+  <noscript>
+    Please enable JavaScript to use the Wusool User Portal.
+  </noscript>
+

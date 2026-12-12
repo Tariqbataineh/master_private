@@ -1,0 +1,483 @@
+﻿@model Wusool.Web.Models.AdminPages.AdminPageViewModel
+@{ Layout = "~/Views/Shared/_AdminLayout.cshtml"; ViewData["Unified"] = true; }
+@section PortalStyles {
+    <link rel="stylesheet" href="/admin/css/dashboard-reference.css" asp-append-version="true">
+    <link rel="stylesheet" href="/admin/css/management-reference.css" asp-append-version="true">
+}
+@section Head {
+<link rel="icon" href="/migration/admin/favicon.ico">
+<meta name="wusool-server-portal" content="Admin">
+<script src="../../assets/interaction-theme.js"></script>
+    <meta charset="UTF-8">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Organizations | Wusool</title>
+
+    <link
+        href="../../assets/vendor/bootstrap-5.3.8/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <link
+        href="../../assets/vendor/bootstrap-icons/bootstrap-icons.css"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="../css/admin-sidebar.css">
+    <link rel="stylesheet" href="../css/admin-common.css">
+    <link rel="stylesheet" href="../css/admin-organizations.css">
+<script src="../../assets/api-config.js"></script>
+<script src="../../assets/interaction-policy.js"></script>
+<script src="../../assets/location-service.js"></script>
+<script src="../../assets/branch-workflow.js"></script>
+<script src="../../assets/service-registry.js"></script>
+
+<script src="/migration/admin/mvc-http.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+<script src="/migration/management/validation.js"></script><script src="/migration/management/boundary.js"></script><script src="/migration/management/page-runtime.js"></script><script src="/migration/management/live.js"></script>
+
+
+
+
+
+
+<link rel="stylesheet" href="../../assets/interactions.css"/>
+<script src="../../assets/interaction-i18n.js"></script>
+<script defer src="../../assets/interactions.js"></script>
+<link rel="stylesheet" href="../../assets/form-surfaces.css"/>
+<link rel="stylesheet" href="../../assets/theme-surfaces.css"/>
+<link rel="stylesheet" href="../../assets/location-ui.css">
+<script src="../../assets/google-maps-loader.js"></script>
+<script src="../../assets/location-ui.js"></script>
+<link rel="stylesheet" href="../../assets/hours-approval.css">
+<script defer src="../../assets/hours-approval.js"></script>
+<link rel="stylesheet" href="../../assets/preferences.css">
+<script defer src="../../assets/preferences.js"></script>
+<link rel="stylesheet" href="../../assets/presentation.css">
+<link rel="stylesheet" href="../../assets/portal-refinement.css">
+@await Html.PartialAsync("_Design")
+<link rel="stylesheet" href="../../assets/wusool-dark-fix-v3.css" data-wusool-dark-fix="v3">
+
+<meta name="wusool-admin-razor" content="compiled">
+}
+
+
+<div class="admin-layout">
+
+    <div id="adminSidebarContainer"></div>
+
+    <main id="adminManagement" class="main-content" data-admin-reference="organizations">
+
+        <header class="page-header wu-management-hero">
+            <div class="container-fluid px-3 px-md-4 px-xl-5 py-4">
+
+                <div
+                    class="wu-management-intro"
+                >
+                    <div>
+                        <p class="page-label mb-2">
+                            MANAGEMENT
+                        </p>
+
+                        <h1 class="display-6 fw-bold mb-2">
+                            Organizations
+                        </h1>
+
+                        <p class="text-secondary mb-0">
+                            Create, edit, approve, suspend and manage organizations from one shared data source.
+                        </p>
+                    </div>
+
+
+<div class="wu-management-actions">
+                        <a class="btn btn-outline-primary" href="account-data-review.html">Review Account Data &amp; Approve Branches</a>
+                    <button
+                        type="button"
+                        class="btn btn-wusool"
+                        id="addOrganizationButton"
+                    >
+                        <i class="bi bi-plus-lg me-2"></i>
+                        Add Organization
+                    </button>
+                    </div>
+                </div>
+
+            </div>
+            <div class="wu-management-art" aria-hidden="true"></div>
+        </header>
+
+        <div class="container-fluid wu-management-body">
+
+            <section class="row g-3 mb-4" id="organizationStats"></section>
+
+            <article class="content-card">
+
+                <div class="toolbar mb-4">
+
+                    <div class="d-flex flex-wrap gap-2">
+
+                        <input
+                            type="search"
+                            class="form-control search-box"
+                            id="organizationSearch"
+                            placeholder="Search organizations..."
+                        >
+
+                        <select
+                            class="form-select filter-select"
+                            id="organizationStatusFilter"
+                        >
+                            <option value="">
+                                All Statuses
+                            </option>
+
+                            <option value="active">
+                                Active
+                            </option>
+
+                            <option value="pending">
+                                Pending
+                            </option>
+
+                            <option value="suspended">
+                                Suspended
+                            </option>
+
+                            <option value="rejected">
+                                Rejected
+                            </option>
+                        </select>
+                    </div>
+
+                    <span
+                        class="text-secondary"
+                        id="organizationCount"
+                    ></span>
+
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table align-middle">
+                        <thead>
+                            <tr>
+                                <th>Organization</th>
+                                <th>Type</th>
+                                <th>City</th>
+                                <th>Status</th>
+                                <th>Branches</th>
+                                <th>Updated</th>
+                                <th class="text-end">
+                                    Actions
+                                </th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="organizationsTableBody"></tbody>
+                    </table>
+                </div>
+
+            </article>
+
+        </div>
+
+    </main>
+</div>
+
+
+<!-- Add / Edit Modal -->
+<div
+    class="modal fade"
+    id="organizationModal"
+    tabindex="-1"
+    aria-hidden="true"
+>
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <div>
+                    <p class="page-label mb-1">
+                        ORGANIZATION
+                    </p>
+
+                    <h2
+                        class="modal-title h4 fw-bold"
+                        id="organizationModalTitle"
+                    >
+                        Add Organization
+                    </h2>
+                </div>
+
+                <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal"
+                    aria-label="Close"
+                ></button>
+            </div>
+
+            <form id="organizationForm" data-wu-confirm="Create this organization?" data-wu-confirm-ar="إنشاء هذه المنظمة؟" data-wu-confirm-title="Create organization" data-wu-confirm-title-ar="إنشاء منظمة" data-wu-confirm-ok="Create" data-wu-confirm-ok-ar="إنشاء" data-wu-confirm-danger="false">
+
+                <div class="modal-body">
+<div class="alert alert-danger" data-account-error role="alert" hidden></div>
+
+                    <input
+                        type="hidden"
+                        id="organizationId"
+                    >
+
+                    <div class="row g-3">
+
+                        <div class="col-12 col-md-8">
+                            <label
+                                class="form-label fw-semibold"
+                                for="organizationName"
+                            >
+                                Organization Name
+                            </label>
+
+                            <input
+                                class="form-control"
+                                id="organizationName"
+                               
+                             required minlength="2" maxlength="120">
+                        </div>
+
+                        <div class="col-12 col-md-4">
+                            <label
+                                class="form-label fw-semibold"
+                                for="organizationType"
+                            >
+                                Type
+                            </label>
+
+                            <select
+                                class="form-select"
+                                id="organizationType"
+                            >
+                                <option>Bank</option>
+                                <option>Government</option>
+                            </select>
+                        </div>
+
+                        <div class="col-12 col-md-6">
+                            <label
+                                class="form-label fw-semibold"
+                                for="organizationEmail"
+                            >
+                                Email
+                            </label>
+
+                            <input
+                                type="email"
+                                class="form-control"
+                                id="organizationEmail"
+                             required maxlength="254">
+                        </div>
+
+                        <div class="col-12 col-md-6">
+                            <label
+                                class="form-label fw-semibold"
+                                for="organizationPhone"
+                            >
+                                Phone
+                            </label>
+
+                            <input
+                                class="form-control"
+                                id="organizationPhone"
+                             required maxlength="24">
+                        </div>
+
+                        <div class="col-12 col-md-6">
+                            <label
+                                class="form-label fw-semibold"
+                                for="organizationCity"
+                            >
+                                City
+                            </label>
+
+                            <input
+                                class="form-control"
+                                id="organizationCity"
+                                value="Amman"
+                             required minlength="2" maxlength="80">
+                        </div>
+
+                        <div class="col-12 col-md-6">
+                            <label
+                                class="form-label fw-semibold"
+                                for="organizationStatus"
+                            >
+                                Status
+                            </label>
+
+                            <select
+                                class="form-select"
+                                id="organizationStatus"
+                            >
+                                <option value="active">
+                                    Active
+                                </option>
+
+                                <option value="pending">
+                                    Pending
+                                </option>
+
+                                <option value="suspended">
+                                    Suspended
+                                </option>
+
+                                <option value="rejected">
+                                    Rejected
+                                </option>
+                            </select>
+                        </div>
+
+                        <div class="col-12">
+                            <label
+                                class="form-label fw-semibold"
+                                for="organizationAddress"
+                            >
+                                Address
+                            </label>
+
+                            <input
+                                class="form-control"
+                                id="organizationAddress"
+                             required minlength="3" maxlength="250">
+                        </div>
+
+                        <div class="col-12">
+                            <label
+                                class="form-label fw-semibold"
+                                for="organizationWebsite"
+                            >
+                                Website
+                            </label>
+
+                            <input
+                                class="form-control"
+                                id="organizationWebsite"
+                             maxlength="250">
+                        </div>
+
+                        <div class="col-12">
+                            <label
+                                class="form-label fw-semibold"
+                                for="organizationNotes"
+                            >
+                                Admin Notes
+                            </label>
+
+                            <textarea
+                                class="form-control"
+                                rows="4"
+                                id="organizationNotes"
+                             maxlength="1000"></textarea>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="modal-footer">
+                    <button
+                        type="button"
+                        class="btn btn-outline-secondary"
+                        data-bs-dismiss="modal"
+                    >
+                        Cancel
+                    </button>
+
+                    <button
+                        type="submit"
+                        id="saveOrganizationButton"
+                        class="btn btn-wusool"
+                    >
+                        Create Organization
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+</div>
+
+
+<!-- Details Modal -->
+<div
+    class="modal fade"
+    id="organizationDetailsModal"
+    tabindex="-1"
+    aria-hidden="true"
+>
+    <div class="modal-dialog modal-xl modal-dialog-scrollable">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <div>
+                    <p class="page-label mb-1">
+                        360° VIEW
+                    </p>
+
+                    <h2
+                        class="modal-title h4 fw-bold"
+                        id="organizationDetailsTitle"
+                    ></h2>
+                </div>
+
+                <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal"
+                ></button>
+            </div>
+
+            <div
+                class="modal-body"
+                id="organizationDetailsContent"
+            ></div>
+
+        </div>
+    </div>
+</div>
+
+
+<script src="../../assets/vendor/bootstrap-5.3.8/bootstrap.bundle.min.js"></script>
+
+
+
+    <script src="/migration/management/admin-core.js"></script>
+<script src="/migration/management/admin-sidebar.js"></script>
+<script src="/migration/management/admin-organizations.js"></script>
+<script src="/migration/admin/organization-account-invitations.js"></script>
+
+    
+    
+    
+    
+    
+<script src="/migration/management/location-runtime.js"></script>
+
+<!-- Registration requests are rendered inside Organizations table. -->
+

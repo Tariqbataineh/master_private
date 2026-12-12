@@ -1,0 +1,1083 @@
+/* Shared reference styling for the signed-in visitor portal. */
+html.wusool-glass[data-wusool-color-mode="light"] {
+  --wh-page: #f1f7fc;
+  --wh-page-2: #eaf5fa;
+  --wh-text: #112b3d;
+  --wh-muted: #40576b;
+  --wh-accent: #087652;
+  --wh-border: #cddfea;
+  --wh-surface: linear-gradient(155deg, #fff, #f5f9fc);
+  --wh-glow: 0 5px 14px #12384a15;
+  background: linear-gradient(180deg, var(--wh-page-2), var(--wh-page) 55%);
+}
+
+html.wusool-glass body .header .main-nav a[aria-current="page"] {
+  background: color-mix(in srgb, var(--wh-accent) 16%, transparent);
+  border-radius: 999px;
+}
+html.wusool-glass body .header .main-nav a[aria-current="page"]::after {
+  inset-inline: 18%;
+  bottom: 0;
+  box-shadow: none;
+}
+
+html.wusool-glass body .app-shell { container-type: inline-size; }
+html.wusool-glass body #main-content:not(.home-page) .glass-hero {
+  width: auto;
+  margin-inline: calc(50% - 50cqw) !important;
+  min-height: clamp(174px, 15vw, 228px);
+}
+html.wusool-glass[data-wusool-color-mode="light"] body #main-content:not(.home-page) .glass-hero {
+  background: radial-gradient(ellipse at 64% 110%, #7cddcb, transparent 54%), linear-gradient(155deg, #f3f9fd, #d9eff8);
+  border-bottom-color: #b7dfdf;
+  box-shadow: 0 6px 18px #163e5312;
+}
+html.wusool-glass[data-wusool-color-mode="light"] body #main-content:not(.home-page) .glass-hero h1 {
+  color: var(--wh-text) !important;
+  text-shadow: none;
+}
+html.wusool-glass[data-wusool-color-mode="light"] body #main-content:not(.home-page) .glass-hero p { color: var(--wh-muted) !important; }
+html.wusool-glass body #main-content:not(.home-page) .glass-hero-copy {
+  max-width: min(44rem, 56%);
+  border-inline-start-color: var(--wh-accent);
+}
+html.wusool-glass body #main-content:not(.home-page) .glass-hero::before {
+  inset: auto -8% -31% 18%;
+  height: 61%;
+  border-radius: 50% 58% 0 0;
+  background: color-mix(in srgb, var(--wh-accent) 16%, transparent);
+  filter: none;
+  transform: rotate(-4deg);
+  pointer-events: none;
+}
+html[dir="rtl"].wusool-glass body #main-content:not(.home-page) .glass-hero::before { transform: scaleX(-1) rotate(-4deg); }
+
+html.wusool-glass body #main-content:not(.home-page) .profile-menu > a.active,
+html.wusool-glass body #main-content:not(.home-page) .career-tabs .tabs button:is(.active, [aria-selected="true"]),
+html.wusool-glass body #main-content:not(.home-page) .glass-hero .glass-cta {
+  background: linear-gradient(145deg, #00896a, #04594d) !important;
+  color: #fff !important;
+}
+html.wusool-glass body #main-content:not(.home-page) .career-tabs .tabs {
+  display: grid !important;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px !important;
+}
+html.wusool-glass body #main-content:not(.home-page) .career-tabs .tabs button {
+  min-width: 0;
+  min-height: 52px;
+  white-space: normal;
+}
+html.wusool-glass[data-wusool-color-mode="light"] body #main-content:not(.home-page)
+  :is(.institution-card, .service-card, .booking-row, .map-side, .career-card, .hp-page .panel, .profile-layout .panel) {
+  box-shadow: var(--wh-glow) !important;
+  border-color: var(--wh-border) !important;
+  background: var(--wh-surface) !important;
+}
+html.wusool-glass[data-wusool-color-mode="light"] body #main-content:not(.home-page) .institution-grid .institution-copy p {
+  display: -webkit-box !important;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+@media (min-width: 1200px) {
+  html.wusool-glass[data-wusool-color-mode="light"] body #main-content:not(.home-page) .institution-grid:has(> .institution-card) {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  html.wusool-glass body #main-content:not(.home-page) .service-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (max-width: 800px) {
+  html.wusool-glass body #main-content:not(.home-page) .career-tabs .tabs {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 120px), 1fr));
+  }
+  html.wusool-glass body #main-content:not(.home-page) .glass-hero-copy { max-width: 100%; }
+  html.wusool-glass body #main-content:not(.home-page) .glass-hero-art { opacity: .44; }
+}
+
+
+/* The signed-in home uses the same light surfaces and jade accent. */
+html.wusool-home[data-wusool-color-mode="light"] body main.home-page .wh-hero {
+  min-height: clamp(340px, 26vw, 430px);
+  padding-block: clamp(24px, 3vw, 52px);
+  background: linear-gradient(115deg, #f8fcfd 18%, #dceef6 75%);
+}
+html.wusool-home[data-wusool-color-mode="light"] body main#main-content.home-page .wh-hero h1 {
+  color: var(--wh-text) !important;
+  text-shadow: none;
+  border: 0;
+  padding-inline-start: 0;
+  max-width: 17ch;
+}
+html.wusool-home[data-wusool-color-mode="light"] body main.home-page .wh-hero p {
+  color: var(--wh-muted);
+  text-shadow: none;
+}
+html.wusool-home[data-wusool-color-mode="light"] body main.home-page .wh-search {
+  background: #fff;
+  border-color: var(--wh-border);
+  box-shadow: var(--wh-glow);
+  color: var(--wh-text);
+}
+html.wusool-home[data-wusool-color-mode="light"] body main.home-page .wh-search input {
+  color: var(--wh-text);
+}
+html.wusool-home[data-wusool-color-mode="light"] body main.home-page .wh-search input::placeholder {
+  color: var(--wh-muted);
+}
+html.wusool-home[data-wusool-color-mode="light"] body main.home-page .wh-search button {
+  background: linear-gradient(145deg, #00896a, #04594d);
+  color: #fff;
+}
+html.wusool-home[data-wusool-color-mode="light"] body main.home-page :is(.wh-category, .wh-card, .wh-shortcuts a) {
+  background: var(--wh-surface);
+  box-shadow: var(--wh-glow);
+  border-color: var(--wh-border);
+}
+
+@media (max-width: 700px) {
+  html.wusool-home[data-wusool-color-mode="light"] body main.home-page .wh-hero {
+    padding-block-start: 168px;
+    min-height: 0;
+  }
+  html.wusool-home[data-wusool-color-mode="light"] body main.home-page .wh-hero-photo { width: 100%; }
+  html.wusool-home[data-wusool-color-mode="light"] body main.home-page .wh-hero::after {
+    background: linear-gradient(180deg, transparent 14%, #eef8fbd9 48%, #f1f7fc 78%);
+  }
+}
+
+html.wusool-home body main#main-content.home-page .wh-hero h1 em {
+  color: var(--wh-accent);
+  font-style: normal;
+}
+html.wusool-glass body #main-content:not(.home-page) .category-chips .chip i {
+  color: var(--wh-accent);
+  margin-inline-end: .4em;
+}
+html.wusool-glass body #main-content:not(.home-page) .directory-service .service-head {
+  display: grid;
+  padding-inline-end: 0;
+}
+html.wusool-glass body #main-content:not(.home-page) .directory-service .service-illustration {
+  width: 100%;
+  height: 100px;
+  border-radius: 12px;
+  margin: 0;
+  background: radial-gradient(ellipse at 50% 95%, #0aa58c33, transparent 70%);
+}
+html.wusool-glass body #main-content:not(.home-page) .directory-service .service-illustration svg {
+  width: 42px;
+  height: 42px;
+}
+
+/* Crops contain the decorative artwork only. Titles, buttons and lists are live UI. */
+html.wusool-glass body #main-content:not(.home-page) .glass-hero-reference .glass-hero-art {
+  width: 61%;
+  object-fit: cover;
+  object-position: right center;
+  mask-image: linear-gradient(to right, transparent, #000 23%);
+}
+html.wusool-glass[dir="rtl"] body #main-content:not(.home-page) .glass-hero-reference .glass-hero-art {
+  transform: none;
+  mask-image: linear-gradient(to left, transparent, #000 23%);
+}
+html.wusool-glass[data-wusool-color-mode="dark"] body #main-content:not(.home-page) .glass-hero-reference .glass-hero-art {
+  filter: brightness(.68) saturate(.9);
+}
+html.wusool-glass body #main-content:not(.home-page) .glass-hero-reference:has(.glass-hero-actions) .glass-hero-art {
+  width: 45%;
+  inset-inline-end: 14%;
+  object-fit: contain;
+  object-position: center bottom;
+  mask-image: linear-gradient(to right, transparent, #000 19%, #000 84%, transparent);
+}
+html.wusool-glass body #main-content:has([data-ptab="access"]:not([hidden])) .glass-hero-reference img {
+  content: url("./reference-art/profile-access.jpg");
+}
+html.wusool-glass body #main-content:has([data-ptab="favorites"]:not([hidden])) .glass-hero-reference img {
+  content: url("./reference-art/profile-favorites.jpg");
+}
+html.wusool-glass body #main-content:has([data-ptab="display"]:not([hidden])) .glass-hero-reference img {
+  content: url("./reference-art/profile-display.jpg");
+}
+html.wusool-glass body #main-content .hp-contact-art {
+  display: block;
+  width: min(100%, 300px);
+  height: auto;
+  margin: 0 auto 12px;
+  border-radius: 16px;
+}
+html.wusool-glass body #main-content #career-results > .empty-state {
+  grid-column: 1 / -1;
+  text-align: center;
+}
+html.wusool-glass body #main-content #career-results > .empty-state::before {
+  content: "";
+  display: block;
+  width: min(100%, 410px);
+  aspect-ratio: 422 / 157;
+  margin: 0 auto 12px;
+  background: url("./reference-art/career-empty.jpg") center / contain no-repeat;
+  border-radius: 16px;
+}
+html.wusool-glass[data-wusool-color-mode="dark"] body #main-content :is(.hp-contact-art, #career-results > .empty-state::before) {
+  filter: brightness(.7);
+}
+@media (max-width: 800px) {
+  html.wusool-glass body #main-content:not(.home-page) .glass-hero-reference .glass-hero-art {
+    width: 100%;
+    inset-inline-end: 0;
+    mask-image: linear-gradient(#000, transparent 91%);
+  }
+}
+
+html.wusool-glass body #main-content:not(.home-page) .directory-service .service-illustration img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: inherit;
+}
+html.wusool-glass[data-wusool-color-mode="dark"] body #main-content .directory-service .service-illustration img {
+  filter: brightness(.7);
+}
+
+.institution-view-switch {
+  display: inline-flex;
+  flex: 0 0 auto;
+  padding: 3px;
+  border: 1px solid var(--wh-border);
+  background: var(--wh-surface);
+  border-radius: 999px;
+}
+.institution-view-switch button {
+  inline-size: 42px;
+  block-size: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--wh-text);
+}
+.institution-view-switch button[aria-pressed="true"] {
+  color: #fff;
+  background: #087652;
+}
+html.wusool-glass body #main-content:not(.home-page) #institution-results[data-view="list"] {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+html.wusool-glass body #main-content:not(.home-page) #booking-results > .booking-row > .booking-thumbnail {
+  width: 100% !important;
+  height: 86px !important;
+  object-fit: cover;
+}
+@media (min-width: 1200px) {
+  html.wusool-glass body #main-content:not(.home-page) #booking-results > .booking-row:has(.booking-thumbnail) {
+    grid-template-columns: 86px minmax(0, 1fr) auto;
+  }
+}
+
+.hp-step-art {
+  display: block;
+  width: min(100%, 112px);
+  height: 72px;
+  object-fit: contain;
+  border-radius: 12px;
+  margin-inline: auto;
+}
+html.wusool-glass[data-wusool-color-mode="dark"] .hp-step-art { filter: brightness(.7); }
+
+/* Keep the full illustration visible and give the live heading its own column. */
+html.wusool-glass body #main-content:not(.home-page) .glass-hero-reference {
+  --hero-art-width: 61%;
+  --hero-height: clamp(155px, 12.1vw, 230px);
+  min-height: var(--hero-height);
+  padding-inline: clamp(22px, 7vw, 168px);
+}
+html.wusool-glass body[data-page="institutions"] #main-content .glass-hero-reference {
+  --hero-art-width: 63%;
+  --hero-height: clamp(190px, 17.9vw, 330px);
+}
+html.wusool-glass body[data-page="user-profile"] #main-content .glass-hero-reference {
+  --hero-art-width: 47%;
+  --hero-height: clamp(146px, 10.2vw, 200px);
+}
+html.wusool-glass body #main-content:not(.home-page) .glass-hero-reference .glass-hero-copy {
+  width: 43%;
+  max-width: 640px;
+  padding-inline-start: clamp(12px, 1.4vw, 24px);
+  border-inline-start-width: 6px;
+}
+html.wusool-glass body #main-content:not(.home-page) .glass-hero-reference h1 {
+  font-size: clamp(1.85rem, 3vw, 3.2rem) !important;
+  line-height: 1.08;
+  margin-block-end: 8px !important;
+}
+html.wusool-glass body #main-content:not(.home-page) .glass-hero-reference .glass-hero-art {
+  width: var(--hero-art-width);
+  max-width: none;
+  object-fit: contain;
+  object-position: right bottom;
+  opacity: 1;
+  mask-image: linear-gradient(to right, transparent, #000 9%);
+}
+html.wusool-glass[dir="rtl"] body #main-content:not(.home-page) .glass-hero-reference .glass-hero-art {
+  object-position: left bottom;
+  mask-image: linear-gradient(to left, transparent, #000 9%);
+}
+html.wusool-glass[data-wusool-color-mode="dark"] body #main-content:not(.home-page) .glass-hero-reference .glass-hero-art {
+  filter: brightness(.88) saturate(1.03);
+}
+html.wusool-glass body #main-content:not(.home-page) .glass-hero-reference:has(.glass-hero-actions) .glass-hero-art {
+  width: 38%;
+  inset-inline-end: 23%;
+  object-position: center bottom;
+  mask-image: linear-gradient(to right, transparent, #000 9%, #000 93%, transparent);
+}
+html.wusool-glass body #main-content:not(.home-page) .glass-hero-reference:has(.glass-hero-actions) .glass-hero-copy {
+  width: 39%;
+}
+html.wusool-home body #main-content.home-page .wh-hero {
+  --wh-side: max(clamp(20px, 7vw, 170px), calc((100% - 1550px) / 2));
+}
+html.wusool-home[data-wusool-color-mode="light"] body #main-content.home-page .wh-hero {
+  min-height: clamp(330px, 24vw, 460px);
+}
+html.wusool-home body #main-content.home-page .wh-hero-photo {
+  width: 59%;
+  opacity: 1;
+  object-position: right center;
+  mask-image: linear-gradient(to right, transparent, #000 10%);
+}
+html.wusool-home[dir="rtl"] body #main-content.home-page .wh-hero-photo {
+  transform: none;
+  object-position: left center;
+  mask-image: linear-gradient(to left, transparent, #000 10%);
+}
+html.wusool-home[data-wusool-color-mode="light"] body #main-content.home-page .wh-hero::after {
+  background: linear-gradient(180deg, transparent 86%, #f1f7fc 100%);
+}
+html.wusool-home body #main-content.home-page .wh-hero h1 {
+  font-size: clamp(2.05rem, 3.1vw, 3.55rem) !important;
+}
+@media (max-width: 800px) {
+  html.wusool-glass body #main-content:not(.home-page) .glass-hero-reference {
+    display: grid;
+    align-content: start;
+    justify-content: stretch;
+    padding: 20px var(--wh-gutter) 0;
+    gap: 12px;
+  }
+  html.wusool-glass body #main-content:not(.home-page) .glass-hero-reference::after { content: none; }
+  html.wusool-glass body #main-content:not(.home-page) .glass-hero-reference .glass-hero-copy {
+    width: 100%;
+    grid-row: 1;
+  }
+  html.wusool-glass body #main-content:not(.home-page) .glass-hero-reference .glass-hero-actions { grid-row: 2; }
+  html.wusool-glass body #main-content:not(.home-page) .glass-hero-reference .glass-hero-art {
+    position: static;
+    width: 100%;
+    height: clamp(100px, 27vw, 170px);
+    object-position: center bottom;
+    mask-image: none;
+    grid-row: 3;
+  }
+  html.wusool-home body #main-content.home-page .wh-hero-photo {
+    width: 100%;
+    height: 180px;
+    object-position: center;
+    mask-image: linear-gradient(#000 76%, transparent);
+  }
+  html.wusool-home[data-wusool-color-mode="light"] body #main-content.home-page .wh-hero {
+    min-height: 0;
+    padding-block-start: 176px;
+  }
+}
+
+/* Keep depth cues in the source artwork visible at each banner size. */
+html.wusool-glass body #main-content:not(.home-page) .glass-hero-reference::before {
+  z-index: -2;
+  background: radial-gradient(ellipse at 70% 56%, #058e8330, transparent 68%);
+}
+html.wusool-glass body #main-content:not(.home-page) .glass-hero-reference .glass-hero-art {
+  filter: saturate(1.09) contrast(1.045);
+  mask-image: linear-gradient(to right, transparent, #000 6%);
+}
+html.wusool-glass[dir="rtl"] body #main-content:not(.home-page) .glass-hero-reference .glass-hero-art {
+  mask-image: linear-gradient(to left, transparent, #000 6%);
+}
+html.wusool-glass[data-wusool-color-mode="dark"] body #main-content:not(.home-page) .glass-hero-reference .glass-hero-art {
+  filter: brightness(.94) saturate(1.09) contrast(1.045);
+}
+html.wusool-glass body:is([data-page="user-profile"], [data-page="help-support"]) #main-content .glass-hero-reference {
+  --hero-height: clamp(168px, 11.8vw, 220px);
+  --hero-art-width: 54%;
+}
+@media (min-width: 801px) {
+  html.wusool-glass body:is([data-page="my-visits"], [data-page="my-tickets"]) #main-content:not(.home-page) .glass-hero-reference:has(.glass-hero-actions) .glass-hero-art {
+    width: 42%;
+    inset-inline-end: 17%;
+    mask-image: linear-gradient(to right, transparent, #000 7%, #000 94%, transparent);
+  }
+  html.wusool-glass body[data-page="recruitment"] #main-content:not(.home-page) .glass-hero-reference:has(.glass-hero-actions) .glass-hero-art {
+    width: 48%;
+    inset-inline-end: 13%;
+    mask-image: linear-gradient(to right, transparent, #000 7%, #000 94%, transparent);
+  }
+}
+@media (max-width: 800px) {
+  html.wusool-glass body #main-content:not(.home-page) .glass-hero-reference .glass-hero-art,
+  html.wusool-glass[dir="rtl"] body #main-content:not(.home-page) .glass-hero-reference .glass-hero-art,
+  html.wusool-glass body #main-content:not(.home-page) .glass-hero-reference:has(.glass-hero-actions) .glass-hero-art {
+    width: 100%;
+    height: clamp(120px, 31vw, 195px);
+    mask-image: none;
+  }
+  html.wusool-glass body #main-content:not(.home-page) .glass-hero-reference:has(.glass-hero-actions) .glass-hero-copy {
+    width: 100%;
+  }
+}
+
+/* Recruitment grids, controls and cards use the same surfaces and action color. */
+html.wusool-glass body[data-page="recruitment"] #main-content:not(.home-page) {
+  --career-action: #086554;
+  --career-action-hover: #064b40;
+  --career-accent: #08785f;
+  --career-tint: color-mix(in srgb, var(--career-accent) 12%, transparent);
+  --career-divider: color-mix(in srgb, var(--wh-text) 12%, transparent);
+}
+html.wusool-glass[data-wusool-color-mode="dark"] body[data-page="recruitment"] #main-content:not(.home-page) {
+  --career-accent: #7ee4c7;
+}
+
+html.wusool-glass body[data-page="recruitment"] #main-content:not(.home-page) .career-tabs .tabs {
+  gap: 6px !important;
+  padding: 6px !important;
+  background: var(--wh-surface) !important;
+  border: 1px solid var(--career-divider) !important;
+  border-radius: 16px !important;
+}
+html.wusool-glass body[data-page="recruitment"] #main-content:not(.home-page) .career-tabs .tabs button {
+  min-height: 44px;
+  border-radius: 11px !important;
+}
+html.wusool-glass body[data-page="recruitment"] #main-content:not(.home-page) .career-tabs .tabs button:is(.active, [aria-selected="true"]) {
+  background: var(--career-action) !important;
+  box-shadow: none !important;
+}
+html.wusool-glass body[data-page="recruitment"] #main-content:not(.home-page) .career-toolbar {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+}
+html.wusool-glass body[data-page="recruitment"] #main-content:not(.home-page) .career-toolbar .career-search {
+  min-width: 0;
+}
+
+html.wusool-glass body[data-page="recruitment"] #main-content:not(.home-page) .career-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 16px !important;
+  align-items: stretch;
+}
+html.wusool-glass body[data-page="recruitment"] #main-content:not(.home-page) .career-card {
+  --k1: var(--career-accent);
+  --k2: var(--career-accent);
+  --kbg: var(--career-tint);
+  min-width: 0;
+  min-height: 0;
+  gap: 11px;
+  padding: 20px !important;
+  border: 1px solid var(--career-divider) !important;
+  border-radius: 17px !important;
+  background: var(--wh-surface) !important;
+  box-shadow: 0 4px 12px #142f4210 !important;
+  overflow-wrap: anywhere;
+}
+html.wusool-glass body[data-page="recruitment"] #main-content:not(.home-page) .career-card::before {
+  height: 3px;
+  background: var(--career-accent);
+}
+html.wusool-glass body[data-page="recruitment"] #main-content:not(.home-page) .career-card::after { content: none !important; }
+html.wusool-glass body[data-page="recruitment"] #main-content:not(.home-page) .career-card:is(:hover, :focus-within) {
+  transform: none;
+  border-color: var(--career-accent) !important;
+  box-shadow: var(--wh-glow) !important;
+}
+html.wusool-glass body[data-page="recruitment"] #main-content:not(.home-page) .career-card > h2 {
+  order: -2;
+  margin: 0 !important;
+}
+html.wusool-glass body[data-page="recruitment"] #main-content:not(.home-page) .career-card > .career-org { order: -1; }
+html.wusool-glass body[data-page="recruitment"] #main-content:not(.home-page) .career-card .career-card-head {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  column-gap: 10px;
+  row-gap: 6px;
+}
+html.wusool-glass body[data-page="recruitment"] #main-content:not(.home-page) .career-card .career-card-head > .badge {
+  white-space: normal;
+  color: var(--career-accent) !important;
+}
+html.wusool-glass body[data-page="recruitment"] #main-content:not(.home-page) .career-card .career-card-head small {
+  padding-inline: 0;
+  background: none;
+}
+html.wusool-glass body[data-page="recruitment"] #main-content:not(.home-page) .career-card .career-card-head small:empty { display: none; }
+html.wusool-glass body[data-page="recruitment"] #main-content:not(.home-page) .career-card .career-body {
+  gap: 0;
+  margin: 0 0 5px;
+  border-block-start: 1px solid var(--career-divider);
+}
+html.wusool-glass body[data-page="recruitment"] #main-content:not(.home-page) .career-card .career-body > :is(p, small) {
+  padding: 9px 0;
+  border: 0;
+  border-block-end: 1px solid var(--career-divider);
+  border-radius: 0;
+  background: none !important;
+}
+html.wusool-glass body[data-page="recruitment"] #main-content:not(.home-page) .career-card > .btn {
+  width: 100% !important;
+  min-height: 44px;
+  height: auto;
+  padding-block: 9px;
+  border-radius: 10px !important;
+  color: #fff !important;
+  background: var(--career-action) !important;
+  box-shadow: none !important;
+}
+html.wusool-glass body[data-page="recruitment"] #main-content:not(.home-page) .career-card > .btn:hover {
+  background: var(--career-action-hover) !important;
+  transform: none;
+}
+
+@media (max-width: 1020px) {
+  html.wusool-glass body[data-page="recruitment"] #main-content:not(.home-page) .career-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+@media (max-width: 600px) {
+  html.wusool-glass body[data-page="recruitment"] #main-content:not(.home-page) :is(.career-grid, .career-toolbar) {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
+
+/* Recruitment cards follow the reference's status, identity and facts hierarchy. */
+html.wusool-glass body[data-page="recruitment"] #main-content:not(.home-page) .career-card {
+  gap: 16px;
+  padding: clamp(18px, 2vw, 26px) !important;
+  border-radius: 22px !important;
+  background: var(--wh-surface-solid) !important;
+}
+html.wusool-glass body[data-page="recruitment"] #main-content:not(.home-page) .career-card::before { content: none; }
+html.wusool-glass body[data-page="recruitment"] #main-content:not(.home-page) .career-card-identity {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  align-items: center;
+  gap: 13px;
+}
+html.wusool-glass body[data-page="recruitment"] #main-content:not(.home-page) .career-card-icon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: linear-gradient(140deg, var(--c-14b8a6), var(--career-action));
+  color: #fff;
+  font-size: 1.25rem;
+}
+html.wusool-glass body[data-page="recruitment"] #main-content:not(.home-page) .career-card-identity h2 { margin: 0 !important; }
+html.wusool-glass body[data-page="recruitment"] #main-content:not(.home-page) .career-card-identity .career-org { margin-block-start: 4px !important; }
+html.wusool-glass body[data-page="recruitment"] #main-content:not(.home-page) .career-card-facts {
+  margin: 0;
+  padding: 13px 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 92px), 1fr));
+  gap: 12px;
+  border-block: 1px solid var(--career-divider);
+}
+html.wusool-glass body[data-page="recruitment"] #main-content:not(.home-page) .career-card-facts dt {
+  color: var(--wh-muted);
+  font-size: .74rem;
+  font-weight: 700;
+}
+html.wusool-glass body[data-page="recruitment"] #main-content:not(.home-page) .career-card-facts dd {
+  margin: 4px 0 0;
+  color: var(--wh-text);
+  font-weight: 700;
+}
+html.wusool-glass[data-wusool-color-mode="light"] body[data-page="recruitment"] #main-content:not(.home-page) .career-card .career-card-head > .badge {
+  background: var(--career-tint) !important;
+  color: var(--career-accent) !important;
+  border-color: transparent !important;
+}
+html.wusool-glass[data-wusool-color-mode="light"] body[data-page="recruitment"] #main-content:not(.home-page) .career-card .career-card-head > .badge::before { content: none; }
+html.wusool-glass body[data-page="recruitment"] #main-content:not(.home-page) .career-card > .btn {
+  background: var(--career-action) !important;
+}
+html.wusool-glass body[data-page="recruitment"] #main-content:not(.home-page) .career-card > .btn:hover {
+  background: var(--career-action-hover) !important;
+}
+html.wusool-glass body[data-page="recruitment"] #main-content:not(.home-page) .career-card-facts + .career-body { border-block-start: 0; }
+
+/* Match booking cards to recruitment's status, identity, and action layout. */
+html.wusool-glass body #main-content:not(.home-page) #booking-results > .booking-row {
+  grid-template-columns: 72px minmax(0, 1fr);
+  grid-template-areas: "status status" "logo main" "actions actions";
+  grid-template-rows: auto 1fr auto;
+  gap: 12px;
+  padding: 20px !important;
+  border: 1px solid var(--wh-border) !important;
+  border-radius: 22px !important;
+  background: var(--wh-surface-solid) !important;
+  box-shadow: var(--wh-glow) !important;
+}
+html.wusool-glass body #main-content:not(.home-page) #booking-results > .booking-row::before { content: none; }
+html.wusool-glass body #main-content:not(.home-page) #booking-results > .booking-row > .booking-thumbnail {
+  width: 72px !important;
+  height: 72px !important;
+  border-radius: 14px !important;
+  background: var(--wh-surface);
+}
+html.wusool-glass body #main-content:not(.home-page) #booking-results > .booking-row > .badge {
+  grid-column: auto;
+  justify-self: start;
+}
+html.wusool-glass body #main-content:not(.home-page) #booking-results > .booking-row .row-actions {
+  grid-column: auto;
+  flex-wrap: wrap;
+  border-top-style: solid;
+}
+html.wusool-glass body #main-content:not(.home-page) #booking-results > .booking-row .row-actions > .btn.soft {
+  background: #086554 !important;
+  color: #fff !important;
+  box-shadow: none !important;
+}
+html.wusool-glass body #main-content:not(.home-page) #booking-results > .booking-row .row-actions > .btn.soft:hover {
+  background: #064b40 !important;
+}
+#booking-pagination:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 9px;
+  margin-block-start: 20px;
+}
+#booking-pagination button {
+  min-inline-size: 42px;
+  block-size: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--wh-border);
+  background: var(--wh-surface-solid);
+  color: var(--wh-text);
+  font-weight: 700;
+}
+#booking-pagination button[aria-current="page"] {
+  color: #fff;
+  background: #086554;
+}
+
+/* The action row spans both booking card columns. */
+html.wusool-glass body #main-content:not(.home-page) #booking-results > .booking-row > .row-actions {
+  grid-area: actions;
+  grid-column: 1 / -1;
+  justify-self: stretch;
+  align-self: end;
+  width: 100%;
+  gap: 8px;
+  padding-top: 12px;
+}
+html.wusool-glass body #main-content:not(.home-page) #booking-results > .booking-row > .row-actions > .btn {
+  flex: 1 1 125px;
+  min-height: 42px;
+  height: auto;
+  padding: 8px 12px;
+  justify-content: center;
+  white-space: normal;
+  text-align: center;
+  border-radius: 10px !important;
+}
+html.wusool-glass body #main-content:not(.home-page) #booking-results > .booking-row > .row-actions > .btn.primary {
+  color: #086554 !important;
+  background: #e0f4ee !important;
+  border: 1px solid #a9d8cb !important;
+  box-shadow: none !important;
+}
+html.wusool-glass body #main-content:not(.home-page) #booking-results > .booking-row > .row-actions > .row-menu {
+  flex: 0 0 42px;
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--wh-border) !important;
+}
+html.wusool-glass body:is([data-page="plan-visit"], [data-page="reschedule-visit"]) #main-content .glass-hero-reference {
+  --hero-art-width: 49%;
+  --hero-height: clamp(180px, 13vw, 240px);
+}
+html.wusool-glass body:is([data-page="plan-visit"], [data-page="reschedule-visit"]) #main-content .glass-hero-reference .glass-hero-art {
+  object-position: center bottom;
+}
+
+/* The same artwork also covers appointment pages already open with a cached module. */
+html.wusool-glass body:is([data-page="plan-visit"], [data-page="reschedule-visit"]) #main-content:not(.home-page) .glass-hero-art {
+  content: url("./reference-art/my-visits.jpg");
+  width: 49%;
+  object-fit: contain;
+  object-position: center bottom;
+  opacity: 1;
+  mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent);
+}
+@media (max-width: 800px) {
+  html.wusool-glass body:is([data-page="plan-visit"], [data-page="reschedule-visit"]) #main-content:not(.home-page) .glass-hero {
+    display: grid;
+    align-content: start;
+    justify-content: stretch;
+    padding: 20px var(--wh-gutter) 0;
+    gap: 12px;
+  }
+  html.wusool-glass body:is([data-page="plan-visit"], [data-page="reschedule-visit"]) #main-content:not(.home-page) .glass-hero::after { content: none; }
+  html.wusool-glass body:is([data-page="plan-visit"], [data-page="reschedule-visit"]) #main-content:not(.home-page) .glass-hero-copy { grid-row: 1; }
+  html.wusool-glass body:is([data-page="plan-visit"], [data-page="reschedule-visit"]) #main-content:not(.home-page) .glass-hero-art {
+    position: static;
+    grid-row: 2;
+    width: 100%;
+    height: clamp(116px, 30vw, 180px);
+    mask-image: none;
+  }
+}
+
+/* Signed-in home hero: keep the person in the wheelchair fully visible and sharp.
+   The photo was anchored right (cropping him at the left edge) and its 10% fade sat on him.
+   Anchor it left instead (the right edge crops trees/sky), and keep only a thin soft edge. */
+@media (min-width: 801px) {
+  html.wusool-home body #main-content.home-page .wh-hero-photo {
+    object-position: left center;
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 28px);
+    mask-image: linear-gradient(to right, transparent 0, #000 28px);
+    opacity: 1;
+    filter: none;
+  }
+  html.wusool-home[dir="rtl"] body #main-content.home-page .wh-hero-photo {
+    object-position: left center;
+    -webkit-mask-image: linear-gradient(to left, transparent 0, #000 28px);
+    mask-image: linear-gradient(to left, transparent 0, #000 28px);
+  }
+}
+
+/* ======================= Booking status pills (user portal) =======================
+   One clear, solid-tinted pill per status with a colour dot: no glow, never narrower than its label.
+   Each status has its own hue so the list can be scanned at a glance (light and dark). */
+html:root:root:root:root:root:root:root:root body #main-content #booking-results > .booking-row {
+  --pill-fg: #0b5f56; --pill-bg: #def5f1; --pill-bd: #8fd6ca; --pill-dot: #0d9488;
+}
+html:root:root:root:root:root:root:root:root body #main-content #booking-results > .booking-row[data-status="pending"]     { --pill-fg: #7a4a00; --pill-bg: #fff3d6; --pill-bd: #f2c661; --pill-dot: #e08a00; }
+html:root:root:root:root:root:root:root:root body #main-content #booking-results > .booking-row[data-status="confirmed"]   { --pill-fg: #0b5f56; --pill-bg: #def5f1; --pill-bd: #8fd6ca; --pill-dot: #0d9488; }
+html:root:root:root:root:root:root:root:root body #main-content #booking-results > .booking-row[data-status="in-progress"] { --pill-fg: #1d4f91; --pill-bg: #e2efff; --pill-bd: #9cc3f5; --pill-dot: #2563eb; }
+html:root:root:root:root:root:root:root:root body #main-content #booking-results > .booking-row[data-status="completed"]   { --pill-fg: #14622f; --pill-bg: #e0f6e7; --pill-bd: #93d9a9; --pill-dot: #16a34a; }
+html:root:root:root:root:root:root:root:root body #main-content #booking-results > .booking-row[data-status="waitlisted"]  { --pill-fg: #55289f; --pill-bg: #f0e8ff; --pill-bd: #c6b0f3; --pill-dot: #7c3aed; }
+html:root:root:root:root:root:root:root:root body #main-content #booking-results > .booking-row:is([data-status="cancelled"], [data-status="rejected"]) { --pill-fg: #9f1d2c; --pill-bg: #fde6e8; --pill-bd: #f2a7af; --pill-dot: #dc2626; }
+html:root:root:root:root:root:root:root:root body #main-content #booking-results > .booking-row[data-status="no-show"]     { --pill-fg: #44505f; --pill-bg: #eef1f5; --pill-bd: #c6ced8; --pill-dot: #64748b; }
+html[data-wusool-color-mode="dark"]:root:root:root:root:root:root:root:root body #main-content #booking-results > .booking-row                                { --pill-fg: #99f0e2; --pill-bg: rgba(20,184,166,.16); --pill-bd: rgba(45,212,191,.5); --pill-dot: #2dd4bf; }
+html[data-wusool-color-mode="dark"]:root:root:root:root:root:root:root:root body #main-content #booking-results > .booking-row[data-status="pending"]       { --pill-fg: #fcd68a; --pill-bg: rgba(245,158,11,.16); --pill-bd: rgba(251,191,36,.5); --pill-dot: #fbbf24; }
+html[data-wusool-color-mode="dark"]:root:root:root:root:root:root:root:root body #main-content #booking-results > .booking-row[data-status="in-progress"]   { --pill-fg: #a9cdfd; --pill-bg: rgba(59,130,246,.17); --pill-bd: rgba(96,165,250,.5); --pill-dot: #60a5fa; }
+html[data-wusool-color-mode="dark"]:root:root:root:root:root:root:root:root body #main-content #booking-results > .booking-row[data-status="completed"]     { --pill-fg: #93ecb2; --pill-bg: rgba(34,197,94,.15); --pill-bd: rgba(74,222,128,.48); --pill-dot: #4ade80; }
+html[data-wusool-color-mode="dark"]:root:root:root:root:root:root:root:root body #main-content #booking-results > .booking-row[data-status="waitlisted"]    { --pill-fg: #d3bdff; --pill-bg: rgba(139,92,246,.18); --pill-bd: rgba(167,139,250,.5); --pill-dot: #a78bfa; }
+html[data-wusool-color-mode="dark"]:root:root:root:root:root:root:root:root body #main-content #booking-results > .booking-row:is([data-status="cancelled"], [data-status="rejected"]) { --pill-fg: #fdb0b0; --pill-bg: rgba(239,68,68,.16); --pill-bd: rgba(248,113,113,.5); --pill-dot: #f87171; }
+html[data-wusool-color-mode="dark"]:root:root:root:root:root:root:root:root body #main-content #booking-results > .booking-row[data-status="no-show"]       { --pill-fg: #cbd5e1; --pill-bg: rgba(148,163,184,.16); --pill-bd: rgba(148,163,184,.45); --pill-dot: #94a3b8; }
+
+html:root:root:root:root:root:root:root:root body #main-content #booking-results > .booking-row > :is(.badge, .status) {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  inline-size: max-content !important;
+  min-inline-size: max-content !important;
+  max-inline-size: 100% !important;
+  justify-self: start !important;
+  align-self: start !important;
+  box-sizing: border-box !important;
+  padding: 6px 14px 6px 12px !important;
+  border-radius: 999px !important;
+  border: 1px solid var(--pill-bd) !important;
+  background: var(--pill-bg) !important;
+  color: var(--pill-fg) !important;
+  font-size: .8rem !important;
+  font-weight: 700 !important;
+  line-height: 1.25 !important;
+  letter-spacing: 0 !important;
+  white-space: nowrap !important;
+  overflow: visible !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  filter: none !important;
+}
+html:root:root:root:root:root:root:root:root body #main-content #booking-results > .booking-row > :is(.badge, .status)::before {
+  content: "" !important;
+  display: block !important;
+  flex: 0 0 8px;
+  inline-size: 8px;
+  block-size: 8px;
+  border-radius: 50%;
+  background: var(--pill-dot);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--pill-dot) 22%, transparent);
+}
+@media (forced-colors: active) {
+  html:root:root:root:root:root:root:root:root body #main-content #booking-results > .booking-row > :is(.badge, .status) { border-color: CanvasText !important; }
+  html:root:root:root:root:root:root:root:root body #main-content #booking-results > .booking-row > :is(.badge, .status)::before { background: CanvasText; }
+}
+
+/* Signed-in home hero (desktop): the text keeps to its own column and the photo starts where it ends,
+   so nothing sits on the man in the wheelchair. The photo is anchored on his side and fades only in a thin edge. */
+@media (min-width: 801px) {
+  html.wusool-home:root:root body #main-content.home-page .wh-hero-copy {
+    max-width: min(560px, 40%) !important;
+  }
+  html.wusool-home:root:root body #main-content.home-page .wh-hero-photo {
+    inset-inline-start: auto !important;
+    inset-inline-end: 0 !important;
+    width: 58% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: 0% 62% !important;
+    transform: none !important;
+    opacity: 1 !important;
+    filter: none !important;
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 36px) !important;
+    mask-image: linear-gradient(to right, transparent 0, #000 36px) !important;
+  }
+  html.wusool-home[dir="rtl"]:root:root body #main-content.home-page .wh-hero-photo {
+    -webkit-mask-image: linear-gradient(to left, transparent 0, #000 36px) !important;
+    mask-image: linear-gradient(to left, transparent 0, #000 36px) !important;
+  }
+  /* the bottom wash only touches the last strip, not the person */
+  html.wusool-home[data-wusool-color-mode="light"]:root:root body #main-content.home-page .wh-hero::after {
+    background: linear-gradient(180deg, transparent 90%, #f1f7fccc 100%) !important;
+  }
+}
+
+/* ======================= User portal header: no overlapping controls =======================
+   Seven links + the tools only fit in one row from ~1880px. Below that the links move to their own
+   full-width row under the brand/tools, and "Read page" becomes an icon button (its label stays for screen readers). */
+html:root:root:root:root:root:root:root:root body[data-page] header.header { flex-wrap: wrap !important; align-items: center !important; column-gap: 12px !important; }
+html:root:root:root:root:root:root:root:root body[data-page] header.header > .main-nav { min-width: 0 !important; }
+html:root:root:root:root:root:root:root:root body[data-page] header.header > .header-tools { flex: 0 0 auto !important; margin-inline-start: auto !important; flex-wrap: nowrap !important; }
+@media (max-width: 2099.98px) {
+  html:root:root:root:root:root:root:root:root body[data-page] .header .header-tools .read-page-btn .read-page-label {
+    position: absolute !important; width: 1px !important; height: 1px !important; overflow: hidden !important; clip: rect(0 0 0 0) !important; white-space: nowrap !important;
+  }
+  html:root:root:root:root:root:root:root:root body[data-page] .header .header-tools .icon-btn.read-page-btn {
+    width: 40px !important; min-width: 40px !important; padding: 0 !important; gap: 0 !important;
+  }
+}
+@media (max-width: 1499.98px) and (min-width: 601px) {
+  html:root:root:root:root:root:root:root:root body[data-page] header.header > .main-nav {
+    order: 4 !important;
+    flex: 1 0 100% !important;
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    justify-content: flex-start !important;
+    gap: 4px !important;
+    overflow-x: auto !important;
+    scrollbar-width: none;
+    margin: 8px 0 0 !important;
+    padding: 6px 0 0 !important;
+    border-top: 1px solid var(--wu-rd-border, rgba(120,150,160,.25)) !important;
+  }
+  html:root:root:root:root:root:root:root:root body[data-page] header.header > .main-nav::-webkit-scrollbar { display: none; }
+}
+
+/* ======================= Recruitment: application tracking + outcome banners ======================= */
+html:root:root:root:root:root:root:root:root body .wu-track { --tk-accent: #0d9488; --tk-accent-2: #14b8a6; --tk-ink: #0f2a33; --tk-muted: #5b6f78; --tk-line: #d5e3e7; --tk-surface: #f5fafb; --tk-card: #fff;
+  display: grid; gap: 18px; }
+html[data-wusool-color-mode="dark"]:root:root:root:root:root:root:root:root body .wu-track { --tk-accent: #2dd4bf; --tk-accent-2: #5eead4; --tk-ink: #e7f6f5; --tk-muted: #9db4bb; --tk-line: #2a4650; --tk-surface: #0f2630; --tk-card: #0b1f28; }
+html:root:root:root:root:root:root:root:root body .wu-track .wu-track-head { display: flex !important; align-items: center; gap: 14px; padding: 16px 18px !important; border-radius: 16px !important; background: var(--tk-surface) !important; border: 1px solid var(--tk-line) !important; }
+html:root:root:root:root:root:root:root:root body .wu-track .wu-track-head h3 { margin: 0; font-size: 1.15rem; font-weight: 800; color: var(--tk-ink); }
+html:root:root:root:root:root:root:root:root body .wu-track .wu-track-head p { margin: 2px 0 0; color: var(--tk-muted); font-size: .9rem; }
+html:root:root:root:root:root:root:root:root body .wu-track .wu-track-icon { flex: 0 0 48px; display: grid; place-items: center; inline-size: 48px; block-size: 48px; border-radius: 14px; font-size: 1.35rem; color: #fff; background: linear-gradient(140deg, var(--tk-accent), #0b5f56); }
+
+/* progress bar */
+html:root:root:root:root:root:root:root:root body .wu-track .wu-track-progress { display: grid; gap: 8px; }
+html:root:root:root:root:root:root:root:root body .wu-track .wu-track-progress-text { display: flex; justify-content: space-between; align-items: baseline; color: var(--tk-muted); font-weight: 600; font-size: .9rem; }
+html:root:root:root:root:root:root:root:root body .wu-track .wu-track-progress-text strong { color: var(--tk-ink); font-size: 1.05rem; font-weight: 800; }
+html:root:root:root:root:root:root:root:root body .wu-track .wu-track-bar { position: relative; block-size: 10px; border-radius: 999px; overflow: hidden; background: var(--tk-line); }
+html:root:root:root:root:root:root:root:root body .wu-track .wu-track-bar > span { position: absolute; inset-block: 0; inset-inline-start: 0; border-radius: inherit; background: linear-gradient(90deg, var(--tk-accent), var(--tk-accent-2)); transition: inline-size .8s cubic-bezier(.2,.8,.2,1); }
+html:root:root:root:root:root:root:root:root body .wu-track.is-rejected .wu-track-bar > span { background: linear-gradient(90deg, #94a3b8, #dc2626); }
+html:root:root:root:root:root:root:root:root body .wu-track.is-accepted .wu-track-bar > span { background: linear-gradient(90deg, #16a34a, #22c55e); }
+
+/* stepper: horizontal timeline, one column per stage, in order */
+html:root:root:root:root:root:root:root:root body .application-tracking.wu-track ol.wu-track-steps {
+  display: grid !important; grid-template-columns: repeat(6, minmax(0, 1fr)) !important; grid-auto-flow: row !important; gap: 0 !important;
+  list-style: none; margin: 0 !important; padding: 4px 0 0 !important; counter-reset: none;
+}
+html:root:root:root:root:root:root:root:root body .application-tracking.wu-track li.wu-track-step {
+  position: relative; display: flex !important; flex-direction: column !important; align-items: center !important; text-align: center; gap: 10px !important;
+  padding: 0 6px !important; margin: 0 !important; border: 0 !important; background: none !important; box-shadow: none !important; min-inline-size: 0;
+}
+/* connector from the previous node */
+html:root:root:root:root:root:root:root:root body .application-tracking.wu-track li.wu-track-step + li.wu-track-step::before {
+  content: ""; position: absolute; inset-block-start: 22px; inset-inline-end: calc(50% + 28px); inline-size: calc(100% - 56px); block-size: 3px; border-radius: 3px; background: var(--tk-line);
+}
+html:root:root:root:root:root:root:root:root body .application-tracking.wu-track li.wu-track-step:is(.is-done, .is-current, .is-failed)::before { background: linear-gradient(90deg, var(--tk-accent), var(--tk-accent-2)) !important; }
+html[dir="rtl"]:root:root:root:root:root:root:root:root body .application-tracking.wu-track li.wu-track-step:is(.is-done, .is-current, .is-failed)::before { background: linear-gradient(270deg, var(--tk-accent), var(--tk-accent-2)) !important; }
+html:root:root:root:root:root:root:root:root body .application-tracking.wu-track li.wu-track-step.is-failed::before { background: linear-gradient(90deg, var(--tk-accent), #dc2626) !important; }
+html:root:root:root:root:root:root:root:root body .application-tracking.wu-track li.wu-track-step.is-closed::before { background: repeating-linear-gradient(90deg, var(--tk-line) 0 6px, transparent 6px 11px) !important; }
+
+html:root:root:root:root:root:root:root:root body .application-tracking.wu-track .wu-track-node {
+  position: relative; z-index: 1; flex: 0 0 auto !important; display: grid !important; place-items: center; inline-size: 46px !important; block-size: 46px !important;
+  border-radius: 50% !important; font-size: 1.15rem; color: var(--tk-muted) !important; background: var(--tk-card) !important; border: 2px solid var(--tk-line) !important; box-shadow: none !important;
+}
+html:root:root:root:root:root:root:root:root body .application-tracking.wu-track .is-done .wu-track-node { color: #fff !important; background: linear-gradient(140deg, var(--tk-accent), #0b5f56) !important; border-color: transparent !important; }
+html:root:root:root:root:root:root:root:root body .application-tracking.wu-track .is-current .wu-track-node { color: var(--tk-accent) !important; border-color: var(--tk-accent) !important; background: var(--tk-card) !important; box-shadow: 0 0 0 6px color-mix(in srgb, var(--tk-accent) 18%, transparent) !important; animation: wu-track-pulse 2s ease-in-out infinite; }
+html:root:root:root:root:root:root:root:root body .application-tracking.wu-track .is-failed .wu-track-node { color: #fff !important; background: linear-gradient(140deg, #ef4444, #b91c1c) !important; border-color: transparent !important; }
+html:root:root:root:root:root:root:root:root body .application-tracking.wu-track .is-closed .wu-track-node { opacity: .55; border-style: dashed !important; }
+@keyframes wu-track-pulse { 0%, 100% { box-shadow: 0 0 0 4px color-mix(in srgb, var(--tk-accent) 22%, transparent); } 50% { box-shadow: 0 0 0 10px color-mix(in srgb, var(--tk-accent) 6%, transparent); } }
+@media (prefers-reduced-motion: reduce) { html:root:root:root:root:root:root:root:root body .application-tracking.wu-track .is-current .wu-track-node { animation: none; } }
+
+html:root:root:root:root:root:root:root:root body .application-tracking.wu-track .wu-track-body { display: grid; justify-items: center; gap: 3px; min-inline-size: 0; }
+html:root:root:root:root:root:root:root:root body .application-tracking.wu-track .wu-track-index { color: var(--tk-muted); font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+html:root:root:root:root:root:root:root:root body .application-tracking.wu-track .wu-track-body strong { color: var(--tk-ink); font-size: .92rem; font-weight: 800; line-height: 1.25; }
+html:root:root:root:root:root:root:root:root body .application-tracking.wu-track .wu-track-state { font-style: normal; font-size: .74rem; font-weight: 700; padding: 2px 10px; border-radius: 999px; color: var(--tk-muted); background: var(--tk-surface); border: 1px solid var(--tk-line); }
+html:root:root:root:root:root:root:root:root body .application-tracking.wu-track .is-done .wu-track-state { color: #0b5f56; background: #def5f1; border-color: #8fd6ca; }
+html:root:root:root:root:root:root:root:root body .application-tracking.wu-track .is-current .wu-track-state { color: #1d4f91; background: #e2efff; border-color: #9cc3f5; }
+html:root:root:root:root:root:root:root:root body .application-tracking.wu-track .is-failed .wu-track-state { color: #9f1d2c; background: #fde6e8; border-color: #f2a7af; }
+html[data-wusool-color-mode="dark"]:root:root:root:root:root:root:root:root body .application-tracking.wu-track .is-done .wu-track-state { color: #99f0e2; background: rgba(20,184,166,.16); border-color: rgba(45,212,191,.45); }
+html[data-wusool-color-mode="dark"]:root:root:root:root:root:root:root:root body .application-tracking.wu-track .is-current .wu-track-state { color: #a9cdfd; background: rgba(59,130,246,.17); border-color: rgba(96,165,250,.45); }
+html[data-wusool-color-mode="dark"]:root:root:root:root:root:root:root:root body .application-tracking.wu-track .is-failed .wu-track-state { color: #fdb0b0; background: rgba(239,68,68,.16); border-color: rgba(248,113,113,.45); }
+html:root:root:root:root:root:root:root:root body .application-tracking.wu-track .wu-track-body p { margin: 2px 0 0 !important; color: var(--tk-muted); font-size: .78rem; line-height: 1.35; overflow-wrap: anywhere; }
+
+/* narrow dialogs: vertical timeline */
+@media (max-width: 860px) {
+  html:root:root:root:root:root:root:root:root body .application-tracking.wu-track ol.wu-track-steps { grid-template-columns: minmax(0, 1fr) !important; gap: 0 !important; }
+  html:root:root:root:root:root:root:root:root body .application-tracking.wu-track li.wu-track-step { flex-direction: row !important; align-items: flex-start !important; text-align: start; gap: 14px !important; padding: 0 0 18px !important; }
+  html:root:root:root:root:root:root:root:root body .application-tracking.wu-track li.wu-track-step + li.wu-track-step::before { inset-block-start: -18px; inset-inline-start: 21.5px; inset-inline-end: auto; inline-size: 3px; block-size: 18px; }
+  html:root:root:root:root:root:root:root:root body .application-tracking.wu-track li.wu-track-step:is(.is-done, .is-current, .is-failed)::before { background: var(--tk-accent) !important; }
+  html:root:root:root:root:root:root:root:root body .application-tracking.wu-track .wu-track-body { justify-items: start; padding-top: 2px; }
+}
+
+/* outcome banners (tracking + job offer) */
+html:root:root:root:root:root:root:root:root body .wu-result-banner {
+  --rb-a: #0d9488; --rb-b: #0b5f56; --rb-bg: linear-gradient(135deg, #ecfdf7, #d9f6ef); --rb-ink: #0b3b35; --rb-muted: #2f5d56; --rb-bd: #8fd6ca;
+  position: relative; overflow: hidden; display: flex; align-items: flex-start; gap: 16px; margin: 0 0 16px; padding: 20px 22px;
+  border-radius: 18px; border: 1px solid var(--rb-bd); background: var(--rb-bg); color: var(--rb-ink);
+}
+html:root:root:root:root:root:root:root:root body .wu-result-banner.is-accepted { --rb-a: #16a34a; --rb-b: #0f7a3a; --rb-bg: linear-gradient(135deg, #effdf3 0%, #d6f7e1 60%, #c4f0d4 100%); --rb-ink: #0c3b20; --rb-muted: #245c3b; --rb-bd: #86d9a3; box-shadow: 0 14px 34px rgba(22,163,74,.16); }
+html:root:root:root:root:root:root:root:root body .wu-result-banner.is-offer { --rb-a: #0d9488; --rb-b: #0b5f56; }
+html:root:root:root:root:root:root:root:root body .wu-result-banner.is-progress { --rb-a: #2563eb; --rb-b: #1d4f91; --rb-bg: linear-gradient(135deg, #f1f7ff, #e2efff); --rb-ink: #12305a; --rb-muted: #3c5a84; --rb-bd: #a9c9f3; padding: 14px 18px; margin: 0; }
+html:root:root:root:root:root:root:root:root body .wu-result-banner.is-rejected { --rb-a: #dc2626; --rb-b: #9f1d2c; --rb-bg: linear-gradient(135deg, #fff5f5, #fde6e8); --rb-ink: #4a1018; --rb-muted: #7a3a42; --rb-bd: #f2b0b7; }
+html:root:root:root:root:root:root:root:root body .wu-result-banner.is-closed { --rb-a: #64748b; --rb-b: #44505f; --rb-bg: linear-gradient(135deg, #f7f9fb, #eef1f5); --rb-ink: #1f2937; --rb-muted: #4b5563; --rb-bd: #cbd3dc; }
+html[data-wusool-color-mode="dark"]:root:root:root:root:root:root:root:root body .wu-result-banner { --rb-bg: linear-gradient(135deg, rgba(20,184,166,.16), rgba(13,148,136,.08)); --rb-ink: #e7f6f5; --rb-muted: #a9c9c4; --rb-bd: rgba(45,212,191,.4); }
+html[data-wusool-color-mode="dark"]:root:root:root:root:root:root:root:root body .wu-result-banner.is-accepted { --rb-bg: linear-gradient(135deg, rgba(34,197,94,.2), rgba(22,163,74,.07)); --rb-ink: #eafff0; --rb-muted: #a7dcb9; --rb-bd: rgba(74,222,128,.45); box-shadow: 0 14px 34px rgba(0,0,0,.35); }
+html[data-wusool-color-mode="dark"]:root:root:root:root:root:root:root:root body .wu-result-banner.is-progress { --rb-bg: linear-gradient(135deg, rgba(59,130,246,.18), rgba(37,99,235,.06)); --rb-ink: #e6f0ff; --rb-muted: #a9c2e6; --rb-bd: rgba(96,165,250,.4); }
+html[data-wusool-color-mode="dark"]:root:root:root:root:root:root:root:root body .wu-result-banner.is-rejected { --rb-bg: linear-gradient(135deg, rgba(239,68,68,.17), rgba(185,28,28,.06)); --rb-ink: #ffecec; --rb-muted: #e3b1b1; --rb-bd: rgba(248,113,113,.42); }
+html[data-wusool-color-mode="dark"]:root:root:root:root:root:root:root:root body .wu-result-banner.is-closed { --rb-bg: linear-gradient(135deg, rgba(148,163,184,.16), rgba(100,116,139,.06)); --rb-ink: #eef2f6; --rb-muted: #b3bfcc; --rb-bd: rgba(148,163,184,.4); }
+
+html:root:root:root:root:root:root:root:root body .wu-result-banner .wu-result-mark {
+  position: relative; z-index: 1; flex: 0 0 56px; display: grid; place-items: center; inline-size: 56px; block-size: 56px; border-radius: 50%;
+  font-size: 1.7rem; color: #fff; background: linear-gradient(140deg, var(--rb-a), var(--rb-b));
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--rb-a) 16%, transparent), 0 10px 22px color-mix(in srgb, var(--rb-a) 35%, transparent);
+}
+html:root:root:root:root:root:root:root:root body .wu-result-banner.is-progress .wu-result-mark { flex-basis: 42px; inline-size: 42px; block-size: 42px; font-size: 1.15rem; }
+html:root:root:root:root:root:root:root:root body .wu-result-banner.is-accepted .wu-result-mark { animation: wu-result-pop .6s cubic-bezier(.2,1.4,.4,1) both; }
+html:root:root:root:root:root:root:root:root body .wu-result-banner > div { position: relative; z-index: 1; display: grid; gap: 4px; min-inline-size: 0; }
+html:root:root:root:root:root:root:root:root body .wu-result-banner .wu-result-eyebrow { font-size: .74rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--rb-a); }
+html[data-wusool-color-mode="dark"]:root:root:root:root:root:root:root:root body .wu-result-banner .wu-result-eyebrow { color: var(--rb-muted); }
+html:root:root:root:root:root:root:root:root body .wu-result-banner strong { font-size: 1.3rem; font-weight: 900; line-height: 1.2; color: var(--rb-ink); }
+html:root:root:root:root:root:root:root:root body .wu-result-banner.is-progress strong { font-size: 1rem; }
+html:root:root:root:root:root:root:root:root body .wu-result-banner p { margin: 2px 0 0; color: var(--rb-muted); font-size: .93rem; line-height: 1.5; }
+html:root:root:root:root:root:root:root:root body .wu-result-banner .wu-result-link { justify-self: start; display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; font-weight: 800; color: var(--rb-a); text-decoration: none; }
+html:root:root:root:root:root:root:root:root body .wu-result-banner .wu-result-link:hover { text-decoration: underline; }
+html[dir="rtl"]:root:root:root:root:root:root:root:root body .wu-result-banner .wu-result-link i { transform: scaleX(-1); }
+@keyframes wu-result-pop { from { transform: scale(.4); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+/* small celebration for the win */
+html:root:root:root:root:root:root:root:root body .wu-result-banner .wu-result-confetti { position: absolute; inset: 0; pointer-events: none; }
+html:root:root:root:root:root:root:root:root body .wu-result-banner .wu-result-confetti i { position: absolute; inline-size: 8px; block-size: 14px; border-radius: 2px; opacity: .85; animation: wu-confetti 2.8s ease-in-out infinite; }
+html:root:root:root:root:root:root:root:root body .wu-result-banner .wu-result-confetti i:nth-child(1) { inset-inline-end: 8%;  top: 14%; background: #f59e0b; animation-delay: 0s; }
+html:root:root:root:root:root:root:root:root body .wu-result-banner .wu-result-confetti i:nth-child(2) { inset-inline-end: 18%; top: 62%; background: #22c55e; animation-delay: .4s; }
+html:root:root:root:root:root:root:root:root body .wu-result-banner .wu-result-confetti i:nth-child(3) { inset-inline-end: 28%; top: 22%; background: #3b82f6; animation-delay: .8s; }
+html:root:root:root:root:root:root:root:root body .wu-result-banner .wu-result-confetti i:nth-child(4) { inset-inline-end: 4%;  top: 70%; background: #ec4899; animation-delay: 1.2s; }
+html:root:root:root:root:root:root:root:root body .wu-result-banner .wu-result-confetti i:nth-child(5) { inset-inline-end: 38%; top: 74%; background: #14b8a6; animation-delay: 1.6s; }
+html:root:root:root:root:root:root:root:root body .wu-result-banner .wu-result-confetti i:nth-child(6) { inset-inline-end: 13%; top: 38%; background: #a855f7; animation-delay: 2s; }
+@keyframes wu-confetti { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-8px) rotate(120deg); } }
+@media (prefers-reduced-motion: reduce) {
+  html:root:root:root:root:root:root:root:root body .wu-result-banner .wu-result-confetti i, html:root:root:root:root:root:root:root:root body .wu-result-banner.is-accepted .wu-result-mark { animation: none; }
+}
+@media (max-width: 560px) {
+  html:root:root:root:root:root:root:root:root body .wu-result-banner { flex-direction: column; padding: 18px; }
+  html:root:root:root:root:root:root:root:root body .wu-result-banner strong { font-size: 1.15rem; }
+}
+
+/* ======================= Dark mode: banner artwork is dimmed and melts into the dark hero =======================
+   The illustrations are drawn on light backgrounds; in dark mode they must not read as bright plates.
+   Lower brightness, soften saturation, and fade every edge into the background. */
+html.wusool-glass[data-wusool-color-mode="dark"]:root:root body #main-content:not(.home-page) .glass-hero-art,
+html.wusool-glass[data-wusool-color-mode="dark"]:root:root body #main-content:not(.home-page) .glass-hero-reference .glass-hero-art {
+  filter: brightness(.58) saturate(.78) contrast(1.08) !important;
+  opacity: .92 !important;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 22%, #000 84%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 14%, #000 80%, transparent 100%) !important;
+  -webkit-mask-composite: source-in !important;
+  mask-image: linear-gradient(to right, transparent 0%, #000 22%, #000 84%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 14%, #000 80%, transparent 100%) !important;
+  mask-composite: intersect !important;
+}
+html.wusool-glass[data-wusool-color-mode="dark"][dir="rtl"]:root:root body #main-content:not(.home-page) .glass-hero-art,
+html.wusool-glass[data-wusool-color-mode="dark"][dir="rtl"]:root:root body #main-content:not(.home-page) .glass-hero-reference .glass-hero-art {
+  -webkit-mask-image: linear-gradient(to left, transparent 0%, #000 22%, #000 84%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 14%, #000 80%, transparent 100%) !important;
+  mask-image: linear-gradient(to left, transparent 0%, #000 22%, #000 84%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 14%, #000 80%, transparent 100%) !important;
+}
+@media (max-width: 800px) {
+  html.wusool-glass[data-wusool-color-mode="dark"]:root:root body #main-content:not(.home-page) .glass-hero-art,
+  html.wusool-glass[data-wusool-color-mode="dark"]:root:root body #main-content:not(.home-page) .glass-hero-reference .glass-hero-art,
+  html.wusool-glass[data-wusool-color-mode="dark"][dir="rtl"]:root:root body #main-content:not(.home-page) .glass-hero-reference .glass-hero-art {
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, #000 78%, transparent 100%) !important;
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, #000 78%, transparent 100%) !important;
+  }
+}
+/* the signed-in home photo gets the same treatment in dark mode */
+html.wusool-home[data-wusool-color-mode="dark"]:root:root body #main-content.home-page .wh-hero-photo {
+  filter: brightness(.72) saturate(.9) !important;
+}
+
+/* User portal header: everything on ONE row from 1500px up — brand, all seven links, then the tools.
+   Links are compact, the duplicate person icon next to the avatar letter is hidden, and the nav takes the free space. */
+@media (min-width: 1500px) {
+  html:root:root:root:root:root:root:root:root body[data-page] header.header { flex-wrap: nowrap !important; }
+  html:root:root:root:root:root:root:root:root body[data-page] header.header > .main-nav {
+    order: 0 !important; flex: 1 1 auto !important; display: flex !important; flex-wrap: nowrap !important;
+    justify-content: center !important; gap: 2px !important; margin: 0 !important; padding: 0 !important; border: 0 !important; overflow: visible !important;
+  }
+  html:root:root:root:root:root:root:root:root body[data-page] header.header > .main-nav > a { padding: 8px 10px !important; white-space: nowrap !important; }
+  html:root:root:root:root:root:root:root:root body[data-page] header.header > .header-tools { gap: 6px !important; }
+  html:root:root:root:root:root:root:root:root body[data-page] header.header .user-link .user-circle { display: none !important; }
+}
+@media (min-width: 1500px) and (max-width: 1759.98px) {
+  html:root:root:root:root:root:root:root:root body[data-page] header.header > .brand > span { display: none !important; }
+  html:root:root:root:root:root:root:root:root body[data-page] header.header > .main-nav > a { padding: 7px 8px !important; font-size: .9rem !important; }
+  html:root:root:root:root:root:root:root:root body[data-page] header.header > .header-tools { gap: 4px !important; }
+}
+
+/* Tracking polish: retire the old vertical connector, keep each stage stacked (icon above text), skipped stages read as such */
+html:root:root:root:root:root:root:root:root body .application-tracking.wu-track li.wu-track-step::after { content: none !important; display: none !important; }
+html:root:root:root:root:root:root:root:root body .application-tracking.wu-track li.wu-track-step > .wu-track-body {
+  display: grid !important; justify-items: center !important; align-content: start !important; gap: 4px !important; padding: 0 !important; flex: 0 1 auto !important;
+}
+html:root:root:root:root:root:root:root:root body .application-tracking.wu-track li.wu-track-step > .wu-track-body > strong { display: block; min-height: 2.5em; display: grid; place-items: center; }
+html:root:root:root:root:root:root:root:root body .application-tracking.wu-track .is-skipped .wu-track-node { color: var(--tk-muted) !important; background: var(--tk-surface) !important; border-style: dashed !important; }
+html:root:root:root:root:root:root:root:root body .application-tracking.wu-track li.wu-track-step.is-skipped::before { background: linear-gradient(90deg, var(--tk-accent), var(--tk-accent-2)) !important; }
+html:root:root:root:root:root:root:root:root body .application-tracking.wu-track .is-skipped .wu-track-state { color: var(--tk-muted) !important; background: transparent !important; border-style: dashed !important; }
+html:root:root:root:root:root:root:root:root body .application-tracking.wu-track .is-current .wu-track-body > strong { color: var(--tk-accent) !important; }
+/* connector sits at the node's centre line */
+html:root:root:root:root:root:root:root:root body .application-tracking.wu-track ol.wu-track-steps { align-items: start !important; padding-top: 6px !important; }
+html:root:root:root:root:root:root:root:root body .application-tracking.wu-track li.wu-track-step + li.wu-track-step::before { inset-block-start: 21.5px !important; }
+/* progress fill is set from data-progress by the script (inline styles are blocked by the CSP) */
+html:root:root:root:root:root:root:root:root body .wu-track .wu-track-bar > span { inline-size: 0; }
+@media (max-width: 860px) {
+  html:root:root:root:root:root:root:root:root body .application-tracking.wu-track li.wu-track-step > .wu-track-body { justify-items: start !important; }
+  html:root:root:root:root:root:root:root:root body .application-tracking.wu-track li.wu-track-step > .wu-track-body > strong { min-height: 0; place-items: start; }
+  html:root:root:root:root:root:root:root:root body .application-tracking.wu-track li.wu-track-step + li.wu-track-step::before { inset-block-start: -18px !important; }
+}
+
+/* Review pages use the same 3D banner frame as Help & Support / Profile */
+html.wusool-glass body:is([data-page="write-review"], [data-page="my-reviews"]) #main-content .glass-hero-reference {
+  --hero-height: clamp(168px, 11.8vw, 220px);
+  --hero-art-width: 54%;
+}

@@ -1,0 +1,23 @@
+{
+  "protocol": "wusool-dinov2-ipc-v1",
+  "kind": "pretrained",
+  "architecture": "facebook/dinov2-large",
+  "officialRevision": "47b73eefe95e8d44ec3623f8890bd894b6ea2d6c",
+  "modelDirectory": "C:\\WusoolAI\\models\\dinov2-large",
+  "runnerSha256": "F064781C4A4DD6691404604FE2ECC36A74B5A159057583CA6B48A08A5699269C",
+  "files": {
+    "config.json": "12DF51C069A2DC1305E34BA71EF58BC2407EA553B75F4722A1715C1BCE3BBED0",
+    "preprocessor_config.json": "14E780D86FA1861F8751F868D7F45425B5FEB55C38CA26F152CA5097AB30F828",
+    "model.safetensors": "399FBA97A95F22C36834418BC69373364A99AF3A1153DA1C0FB31DB567C92E23"
+  },
+  "packages": {
+    "torch": "2.7.1+cu118",
+    "transformers": "4.51.3",
+    "pillow": "11.2.1",
+    "safetensors": "0.5.3",
+    "numpy": "2.2.6"
+  },
+  "preprocessing": "EXIF-transpose/RGB; official BitImageProcessor slow/PIL bicubic shortest-edge 256; center-crop 224; rescale 1/255; mean 0.485,0.456,0.406; std 0.229,0.224,0.225; final normalized CLS; L2; FP32/eager; TF32 disabled",
+  "trainingSessions": [],
+  "trainingMediaHashes": []
+}

@@ -1,0 +1,69 @@
+@model Wusool.Web.Models.AdminPages.AdminPageViewModel
+@{ Layout = "~/Views/Shared/_AdminLayout.cshtml"; }
+@section PortalStyles {
+    <link rel="stylesheet" href="/admin/css/dashboard-reference.css" asp-append-version="true">
+    <link rel="stylesheet" href="/admin/css/management-reference.css" asp-append-version="true">
+}
+@section Head {
+<link rel="stylesheet" href="../../assets/vendor/bootstrap-5.3.8/bootstrap.min.css">
+<link rel="stylesheet" href="../../assets/vendor/bootstrap-icons/bootstrap-icons.css">
+<link rel="stylesheet" href="../css/admin-sidebar.css">
+<link rel="stylesheet" href="../css/admin-common.css">
+<link rel="icon" href="/migration/admin/favicon.ico">
+<meta name="wusool-server-portal" content="Admin"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Account data review | Wusool</title><script src="../../assets/interaction-theme.js"></script><link rel="stylesheet" href="../../assets/preferences.css"><style>
+
+#accountReview h1, #accountReview h2, #accountReview h3{color:var(--wu-rd-primary);font-family:var(--wu-heading-font);font-weight:800;letter-spacing:-.01em}
+#accountReview section{background:var(--wu-rd-surface);border:1px solid var(--wu-rd-border);border-radius:var(--wu-rd-r-lg);box-shadow:var(--wu-rd-shadow);padding:22px;margin:18px 0}
+#accountReview label{display:block;font-weight:600;font-size:.88rem;margin:10px 0 4px}
+#accountReview input, #accountReview select, #accountReview textarea{width:100%;min-height:42px;padding:8px 12px;background:var(--wu-rd-surface);color:var(--wu-rd-text);border:1px solid var(--wu-rd-border-strong);border-radius:var(--wu-rd-r-sm);font:inherit}
+#accountReview input:focus, #accountReview select:focus, #accountReview textarea:focus{outline:0;border-color:var(--wu-rd-secondary);box-shadow:0 0 0 3px var(--wu-rd-focus-ring)}
+#accountReview input[type=checkbox], #accountReview input[type=radio]{width:auto;min-height:0}
+#accountReview button{padding:11px 18px;border:0;border-radius:var(--wu-rd-r-md);background:var(--wu-rd-primary);color:var(--wu-rd-on-primary);font-weight:700;cursor:pointer;transition:background-color var(--wu-rd-t)}
+#accountReview button:hover:not(:disabled){background:var(--wu-rd-sidebar-active)}
+#accountReview button:focus-visible, #accountReview a:focus-visible{outline:3px solid var(--wu-rd-focus);outline-offset:2px}
+#accountReview button:disabled{opacity:.5;cursor:not-allowed}
+#accountReview a{color:var(--wu-rd-secondary-text)}
+#accountReview p[role=status]{white-space:pre-line}</style><script src="../../assets/api-config.js"></script>
+<script src="../../assets/interaction-policy.js"></script>
+<script src="../../assets/location-service.js"></script>
+<script src="../../assets/branch-workflow.js"></script>
+<script src="../../assets/service-registry.js"></script>
+
+<script src="/migration/admin/mvc-http.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+<script src="/migration/management/validation.js"></script><script src="/migration/management/boundary.js"></script><script src="/migration/management/page-runtime.js"></script><script src="/migration/management/live.js"></script>
+<meta name="wusool-admin-razor" content="compiled">
+}
+<div class="admin-layout">
+    <div id="adminSidebarContainer"></div>
+    <main class="main-content" id="adminManagement" data-admin-reference="account-data-review">
+        <header class="page-header wu-management-hero">
+            <div class="container-fluid">
+                <p class="page-label">Management</p>
+                <h1 data-wusool-en="Organization account data review" data-wusool-ar="مراجعة بيانات المؤسسات من الحسابات">Organization account data review</h1><p data-wusool-en="This page reads only institutions, branches, and services saved in the server database. Representative assignment, Enterprise grants, and approval are separate audited actions. AI analysis requires a configured backend provider and evidence." data-wusool-ar="تُقرأ المؤسسات وفروعها وخدماتها المحفوظة في قاعدة بيانات الخادم فقط. تعيين الممثل والمنحة والاعتماد إجراءات منفصلة ومدققة. يحتاج تحليل AI إلى خادم ومزوّد وأدلة.">This page reads only institutions, branches, and services saved in the server database. Representative assignment, Enterprise grants, and approval are separate audited actions. AI analysis requires a configured backend provider and evidence.</p>
+            </div>
+            <div class="wu-management-art" aria-hidden="true"></div>
+        </header>
+        <div class="container-fluid wu-management-body">
+            <a href="admin-organizations.html" data-wusool-en="Back to organizations" data-wusool-ar="العودة إلى المؤسسات">Back to organizations</a>
+            <div id="accountReview"></div>
+        </div>
+    </main>
+</div>
+<script src="../../assets/vendor/bootstrap-5.3.8/bootstrap.bundle.min.js"></script>
+<script src="/migration/frontend/admin-sidebar.js" asp-append-version="true"></script>
+<script src="../../assets/preferences.js"></script><script src="/migration/management/account-data-review.js"></script>

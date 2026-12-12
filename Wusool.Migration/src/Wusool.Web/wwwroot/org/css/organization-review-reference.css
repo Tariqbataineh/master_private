@@ -1,0 +1,119 @@
+main.org-review-reference:is(#mainContent,#orgReviewHistory) {
+  --or-surface: #f8fbfd;
+  --or-edge: #d3e0eb;
+  --or-ink: #092738;
+  --or-muted: #344d64;
+  --or-shadow: 0 5px 16px #15384913;
+  min-width: 0;
+  max-width: none;
+}
+html[data-wusool-color-mode="dark"] main.org-review-reference:is(#mainContent,#orgReviewHistory) {
+  --or-surface: #18333d;
+  --or-edge: #345864;
+  --or-ink: #e7f6fa;
+  --or-muted: #bdd5de;
+}
+main#mainContent#mainContent.org-review-reference,
+main#orgReviewHistory#orgReviewHistory .org-review-wrap {
+  padding: 20px clamp(16px,1.8vw,28px) 26px !important;
+}
+main.org-review-reference:is(#mainContent,#orgReviewHistory) .org-review-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 156px;
+  display: flex;
+  align-items: center;
+  padding: 18px 32px;
+  margin-bottom: 16px;
+  border: 1px solid #cfe9ed;
+  border-radius: 17px;
+  background: radial-gradient(ellipse at 85% 100%, #a2e9e2, transparent 67%), linear-gradient(110deg,#f2f9fc,#d9f6f4);
+  box-shadow: var(--or-shadow);
+  direction: ltr;
+  text-align: left;
+}
+main.org-review-reference .org-review-copy { position: relative; z-index: 1; text-align: left; }
+main.org-review-reference .org-review-copy > * { text-align: left !important; unicode-bidi: plaintext; }
+main.org-review-reference:is(#mainContent,#orgReviewHistory) .org-review-copy :is(h1,h2) {
+  margin: 4px 0 7px !important;
+  font-size: clamp(1.65rem,2.15vw,2rem) !important;
+  line-height: 1.13 !important;
+  color: var(--wu-rd-text) !important;
+}
+main.org-review-reference:is(#mainContent,#orgReviewHistory) .org-review-copy p { margin: 0; color: var(--wu-rd-muted) !important; }
+.org-review-kicker { display: inline-flex; align-items: center; gap: 6px; border-radius: 20px; background: var(--wu-rd-accent); padding: 3px 10px; font-size: .75rem; font-weight: 800; text-transform: uppercase; }
+main.org-review-reference:is(#mainContent,#orgReviewHistory) .org-review-art {
+  position: absolute !important;
+  inset: 0 0 0 auto !important;
+  width: 50% !important;
+  height: 100% !important;
+  object-fit: contain;
+  object-position: right bottom;
+  pointer-events: none;
+}
+main.org-review-reference:is(#mainContent,#orgReviewHistory) :is(.stat-card,.reviews-metrics article,.filter-card,.reviews-filters,.org-history-panel,.visit-review-card) {
+  background: var(--or-surface) !important;
+  border: 1px solid var(--or-edge) !important;
+  border-radius: 15px !important;
+  box-shadow: var(--or-shadow);
+}
+main.org-review-reference .stat-card { padding: 12px 17px !important; min-height: 80px; }
+main.org-review-reference .stat-card > div { display: flex; flex-direction: column-reverse; }
+main.org-review-reference .stat-card .stat-value { font-size: 1.65rem; line-height: 1.1; }
+main.org-review-reference .org-history-filters { display: flex; align-items: end; gap: 12px; padding: 12px 16px !important; }
+.org-history-filters .row { flex: 1 1 auto; min-width: 0; }
+.org-history-filters > button { white-space: nowrap; }
+main.org-review-reference .org-history-panel { padding: 16px; }
+main.org-review-reference .org-history-panel .reviews-table-card {
+  border: 1px solid var(--or-edge) !important;
+  border-radius: 12px !important;
+  overflow: hidden;
+  box-shadow: none !important;
+}
+main.org-review-reference .org-history-panel thead th { background: var(--or-edge) !important; color: var(--or-ink) !important; font-size: .76rem; text-transform: uppercase; }
+main.org-review-reference .org-history-panel td { padding-block: 9px; }
+main.org-review-reference .org-history-panel th { white-space: nowrap; }
+main.org-review-reference .reviews-metrics { gap: 12px; margin-bottom: 16px; }
+main.org-review-reference .reviews-metrics article { min-height: 84px; padding: 10px 14px !important; }
+main.org-review-reference .reviews-filters { grid-template-columns: 2.25fr repeat(3,minmax(0,1fr)) auto; align-items: end; gap: 10px; padding: 12px 14px !important; }
+main.org-review-reference .reviews-filters input,
+main.org-review-reference .reviews-filters select { margin-top: 3px; }
+.org-visit-results { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 20px 0 12px; }
+.org-visit-results h2 { font-size: 1.22rem; margin: 0; font-weight: 750; color: var(--or-ink); }
+.org-visit-results select { width: auto; max-width: 50%; }
+main.org-review-reference .visit-reviews-grid { grid-template-columns: repeat(2,minmax(0, 580px)); }
+main.org-review-reference .visit-review-card { padding: 16px 20px !important; overflow: hidden; }
+main.org-review-reference .visit-review-card.is-green { border-inline-start: 4px solid var(--wu-rd-secondary-fill) !important; }
+main.org-review-reference .visit-review-card .vr-stars { color: #b97904; }
+main.org-review-reference .visit-review-card .vr-stars .bi-star { color: #8fa1ae; }
+@media (max-width: 1199.98px) {
+  main.org-review-reference .reviews-filters { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 767.98px) {
+  main.org-review-reference:is(#mainContent,#orgReviewHistory) .org-review-hero { padding-inline: 18px; }
+  main.org-review-reference:is(#mainContent,#orgReviewHistory) .org-review-art { opacity: .3; }
+  main.org-review-reference .visit-reviews-grid { grid-template-columns: minmax(0,1fr); }
+  main.org-review-reference .org-history-filters { flex-wrap: wrap; }
+}
+
+main#mainContent#mainContent.org-review-reference .org-review-hero {
+  display: flex !important;
+  align-items: center !important;
+  min-height: 156px !important;
+  padding: 18px 32px !important;
+  margin: 0 0 16px !important;
+}
+main#mainContent#mainContent.org-review-reference .org-review-hero::before,
+main#mainContent#mainContent.org-review-reference .org-review-hero::after { content: none !important; }
+main#mainContent#mainContent.org-review-reference .org-review-copy {
+  display: block !important;
+  position: relative !important;
+  margin: 0 auto 0 0 !important;
+}
+@media (max-width: 767.98px) {
+  main#mainContent#mainContent.org-review-reference .org-review-hero { padding-inline: 18px !important; }
+}
+
+/* v2 (Agent B): dark mode keeps the header dark (no light plate) */
+html[data-wusool-color-mode="dark"] main.org-review-reference:is(#mainContent,#orgReviewHistory) .org-review-hero { background: var(--wu-rd-hero) !important; background-image: var(--wu-rd-hero) !important; border-color: var(--wu-rd-hero-border) !important; }

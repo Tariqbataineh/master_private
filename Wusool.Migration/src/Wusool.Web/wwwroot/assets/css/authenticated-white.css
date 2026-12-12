@@ -1,0 +1,154 @@
+/* Clean, consistent canvas for signed-in personal and organization pages. */
+html,
+body {
+  min-height: 100%;
+  background-color: var(--c-ffffff) !important;
+  background-image: none !important;
+}
+
+.wusool-color-mode-toggle {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 1080;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 18px;
+  border: 1px solid var(--c-0b2a43-a120);
+  border-radius: 999px;
+  color: var(--c-172a46);
+  background: var(--c-ffffff-a950);
+  box-shadow: 0 10px 30px var(--c-0b2238-a160);
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  backdrop-filter: blur(14px);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+.wusool-color-mode-toggle:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 34px var(--c-0b2238-a200);
+}
+.wusool-color-mode-toggle i {
+  color: var(--c-0f766e);
+  font-size: 1rem;
+}
+.wusool-color-mode-toggle:focus-visible {
+  outline: 3px solid var(--c-f59e0b);
+  outline-offset: 3px;
+}
+
+html[data-wusool-color-mode='dark'] body[data-wusool-white-canvas='true'] {
+  color: var(--c-e8eef8) !important;
+  background: var(--c-0b1020) !important;
+  color-scheme: dark;
+}
+html[data-wusool-color-mode='dark']
+  body[data-wusool-white-canvas='true']
+  :is(main, .organization-main, .user-sidebar-layout > main, .container-fluid, .container) {
+  color: var(--c-e8eef8);
+  background-color: transparent !important;
+  background-image: none !important;
+}
+html[data-wusool-color-mode='dark']
+  body[data-wusool-white-canvas='true']
+  :is(
+    .card,
+    .welcome-section,
+    .stat-card,
+    .metric-card,
+    .content-card,
+    .dashboard-card,
+    .panel,
+    .modal-content,
+    .dropdown-menu,
+    .table-responsive,
+    .bg-white
+  ) {
+  color: var(--c-e8eef8) !important;
+  background-color: var(--c-172033) !important;
+  border-color: var(--c-2a394e) !important;
+  box-shadow: 0 12px 34px var(--c-000000-a200);
+}
+html[data-wusool-color-mode='dark']
+  body[data-wusool-white-canvas='true']
+  :is(
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6,
+    p,
+    label,
+    .form-label,
+    td,
+    th,
+    .text-dark,
+    .text-body,
+    strong,
+    small
+  ) {
+  color: var(--c-e8eef8);
+}
+html[data-wusool-color-mode='dark']
+  body[data-wusool-white-canvas='true']
+  :is(.text-muted, .text-secondary, .form-text, .text-body-secondary) {
+  color: var(--c-aebed0) !important;
+}
+html[data-wusool-color-mode='dark']
+  body[data-wusool-white-canvas='true']
+  :is(input, select, textarea, .form-control, .form-select) {
+  color: var(--c-e8eef8);
+  background-color: var(--c-101827);
+  border-color: var(--c-35455c);
+}
+html[data-wusool-color-mode='dark']
+  body[data-wusool-white-canvas='true']
+  :is(input, select, textarea, .form-control, .form-select)::placeholder {
+  color: var(--c-8da4bd);
+}
+html[data-wusool-color-mode='dark'] body[data-wusool-white-canvas='true'] :is(table, .table) {
+  --bs-table-bg: var(--c-172033);
+  --bs-table-color: var(--c-e8eef8);
+  --bs-table-border-color: var(--c-2a394e);
+}
+html[data-wusool-color-mode='dark']
+  body[data-wusool-white-canvas='true']
+  :is(.table thead, .table-light) {
+  --bs-table-bg: var(--c-1d2a3d);
+  --bs-table-color: var(--c-dce8f5);
+}
+html[data-wusool-color-mode='dark']
+  body[data-wusool-white-canvas='true']
+  :is(.user-sidebar, .organization-sidebar, .sidebar) {
+  color: var(--c-e8eef8);
+}
+html[data-wusool-color-mode='dark'] .wusool-color-mode-toggle {
+  color: var(--c-f4f8ff);
+  background: var(--c-172033-a950);
+  border-color: var(--c-35455c);
+}
+html[data-wusool-color-mode='dark'] .wusool-color-mode-toggle i {
+  color: var(--c-fbbf24);
+}
+@media (max-width: 600px) {
+  .wusool-color-mode-toggle {
+    right: 14px;
+    bottom: 14px;
+    min-height: 44px;
+    padding: 0 15px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wusool-color-mode-toggle {
+    transition: none;
+  }
+}

@@ -1,0 +1,19 @@
+using System.Data;
+using System.Text.Json;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using Wusool.Domain.Schema.Catalog;
+using Wusool.Application.Catalog;
+namespace Wusool.Web.Controllers.Api;
+public sealed partial class BranchAiController
+{
+ [HttpGet("/api/branches/{id:guid}/ai/facilities")]
+ public Task<IActionResult> Facilities(Guid id,CancellationToken ct)=>Run(async()=>{await Scope(id,false,ct);var definitions=await db.Set<AccessibilityFeature>().AsNoTracking().OrderBy(f=>f.Code).Select(f=>new{f.Id,f.Code,f.Name}).ToListAsync(ct);var rows=await db.Set<BranchFacility>().AsNoTracking().Where(f=>f.BranchId==id).Select(f=>new{f.FeatureId,f.Available,f.Notes,f.EvidenceMediaId,f.VerifiedAt,f.VerifiedById,f.Version}).ToListAsync(ct);var lookup=rows.ToDictionary(f=>f.FeatureId);return Ok(new{items=definitions.Select(f=>new{featureId=f.Id,f.Code,f.Name,record=lookup.GetValueOrDefault(f.Id)})});});
+ private sealed record FacilityInput(bool? Available,string? Notes,Guid? EvidenceMediaId);
+ [HttpPut("/api/branches/{id:guid}/ai/facilities/{feature:guid}"),RequestSizeLimit(8192)]
+ public Task<IActionResult> SaveFacility(Guid id,Guid feature,JsonElement body,CancellationToken ct)=>Run(async()=>{await Scope(id,true,ct);var input=ManagementController.Input<FacilityInput>(body);if(input.Notes?.Length>2000)return BadRequest();if(!await db.Set<AccessibilityFeature>().AnyAsync(f=>f.Id==feature,ct))return NotFound();if(input.EvidenceMediaId!=null){var asset=await Asset(id,input.EvidenceMediaId.Value,ct);await Bytes(asset,ct);}await using var tx=await db.Database.BeginTransactionAsync(IsolationLevel.Serializable,ct);var row=await db.Set<BranchFacility>().SingleOrDefaultAsync(f=>f.BranchId==id&&f.FeatureId==feature,ct);if(row==null){if(Request.Headers.IfNoneMatch!="*"||Request.Headers.IfMatch.Count>0)return StatusCode(428);row=new(){BranchId=id,FeatureId=feature};db.Add(row);}else if(Expected()!=row.Version)return StatusCode(412);row.Available=input.Available;row.Notes=input.Notes?.Trim();row.EvidenceMediaId=input.EvidenceMediaId;row.VerifiedAt=null;row.VerifiedById=null;Audit("submit-facility-evidence",row.Id.ToString());await db.SaveChangesAsync(ct);await tx.CommitAsync(ct);return Ok(new{row.Id,row.Version,verified=false});});
+ private sealed record VerifyFacilityInput(string Reason);
+ [Authorize(Roles="Admin"),HttpPost("/api/branches/{id:guid}/ai/facilities/{feature:guid}/verify")]
+ public Task<IActionResult> VerifyFacility(Guid id,Guid feature,JsonElement body,CancellationToken ct)=>Run(async()=>{await Scope(id,true,ct);var input=ManagementController.Input<VerifyFacilityInput>(body);var expected=Expected();if(string.IsNullOrWhiteSpace(input.Reason)||input.Reason.Length>2000)return BadRequest();await using var tx=await db.Database.BeginTransactionAsync(IsolationLevel.Serializable,ct);var row=await db.Set<BranchFacility>().SingleOrDefaultAsync(f=>f.BranchId==id&&f.FeatureId==feature,ct);if(row==null)return NotFound();if(row.Version!=expected)return StatusCode(412);if(row.Available==null)return Conflict(new{code="FACILITY_UNKNOWN"});var latest=await db.Set<Wusool.Domain.Communication.AuditEvent>().AsNoTracking().Where(a=>a.ResourceType=="branch-ai"&&a.ResourceId==row.Id.ToString()&&a.Action=="submit-facility-evidence").OrderByDescending(a=>a.OccurredAt).Select(a=>a.ActorId).FirstOrDefaultAsync(ct);if(latest==null||latest==Actor)return StatusCode(403,new{code="INDEPENDENT_FACILITY_REVIEW_REQUIRED"});if(row.EvidenceMediaId!=null)await Bytes(await Asset(id,row.EvidenceMediaId.Value,ct),ct);row.VerifiedById=Actor;row.VerifiedAt=DateTimeOffset.UtcNow;Audit("verify-facility-evidence",row.Id.ToString(),input.Reason.Trim());await db.SaveChangesAsync(ct);await tx.CommitAsync(ct);return Ok(new{row.Id,row.Version,row.VerifiedAt,verified=true});});
+}

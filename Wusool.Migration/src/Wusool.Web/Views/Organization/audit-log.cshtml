@@ -1,0 +1,382 @@
+@model Wusool.Web.Models.OrganizationPages.OrganizationPageViewModel
+@{ Layout = "~/Views/Shared/_OrganizationLayout.cshtml"; ViewData["Unified"] = true; }
+@section PortalStyles {
+    <link rel="stylesheet" href="/org/css/audit-log.css" asp-append-version="true">
+}
+@section Head {
+<meta name="wusool-server-portal" content="Organization"><script src="/migration/public/incidents.js"></script><script defer src="/migration/frontend/presentation-fixes.js"></script>
+<script src="../../assets/interaction-theme.js"></script>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Audit Log | Wusool</title>
+
+    <!-- Bootstrap -->
+    <link
+        href="../../assets/vendor/bootstrap-5.3.8/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <!-- Bootstrap Icons -->
+    <link
+        href="../../assets/vendor/bootstrap-icons/bootstrap-icons.css"
+        rel="stylesheet"
+    >
+
+    <!-- Shared CSS -->
+
+    <!-- Organization Sidebar CSS -->
+    <link
+        rel="stylesheet"
+        href="../css/organization-sidebar.css"
+    >
+
+    <!-- Page CSS -->
+
+    <!-- Dynamic Platform Runtime -->
+    <link rel="stylesheet" href="../../assets/platform-runtime.css">
+<script src="../../assets/api-config.js"></script>
+<script src="../../assets/interaction-policy.js"></script>
+
+
+<script src="../../assets/service-registry.js"></script>
+
+<script src="/migration/organization/mvc-http.js"></script><script src="/migration/management/validation.js"></script><script src="/migration/management/boundary.js"></script><script src="/migration/organization/boundary.js"></script><script src="/migration/management/page-runtime.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+<script src="/migration/frontend/legacy-live.js"></script>
+
+
+
+<link rel="stylesheet" href="../../assets/interactions.css"/>
+<script src="../../assets/interaction-i18n.js"></script>
+<script defer src="../../assets/interactions.js"></script>
+<link rel="stylesheet" href="../../assets/form-surfaces.css"/>
+<link rel="stylesheet" href="../../assets/theme-surfaces.css"/>
+<link rel="stylesheet" href="../../assets/preferences.css">
+<script defer src="../../assets/preferences.js"></script>
+<link rel="stylesheet" href="../../assets/presentation.css">
+<link rel="stylesheet" href="../../assets/portal-refinement.css">
+@await Html.PartialAsync("_Design")
+<link rel="stylesheet" href="../../assets/wusool-dark-fix-v3.css" data-wusool-dark-fix="v3">
+
+<meta name="wusool-renderer" content="organization-razor-mvc">
+<meta name="wusool-host-identity" content="@Model.IdentityJson">
+
+}
+
+    <!-- Shared Sidebar -->
+    <div id="organizationSidebarContainer"></div>
+
+    <!-- Main Content -->
+    <main class="organization-content" id="orgAuditLog">
+        <!-- Mobile Header -->
+        <header class="organization-header">
+            <button
+                type="button"
+                class="btn sidebar-toggle d-lg-none"
+                id="sidebarToggle"
+                aria-label="Open organization navigation"
+                aria-expanded="false"
+            >
+                <i class="bi bi-list"></i>
+            </button>
+
+            <span class="fw-bold">Organization Admin</span>
+        </header>
+
+        <!-- Page Heading -->
+        <div class="container-fluid audit-reference-wrap">
+            <header class="audit-reference-hero" aria-labelledby="orgAuditTitle">
+                <div class="audit-reference-copy">
+                    <p class="section-label">Audit &amp; Activity Log</p>
+                    <h1 id="orgAuditTitle">Audit Log</h1>
+                    <p>Track important actions, changes, and activities performed in the organization.</p>
+                </div>
+                <img class="audit-reference-art" src="/org/images/organization-audit-illustration.png" alt="">
+            </header>
+
+
+            <!-- Statistics -->
+            <section
+                class="row g-3 mb-4"
+                aria-label="Audit log statistics"
+            >
+                <div class="col-6 col-xl-3">
+                    <article class="stat-card h-100">
+                        <div class="stat-icon">
+                            <i class="bi bi-clock-history"></i>
+                        </div>
+
+                        <div>
+                            <p class="stat-label mb-1">Total Activities</p>
+
+                            <h2
+                                class="stat-value mb-0"
+                                id="totalActivities"
+                            >
+                                0
+                            </h2>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="col-6 col-xl-3">
+                    <article class="stat-card h-100">
+                        <div class="stat-icon">
+                            <i class="bi bi-person"></i>
+                        </div>
+
+                        <div>
+                            <p class="stat-label mb-1">Recorded Users</p>
+
+                            <h2
+                                class="stat-value mb-0"
+                                id="actorActivities"
+                            >
+                                0
+                            </h2>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="col-6 col-xl-3">
+                    <article class="stat-card h-100">
+                        <div class="stat-icon">
+                            <i class="bi bi-calendar-check"></i>
+                        </div>
+
+                        <div>
+                            <p class="stat-label mb-1">Today’s Activities</p>
+
+                            <h2
+                                class="stat-value mb-0"
+                                id="todayActivities"
+                            >
+                                0
+                            </h2>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="col-6 col-xl-3">
+                    <article class="stat-card h-100">
+                        <div class="stat-icon security-icon">
+                            <i class="bi bi-shield-check"></i>
+                        </div>
+
+                        <div>
+                            <p class="stat-label mb-1">Critical Changes</p>
+
+                            <h2
+                                class="stat-value mb-0"
+                                id="criticalActivities"
+                            >
+                                0
+                            </h2>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <form class="filter-card audit-reference-filters" id="auditFilterForm" aria-label="Filter audit log">
+                <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-search" aria-hidden="true"></i></span>
+                    <input id="auditSearch" type="search" class="form-control" aria-label="Search activities" placeholder="Search by user, action, or details…">
+                </div>
+                <select class="form-select" id="actorFilter" aria-label="User"><option value="all">All Users</option></select>
+                <select class="form-select" id="actionTypeFilter" aria-label="Action"><option value="all">All Actions</option></select>
+                <select class="form-select" id="dateFilter" aria-label="Date">
+                    <option value="all">All Dates</option><option value="today">Today</option>
+                    <option value="7-days">Last 7 days</option><option value="30-days">Last 30 days</option>
+                </select>
+                <button type="submit" class="btn btn-wusool"><i class="bi bi-funnel me-2" aria-hidden="true"></i>Filter</button>
+                <button type="button" id="clearFiltersButton" class="btn btn-outline-wusool">Reset</button>
+            </form>
+
+            <section class="audit-table-card" id="auditTableCard" aria-label="Activity History">
+                <div class="table-responsive">
+                    <table class="table align-middle mb-0">
+                        <thead><tr><th scope="col">Time</th><th scope="col">User</th><th scope="col">Action</th><th scope="col">Details</th><th scope="col">IP Address</th><th scope="col"><span class="visually-hidden">View details</span></th></tr></thead>
+                        <tbody id="auditTableBody"></tbody>
+                    </table>
+                </div>
+                <footer class="audit-pagination">
+                    <span id="resultsCount" role="status" aria-live="polite"></span>
+                    <nav id="auditPages" aria-label="Activity pages"></nav>
+                </footer>
+            </section>
+            <div class="audit-export">
+                <p id="auditScope" class="mb-0 text-secondary small"></p>
+                <button type="button" class="btn btn-outline-wusool" id="exportAuditButton"><i class="bi bi-download me-2" aria-hidden="true"></i>Export CSV</button>
+            </div>
+
+            <!-- Empty State -->
+            <section
+                class="empty-state d-none"
+                id="emptyState"
+            >
+                <div class="empty-icon">
+                    <i class="bi bi-search"></i>
+                </div>
+
+                <h2 class="h4 fw-bold">
+                    No Activities Found
+                </h2>
+
+                <p class="text-secondary">
+                    Try changing your search or filter options.
+                </p>
+
+                <button
+                    type="button"
+                    class="btn btn-wusool"
+                    id="emptyResetButton"
+                >
+                    Reset Filters
+                </button>
+            </section>
+        </div>
+    </main>
+
+    <!-- Audit Details Modal -->
+    <div
+        class="modal fade"
+        id="auditDetailsModal"
+        tabindex="-1"
+        aria-labelledby="auditDetailsTitle"
+        aria-hidden="true"
+    >
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content audit-modal">
+                <div class="modal-header">
+                    <div>
+                        <p class="section-label mb-1">
+                            ACTIVITY INFORMATION
+                        </p>
+
+                        <h2
+                            class="modal-title fs-4 fw-bold"
+                            id="auditDetailsTitle"
+                        >
+                            Activity Details
+                        </h2>
+                    </div>
+
+                    <button
+                        type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal"
+                        aria-label="Close"
+                    ></button>
+                </div>
+
+                <div class="modal-body">
+                    <div class="activity-modal-heading mb-4">
+                        <div
+                            class="activity-icon"
+                            id="modalActivityIcon"
+                        >
+                            <i class="bi bi-clock-history"></i>
+                        </div>
+
+                        <div>
+                            <h3
+                                class="h5 fw-bold mb-1"
+                                id="modalAction"
+                            ></h3>
+
+                            <span
+                                class="activity-type"
+                                id="modalType"
+                            ></span>
+                        </div>
+                    </div>
+
+                    <dl class="row g-3 mb-0">
+                        <div class="col-12 col-sm-6">
+                            <dt>Date and Time</dt>
+                            <dd id="modalDate"></dd>
+                        </div>
+
+                        <div class="col-12 col-sm-6">
+                            <dt>Actor</dt>
+                            <dd id="modalActor"></dd>
+                        </div>
+
+                        <div class="col-12">
+                            <dt>Target</dt>
+                            <dd id="modalTarget"></dd>
+                        </div>
+
+                        <div class="col-12">
+                            <dt>Description</dt>
+                            <dd id="modalDescription"></dd>
+                        </div>
+
+                        <div class="col-12 col-sm-6">
+                            <dt>IP Address</dt>
+                            <dd id="modalIpAddress"></dd>
+                        </div>
+
+                        <div class="col-12 col-sm-6">
+                            <dt>Device</dt>
+                            <dd id="modalDevice"></dd>
+                        </div>
+                    </dl>
+                </div>
+
+                <div class="modal-footer">
+                    <button
+                        type="button"
+                        class="btn btn-wusool"
+                        data-bs-dismiss="modal"
+                    >
+                        Close
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="../../assets/vendor/bootstrap-5.3.8/bootstrap.bundle.min.js"></script>
+
+    <!-- Shared JS -->
+
+    <!-- Page JS -->
+    
+
+    <!-- Organization Sidebar JS -->
+    <script src="/migration/frontend/organization-sidebar.js"></script>
+    <!-- Dynamic Platform Runtime -->
+    
+    
+    
+    
+    
+    
+    
+    
+    <script src="../js/organization-visual-unifier.js"></script>
+<script src="/migration/organization/audit-log.js" asp-append-version="true"></script>

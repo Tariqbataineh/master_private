@@ -1,0 +1,493 @@
+@model Wusool.Web.Models.AdminPages.AdminPageViewModel
+@{ Layout = "~/Views/Shared/_AdminLayout.cshtml"; ViewData["Unified"] = true; }
+@section PortalStyles {
+    <link rel="stylesheet" href="/admin/css/dashboard-reference.css" asp-append-version="true">
+    <link rel="stylesheet" href="/admin/css/management-reference.css" asp-append-version="true">
+}
+@section Head {
+<link rel="stylesheet" href="/migration/admin/branch-actions.css">
+<script src="/migration/public/incidents.js"></script><link rel="icon" href="/migration/admin/favicon.ico"><meta name="wusool-server-portal" content="Admin"><script src="/migration/admin/preferences-memory.js"></script><script defer src="/migration/frontend/presentation-fixes.js"></script>
+<script src="../../assets/interaction-theme.js"></script>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Branches | Wusool</title>
+
+    <link
+        href="../../assets/vendor/bootstrap-5.3.8/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <link
+        href="../../assets/vendor/bootstrap-icons/bootstrap-icons.css"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="../css/admin-sidebar.css">
+    <link rel="stylesheet" href="../css/admin-common.css">
+    <link rel="stylesheet" href="../css/admin-branches.css">
+<script src="../../assets/api-config.js"></script>
+<script src="../../assets/interaction-policy.js"></script>
+
+
+<script src="../../assets/service-registry.js"></script>
+
+<script src="/migration/admin/mvc-http.js"></script><script src="/migration/management/validation.js"></script><script src="/migration/management/boundary.js"></script><script src="/migration/admin/boundary.js"></script><script src="/migration/management/page-runtime.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+<script src="/migration/frontend/legacy-live.js"></script>
+
+
+
+
+<link rel="stylesheet" href="../../assets/interactions.css"/>
+<script src="../../assets/interaction-i18n.js"></script>
+<script defer src="../../assets/interactions.js"></script>
+<link rel="stylesheet" href="../../assets/form-surfaces.css"/>
+<link rel="stylesheet" href="../../assets/theme-surfaces.css"/>
+<link rel="stylesheet" href="../../assets/location-ui.css">
+
+
+<link rel="stylesheet" href="../../assets/hours-approval.css">
+<script defer src="../../assets/hours-approval.js"></script>
+<link rel="stylesheet" href="../../assets/preferences.css">
+<script defer src="../../assets/preferences.js"></script>
+<link rel="stylesheet" href="../../assets/presentation.css">
+<link rel="stylesheet" href="../../assets/portal-refinement.css">
+@await Html.PartialAsync("_Design")
+<link rel="stylesheet" href="../../assets/wusool-dark-fix-v3.css" data-wusool-dark-fix="v3">
+
+<meta name="wusool-admin-razor" content="compiled">
+}
+
+
+<div class="admin-layout">
+
+    <div id="adminSidebarContainer"></div>
+
+    <main id="adminManagement" class="main-content" data-admin-reference="branches">
+
+        <header class="page-header wu-management-hero">
+            <div class="container-fluid px-3 px-md-4 px-xl-5 py-4">
+
+                <div
+                    class="wu-management-intro"
+                >
+                    <div>
+                        <p class="page-label mb-2">
+                            MANAGEMENT
+                        </p>
+
+                        <h1 class="display-6 fw-bold mb-2">
+                            Branches
+                        </h1>
+
+                        <p class="text-secondary mb-0">
+                            Add draft branches for organizations to complete working hours, facilities, photos and AI analysis.
+                        </p>
+                    </div>
+
+                    <div class="wu-management-actions">
+                        <a class="btn btn-outline-primary" href="account-data-review.html"><i class="bi bi-person-check me-2" aria-hidden="true"></i>Bulk Account Approval</a>
+                        <button
+                        type="button"
+                        class="btn btn-wusool"
+                        id="addBranchButton"
+                    >
+                        <i class="bi bi-plus-lg me-2"></i>
+                        Add Branch
+                    </button>
+                    </div>
+                </div>
+
+            </div>
+            <div class="wu-management-art" aria-hidden="true"></div>
+        </header>
+
+        <div class="container-fluid wu-management-body">
+
+            <section
+                class="row g-3 mb-4"
+                id="branchStats"
+            ></section>
+
+            <article class="content-card">
+
+                <div class="toolbar mb-4">
+
+                    <div class="d-flex flex-wrap gap-2">
+
+                        <input
+                            type="search"
+                            class="form-control search-box"
+                            id="branchSearch"
+                            placeholder="Search branches..."
+                        >
+
+                        <select
+                            class="form-select filter-select"
+                            id="branchOrganizationFilter"
+                        >
+                            <option value="">
+                                All Organizations
+                            </option>
+                        </select>
+
+                        <select class="form-select filter-select" id="branchCityFilter" aria-label="Branch city">
+                            <option value="">All Cities</option>
+                        </select>
+
+                        <select
+                            class="form-select filter-select"
+                            id="branchStatusFilter"
+                        >
+                            <option value="">
+                                All Statuses
+                            </option>
+
+                            <option value="approved">
+                                Approved
+                            </option>
+
+                            <option value="pending">
+                                Pending
+                            </option>
+
+                            <option value="rejected">
+                                Rejected
+                            </option>
+
+                            <option value="suspended">
+                                Suspended
+                            </option>
+
+                            <option value="needs review">
+                                Needs Review
+                            </option>
+                        </select>
+
+                    </div>
+
+                    <span
+                        class="text-secondary"
+                        id="branchCount"
+                    ></span>
+
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table align-middle">
+
+                        <thead>
+                            <tr>
+                                <th scope="col">#</th>
+                    <th>Branch</th>
+                                <th>Organization</th>
+                                <th>City</th>
+                                <th>Accessibility score</th>
+                                <th>Status</th>
+                                <th>Updated</th>
+                                <th class="text-end">
+                                    Actions
+                                </th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="branchesTableBody"></tbody>
+
+                    </table>
+                </div>
+
+                <div class="wu-list-footer">
+                    <span id="branchRange" aria-live="polite"></span>
+                    <nav id="branchPager" class="wu-list-pager" aria-label="Branch pages"></nav>
+                </div>
+            </article>
+
+        </div>
+
+    </main>
+</div>
+
+
+<div
+    class="modal fade"
+    id="branchModal"
+    tabindex="-1"
+    aria-hidden="true"
+>
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <div>
+                    <p class="page-label mb-1">
+                        BRANCH
+                    </p>
+
+                    <h2
+                        class="modal-title h4 fw-bold"
+                        id="branchModalTitle"
+                    >
+                        Add Branch
+                    </h2>
+                </div>
+
+                <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal"
+                ></button>
+            </div>
+
+            <form id="branchForm" data-wu-confirm="Add this branch as a draft for the organization?" data-wu-confirm-ar="إضافة هذا الفرع كمسودة للمنظمة؟" data-wu-confirm-title="Add branch" data-wu-confirm-title-ar="إضافة فرع" data-wu-confirm-ok="Add" data-wu-confirm-ok-ar="إضافة" data-wu-confirm-danger="false">
+
+                <div class="modal-body">
+
+                    <input
+                        type="hidden"
+                        id="branchId"
+                    >
+
+                    <div class="row g-3">
+
+                        <div class="col-12 col-md-7">
+                            <label
+                                class="form-label fw-semibold"
+                                for="branchName"
+                            >
+                                Branch Name
+                            </label>
+
+                            <input
+                                class="form-control"
+                                id="branchName"
+                                required
+                            >
+                        </div>
+
+                        <div class="col-12 col-md-5">
+                            <label
+                                class="form-label fw-semibold"
+                                for="branchOrganization"
+                            >
+                                Organization
+                            </label>
+
+                            <select
+                                class="form-select"
+                                id="branchOrganization"
+                                required
+                            ></select>
+                        </div>
+
+                        <div class="col-12 col-md-6">
+                            <label
+                                class="form-label fw-semibold"
+                                for="branchCity"
+                            >
+                                City
+                            </label>
+
+                            <input
+                                class="form-control"
+                                id="branchCity"
+                            >
+                        </div>
+
+                        <div class="col-12 col-md-6">
+                            <label
+                                class="form-label fw-semibold"
+                                for="branchPhone"
+                            >
+                                Phone
+                            </label>
+
+                            <input
+                                class="form-control"
+                                id="branchPhone"
+                            >
+                        </div>
+
+                        <div class="col-12">
+                            <label
+                                class="form-label fw-semibold"
+                                for="branchAddress"
+                            >
+                                Address
+                            </label>
+
+                            <input
+                                class="form-control"
+                                id="branchAddress"
+                            >
+                        </div>
+
+                        <div class="col-12 col-md-6">
+                            <label
+                                class="form-label fw-semibold"
+                                for="branchScore"
+                            >
+                                Accessibility Score
+                            </label>
+
+                            <input
+                                type="text"
+                                class="form-control"
+                                id="branchScore"
+                                readonly placeholder="Awaiting AI analysis"
+                            >
+                        </div>
+
+                        <div class="col-12 col-md-6">
+                            <label
+                                class="form-label fw-semibold"
+                                for="branchStatus"
+                            >
+                                Status
+                            </label>
+
+                            <select
+                                class="form-select"
+                                id="branchStatus"
+                            >
+<option value="draft">Draft — organization completes setup</option>
+                                <option value="approved">
+                                    Approved
+                                </option>
+
+                                <option value="pending">
+                                    Pending
+                                </option>
+
+                                <option value="needs review">
+                                    Needs Review
+                                </option>
+
+                                <option value="rejected">
+                                    Rejected
+                                </option>
+
+                                <option value="suspended">
+                                    Suspended
+                                </option>
+                            </select>
+                        </div>
+
+                        <div class="col-12">
+                            <label
+                                class="form-label fw-semibold"
+                                for="branchNotes"
+                            >
+                                Branch description
+                            </label>
+
+                            <textarea
+                                class="form-control"
+                                rows="4"
+                                id="branchNotes"
+                            ></textarea>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="modal-footer">
+                    <button
+                        type="button"
+                        class="btn btn-outline-secondary"
+                        data-bs-dismiss="modal"
+                    >
+                        Cancel
+                    </button>
+
+                    <button
+                        type="submit"
+                        class="btn btn-wusool"
+                    >
+                        Save Branch
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+</div>
+
+
+<div
+    class="modal fade"
+    id="branchDetailsModal"
+    tabindex="-1"
+    aria-hidden="true"
+>
+    <div class="modal-dialog modal-xl modal-dialog-scrollable">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <div>
+                    <p class="page-label mb-1">
+                        BRANCH 360° VIEW
+                    </p>
+
+                    <h2
+                        class="modal-title h4 fw-bold"
+                        id="branchDetailsTitle"
+                    ></h2>
+                </div>
+
+                <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal"
+                ></button>
+            </div>
+
+            <div
+                class="modal-body"
+                id="branchDetailsContent"
+            ></div>
+
+        </div>
+    </div>
+</div>
+
+
+<script src="../../assets/vendor/bootstrap-5.3.8/bootstrap.bundle.min.js"></script>
+
+
+
+    
+<script src="/migration/frontend/admin-sidebar.js"></script>
+
+
+    
+    
+    
+    
+    
+
+
+<script src="/migration/admin/start.js?v=20261109-approval-status"></script>

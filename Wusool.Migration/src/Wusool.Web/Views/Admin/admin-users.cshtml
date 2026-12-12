@@ -1,0 +1,217 @@
+@model Wusool.Web.Models.AdminPages.AdminPageViewModel
+@{ Layout = "~/Views/Shared/_AdminLayout.cshtml"; ViewData["Unified"] = true; }
+@section PortalStyles {
+    <link rel="stylesheet" href="/admin/css/dashboard-reference.css" asp-append-version="true">
+    <link rel="stylesheet" href="/admin/css/management-reference.css" asp-append-version="true">
+}
+@section Head {
+<script src="/migration/public/incidents.js"></script><link rel="icon" href="/migration/admin/favicon.ico"><meta name="wusool-server-portal" content="Admin"><script src="/migration/admin/preferences-memory.js"></script><script defer src="/migration/frontend/presentation-fixes.js"></script>
+<script src="../../assets/interaction-theme.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Users | Wusool</title>
+
+    <link href="../../assets/vendor/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
+    <link href="../../assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/admin-sidebar.css">
+    <link rel="stylesheet" href="../css/admin-common.css">
+    <link rel="stylesheet" href="../css/admin-users.css">
+<script src="../../assets/api-config.js"></script>
+<script src="../../assets/interaction-policy.js"></script>
+
+
+<script src="../../assets/service-registry.js"></script>
+
+<script src="/migration/admin/mvc-http.js"></script><script src="/migration/management/validation.js"></script><script src="/migration/management/boundary.js"></script><script src="/migration/admin/boundary.js"></script><script src="/migration/management/page-runtime.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+<script src="/migration/frontend/legacy-live.js"></script>
+
+
+
+
+<link rel="stylesheet" href="../../assets/interactions.css"/>
+<script src="../../assets/interaction-i18n.js"></script>
+<script defer src="../../assets/interactions.js"></script>
+<link rel="stylesheet" href="../../assets/form-surfaces.css"/>
+<link rel="stylesheet" href="../../assets/theme-surfaces.css"/>
+<link rel="stylesheet" href="../../assets/preferences.css">
+<script defer src="../../assets/preferences.js"></script>
+<link rel="stylesheet" href="../../assets/presentation.css">
+<link rel="stylesheet" href="../../assets/portal-refinement.css">
+@await Html.PartialAsync("_Design")
+<link rel="stylesheet" href="../../assets/wusool-dark-fix-v3.css" data-wusool-dark-fix="v3">
+
+<meta name="wusool-admin-razor" content="compiled">
+}
+
+
+<div class="admin-layout">
+    <div id="adminSidebarContainer"></div>
+
+    <main id="adminManagement" class="main-content" data-admin-reference="users">
+        <header class="page-header wu-management-hero">
+            <div class="container-fluid px-3 px-md-4 px-xl-5 py-4">
+                <p class="page-label mb-2">MANAGEMENT</p>
+                <h1 class="display-6 fw-bold mb-2">Users</h1>
+                <p class="text-secondary mb-0">Manage user accounts, accessibility preferences, status and 360° activity.</p>
+            </div>
+            <div class="wu-management-art" aria-hidden="true"></div>
+        </header>
+
+        <div class="container-fluid wu-management-body">
+            
+<section class="row g-3 mb-4" id="userStats"></section>
+
+<article class="content-card">
+    <div class="toolbar mb-4">
+        <div class="d-flex flex-wrap gap-2">
+            <input
+                type="search"
+                class="form-control search-box"
+                id="userSearch"
+                placeholder="Search users..."
+            >
+
+            <select class="form-select filter-select" id="userStatusFilter">
+                <option value="">All Statuses</option>
+                <option value="active">Active</option>
+                <option value="suspended">Suspended</option>
+                <option value="blocked">Blocked</option>
+            </select>
+        </div>
+
+        <button class="btn btn-wusool" id="addUserButton">
+            <i class="bi bi-person-plus me-2"></i>
+            Add User
+        </button>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead>
+                <tr>
+                    <th scope="col">#</th>
+                    <th>User</th>
+                    <th>City</th>
+                    <th>Status</th>
+                    <th>Preferences</th>
+                    <th>Tickets</th>
+                    <th>Reviews</th>
+                    <th class="text-end">Actions</th>
+                </tr>
+            </thead>
+            <tbody id="usersTableBody"></tbody>
+        </table>
+    </div>
+</article>
+
+<div class="modal fade" id="userModal" tabindex="-1" aria-hidden="true" aria-labelledby="userModalTitle">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div>
+                    <p class="page-label mb-1">USER</p>
+                    <h2 class="modal-title h4 fw-bold" id="userModalTitle">Add User</h2>
+                </div>
+                <button class="btn-close" type="button" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <form id="userForm" data-wu-confirm="Add this user? An invitation will be sent to their email." data-wu-confirm-ar="إضافة هذا المستخدم؟ ستُرسل دعوة إلى بريده الإلكتروني." data-wu-confirm-title="Add user" data-wu-confirm-title-ar="إضافة مستخدم" data-wu-confirm-ok="Add" data-wu-confirm-ok-ar="إضافة" data-wu-confirm-danger="false" novalidate>
+                <div class="modal-body">
+                    <div class="alert alert-danger" data-account-error role="alert" hidden></div>
+                    <div class="alert alert-info d-flex gap-2 align-items-start" role="note">
+                        <i class="bi bi-envelope-check" aria-hidden="true"></i>
+                        <span>The person receives an email to confirm the address, then chooses their own private password and accepts the terms. The account stays inactive until then. You never set or see a password.</span>
+                    </div>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold" for="userName">Full Name</label>
+                            <input class="form-control" id="userName" name="name" required minlength="3" maxlength="80" autocomplete="off" aria-describedby="userNameError">
+                            <div class="invalid-feedback" id="userNameError">Enter 3–80 characters.</div>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold" for="userEmail">Email</label>
+                            <input type="email" class="form-control" id="userEmail" name="email" required maxlength="254" autocomplete="off" aria-describedby="userEmailError">
+                            <div class="invalid-feedback" id="userEmailError">Enter a valid email address.</div>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold" for="userPhone">Mobile</label>
+                            <input class="form-control" id="userPhone" name="phone" required inputmode="numeric" pattern="07[0-9]{8}" maxlength="10" placeholder="07XXXXXXXX" aria-describedby="userPhoneError">
+                            <div class="invalid-feedback" id="userPhoneError">Use a Jordanian mobile number like 0790000000.</div>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold" for="userCity">City <span class="text-secondary fw-normal">(optional)</span></label>
+                            <input class="form-control" id="userCity" name="city" maxlength="80">
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label fw-semibold" for="userReason">Reason (saved to the audit log)</label>
+                            <textarea class="form-control" rows="3" id="userReason" name="reason" required minlength="3" maxlength="2000" aria-describedby="userReasonError"></textarea>
+                            <div class="invalid-feedback" id="userReasonError">Explain why this account is being created.</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-outline-secondary" type="button" data-bs-dismiss="modal">
+                        Cancel
+                    </button>
+                    <button class="btn btn-wusool" type="submit" id="userSubmitButton">
+                        Send invitation
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="userDetailsModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div>
+                    <p class="page-label mb-1">USER 360° VIEW</p>
+                    <h2 class="modal-title h4 fw-bold" id="userDetailsTitle"></h2>
+                </div>
+
+                <button class="btn-close" type="button" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <div class="modal-body" id="userDetailsContent"></div>
+        </div>
+    </div>
+</div>
+
+        </div>
+    </main>
+</div>
+
+<script src="../../assets/vendor/bootstrap-5.3.8/bootstrap.bundle.min.js"></script>
+
+
+    
+<script src="/migration/frontend/admin-sidebar.js"></script>
+
+    
+    
+    
+    
+    
+<script src="/migration/admin/start.js"></script>

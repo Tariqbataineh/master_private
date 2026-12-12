@@ -1,0 +1,103 @@
+@model Wusool.Web.Models.AdminPages.AdminPageViewModel
+@{ Layout = "~/Views/Shared/_AdminLayout.cshtml"; ViewData["Unified"] = true; }
+@section PortalStyles {
+    <link rel="stylesheet" href="/admin/css/dashboard-reference.css" asp-append-version="true">
+    <link rel="stylesheet" href="/admin/css/management-reference.css" asp-append-version="true">
+}
+@section Head {
+<link rel="icon" href="/migration/admin/favicon.ico">
+<script src="/migration/frontend/boundary.js"></script><script src="/migration/frontend/shell.js"></script><script defer src="/migration/frontend/presentation-fixes.js"></script>
+<script src="../../assets/interaction-theme.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Recommendations | Wusool</title>
+
+    <link href="../../assets/vendor/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
+    <link href="../../assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/admin-sidebar.css">
+    <link rel="stylesheet" href="../css/admin-common.css">
+    <link rel="stylesheet" href="../css/admin-smart-recommendations.css">
+<script src="../../assets/api-config.js"></script>
+<script src="../../assets/interaction-policy.js"></script>
+
+
+<script src="../../assets/service-registry.js"></script>
+
+<script src="/migration/admin/mvc-http.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+<script src="/migration/frontend/legacy-live.js"></script>
+
+
+
+
+<link rel="stylesheet" href="../../assets/interactions.css"/>
+<script src="../../assets/interaction-i18n.js"></script>
+<script defer src="../../assets/interactions.js"></script>
+<link rel="stylesheet" href="../../assets/form-surfaces.css"/>
+<link rel="stylesheet" href="../../assets/theme-surfaces.css"/>
+<link rel="stylesheet" href="../../assets/preferences.css">
+<script defer src="../../assets/preferences.js"></script>
+<link rel="stylesheet" href="../../assets/presentation.css">
+<link rel="stylesheet" href="../../assets/portal-refinement.css">
+@await Html.PartialAsync("_Design")
+<link rel="stylesheet" href="../../assets/wusool-dark-fix-v3.css" data-wusool-dark-fix="v3">
+
+<meta name="wusool-admin-razor" content="compiled">
+}
+
+
+<div class="admin-layout">
+    <div id="adminSidebarContainer"></div>
+
+    <main id="adminManagement" class="main-content" data-admin-reference="smart-recommendations">
+        <header class="page-header wu-management-hero">
+            <div class="container-fluid px-3 px-md-4 px-xl-5 py-4">
+                <p class="page-label mb-2">ADMIN INTELLIGENCE</p>
+                <h1 class="display-6 fw-bold mb-2">Smart Recommendations</h1>
+                <p class="text-secondary mb-0">Surface useful next actions from live platform data.</p>
+            </div>
+        <div class="wu-management-art" aria-hidden="true"></div>
+        </header>
+
+        <div class="container-fluid wu-management-body">
+            
+<article class="content-card">
+    <p class="page-label mb-1">SMART ACTIONS</p>
+    <h2 class="h4 fw-bold mb-4">Recommended Admin Actions</h2>
+    <div id="recommendationsList"></div>
+</article>
+
+        </div>
+    <p class="alert alert-warning" role="status" data-wusool-en="This operation requires an approved typed contract or configured provider. Nothing is applied or simulated." data-wusool-ar="تحتاج هذه العملية عقدًا معتمدًا أو مزودًا مُعدًا. لا تُنفّذ تغييرات أو نتائج محاكاة.">This operation requires an approved typed contract or configured provider. Nothing is applied or simulated.</p></main>
+</div>
+
+<script src="../../assets/vendor/bootstrap-5.3.8/bootstrap.bundle.min.js"></script>
+
+
+
+
+
+
+<script src="/migration/frontend/admin-sidebar.js"></script>
+
+
+
+<script src="/migration/admin/unavailable.js"></script>

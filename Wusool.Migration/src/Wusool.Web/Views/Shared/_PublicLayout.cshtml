@@ -1,0 +1,25 @@
+@model Wusool.Web.Models.PublicPages.PublicPageViewModel
+@{ Layout=null; }
+<!doctype html>
+<html user-page-attributes="@Model.HtmlAttributes" data-wu-unified="@(ViewData["Unified"] is true ? "1" : "0")">
+<head>
+@if (ViewData["Unified"] is not true)
+{
+    @await Html.PartialAsync("_Design")
+}
+@Html.Raw(Wusool.Web.Configuration.MvcPageRouting.PageHead(Context))
+<script src="/migration/frontend/request-sharing.js"></script>
+<script src="/migration/frontend/ui-storage.js"></script>
+@await RenderSectionAsync("Head",required:true)
+<meta name="wusool-renderer" content="razor-mvc">
+<link rel="stylesheet" href="/assets/wusool-dialogs.css" asp-append-version="true" data-wusool-dialogs>
+@if (Model.Route is not ("/visitor/html/home.html" or "/visitor/html/login.html" or "/visitor/html/register.html")) {
+<link rel="stylesheet" href="/assets/wusool-redesign.css" asp-append-version="true" data-wusool-redesign>
+}
+</head>
+<body user-page-attributes="@Model.BodyAttributes">
+@RenderBody()
+<script src="/migration/frontend/public-images.js"></script>
+<script defer src="/migration/public/announcements.js"></script>
+</body>
+</html>

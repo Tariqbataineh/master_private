@@ -1,0 +1,662 @@
+.recruitment-shell{max-width:1240px;margin:auto;padding:clamp(18px,3vw,40px);color:var(--bs-body-color);min-height:65vh}.recruitment-shell *{box-sizing:border-box}.recruitment-shell h1{font-weight:750;letter-spacing:-.03em}.recruitment-kicker{color:var(--c-138e91);font-weight:700;letter-spacing:.12em}.recruitment-nav{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0}.recruitment-nav a{padding:10px 16px;border-radius:12px;text-decoration:none;border:1px solid var(--c-138e91-a250);color:inherit}.recruitment-nav a[aria-current]{background:var(--c-087c81);color:var(--c-ffffff)}.recruitment-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-block:24px}.recruitment-stat,.recruitment-panel{border:1px solid var(--c-138e91-a160);border-radius:18px;padding:22px;background:var(--bs-body-bg,var(--c-ffffff));box-shadow:0 5px 24px var(--c-001f33-a60)}.recruitment-stat strong{display:block;font-size:2rem;color:var(--c-138e91)}.recruitment-tools{display:flex;gap:12px;align-items:end;flex-wrap:wrap;margin-block:20px}.recruitment-tools label{flex:1;min-width:150px}.recruitment-tools input,.recruitment-tools select{width:100%}.recruitment-table{width:100%;border-collapse:collapse}.recruitment-table th,.recruitment-table td{padding:16px 12px;text-align:start;border-bottom:1px solid var(--c-138e91-a160);vertical-align:middle}.recruitment-table th{font-size:.85rem;color:var(--c-138e91)}.recruitment-badge{display:inline-block;border-radius:20px;background:var(--c-138e91-a100);padding:5px 12px;font-size:.85rem}.recruitment-shell button,.recruitment-dialog button{border-radius:10px;padding:9px 16px;margin:3px;cursor:pointer}.recruitment-shell button:focus-visible,.recruitment-dialog :focus-visible{outline:3px solid var(--c-13b2bd);outline-offset:3px}.recruitment-pagination{display:flex;justify-content:space-between;align-items:center;padding-block:20px}.recruitment-dialog{border:1px solid var(--c-138e91-a350);border-radius:20px;background:var(--bs-body-bg,var(--c-ffffff));color:var(--bs-body-color,var(--c-0e2a3a));width:min(780px,94vw);max-height:90dvh;padding:26px;box-shadow:0 20px 90px var(--c-000000-a400)}.recruitment-dialog::backdrop{background:var(--c-071c2e-a600);backdrop-filter:blur(4px)}.recruitment-dialog header{display:flex;justify-content:space-between;align-items:center}.recruitment-form{display:grid;grid-template-columns:1fr 1fr;gap:16px}.recruitment-form label{display:block}.recruitment-form .wide{grid-column:1/-1}.recruitment-form input:not([type=checkbox]),.recruitment-form textarea,.recruitment-form select{width:100%;border:1px solid var(--c-138e91-a350);background:transparent;color:inherit;border-radius:9px;padding:10px;margin-top:6px}.recruitment-form textarea{min-height:90px}.recruitment-detail dl{display:grid;grid-template-columns:minmax(110px,1fr) 2fr;gap:10px}.recruitment-detail dd{white-space:pre-wrap;overflow-wrap:anywhere}.recruitment-note{background:var(--c-138e91-a60);border-inline-start:3px solid var(--c-138e91);padding:14px;margin-block:16px}.recruitment-empty{text-align:center;padding:55px 20px}.recruitment-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.recruitment-status{min-height:24px;margin-block:10px}.recruitment-danger{color:var(--c-b83246)}.recruitment-preview{white-space:pre-wrap;overflow-wrap:anywhere;padding:14px;background:var(--c-138e91-a60);border-radius:12px}.recruitment-dialog input[type=checkbox]{accent-color:var(--c-138e91)}.recruitment-dialog summary{cursor:pointer}.recruitment-dialog pre{white-space:pre-wrap}.recruitment-dialog a{overflow-wrap:anywhere}[data-wusool-color-mode=dark] .recruitment-panel,[data-wusool-color-mode=dark] .recruitment-stat,[data-wusool-color-mode=dark] .recruitment-dialog{background:var(--c-0e2a3a);color:var(--c-e2f2f3)}@media(max-width:700px){.recruitment-stats{grid-template-columns:1fr 1fr}.recruitment-form{grid-template-columns:1fr}.recruitment-table thead{display:none}.recruitment-table tr{display:block;border-bottom:1px solid var(--c-138e91-a250);padding:12px 0}.recruitment-table td{display:block;border:0;padding:5px;overflow-wrap:anywhere}.recruitment-detail dl{grid-template-columns:1fr}.recruitment-detail dd{margin:0 0 10px}.recruitment-shell{padding:18px 12px}.recruitment-dialog{padding:18px}}@media(prefers-reduced-motion:reduce){.recruitment-shell *,.recruitment-dialog *{animation:none!important;transition:none!important}}
+.recruitment-dialog{width:min(960px,94vw);border:1px solid color-mix(in srgb,var(--c-14c5c9) 42%,transparent);border-radius:28px;background:linear-gradient(145deg,color-mix(in srgb,var(--bs-body-bg,var(--c-ffffff)) 94%,var(--c-eafdff)),var(--bs-body-bg,var(--c-ffffff)));padding:0;overflow:hidden}.recruitment-dialog header{padding:22px 26px;border-bottom:1px solid var(--c-13b2bd-a180);background:linear-gradient(135deg,var(--c-073047),var(--c-005961));color:var(--c-ffffff)}.recruitment-dialog header .btn{border-color:var(--c-ffffff-a450);color:var(--c-ffffff)}.recruitment-dialog .recruitment-detail{padding:26px}.recruitment-dialog #recruitmentDialogError{padding:0 26px 18px}.recruitment-form{align-items:start}.recruitment-form fieldset{border:1px solid var(--c-138e91-a180);border-radius:18px;padding:16px}.recruitment-card{border:1px solid var(--c-138e91-a200);border-radius:18px;background:var(--c-138e91-a40);padding:16px;margin-block:12px;box-shadow:0 10px 30px var(--c-09263b-a60)}.recruitment-card label{display:block;margin-top:10px}.recruitment-mode-fields[hidden]{display:none!important}.recruitment-timeline{display:grid;grid-template-columns:repeat(6,minmax(110px,1fr));gap:10px;margin:18px 0}.recruitment-timeline article{position:relative;padding:16px 12px;border:1px solid var(--c-138e91-a200);border-radius:16px;background:var(--c-138e91-a40);min-height:92px}.recruitment-timeline span{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:999px;background:var(--c-8aa7b2);margin-bottom:10px;box-shadow:0 0 0 4px var(--c-8aa7b2-a140)}.recruitment-timeline article.done span{background:var(--c-10a37f);box-shadow:0 0 0 4px var(--c-10a37f-a140)}.recruitment-timeline article.active{border-color:var(--c-14c5c9);box-shadow:0 0 30px var(--c-14c5c9-a160)}.recruitment-timeline article.active span{background:var(--c-14c5c9);box-shadow:0 0 0 5px var(--c-14c5c9-a180),0 0 24px var(--c-14c5c9)}.recruitment-exam-list .recruitment-card{background:linear-gradient(145deg,var(--c-2e737c-a80),var(--c-14c5c9-a40))}[data-wusool-color-mode=dark] .recruitment-dialog{background:linear-gradient(145deg,var(--c-081a26),var(--c-0e2a3a));box-shadow:0 24px 90px var(--c-000000-a650)}[data-wusool-color-mode=dark] .recruitment-card{background:var(--c-ffffff-a40)}@media(max-width:900px){.recruitment-timeline{grid-template-columns:1fr 1fr}}@media(max-width:560px){.recruitment-timeline{grid-template-columns:1fr}.recruitment-dialog .recruitment-detail{padding:18px}.recruitment-dialog header{padding:18px}}
+
+/* Polished teal popup scrolling for long recruitment/exam dialogs. */
+.recruitment-dialog {
+  max-height: 92dvh;
+  overflow: hidden;
+  border-color: var(--c-138e91-a500);
+}
+
+.recruitment-dialog .recruitment-detail {
+  max-height: calc(92dvh - 120px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--c-13a68f) var(--c-138e91-a120);
+}
+
+.recruitment-dialog .recruitment-detail::-webkit-scrollbar {
+  width: 10px;
+}
+
+.recruitment-dialog .recruitment-detail::-webkit-scrollbar-track {
+  background: var(--c-138e91-a100);
+  border-radius: 999px;
+}
+
+.recruitment-dialog .recruitment-detail::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--c-14b8a6), var(--c-087c81));
+  border-radius: 999px;
+  border: 2px solid var(--c-ffffff-a700);
+}
+
+.recruitment-dialog .recruitment-exam-list {
+  overflow: visible;
+}
+
+.recruitment-dialog .recruitment-card {
+  scroll-margin-top: 16px;
+}
+
+@media (max-width: 700px) {
+  .recruitment-dialog {
+    width: 96vw;
+    max-height: 94dvh;
+  }
+
+  .recruitment-dialog .recruitment-detail {
+    max-height: calc(94dvh - 106px);
+  }
+}
+
+/* Recruitment-only visual refinements: no global styles or unrelated pages. */
+.recruitment-shell{--recruit-accent:var(--c-138e91);--recruit-ink:var(--c-123a49)}
+.recruitment-shell h1{font-size:clamp(1.8rem,3vw,2.8rem);line-height:1.15}
+.recruitment-stat{position:relative;overflow:hidden;transition:transform .2s ease,box-shadow .2s ease;border-radius:22px}
+.recruitment-stat:before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,var(--c-138e91),var(--c-2dd4bf))}
+.recruitment-stat:hover{transform:translateY(-3px);box-shadow:0 16px 35px var(--c-003c53-a120)}
+.recruitment-nav a{transition:background .2s,color .2s,transform .2s}
+.recruitment-nav a:hover{background:var(--c-138e91-a80);transform:translateY(-2px)}
+.recruitment-nav a[aria-current]{background:linear-gradient(110deg,var(--c-087c81),var(--c-13a68f));box-shadow:0 9px 22px var(--c-138e91-a180)}
+.recruitment-panel{border-radius:22px;overflow-x:auto}
+.recruitment-table tbody tr{transition:background .18s ease}
+.recruitment-table tbody tr:hover{background:var(--c-139e9a-a40)}
+.recruitment-badge{font-weight:650;letter-spacing:.01em}
+.recruitment-dialog{box-shadow:0 36px 100px var(--c-081a26-a400)}
+.recruitment-dialog header{background:linear-gradient(120deg,var(--c-0b2a43),var(--c-005961) 70%,var(--c-07867e))}
+.recruitment-card{transition:border-color .2s,box-shadow .2s}
+.recruitment-card:focus-within{border-color:var(--c-16b6b0);box-shadow:0 0 0 3px var(--c-16b6b0-a120)}
+.recruitment-assessment-progress{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:17px 18px;margin:0 0 16px;border-radius:16px;background:linear-gradient(120deg,var(--c-1a6078-a100),var(--c-10a37f-a80));border:1px solid var(--c-138e91-a250)}
+.recruitment-assessment-progress strong{font-size:1.25rem;font-variant-numeric:tabular-nums;color:var(--c-138e91)}
+.recruitment-assessment-progress span{font-size:.87rem;opacity:.8}
+.recruitment-progress-track{flex-basis:100%;height:7px;border-radius:99px;overflow:hidden;background:var(--c-138e91-a100)}
+.recruitment-progress-track>div{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--c-078e9c),var(--c-19c999));transition:width .2s ease}
+.recruitment-exam-list article label{padding:10px 12px;border:1px solid var(--c-138e91-a180);border-radius:12px;cursor:pointer;transition:background .2s,border-color .2s}
+.recruitment-exam-list article label:hover,.recruitment-exam-list article label:has(input:checked){background:var(--c-14b8a6-a100);border-color:var(--c-16b6b0)}
+.recruitment-exam-list article input[type=radio]{accent-color:var(--c-139e9a);margin-inline-end:7px}
+@media(max-width:700px){.recruitment-shell .recruitment-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.recruitment-stat{padding:16px}.recruitment-stat strong{font-size:1.55rem}.recruitment-dialog header{padding:16px 18px}}
+@media(prefers-reduced-motion:reduce){.recruitment-stat,.recruitment-card,.recruitment-exam-list article label{transition:none!important}}
+
+/* Wusool Recruitment V2 — all selectors scoped to recruitment screens. */
+.recruitment-shell {
+  --rv-ink: var(--c-122c40);
+  --rv-muted: var(--c-5b7380);
+  --rv-line: var(--c-dce9ed);
+  --rv-soft: var(--c-f8fbfb);
+  --rv-panel: var(--c-ffffff);
+  --rv-primary: var(--c-087c81);
+  --rv-primary-bright: var(--c-14b8a6);
+  --rv-shadow: 0 14px 48px var(--c-123a49-a80);
+  color: var(--rv-ink);
+  max-width: 1390px;
+  padding: clamp(16px, 2.7vw, 38px);
+}
+.recruitment-shell h1,.recruitment-shell h2,.recruitment-shell h3 {color:var(--rv-ink)}
+.recruit-v2-hero {
+  background: radial-gradient(circle at 75% 40%,var(--c-25c7bd-a180),transparent 33%),linear-gradient(114deg,var(--c-073047) 0%,var(--c-134652) 58%,var(--c-076c71) 100%);
+  color:var(--c-ffffff);
+  position:relative;
+  isolation:isolate;
+  min-height:265px;
+  border-radius:28px;
+  padding:clamp(25px,4vw,50px);
+  display:flex;
+  align-items:center;
+  overflow:hidden;
+  box-shadow:0 22px 52px var(--c-073047-a200);
+}
+.recruit-v2-hero::before {content:"";position:absolute;inset:0;background-image:linear-gradient(var(--c-d2ffff-a40) 1px,transparent 1px),linear-gradient(90deg,var(--c-d2ffff-a40) 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(90deg,transparent 30%,var(--c-000000));pointer-events:none;}
+.recruit-v2-hero-copy {max-width:700px;position:relative;z-index:1;}
+.recruit-v2-hero .recruit-v2-hero-kicker {display:inline-flex;gap:9px;align-items:center;color:var(--c-81f0df);font-size:.8rem;font-weight:750;letter-spacing:.16em;text-transform:uppercase;}
+.recruit-v2-hero h1 {font-size:clamp(2.05rem,4.5vw,3.75rem);line-height:1.09;color:var(--c-ffffff)!important;font-weight:800;margin:15px 0;letter-spacing:-.045em;}
+.recruit-v2-hero p {color:var(--c-d4e4e2);line-height:1.75;font-size:1rem;max-width:570px;margin-bottom:24px;}
+.recruit-v2-hero-small {display:flex;flex-wrap:wrap;gap:10px;}
+.recruit-v2-hero-small>span {border-radius:99px;padding:7px 12px;background:var(--c-ffffff-a80);border:1px solid var(--c-ffffff-a140);color:var(--c-d8f6f0);font-size:.78rem;display:inline-flex;gap:7px;align-items:center;}
+.recruit-v2-hero-art {position:absolute;right:6%;top:50%;transform:translateY(-50%);height:270px;width:320px;display:grid;place-items:center;opacity:.93;pointer-events:none;}
+.recruit-v2-orbit {position:absolute;border-radius:50%;border:1px solid var(--c-94e6dc-a300);}
+.recruit-v2-orbit.orbit-outer {width:256px;height:256px;box-shadow:0 0 0 28px var(--c-b9ffef-a20),0 0 0 60px var(--c-b9ffef-a20);}
+.recruit-v2-orbit.orbit-inner {width:195px;height:195px;border-style:dashed;}
+.recruit-v2-art-center {width:104px;height:104px;border-radius:30px;background:linear-gradient(145deg,var(--c-2dd4bf),var(--c-0e7490));box-shadow:0 18px 45px var(--c-001a25-a400),inset 0 2px 1px var(--c-ffffff-a400);display:grid;place-items:center;transform:rotate(-9deg);font-size:3rem;color:var(--c-ffffff);}
+.recruit-v2-float-icon {position:absolute;background:var(--c-f1fffd);color:var(--c-087c81);border-radius:18px;box-shadow:0 12px 28px var(--c-001f33-a350);display:grid;place-items:center;width:54px;height:54px;font-size:1.55rem;}
+.recruit-v2-float-icon.first{left:20px;top:35px;transform:rotate(-14deg)}
+.recruit-v2-float-icon.second{right:10px;top:66px;transform:rotate(12deg)}
+.recruit-v2-float-icon.third{right:40px;bottom:8px;transform:rotate(-10deg)}
+.recruitment-nav {border:1px solid var(--rv-line);border-radius:19px;padding:7px;display:flex;gap:4px;flex-wrap:wrap;background:var(--rv-panel);box-shadow:var(--rv-shadow);margin:24px 0 12px;}
+.recruitment-nav a {border:0;padding:12px 14px;display:inline-flex;align-items:center;gap:9px;font-weight:650;font-size:.88rem;color:var(--rv-muted);border-radius:13px;}
+.recruitment-nav a i {font-size:1.02rem;}
+.recruitment-nav a:hover {background:var(--rv-soft);color:var(--rv-primary);}
+.recruitment-nav a[aria-current] {background:linear-gradient(115deg,var(--c-087c81),var(--c-14b8a6));color:var(--c-ffffff);box-shadow:0 8px 20px var(--c-139e9a-a180);}
+.recruit-v2-section {margin:30px 0;}
+.recruit-v2-section-heading,.recruit-v2-list-title {display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px;}
+.recruit-v2-section-heading h2,.recruit-v2-list-title h2 {font-size:1.45rem;letter-spacing:-.025em;font-weight:750;margin:4px 0 0;}
+.recruit-v2-eyebrow {font-size:.73rem;color:var(--rv-primary);font-weight:800;letter-spacing:.13em;text-transform:uppercase;}
+.recruitment-stats {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:15px 0 25px;}
+.recruit-v2-metric {border:1px solid var(--rv-line);border-radius:22px;background:var(--rv-panel);min-height:126px;display:flex;align-items:center;gap:18px;padding:21px;box-shadow:var(--rv-shadow);transition:transform .2s,box-shadow .2s;}
+.recruit-v2-metric:hover {transform:translateY(-3px);box-shadow:0 20px 48px var(--c-0b4051-a80);}
+.recruit-v2-icon {background:var(--c-e6f4f2);color:var(--c-087c81);display:grid;place-items:center;flex:none;border-radius:17px;width:52px;height:52px;font-size:1.5rem;}
+.recruit-v2-icon.large {width:68px;height:68px;font-size:2rem;margin:auto auto 13px;}
+.recruit-v2-metric strong {display:block;font-weight:800;font-size:2rem;line-height:1.2;color:var(--rv-ink);font-variant-numeric:tabular-nums;}
+.recruit-v2-metric span:not(.recruit-v2-icon) {display:block;color:var(--rv-muted);font-size:.82rem;line-height:1.5;margin-top:4px;}
+.recruit-v2-guide {padding:28px;background:linear-gradient(130deg,var(--c-edf8f7),var(--c-edf6f9));border:1px solid var(--c-d4e4e2);border-radius:24px;display:grid;gap:22px;}
+.recruit-v2-guide h3 {font-size:1.45rem;font-weight:750;margin:9px 0;}
+.recruit-v2-guide p {margin:0;color:var(--rv-muted);}
+.recruit-v2-flow {display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+.recruit-v2-flow-step {border:1px solid var(--c-d4e7e8);background:var(--c-ffffff);border-radius:16px;padding:16px;display:flex;align-items:center;gap:11px;min-height:86px;}
+.recruit-v2-flow-step .recruit-v2-icon {width:42px;height:42px;font-size:1.15rem;border-radius:13px;}
+.recruit-v2-flow-step strong {font-size:.78rem;line-height:1.4;color:var(--c-163e51);flex:1;}
+.recruit-v2-flow-step small {font-size:.68rem;color:var(--c-8aa7b2);font-weight:750;}
+.recruitment-tools.recruit-v2-tools {padding:16px 18px;background:var(--rv-panel);border:1px solid var(--rv-line);border-radius:19px;gap:14px;margin:24px 0;box-shadow:var(--rv-shadow);}
+.recruit-v2-tools label {font-weight:650;font-size:.85rem;color:var(--rv-ink);margin:0;}
+.recruit-v2-field-label {display:block;margin-bottom:7px;}
+.recruit-v2-search {position:relative;}
+.recruit-v2-search i {position:absolute;inset-inline-start:14px;top:50%;transform:translateY(-50%);color:var(--rv-muted);}
+.recruit-v2-search input {padding-inline-start:40px;}
+.recruit-v2-tools input,.recruit-v2-tools select {border-radius:12px;border:1px solid var(--rv-line);background:var(--rv-panel);color:var(--rv-ink);min-height:44px;}
+.recruit-v2-tools .btn {background:var(--c-138e91);color:var(--c-ffffff);border:0;min-height:44px;}
+.recruit-v2-list {min-height:180px;}
+.recruit-v2-count {display:grid;place-items:center;border-radius:99px;width:34px;height:34px;background:var(--c-e6f4f2);color:var(--c-07867e);font-weight:800;}
+.recruit-v2-item-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;}
+.recruit-v2-item {background:var(--rv-panel);border:1px solid var(--rv-line);border-radius:23px;padding:23px;box-shadow:var(--rv-shadow);display:flex;flex-direction:column;gap:18px;min-width:0;transition:transform .2s,box-shadow .2s,border-color .2s;}
+.recruit-v2-item:hover {transform:translateY(-3px);border-color:var(--c-8fc7be);box-shadow:0 22px 48px var(--c-0d5350-a80);}
+.recruit-v2-item-header {display:flex;align-items:flex-start;gap:13px;min-width:0;}
+.recruit-v2-item-heading {flex:1;min-width:0;}
+.recruit-v2-item-heading h3 {font-weight:800;font-size:1.12rem;line-height:1.35;overflow-wrap:anywhere;margin:3px 0 6px;}
+.recruit-v2-item-heading p {color:var(--rv-muted);font-size:.86rem;margin:0;overflow-wrap:anywhere;}
+.recruit-v2-state {display:flex;flex-direction:column;align-items:end;gap:7px;}
+.recruit-v2-pill {font-size:.74rem;line-height:1.3;display:inline-flex;gap:6px;align-items:center;border-radius:99px;font-weight:750;padding:7px 10px;white-space:normal;text-align:center;background:var(--c-fffaeb);color:var(--c-8b5e0c);}
+.recruit-v2-pill>span {width:6px;height:6px;border-radius:50%;background:currentColor;flex:none;}
+.recruit-v2-pill.is-info {background:var(--c-eaf2ff);color:var(--c-075a9c);}
+.recruit-v2-pill.is-success {background:var(--c-dff7ee);color:var(--c-047857);}
+.recruit-v2-pill.is-danger {background:var(--c-fdebed);color:var(--c-b13b40);}
+.recruit-v2-score-mini {font-size:.78rem;font-weight:800;color:var(--c-138e91);white-space:nowrap;}
+.recruit-v2-meta {display:flex;gap:9px 17px;flex-wrap:wrap;color:var(--rv-muted);font-size:.8rem;line-height:1.5;}
+.recruit-v2-meta span {display:inline-flex;gap:6px;align-items:center;}
+.recruit-v2-meta i {color:var(--c-139e9a);}
+.recruit-v2-item-footer {border-top:1px solid var(--rv-line);padding-top:15px;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;flex-wrap:wrap;}
+.recruit-v2-footer-sub {font-size:.75rem;color:var(--rv-muted);display:flex;align-items:center;gap:6px;}
+.recruit-v2-footer-actions {display:flex;gap:6px;flex-wrap:wrap;}
+.recruit-v2-footer-actions .btn {font-size:.77rem;padding:8px 12px;margin:0;color:var(--c-138e91);background:var(--c-e6f4f2);border:1px solid transparent;}
+.recruit-v2-footer-actions .btn:hover {background:var(--c-138e91);color:var(--c-ffffff);}
+.recruit-v2-card-progress {background:var(--rv-soft);border-radius:13px;padding:13px 14px;}
+.recruit-v2-card-progress-line {display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;font-size:.77rem;font-weight:750;color:var(--rv-muted);margin-bottom:9px;}
+.recruit-v2-track-mini {display:grid;grid-template-columns:repeat(4,1fr);gap:5px;}
+.recruit-v2-track-mini>span {height:5px;background:var(--c-d4e4e2);border-radius:99px;}
+.recruit-v2-track-mini>.filled {background:linear-gradient(90deg,var(--c-138e91),var(--c-19c999));}
+.recruitment-empty {border:1px dashed var(--rv-line);border-radius:22px;background:var(--rv-panel);padding:62px 24px;}
+.recruitment-empty h2 {font-weight:800;}
+.recruitment-empty p {color:var(--rv-muted);}
+.recruitment-pagination {gap:15px;}
+.recruitment-pagination .btn {background:var(--rv-panel);color:var(--rv-primary);border:1px solid var(--rv-line);}
+.recruit-v2-dev-note {font-size:.77rem;color:var(--rv-muted);margin-top:22px;opacity:.8;}
+/* dialogs: presentation surfaces for trackers and exams */
+.recruitment-dialog {background:var(--rv-panel,var(--c-ffffff));color:var(--rv-ink,var(--c-122c40));width:min(1040px,96vw);border-radius:26px;border:1px solid var(--c-d4e4e2);box-shadow:0 40px 100px var(--c-001f33-a450);}
+.recruitment-dialog header {background:linear-gradient(115deg,var(--c-0b2a43),var(--c-076c71));min-height:82px;padding:18px 28px;color:var(--c-ffffff);gap:12px;}
+.recruitment-dialog header h2 {font-size:1.16rem;font-weight:800;color:var(--c-ffffff);margin:0;}
+.recruitment-dialog header button {margin:0!important;background:var(--c-ffffff-a100);border:1px solid var(--c-ffffff-a350);color:var(--c-ffffff);}
+.recruitment-dialog .recruitment-detail {padding:clamp(18px,3vw,30px);max-height:calc(92dvh - 129px);}
+.recruitment-dialog .recruitment-detail>.recruitment-actions {margin-top:22px;}
+.recruitment-dialog .recruitment-detail button.btn-primary,.recruitment-dialog .recruit-v2-exam-welcome-action .btn {background:linear-gradient(110deg,var(--c-087c81),var(--c-14b8a6));border:0;color:var(--c-ffffff);}
+.recruitment-dialog .recruitment-detail button.btn-outline-primary {color:var(--c-138e91);border-color:var(--c-8fc7be);}
+.recruit-v2-tracker {display:grid;grid-template-columns:minmax(0,1.18fr) minmax(260px,.82fr);gap:23px;}
+.recruit-v2-tracking-head {background:linear-gradient(145deg,var(--c-eef9f4),var(--c-edf4fc));border:1px solid var(--c-dce9ed);border-radius:21px;padding:23px;margin-bottom:18px;}
+.recruit-v2-tracking-head h3 {color:var(--c-163e51);font-weight:800;font-size:1.4rem;margin:10px 0;overflow-wrap:anywhere;}
+.recruit-v2-tracking-head p {color:var(--c-5b7380);font-size:.85rem;margin-bottom:18px;}
+.recruit-v2-tracking-head>span {font-size:.74rem;color:var(--c-3c8a83);font-weight:800;display:block;margin-top:8px;text-align:end;}
+.recruit-v2-tracking-progress,.recruitment-progress-track {height:8px;border-radius:99px;background:var(--c-d8ebe8);overflow:hidden;}
+.recruit-v2-tracking-progress>div,.recruitment-progress-track>div {height:100%;background:linear-gradient(90deg,var(--c-138e91),var(--c-19c999));border-radius:99px;transition:width .2s;}
+.recruit-v2-timeline {margin:0;padding:0 13px 10px;list-style:none;}
+.recruit-v2-timeline li {display:flex;gap:17px;align-items:stretch;position:relative;min-height:72px;}
+.recruit-v2-timeline li:not(:last-child):before {content:"";position:absolute;top:38px;bottom:0;inset-inline-start:17px;width:2px;background:var(--c-dce7e6);}
+.recruit-v2-timeline li.is-complete:not(:last-child):before {background:var(--c-14b8a6);}
+.recruit-v2-step-symbol {width:36px;height:36px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--c-edf2f2);color:var(--c-8aa7b2);font-size:1rem;z-index:1;}
+.recruit-v2-timeline li.is-complete .recruit-v2-step-symbol {background:var(--c-d8f6f0);color:var(--c-0b9475);}
+.recruit-v2-timeline li.is-active .recruit-v2-step-symbol {background:var(--c-d7f3f6);color:var(--c-078e9c);box-shadow:0 0 0 4px var(--c-d7f3f6-a300);}
+.recruit-v2-step-content {padding-top:4px;padding-bottom:23px;display:flex;flex-direction:column;gap:4px;min-width:0;}
+.recruit-v2-step-content strong {color:var(--rv-ink,var(--c-163e51));font-size:.9rem;overflow-wrap:anywhere;}
+.recruit-v2-step-content small {color:var(--c-7896a0);font-size:.76rem;}
+.recruit-v2-track-side {border:1px solid var(--c-dce9ed);padding:18px;border-radius:18px;margin-bottom:13px;background:var(--rv-panel,var(--c-ffffff));}
+.recruit-v2-track-side h3 {display:flex;gap:9px;align-items:center;color:var(--rv-ink,var(--c-123a49));font-size:1rem;font-weight:800;margin:0 0 13px;}
+.recruit-v2-track-side h3 i {color:var(--c-139e9a);}
+.recruit-v2-mini-record {padding:13px;background:var(--rv-soft,var(--c-f8fbfb));border-radius:13px;margin:9px 0;}
+.recruit-v2-mini-record>div {display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;}
+.recruit-v2-mini-record strong {color:var(--rv-ink,var(--c-163e51));font-size:.85rem;overflow-wrap:anywhere;}
+.recruit-v2-mini-record p,.recruit-v2-muted {font-size:.8rem;color:var(--rv-muted,var(--c-5b7380));margin:7px 0 0;line-height:1.5;}
+.recruit-v2-exam-overview {background:linear-gradient(133deg,var(--c-edf8f7),var(--c-f4f8ff));padding:24px;border:1px solid var(--c-d4e7e8);border-radius:21px;color:var(--c-123a49);}
+.recruit-v2-exam-overview h3 {font-size:1.45rem;font-weight:800;margin:10px 0 15px;color:var(--c-163e51);overflow-wrap:anywhere;}
+.recruit-v2-exam-badges {display:flex;flex-wrap:wrap;align-items:center;gap:9px;}
+.recruit-v2-exam-badges>span:not(.recruit-v2-pill) {background:var(--c-ffffff);border:1px solid var(--c-dce9ed);padding:7px 10px;border-radius:99px;font-size:.76rem;color:var(--c-4b6b72);font-weight:650;}
+.recruit-v2-exam-badges i {color:var(--c-139e9a);}
+.recruit-v2-exam-dates {border-top:1px solid var(--c-d4e4e2);margin-top:17px;padding-top:15px;display:flex;gap:8px 26px;flex-wrap:wrap;color:var(--c-5b7380);font-size:.78rem;}
+.recruit-v2-exam-dates strong {color:var(--c-123a49);}
+.recruit-v2-exam-welcome {text-align:center;padding:38px 20px;max-width:600px;margin:20px auto 0;}
+.recruit-v2-welcome-icon {width:84px;height:84px;margin:0 auto 19px;display:grid;place-items:center;border-radius:24px;background:linear-gradient(140deg,var(--c-e3f9f5),var(--c-ccf2ed));color:var(--c-07867e);font-size:2.8rem;}
+.recruit-v2-exam-welcome h3 {font-size:1.6rem;font-weight:800;color:var(--rv-ink,var(--c-123a49));}
+.recruit-v2-exam-welcome p {color:var(--rv-muted,var(--c-5b7380));line-height:1.5;margin:10px auto;}
+.recruit-v2-exam-welcome-action {margin-top:23px;}
+.recruit-v2-exam-welcome-action button {min-width:210px;min-height:46px;}
+.recruit-v2-timer-strip {display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 15px;background:var(--c-003c53);color:var(--c-ffffff);border-radius:14px;padding:13px 18px;margin:16px 0;position:sticky;top:0;z-index:4;}
+.recruit-v2-timer-strip span {display:flex;gap:9px;align-items:center;font-weight:800;font-variant-numeric:tabular-nums;}
+.recruit-v2-timer-strip small {color:var(--c-b9e6e2);}
+.recruit-v2-result {display:flex;gap:24px;align-items:center;padding:22px;background:var(--rv-panel,var(--c-ffffff));border:1px solid var(--c-d4e7e8);border-radius:20px;margin:20px 0;}
+.recruit-v2-donut {--progress:0%;width:128px;height:128px;border-radius:50%;flex:none;background:conic-gradient(var(--c-13a68f) var(--progress),var(--c-e3eceb) var(--progress));display:grid;place-items:center;}
+.recruit-v2-donut.failed {background:conic-gradient(var(--c-e2646f) var(--progress),var(--c-f3e8e8) var(--progress));}
+.recruit-v2-donut>div {height:104px;width:104px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-direction:column;background:var(--rv-panel,var(--c-ffffff));}
+.recruit-v2-donut strong {font-size:1.8rem;font-weight:850;color:var(--rv-ink,var(--c-123a49));}
+.recruit-v2-donut span {font-size:.69rem;color:var(--rv-muted,var(--c-6a8086));}
+.recruit-v2-result-copy h3 {font-size:1.1rem;font-weight:800;color:var(--rv-ink,var(--c-15384a));margin:11px 0 7px;}
+.recruit-v2-result-copy strong {color:var(--rv-ink,var(--c-173e4a));font-size:1.35rem;}
+.recruit-v2-result-copy p {font-size:.83rem;color:var(--rv-muted,var(--c-7690a9));margin:7px 0 0;}
+.recruit-v2-awaiting {padding:17px;background:var(--c-edf6f9);display:flex;align-items:center;gap:15px;border-radius:16px;margin-top:16px;color:var(--c-134652);}
+.recruit-v2-awaiting i {font-size:1.8rem;color:var(--c-138e91);}
+.recruit-v2-awaiting p {margin:4px 0 0;color:var(--c-5b7380);font-size:.85rem;}
+.recruit-v2-question-area {margin-top:22px;}
+.recruit-v2-question-top {display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px;}
+.recruit-v2-question-top h3 {font-weight:800;font-size:1.3rem;margin:5px 0;color:var(--rv-ink,var(--c-163e51));}
+.recruit-v2-question-counter {padding:8px 13px;border-radius:99px;background:var(--c-e6f4f2);color:var(--c-087c81);font-weight:800;font-size:.8rem;}
+.recruitment-assessment-progress {display:block;background:transparent;border:0;padding:0;margin:0 0 17px;}
+.recruitment-assessment-progress>div:first-child {display:flex;align-items:center;gap:9px;margin-bottom:9px;}
+.recruitment-assessment-progress span {color:var(--rv-muted,var(--c-6a8086));}
+.recruit-v2-question {padding:24px;border:1px solid var(--c-dce9ed);border-radius:18px;background:var(--rv-panel,var(--c-ffffff));margin-bottom:16px;}
+.recruit-v2-question[hidden] {display:none!important;}
+.recruit-v2-question h4 {font-size:1.12rem;font-weight:800;color:var(--rv-ink,var(--c-123a49));margin:12px 0;line-height:1.6;overflow-wrap:anywhere;}
+.recruit-v2-question-number {font-size:.75rem;color:var(--c-139e9a);font-weight:800;text-transform:uppercase;letter-spacing:.04em;display:flex;gap:8px;align-items:center;}
+.recruit-v2-question-number span {margin-inline-start:auto;background:var(--c-e6f4f2);padding:5px 9px;border-radius:99px;}
+.recruit-v2-options {display:grid;gap:10px;margin-top:17px;}
+.recruit-v2-options label.recruit-v2-option {display:flex;align-items:center;gap:14px;border:1px solid var(--c-dce7e6);border-radius:14px;background:var(--rv-panel,var(--c-ffffff));padding:13px 15px;cursor:pointer;transition:background .16s,border-color .16s;}
+.recruit-v2-option input {accent-color:var(--c-139e9a);width:16px;height:16px;flex:none;}
+.recruit-v2-option-letter {width:30px;height:30px;display:grid;place-items:center;flex:none;border-radius:9px;background:var(--c-edf2f2);color:var(--c-5b7380);font-size:.77rem;font-weight:800;}
+.recruit-v2-option span:nth-of-type(2) {flex:1;font-size:.88rem;color:var(--rv-ink,var(--c-123a49));overflow-wrap:anywhere;}
+.recruit-v2-option .bi-check-circle-fill {color:var(--c-0d9488);display:none;}
+.recruit-v2-options label.recruit-v2-option:has(input:checked) {background:var(--c-eef9f4);border-color:var(--c-13a68f);box-shadow:0 0 0 2px var(--c-13a68f-a60);}
+.recruit-v2-option:has(input:checked) .bi-check-circle-fill {display:inline;}
+.recruit-v2-option:has(input:checked) .recruit-v2-option-letter {background:var(--c-13a68f);color:var(--c-ffffff);}
+.recruit-v2-question-controls {display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-top:12px;}
+.recruit-v2-question-navigation {display:flex;flex-wrap:wrap;gap:7px;}
+.recruit-v2-question-controls>.btn {background:linear-gradient(115deg,var(--c-138e91),var(--c-13a68f));color:var(--c-ffffff);border:0;}
+.recruit-v2-builder-head {border-radius:18px;background:linear-gradient(115deg,var(--c-eef9f4),var(--c-edf4fc));padding:22px;border:1px solid var(--c-d4e7e8);color:var(--c-123a49);}
+.recruit-v2-builder-head h3 {font-size:1.36rem;font-weight:800;color:var(--c-123a49);margin:8px 0;}
+.recruit-v2-builder-head p {color:var(--c-5b7380);margin:0;}
+/* native page dark theme in existing runtime */
+[data-wusool-color-mode="dark"] .recruitment-shell {--rv-ink:var(--c-edf8f7);--rv-muted:var(--c-b1c8ca);--rv-line:var(--c-34525a);--rv-panel:var(--c-0e2a3a);--rv-soft:var(--c-173e4a);}
+[data-wusool-color-mode="dark"] .recruit-v2-guide {background:linear-gradient(130deg,var(--c-16323a),var(--c-17344a));border-color:var(--c-34525a);}
+[data-wusool-color-mode="dark"] .recruit-v2-flow-step {background:var(--c-15384a);border-color:var(--c-34606b);}
+[data-wusool-color-mode="dark"] .recruit-v2-flow-step strong {color:var(--c-e7f9f8);}
+[data-wusool-color-mode="dark"] .recruit-v2-tracking-head,[data-wusool-color-mode="dark"] .recruit-v2-exam-overview,[data-wusool-color-mode="dark"] .recruit-v2-builder-head {background:linear-gradient(135deg,var(--c-173e4a),var(--c-17344a));border-color:var(--c-34606b);}
+[data-wusool-color-mode="dark"] .recruit-v2-tracking-head h3,[data-wusool-color-mode="dark"] .recruit-v2-exam-overview h3,[data-wusool-color-mode="dark"] .recruit-v2-builder-head h3,[data-wusool-color-mode="dark"] .recruit-v2-tracking-head p,[data-wusool-color-mode="dark"] .recruit-v2-builder-head p,[data-wusool-color-mode="dark"] .recruit-v2-exam-dates strong {color:var(--c-e2f2f3);}
+[data-wusool-color-mode="dark"] .recruit-v2-exam-badges>span:not(.recruit-v2-pill),[data-wusool-color-mode="dark"] .recruit-v2-awaiting {background:var(--c-244652);color:var(--c-e7f9f8);border-color:var(--c-34606b);}
+[data-wusool-color-mode="dark"] .recruit-v2-track-side {background:var(--rv-panel);border-color:var(--rv-line);}
+[data-wusool-color-mode="dark"] .recruit-v2-mini-record {background:var(--rv-soft);}
+[data-wusool-color-mode="dark"] .recruit-v2-options label.recruit-v2-option {background:var(--c-173e4a);border-color:var(--c-34606b);}
+[data-wusool-color-mode="dark"] .recruit-v2-option span:nth-of-type(2) {color:var(--c-edf8f7);}
+[data-wusool-color-mode="dark"] .recruit-v2-options label.recruit-v2-option:has(input:checked) {background:var(--c-0d5350);}
+[data-wusool-color-mode="dark"] .recruit-v2-option-letter,[data-wusool-color-mode="dark"] .recruit-v2-question-number span,[data-wusool-color-mode="dark"] .recruit-v2-question-counter {background:var(--c-34525a);color:var(--c-b9e6e2);}
+@media (max-width:1100px) {.recruit-v2-hero-art {right:0;opacity:.43;}.recruit-v2-hero-copy {max-width:75%;}.recruit-v2-item-grid {grid-template-columns:1fr;}.recruit-v2-flow {grid-template-columns:repeat(2,1fr);}}
+@media (max-width:800px) {.recruitment-stats {grid-template-columns:repeat(2,minmax(0,1fr));}.recruit-v2-tracker {grid-template-columns:1fr;}.recruit-v2-hero-copy {max-width:100%;}.recruit-v2-hero-art {opacity:.18;right:-80px;}}
+@media (max-width:600px) {
+ .recruitment-shell {padding:16px 11px;}
+ .recruit-v2-hero {min-height:235px;padding:26px 22px;border-radius:22px;}
+ .recruit-v2-hero h1 {font-size:2.1rem;}
+ .recruitment-nav {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;}
+ .recruitment-nav a {font-size:.72rem;padding:9px 5px;flex-direction:column;text-align:center;gap:5px;}
+ .recruitment-stats {grid-template-columns:1fr 1fr;gap:10px;}
+ .recruit-v2-metric {padding:14px 11px;gap:9px;min-height:107px;}
+ .recruit-v2-metric .recruit-v2-icon {width:35px;height:35px;border-radius:10px;font-size:1.05rem;}
+ .recruit-v2-metric strong {font-size:1.5rem;}
+ .recruit-v2-metric span:not(.recruit-v2-icon) {font-size:.7rem;}
+ .recruit-v2-flow {grid-template-columns:1fr;}
+ .recruit-v2-item {padding:17px;border-radius:18px;}
+ .recruit-v2-item-header .recruit-v2-icon {width:41px;height:41px;font-size:1.1rem;}
+ .recruit-v2-item-header {flex-wrap:wrap;}
+ .recruit-v2-state {align-items:start;flex-direction:row;margin-inline-start:52px;}
+ .recruitment-dialog {width:97vw;max-height:94dvh;border-radius:18px;}
+ .recruitment-dialog header {padding:13px 17px;min-height:70px;}
+ .recruitment-dialog .recruitment-detail {max-height:calc(94dvh - 116px);padding:16px;}
+ .recruit-v2-exam-overview {padding:16px;}
+ .recruit-v2-exam-badges {gap:6px;}
+ .recruit-v2-result {gap:13px;padding:14px;}
+ .recruit-v2-donut {height:95px;width:95px;}
+ .recruit-v2-donut>div {height:78px;width:78px;}
+ .recruit-v2-donut strong {font-size:1.2rem;}
+ .recruit-v2-question {padding:15px;}
+ .recruit-v2-question-controls>.btn {width:100%;}
+ .recruit-v2-question-navigation {display:grid;grid-template-columns:1fr 1fr;width:100%;}
+ .recruit-v2-question-navigation .btn {font-size:.73rem;min-width:0;padding:8px 7px;}
+}
+@media(prefers-reduced-motion:reduce){.recruit-v2-item,.recruit-v2-metric {transition:none;}}
+.recruit-v2-footer-actions button[data-action="apply"] {background:linear-gradient(115deg,var(--c-087c81),var(--c-14b8a6))!important;color:var(--c-ffffff)!important;box-shadow:0 8px 15px var(--c-139e9a-a160);}
+@media(max-width:600px) {
+ .recruit-v2-item-header {display:grid;grid-template-columns:41px minmax(0,1fr);align-items:start;}
+ .recruit-v2-state {grid-column:1/-1;margin-inline-start:0;flex-direction:row;align-items:start;}
+ .recruit-v2-item-heading h3 {overflow-wrap:break-word;word-break:normal;}
+}
+.recruitment-dialog .recruit-v2-question-controls>button[data-action="submit-exam"] {
+  background:linear-gradient(115deg,var(--c-087c81),var(--c-14b8a6))!important;
+  border-color:transparent!important;
+  color:var(--c-ffffff)!important;
+  min-height:42px;
+}
+.recruitment-dialog .recruit-v2-question-controls>button[data-action="submit-exam"]:hover {filter:brightness(1.06);}
+
+/* Recruitment V3: examination -> interview actions. No shared component styles. */
+.recruit-v3-pass-cta{margin:22px 0 12px;padding:22px;border:1px solid var(--c-88e2c4);border-radius:20px;background:linear-gradient(127deg,var(--c-dcf8eb-a900),var(--c-f7fcf8-a950));box-shadow:0 14px 35px var(--c-11634f-a80);color:var(--c-123b3a)}
+.recruit-v3-pass-heading{display:flex;align-items:center;gap:15px}
+.recruit-v3-pass-icon{display:grid;place-items:center;flex:0 0 52px;height:52px;border-radius:15px;color:var(--c-167b63);background:var(--c-b7efdb);font-size:26px}
+.recruit-v3-pass-title{flex:1;min-width:0}.recruit-v3-pass-title h3{font-size:1.18rem;font-weight:800;margin:3px 0 5px;color:var(--c-14513f)}.recruit-v3-pass-title p{margin:0;color:var(--c-496f63);font-size:.9rem;line-height:1.5}
+.recruit-v3-eyebrow{font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--c-047857)}
+.recruit-v3-pass-mark{display:flex;flex-direction:column;align-items:end;flex-shrink:0;font-size:1.65rem;font-weight:850;color:var(--c-0b9475);font-variant-numeric:tabular-nums}.recruit-v3-pass-mark small{font-size:.76rem;color:var(--c-367e70);font-weight:600}
+.recruit-v3-pass-bottom{margin-top:17px;padding-top:16px;border-top:1px solid var(--c-167b63-a180);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.recruit-v3-pass-min{color:var(--c-496f63);font-size:.9rem}.recruit-v3-cta-actions{display:flex;flex-wrap:wrap;gap:9px;align-items:center}.recruitment-dialog .recruit-v3-cta-actions .btn{margin:0}
+.recruit-v3-primary{border:1px solid transparent!important;background:linear-gradient(110deg,var(--c-087c81),var(--c-13a68f))!important;color:var(--c-ffffff)!important;box-shadow:0 9px 22px var(--c-0f766e-a200);font-weight:750;min-height:41px}.recruit-v3-primary:hover{filter:brightness(1.07);transform:translateY(-1px)}
+.recruit-v3-secondary{color:var(--c-076c71)!important;background:var(--c-ffffff)!important;border-color:var(--c-8fc7be)!important;min-height:41px;font-weight:700}
+.recruit-v3-schedule-form .recruit-v3-schedule-heading{padding:22px;background:linear-gradient(120deg,var(--c-e6f4f2),var(--c-f8fbfb));border:1px solid var(--c-b9d7d2);border-radius:20px}
+.recruit-v3-schedule-heading h3{margin:8px 0;color:var(--c-0b4051);font-weight:800;font-size:1.35rem}.recruit-v3-schedule-heading h3 .bi{color:var(--c-0d9488);margin-inline-end:8px}.recruit-v3-schedule-heading p{margin:0;color:var(--c-4b6b72)}.recruit-v3-schedule-pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.recruit-v3-schedule-pills>span{font-size:.82rem;background:var(--c-ffffff);border:1px solid var(--c-b9d7d2);border-radius:999px;padding:6px 11px;color:var(--c-0f766e);font-weight:650}
+.recruit-v3-schedule-form label{font-weight:650}.recruit-v3-schedule-form label input,.recruit-v3-schedule-form label select{margin-top:9px}.recruit-v3-schedule-form .recruitment-mode-fields{border:1px solid var(--c-b9e6e2);border-radius:16px;padding:17px;background:var(--c-13a68f-a40)}
+.recruit-v3-schedule-footer{display:flex;justify-content:flex-end;border-top:1px solid var(--c-d4e4e2);padding-top:18px}.recruit-v3-schedule-footer button{min-width:185px}
+.recruit-v3-interview-detail{display:grid;gap:18px}.recruit-v3-interview-title{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.recruit-v3-interview-title>div{flex:1}.recruit-v3-interview-title h3{margin:0;color:var(--c-163e51)}.recruit-v3-interview-title p{color:var(--c-5b7380);margin:3px 0}
+.recruit-v3-interview-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.recruit-v3-interview-grid>div{border:1px solid var(--c-d4e4e2);border-radius:14px;padding:16px;display:grid;gap:7px;background:var(--c-e7f9f8-a250)}.recruit-v3-interview-grid span{color:var(--c-6a8086);font-size:.84rem}.recruit-v3-interview-grid strong{color:var(--bs-body-color,var(--c-15384a));overflow-wrap:anywhere}
+[data-wusool-color-mode=dark] .recruit-v3-pass-cta{background:linear-gradient(120deg,var(--c-153d37),var(--c-084149));border-color:var(--c-367e70);color:var(--c-ecfdf3)}[data-wusool-color-mode=dark] .recruit-v3-pass-title h3,[data-wusool-color-mode=dark] .recruit-v3-schedule-heading h3,[data-wusool-color-mode=dark] .recruit-v3-interview-title h3{color:var(--c-e3f9f5)}[data-wusool-color-mode=dark] .recruit-v3-pass-title p,[data-wusool-color-mode=dark] .recruit-v3-pass-min{color:var(--c-b9d7d2)}[data-wusool-color-mode=dark] .recruit-v3-schedule-heading{background:var(--c-0c3c46);border-color:var(--c-076c71)}[data-wusool-color-mode=dark] .recruit-v3-schedule-heading p{color:var(--c-b9d7d2)}[data-wusool-color-mode=dark] .recruit-v3-interview-grid>div{background:var(--c-0c3c46);border-color:var(--c-076c71)}
+@media(max-width:620px){.recruit-v3-pass-cta{padding:16px}.recruit-v3-pass-heading{flex-wrap:wrap}.recruit-v3-pass-mark{margin-inline-start:auto}.recruit-v3-cta-actions,.recruit-v3-cta-actions .btn,.recruit-v3-schedule-footer button{width:100%}.recruit-v3-interview-grid{grid-template-columns:1fr}.recruit-v3-schedule-form .recruit-v3-schedule-heading{padding:16px}}
+@media(prefers-reduced-motion:reduce){.recruit-v3-primary{transition:none}}
+
+/* Schedule Interview button */
+
+.recruit-v4-interview-button {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 11px 20px;
+  border-radius: 12px;
+  font-weight: 700;
+  white-space: normal;
+  text-align: center;
+  transition: all 0.2s ease;
+}
+
+.recruit-v4-interview-button:not(:disabled):hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px var(--c-087c81-a180);
+}
+
+.recruit-v4-interview-button:disabled {
+  display: inline-flex !important;
+  opacity: 0.85 !important;
+  background: var(--c-e3eceb) !important;
+  color: var(--c-4b6b72) !important;
+  border: 1px solid var(--c-d4e4e2) !important;
+  cursor: not-allowed;
+}
+
+.recruit-v4-interview-area {
+  margin: 18px 0;
+  padding: 20px;
+  border: 1px solid var(--c-d4e4e2);
+  border-radius: 16px;
+  background: var(--c-f8fbfb);
+}
+
+.recruit-v4-interview-area-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--c-173e4a);
+}
+
+.recruit-v4-action-hint {
+  display: block;
+  margin-top: 12px;
+  color: var(--c-6a8086);
+  font-size: 13px;
+}
+
+.recruit-v3-cta-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 620px) {
+  .recruit-v4-interview-button {
+    width: 100%;
+  }
+
+  .recruit-v3-cta-actions {
+    flex-direction: column;
+  }
+}
+.employment-offer-card {
+  margin-top: 12px;
+  padding: 14px 16px;
+  border: 1px solid var(--c-167b63-a180);
+  border-radius: 14px;
+  background: var(--c-167b63-a60);
+}
+
+.employment-offer-card p {
+  margin: 0 0 10px;
+  line-height: 1.6;
+}
+
+.employment-offer-card p:last-child {
+  margin-bottom: 0;
+}
+/* Career center reference, scoped to the organization portal. */
+#recruitmentRoot[data-org-recruit-reference] {
+  --career-ink: #092637;
+  --career-muted: #35536a;
+  --career-panel: #f9fcfe;
+  --career-line: #cfdfeb;
+  --career-mint: #dcf7f2;
+  --career-accent: #007b6e;
+  --career-shadow: 0 6px 16px #1538491b;
+  max-width: none;
+  width: 100%;
+  margin: 0;
+  padding: 20px clamp(16px,1.8vw,28px) 26px !important;
+}
+html[data-wusool-color-mode="dark"] #recruitmentRoot[data-org-recruit-reference] {
+  --career-ink: #e5f6fa;
+  --career-muted: #b5cddc;
+  --career-panel: #172f39;
+  --career-line: #355565;
+  --career-mint: #21494c;
+  --career-accent: #65e0cb;
+}
+#recruitmentRoot#recruitmentRoot[data-org-recruit-reference] .recruit-v2-hero {
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+  min-height: 156px !important;
+  padding: 18px 32px !important;
+  margin: 0 0 17px !important;
+  border: 1px solid #cdeaed;
+  border-radius: 17px;
+  box-shadow: var(--career-shadow);
+  background: radial-gradient(ellipse at 84% 120%,#a6ede4,transparent 65%),linear-gradient(112deg,#ecf9fc,#d5f5f1) !important;
+  direction: ltr;
+  text-align: left !important;
+}
+#recruitmentRoot#recruitmentRoot[data-org-recruit-reference] .recruit-v2-hero::before {
+  content: ""; position: absolute; inset: 35% -2% -50% 57%; border-radius: 50% 55% 0 0;
+  background: linear-gradient(140deg,#7fe2d5,#b5f0e9); transform: rotate(-11deg); pointer-events: none;
+}
+#recruitmentRoot[data-org-recruit-reference] .recruit-v2-hero-copy {
+  position: relative !important; display: block !important; margin: 0 auto 0 0 !important;
+  text-align: left !important; max-width: 70%;
+}
+#recruitmentRoot[data-org-recruit-reference] .recruit-v2-hero-copy > * { text-align: left !important; unicode-bidi: plaintext; }
+#recruitmentRoot#recruitmentRoot[data-org-recruit-reference] .recruit-v2-hero h1 {
+  font-size: clamp(1.65rem,2.15vw,2rem) !important;
+  color: #07443f !important; line-height: 1.12 !important; margin: 4px 0 5px !important;
+}
+#recruitmentRoot[data-org-recruit-reference] .recruit-v2-hero-kicker {
+  color: #07524c !important; padding: 3px 9px; background: #caf1ed; border-radius: 11px; letter-spacing: .06em;
+}
+#recruitmentRoot[data-org-recruit-reference] .recruit-v2-hero p { color: #28485e !important; margin: 0 !important; }
+#recruitmentRoot[data-org-recruit-reference] .recruit-v2-hero-small,
+#recruitmentRoot[data-org-recruit-reference] .recruit-v2-orbit { display: none !important; }
+#recruitmentRoot#recruitmentRoot[data-org-recruit-reference] .recruit-v2-hero-art {
+  position: absolute !important; inset: 0 4% 0 auto !important; transform: none;
+  width: min(34%,350px); height: 100%; display: block !important; opacity: 1; margin: 0;
+}
+#recruitmentRoot[data-org-recruit-reference] .recruit-v2-art-center {
+  position: absolute; inset: auto 12% -8px auto; height: 91px; width: 107px; z-index: 2;
+  transform: rotate(-7deg); border-radius: 16px; background: linear-gradient(#009380,#005650);
+}
+#recruitmentRoot[data-org-recruit-reference] .recruit-v2-float-icon.second {
+  position: absolute; inset: 9px 2% auto auto; width: 113px; height: 128px; transform: rotate(9deg);
+  border: 5px solid #00a18e; border-radius: 15px; background: #f1fffd; color: #009888; font-size: 3.8rem;
+}
+#recruitmentRoot[data-org-recruit-reference] .recruit-v2-float-icon.first,
+#recruitmentRoot[data-org-recruit-reference] .recruit-v2-float-icon.third { display: none; }
+#recruitmentRoot[data-org-recruit-reference] .recruitment-nav {
+  padding: 0; margin: 0 0 17px; gap: 8px;
+  border: 0; background: transparent; box-shadow: none;
+}
+#recruitmentRoot[data-org-recruit-reference] .recruitment-nav a {
+  padding: 8px 17px; min-height: 43px; border: 1px solid var(--career-line); border-radius: 13px;
+  background: var(--career-panel); color: var(--career-ink); box-shadow: var(--career-shadow);
+}
+#recruitmentRoot[data-org-recruit-reference] .recruitment-nav a[aria-current] {
+  background: linear-gradient(135deg,#008e7d,#005950); color: #fff;
+}
+#recruitmentRoot[data-org-recruit-reference] .recruitment-status:empty { display: none; }
+#recruitmentRoot[data-org-recruit-reference] .recruit-reference-metrics { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 11px; margin: 0 0 18px; }
+#recruitmentRoot[data-org-recruit-reference] .recruit-v2-metric {
+  position: relative; isolation: isolate; overflow: hidden;
+  min-height: 106px; padding: 14px 18px; gap: 11px;
+  border: 1px solid var(--career-line); border-radius: 16px; background: var(--career-panel); box-shadow: var(--career-shadow);
+}
+#recruitmentRoot[data-org-recruit-reference] .recruit-v2-metric::before {
+  content: ""; position: absolute; inset: 16px auto 16px 5px; width: 4px; border-radius: 9px; background: linear-gradient(#40e7c0,#00a880);
+}
+#recruitmentRoot[data-org-recruit-reference] .recruit-v2-metric::after {
+  content: ""; position: absolute; inset: auto -19% -44% 54%; height: 78%; border-radius: 70% 50%; z-index: -1;
+  background: var(--career-mint); transform: rotate(-22deg);
+}
+#recruitmentRoot[data-org-recruit-reference] .recruit-v2-metric strong,
+#recruitmentRoot[data-org-recruit-reference] .recruit-v2-metric span:not(.recruit-v2-icon) { color: var(--career-ink); }
+#recruitmentRoot[data-org-recruit-reference] .recruit-v2-tools {
+  display: flex !important; flex-wrap: wrap; align-items: end;
+  gap: 12px; padding: 12px 16px; margin-bottom: 16px;
+  border-radius: 15px; border: 1px solid var(--career-line); background: var(--career-panel); box-shadow: var(--career-shadow);
+}
+#recruitmentRoot[data-org-recruit-reference] .recruit-v2-tools label { flex: 1 1 122px; min-width: 0; }
+#recruitmentRoot[data-org-recruit-reference] .recruit-v2-tools label:first-child { flex-basis: 225px; }
+#recruitmentRoot[data-org-recruit-reference] .recruit-v2-tools :is(input,select) { min-height: 39px; width: 100%; }
+#recruitmentRoot[data-org-recruit-reference] .recruit-v2-tools [data-action=create] { background: #007d6f !important; color: white !important; min-height: 40px; }
+#recruitmentRoot[data-org-recruit-reference] .recruit-v2-item-grid { grid-template-columns: repeat(3,minmax(0,1fr)) !important; gap: 12px; }
+#recruitmentRoot[data-org-recruit-reference] .recruit-v2-item {
+  overflow: hidden; min-height: 282px; padding: 0; gap: 13px;
+  border: 1px solid var(--career-line); border-radius: 16px; background: var(--career-panel); box-shadow: var(--career-shadow);
+}
+#recruitmentRoot[data-org-recruit-reference] .recruit-v2-item-header {
+  display: flex; align-items: center; gap: 11px; padding: 12px 15px; min-height: 72px;
+  background: linear-gradient(125deg,#005c53,#002f32);
+}
+#recruitmentRoot[data-org-recruit-reference] .recruit-v2-item-header .recruit-v2-icon { background: #00a996; color: #fff; }
+#recruitmentRoot[data-org-recruit-reference] .recruit-v2-item-heading h3 { color: #fff !important; margin: 0 0 3px; }
+#recruitmentRoot[data-org-recruit-reference] .recruit-v2-item-heading p { color: #d0ece9 !important; }
+#recruitmentRoot[data-org-recruit-reference] .recruit-v2-item :is(.recruit-v2-meta,.recruit-v2-card-progress) { margin-inline: 15px; }
+#recruitmentRoot[data-org-recruit-reference] .recruit-v2-item .recruit-v2-meta > span { border: 1px solid var(--career-line); background: var(--career-panel); color: var(--career-ink); padding: 3px 8px; }
+#recruitmentRoot[data-org-recruit-reference] .recruit-v2-item-footer { margin: auto 15px 14px; padding-top: 9px; border-color: var(--career-line); align-items: start; flex-direction: column; }
+#recruitmentRoot[data-org-recruit-reference] .recruit-v2-footer-sub { color: var(--career-ink); }
+#recruitmentRoot[data-org-recruit-reference] .recruit-v2-footer-actions { display: flex; flex-wrap: wrap; gap: 7px; }
+#recruitmentRoot[data-org-recruit-reference] .recruit-v2-footer-actions :is(button,a) { min-height: 35px; padding: 5px 9px; border-radius: 9px; font-size: .81rem; }
+#recruitmentRoot[data-org-recruit-reference] .recruit-reference-applications { background: var(--career-mint); color: var(--career-accent); border: 1px solid var(--career-line); }
+@media(max-width:1250px){
+  #recruitmentRoot[data-org-recruit-reference] .recruit-v2-item-grid { grid-template-columns: repeat(2,minmax(0,1fr)) !important; }
+}
+@media(max-width:750px){
+  #recruitmentRoot[data-org-recruit-reference] .recruit-v2-item-grid { grid-template-columns: minmax(0,1fr) !important; }
+  #recruitmentRoot[data-org-recruit-reference] .recruit-reference-metrics { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  #recruitmentRoot#recruitmentRoot[data-org-recruit-reference] .recruit-v2-hero-art { opacity: .35; }
+  #recruitmentRoot[data-org-recruit-reference] .recruit-v2-hero-copy { max-width: 100%; }
+  #recruitmentRoot[data-org-recruit-reference] .recruit-v2-state { margin-inline-start: 0; }
+}
+
+body:has(#recruitmentRoot[data-org-recruit-reference]) .organization-topbar .recruit-reference-unread:empty { display: none !important; }
+#recruitmentRoot[data-org-recruit-reference] .recruit-reference-more { display: inline-flex; }
+#recruitmentRoot[data-org-recruit-reference] .recruit-reference-more summary {
+  list-style: none; cursor: pointer; display: inline-grid; place-items: center;
+  height: 35px; min-width: 35px; border: 1px solid var(--career-line); border-radius: 9px;
+  color: var(--career-ink); background: var(--career-panel);
+}
+#recruitmentRoot[data-org-recruit-reference] .recruit-reference-more summary::-webkit-details-marker { display: none; }
+#recruitmentRoot[data-org-recruit-reference] .recruit-reference-more > div { display: inline-flex; flex-wrap: wrap; gap: 5px; margin-inline-start: 5px; }
+
+/* The recruitment toolbar is fixed. Reserve its height before the hero. */
+html body:has(#recruitmentRoot[data-org-recruit-reference]) .organization-topbar {
+  height: 59px !important;
+  min-height: 59px !important;
+  padding-block: 5px !important;
+}
+html body main#mainContent#mainContent:has(#recruitmentRoot[data-org-recruit-reference]) {
+  padding-block-start: 59px !important;
+}
+
+#recruitmentRoot .recruit-table-panel {
+  padding: 16px;
+  border: 1px solid var(--career-line, var(--rv-line));
+  border-radius: 16px;
+  background: var(--career-panel, var(--rv-panel));
+  color: var(--career-ink, var(--rv-ink));
+  box-shadow: var(--rv-shadow);
+}
+#recruitmentRoot .recruit-table-panel h2 { font-size: 1.2rem; margin: 0 0 14px; }
+#recruitmentRoot .recruit-table-scroll {
+  overflow-x: auto;
+  border: 1px solid var(--career-line, var(--rv-line));
+  border-radius: 10px;
+}
+#recruitmentRoot .recruit-data-table { width: 100%; min-width: 690px; border-collapse: collapse; }
+#recruitmentRoot .recruit-data-table :is(th,td) {
+  padding: 10px 12px;
+  text-align: start;
+  vertical-align: middle;
+}
+#recruitmentRoot .recruit-data-table thead {
+  background: var(--career-mint, var(--rv-soft));
+  font-size: .84rem;
+}
+#recruitmentRoot .recruit-data-table tbody tr { border-top: 1px solid var(--career-line, var(--rv-line)); }
+#recruitmentRoot .recruit-data-table tbody tr:hover { background: var(--rv-soft); }
+#recruitmentRoot .recruit-data-table tbody th { overflow-wrap: anywhere; }
+#recruitmentRoot :is(.recruit-table-actions,.recruit-table-pages,.recruit-table-footer) {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+#recruitmentRoot .recruit-table-actions :is(button,a) {
+  margin: 0;
+  padding: 5px 9px;
+  font-size: .83rem;
+}
+#recruitmentRoot .recruit-table-footer {
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 14px;
+  font-size: .875rem;
+}
+#recruitmentRoot .recruit-table-pages button {
+  min-width: 36px;
+  min-height: 36px;
+  margin: 0;
+  padding: 4px 9px;
+  border: 1px solid var(--career-line, var(--rv-line));
+  background: var(--career-panel, var(--rv-panel));
+  color: inherit;
+}
+#recruitmentRoot .recruit-table-pages button[aria-current="page"] {
+  border-color: #007d6f;
+  background: #007d6f;
+  color: white;
+  font-weight: 700;
+}
+#recruitmentRoot .recruit-table-pages button:disabled { opacity: .55; cursor: default; }

@@ -1,0 +1,131 @@
+@model Wusool.Web.Models.PublicPages.PublicPageViewModel
+@{ Layout="~/Views/Shared/_PublicLayout.cshtml"; ViewData["Unified"] = true; }
+@section Head {
+<script src="/migration/public/visitor/boundary.js"></script>
+<script src="../../assets/interaction-theme.js"></script>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="Wusool helps everyone discover and explore accessible places." name="description"/>
+<title>Wusool | Accessibility for Everyone</title>
+<!-- Bootstrap CSS -->
+<link href="../../assets/vendor/bootstrap-5.3.3/bootstrap.min.css" rel="stylesheet"/>
+<!-- Bootstrap Icons -->
+<link href="../../assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet"/>
+<!-- Live map + premium motion -->
+<!-- Shared CSS -->
+<link href="../../assets/site.css" rel="stylesheet"/>
+<!-- Home CSS -->
+<link href="../css/home.css" rel="stylesheet"/>
+<link href="../css/premium-home.css" rel="stylesheet"/>
+<!-- Dynamic Platform Runtime -->
+<link href="../../assets/platform-runtime.css" rel="stylesheet"/>
+<!-- Wusool Premium Motion System -->
+<link href="../../assets/css/wusool-motion.css" rel="stylesheet"/>
+<!-- Wusool Unified Experience -->
+<link href="../../assets/css/wusool-experience.css" rel="stylesheet"/>
+<link href="../css/journey-home.css" rel="stylesheet"/>
+<link href="../css/journey-editorial.css" rel="stylesheet"/>
+<script src="../../assets/api-config.js"></script>
+<script src="../../assets/interaction-policy.js"></script>
+
+
+<script src="../../assets/service-registry.js"></script><script src="/migration/public/visitor/runtime.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script src="../../assets/interaction-i18n.js"></script>
+<script defer="" src="../../assets/interactions.js"></script>
+<link href="../../assets/preferences.css" rel="stylesheet"/>
+<script defer="" src="../../assets/preferences.js"></script>
+
+<link rel="stylesheet" href="../../assets/presentation.css">
+<link href="../css/home-refinement.css" rel="stylesheet"/>
+<link href="../css/restored-organizations.css" rel="stylesheet"/><link href="../css/orange-exploration.css" rel="stylesheet"/>
+@await Html.PartialAsync("_Design")
+<link rel="stylesheet" href="../../assets/wusool-dark-fix-v3.css" data-wusool-dark-fix="v3">
+
+<link rel="stylesheet" href="/visitor/css/visitor-navigation.css" />
+}
+
+<!-- Skip Link -->
+<a class="skip-link" href="#mainContent"> Skip to main content </a>
+<!-- ======================================
+         Navbar
+    ======================================= -->
+<!-- ======================================
+         Main Content
+    ======================================= -->
+<main id="mainContent">
+<div class="visitor-journey-shell">
+@await Html.PartialAsync("_VisitorNavigation", "Home")
+<section class="wusool-journey" id="visitorJourney" aria-label="Wusool journey to Orange Coding Academy" lang="en" translate="yes">
+<div class="journey-stage">
+<canvas id="journeyCanvas" aria-label="Three-dimensional road and Orange Academy scene"></canvas><div class="journey-shade"></div>
+<div class="journey-bottom"><div class="journey-navigation"><span class="journey-arrow" aria-hidden="true">↑</span><div><strong id="journeyDirection">Your journey starts here</strong><small id="journeyDetail">Follow the road to Orange Coding Academy</small></div></div><div class="journey-track"><div class="journey-track-label"><span>THE JOURNEY</span><span id="journeyPercent">0%</span></div><div class="journey-track-bar"><span></span></div><div class="journey-scroll">↓ Scroll to explore</div></div></div>
+</div>
+<div class="journey-content">
+<div class="journey-intro"><div class="journey-copy"><h2 data-wusool-en="Road to Orange Coding Academy" data-wusool-ar="الطريق إلى أكاديمية أورانج للبرمجة">Road to Orange Coding Academy</h2></div></div>
+<section aria-labelledby="journey-title-bank" class="organization-stop" data-side="1" data-stop="bank" id="journey-bank"><article class="showcase-panel" translate="no"><div class="showcase-marker"><span data-wusool-ar="01 / 05" data-wusool-en="01 / 05">01 / 05</span><span data-wusool-ar="الخدمات المصرفية · الأردن" data-wusool-en="Banking · Jordan">Banking · Jordan</span></div><h2 data-wusool-ar="بنك الاتحاد" data-wusool-en="Bank al Etihad" id="journey-title-bank">Bank al Etihad</h2><img alt="AI architectural interpretation — Bank al Etihad" class="showcase-visual" data-wusool-label-ar="تصوّر معماري بالذكاء الاصطناعي — بنك الاتحاد" data-wusool-label-en="AI architectural interpretation — Bank al Etihad" decoding="async" height="1024" loading="lazy" src="../../assets/images/journey/bank.webp" width="1536"/><p class="showcase-intro" data-wusool-ar="بنك أردني يقدم الخدمات المصرفية للأفراد والأعمال، وله جذور ومقر رئيسي في عمّان." data-wusool-en="A Jordanian bank providing personal and business banking services, with its roots and headquarters in Amman.">A Jordanian bank providing personal and business banking services, with its roots and headquarters in Amman.</p><p class="showcase-location" data-wusool-ar="عمّان · الأردن" data-wusool-en="Amman · Jordan">Amman · Jordan</p><div class="showcase-actions"><button type="button" data-organization-info="bank" data-wusool-ar="معلومات المؤسسة" data-wusool-en="Organization information" >Organization information</button><a href="../../user/html/organization-services.html?showcase=bank" data-wusool-ar="استعرض خدمات المؤسسة" data-wusool-en="Explore institution services">Explore institution services</a><a data-wusool-ar="استكشف خريطة وصول" data-wusool-en="Explore Wusool map" href="./accessibility-map.html">Explore Wusool map</a></div><p class="showcase-record-status" data-record-status="bank" data-wusool-ar="محطة عرض · يظهر الحجز فقط عند وجود فرع منشور مطابق في وصول." data-wusool-en="Showcase stop · Booking appears only for a matching published Wusool branch.">Showcase stop · Booking appears only for a matching published Wusool branch.</p><small class="showcase-art-note" data-wusool-ar="تصوّر معماري بالذكاء الاصطناعي · ليس نسخة موثّقة للمبنى." data-wusool-en="AI architectural interpretation · Not a verified building replica.">AI architectural interpretation · Not a verified building replica.</small></article></section>
+<section aria-labelledby="journey-title-hospital" class="organization-stop" data-side="-1" data-stop="hospital" id="journey-hospital"><article class="showcase-panel" translate="no"><div class="showcase-marker"><span data-wusool-ar="02 / 05" data-wusool-en="02 / 05">02 / 05</span><span data-wusool-ar="الرعاية الصحية · إربد" data-wusool-en="Healthcare · Irbid">Healthcare · Irbid</span></div><h2 data-wusool-ar="مستشفى إربد التخصصي" data-wusool-en="Irbid Specialty Hospital" id="journey-title-hospital">Irbid Specialty Hospital</h2><img alt="AI architectural interpretation — Irbid Specialty Hospital" class="showcase-visual" data-wusool-label-ar="تصوّر معماري بالذكاء الاصطناعي — مستشفى إربد التخصصي" data-wusool-label-en="AI architectural interpretation — Irbid Specialty Hospital" decoding="async" height="1024" loading="lazy" src="../../assets/images/journey/hospital.webp" width="1536"/><p class="showcase-intro" data-wusool-ar="مستشفى خاص في إربد، مدرج لدى جمعية المستشفيات الخاصة الأردنية باسم مستشفى إربد التخصصي." data-wusool-en="A private hospital in Irbid, listed by the Jordanian Private Hospitals Association under Irbid Specialty Hospital.">A private hospital in Irbid, listed by the Jordanian Private Hospitals Association under Irbid Specialty Hospital.</p><p class="showcase-location" data-wusool-ar="إربد · الأردن" data-wusool-en="Irbid · Jordan">Irbid · Jordan</p><div class="showcase-actions"><button type="button" data-organization-info="hospital" data-wusool-ar="معلومات المؤسسة" data-wusool-en="Organization information" >Organization information</button><a href="../../user/html/organization-services.html?showcase=hospital" data-wusool-ar="استعرض خدمات المؤسسة" data-wusool-en="Explore institution services">Explore institution services</a><a data-wusool-ar="استكشف خريطة وصول" data-wusool-en="Explore Wusool map" href="./accessibility-map.html">Explore Wusool map</a></div><p class="showcase-record-status" data-record-status="hospital" data-wusool-ar="محطة عرض · يظهر الحجز فقط عند وجود فرع منشور مطابق في وصول." data-wusool-en="Showcase stop · Booking appears only for a matching published Wusool branch.">Showcase stop · Booking appears only for a matching published Wusool branch.</p><small class="showcase-art-note" data-wusool-ar="تصوّر معماري بالذكاء الاصطناعي · ليس نسخة موثّقة للمبنى." data-wusool-en="AI architectural interpretation · Not a verified building replica.">AI architectural interpretation · Not a verified building replica.</small></article></section>
+<section aria-labelledby="journey-title-ministry" class="organization-stop" data-side="1" data-stop="ministry" id="journey-ministry"><article class="showcase-panel" translate="no"><div class="showcase-marker"><span data-wusool-ar="03 / 05" data-wusool-en="03 / 05">03 / 05</span><span data-wusool-ar="القطاع الحكومي · الأردن" data-wusool-en="Public sector · Jordan">Public sector · Jordan</span></div><h2 data-wusool-ar="وزارة الاقتصاد الرقمي والريادة" data-wusool-en="Ministry of Digital Economy and Entrepreneurship" id="journey-title-ministry">Ministry of Digital Economy and Entrepreneurship</h2><img alt="AI architectural interpretation — Ministry of Digital Economy and Entrepreneurship" class="showcase-visual" data-wusool-label-ar="تصوّر معماري بالذكاء الاصطناعي — وزارة الاقتصاد الرقمي والريادة" data-wusool-label-en="AI architectural interpretation — Ministry of Digital Economy and Entrepreneurship" decoding="async" height="1024" loading="lazy" src="../../assets/images/journey/ministry.webp" width="1536"/><p class="showcase-intro" data-wusool-ar="الوزارة الأردنية التي تدعم الاقتصاد الرقمي والمهارات والبنية التحتية الرقمية وريادة الأعمال." data-wusool-en="Jordan’s ministry supporting the digital economy, digital skills, infrastructure and entrepreneurship.">Jordan’s ministry supporting the digital economy, digital skills, infrastructure and entrepreneurship.</p><p class="showcase-location" data-wusool-ar="الدوار الثامن، بيادر وادي السير · عمّان" data-wusool-en="8th Circle, Bayader Wadi Al Seer · Amman">8th Circle, Bayader Wadi Al Seer · Amman</p><div class="showcase-actions"><button type="button" data-organization-info="ministry" data-wusool-ar="معلومات المؤسسة" data-wusool-en="Organization information" >Organization information</button><a href="../../user/html/organization-services.html?showcase=ministry" data-wusool-ar="استعرض خدمات المؤسسة" data-wusool-en="Explore institution services">Explore institution services</a><a data-wusool-ar="استكشف خريطة وصول" data-wusool-en="Explore Wusool map" href="./accessibility-map.html">Explore Wusool map</a></div><p class="showcase-record-status" data-record-status="ministry" data-wusool-ar="محطة عرض · يظهر الحجز فقط عند وجود فرع منشور مطابق في وصول." data-wusool-en="Showcase stop · Booking appears only for a matching published Wusool branch.">Showcase stop · Booking appears only for a matching published Wusool branch.</p><small class="showcase-art-note" data-wusool-ar="تصوّر معماري بالذكاء الاصطناعي · ليس نسخة موثّقة للمبنى." data-wusool-en="AI architectural interpretation · Not a verified building replica.">AI architectural interpretation · Not a verified building replica.</small></article></section>
+<section aria-labelledby="journey-title-optimiza" class="organization-stop" data-side="-1" data-stop="optimiza" id="journey-optimiza"><article class="showcase-panel" translate="no"><div class="showcase-marker"><span data-wusool-ar="04 / 05" data-wusool-en="04 / 05">04 / 05</span><span data-wusool-ar="الخدمات العامة · الأردن" data-wusool-en="Public services · Jordan">Public services · Jordan</span></div><h2 data-wusool-ar="دائرة الأحوال المدنية والجوازات" data-wusool-en="Civil Status and Passports Department" id="journey-title-optimiza">Civil Status and Passports Department</h2><img alt="AI architectural interpretation — Civil Status and Passports Department" class="showcase-visual" data-wusool-label-ar="تصوّر معماري بالذكاء الاصطناعي — دائرة الأحوال المدنية والجوازات" data-wusool-label-en="AI architectural interpretation — Civil Status and Passports Department" decoding="async" height="1024" loading="lazy" src="../../assets/images/journey/optimiza.webp" width="1536"/><p class="showcase-intro" data-wusool-ar="دائرة حكومية أردنية تقدم خدمات تسجيل الأحوال المدنية والوثائق الشخصية وجوازات السفر." data-wusool-en="A Jordanian government department providing civil registration, identity document and passport services.">A Jordanian government department providing civil registration, identity document and passport services.</p><p class="showcase-location" data-wusool-ar="طبربور · عمّان · الأردن" data-wusool-en="Tabarbour · Amman · Jordan">Tabarbour · Amman · Jordan</p><div class="showcase-actions"><button type="button" data-organization-info="optimiza" data-wusool-ar="معلومات المؤسسة" data-wusool-en="Organization information" >Organization information</button><a href="../../user/html/organization-services.html?showcase=optimiza" data-wusool-ar="استعرض خدمات المؤسسة" data-wusool-en="Explore institution services">Explore institution services</a><a data-wusool-ar="استكشف خريطة وصول" data-wusool-en="Explore Wusool map" href="./accessibility-map.html">Explore Wusool map</a></div><p class="showcase-record-status" data-record-status="optimiza" data-wusool-ar="محطة عرض · يظهر الحجز فقط عند وجود فرع منشور مطابق في وصول." data-wusool-en="Showcase stop · Booking appears only for a matching published Wusool branch.">Showcase stop · Booking appears only for a matching published Wusool branch.</p><small class="showcase-art-note" data-wusool-ar="تصوّر معماري بالذكاء الاصطناعي · ليس نسخة موثّقة للمبنى." data-wusool-en="AI architectural interpretation · Not a verified building replica.">AI architectural interpretation · Not a verified building replica.</small></article></section>
+<section class="academy-stop" id="academyDestination" aria-labelledby="academyTitle">
+<div class="destination-grid">
+<div class="academy-arrival-copy" dir="ltr"><span class="destination-pill">YOUR DESTINATION</span><button class="academy-preview" type="button" aria-label="View Orange Academy details"><img src="../../assets/images/orange-exploration-preview.jpg" alt="Rendered conceptual Orange building in Irbid" width="1536" height="1024" loading="lazy"/><span class="academy-photo-tag">ORANGE DIGITAL VILLAGE ↗</span></button><h2 id="academyTitle">Orange Coding<br/>Academy</h2><p>Explore the destination, its facade, and the original entrance photo.</p><button class="academy-hotspot" type="button" aria-haspopup="dialog" aria-controls="academyDetails">Academy details <span aria-hidden="true">↗</span></button><p class="academy-label">Conceptual 3D reconstruction informed by the supplied videos</p></div>
+</div><a class="academy-next" href="#contact">Your journey continues ↓</a>
+</section>
+</div>
+</section>
+<dialog class="academy-dialog" id="academyDetails" aria-labelledby="academyDetailsTitle" dir="ltr"><button class="academy-close" type="button" aria-label="Close academy details">×</button><img class="academy-dialog-photo" src="../../assets/images/orange-exploration-preview.jpg" alt="Rendered conceptual Orange building" width="1536" height="1024"/><div class="academy-dialog-body"><span class="journey-eyebrow" style="color:var(--c-cf6419)">ORANGE DIGITAL VILLAGE · IRBID</span><h2 id="academyDetailsTitle">Orange Coding Academy</h2><p>This journey leads to Orange Coding Academy. The facade is inspired by the project reference photo of Orange Digital Village in Irbid.</p><div class="academy-detail-grid"><div><strong>Location</strong>Orange Digital Village · Irbid</div><div><strong>Facade</strong>Orange branding, a gray facade, and a glass entrance</div><div><strong>Destination photos</strong><a href="../../assets/images/orange_home.jpg" target="_blank" rel="noopener">View the original entrance photo ↗</a></div><div><strong>Accessibility information</strong>Requires verification before planning an accessible visit</div></div><div class="academy-dialog-actions"><a href="./accessibility-map.html">Explore the Wusool map</a><a href="../../user/html/organization-services.html?showcase=orange" data-wusool-ar="استعرض خدمات أورانج" data-wusool-en="Orange services">Orange services</a><a href="./login.html">Log in</a></div><p class="academy-disclaimer">The rendered preview and model are visual interpretations of the references; building dimensions and details are not an architectural survey.</p></div></dialog>
+</div>
+</main>
+<!-- ======================================
+         Footer
+    ======================================= -->
+<footer class="main-footer destination-footer" dir="ltr" id="contact">
+<div aria-hidden="true" class="footer-orbit"></div><div class="footer-inner">
+<div class="footer-columns"><div class="footer-about" id="aboutWusool"><a class="footer-brand" href="./home.html">Wusool<span>.</span></a><span class="footer-location">Designed for your journey · Jordan</span></div><nav aria-label="Explore Wusool"><h3>Explore</h3><a href="./accessibility-map.html">Accessibility map</a><a href="./smart-match.html">Places for you</a><a href="./community-reviews.html">Community experiences</a></nav><nav aria-label="Wusool tools"><h3>Your journey</h3><a href="#visitorJourney">Explore the 3D journey</a><a href="./academy-guide.html" data-wusool-en="Find your way inside the academy" data-wusool-ar="اعرف طريقك داخل الأكاديمية">Find your way inside the academy</a></nav><nav aria-label="Join Wusool"><h3>Be part of Wusool</h3><a href="./register.html">Join as a person ↗</a><a href="../../org/html/organization-register.html">Join as an organization ↗</a><a href="./login.html">Log in</a></nav></div>
+<div aria-hidden="true" class="footer-wordmark">WUSOOL<span>®</span></div><div class="footer-bottom"><span>© 2026 Wusool. For everyone, at every step.</span><span>ACCESS IS A POSSIBILITY.</span><a href="#mainContent">Back to the start ↑</a></div>
+</div><a class="btn btn-outline-primary" href="./job-opportunities.html">Job opportunities / فرص العمل</a></footer>
+<script src="../js/journey-organizations.js"></script>
+<script src="../js/journey-organization-info.js"></script>
+<script src="/visitor/js/journey-home.js" asp-append-version="true"></script>
+<!-- Bootstrap JavaScript -->
+<script src="../../assets/vendor/bootstrap-5.3.3/bootstrap.bundle.min.js"></script>
+<!-- Shared JavaScript -->
+<script src="../../assets/site.js"></script>
+<!-- Premium motion + maps -->
+<!-- Home JavaScript -->
+<script src="/migration/public/visitor/home.js"></script>
+<!-- Dynamic Platform Runtime -->
+
+
+
+
+
+
+<!-- Wusool Premium Motion System -->
+<script src="../../assets/js/wusool-motion.js"></script>
+<!-- Wusool Unified Experience -->
+<script src="../../assets/js/wusool-experience.js"></script>
+<!-- Wusool Automatic Arabic / English Translation -->
+<script src="../../assets/auto-translate.js"></script>
+<script defer src="/migration/public/visitor/start.js"></script>

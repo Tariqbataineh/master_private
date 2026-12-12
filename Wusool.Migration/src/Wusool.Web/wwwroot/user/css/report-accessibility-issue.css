@@ -1,0 +1,128 @@
+/* ========================================
+   Report Accessibility Issue
+   ======================================== */
+
+.reports-hero {
+    background:
+        radial-gradient(
+            circle at top right,
+            var(--c-25c7bd-a200),
+            transparent 35%
+        ),
+        var(--c-f8fbfb);
+
+    border-bottom: 1px solid var(--c-d6e6e4);
+}
+
+/* Main Cards */
+
+.report-card {
+    border: 1px solid var(--c-d6e6e4);
+    border-radius: 1.25rem;
+    background-color: var(--c-ffffff);
+    box-shadow: 0 1rem 2.5rem var(--c-0f2747-a80);
+}
+
+/* Information Icon */
+
+.report-info-icon {
+    width: 3.5rem;
+    height: 3.5rem;
+    display: grid;
+    place-items: center;
+    border-radius: 1rem;
+    color: var(--c-0f766e);
+    background-color: var(--c-e6f4f2);
+    font-size: 1.4rem;
+}
+
+/* Report Process */
+
+.report-process li {
+    padding-left: 0.35rem;
+    color: var(--c-64748b);
+}
+
+.report-process li::marker {
+    color: var(--c-0f766e);
+    font-weight: 700;
+}
+
+/* Form Controls */
+
+.form-control,
+.form-select {
+    border-color: var(--c-d4e4e2);
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--c-0f766e);
+    box-shadow: 0 0 0 0.2rem var(--c-0f766e-a140);
+}
+
+.form-check-input:checked {
+    border-color: var(--c-0f766e);
+    background-color: var(--c-0f766e);
+}
+
+.form-check-input:focus {
+    border-color: var(--c-0f766e);
+    box-shadow: 0 0 0 0.2rem var(--c-0f766e-a140);
+}
+
+/* Photo Upload */
+
+.photo-upload-box {
+    border: 2px dashed var(--c-b9d7d2);
+    border-radius: 1rem;
+    background-color: var(--c-f8fbfb);
+    transition:
+        border-color 0.2s ease,
+        background-color 0.2s ease;
+}
+
+.photo-upload-box:hover {
+    border-color: var(--c-0f766e);
+    background-color: var(--c-edf8f7);
+}
+
+.report-photo-preview {
+    width: 100%;
+    max-height: 350px;
+    object-fit: cover;
+    border: 1px solid var(--c-d6e6e4);
+}
+
+/* Success Section */
+
+.success-icon {
+    width: 5rem;
+    height: 5rem;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    color: var(--c-ffffff);
+    background-color: var(--c-0f766e);
+    font-size: 2.5rem;
+}
+
+.text-wusool {
+    color: var(--c-0f766e);
+}
+
+/* Responsive */
+
+@media (max-width: 767.98px) {
+    .reports-hero {
+        text-align: center;
+    }
+
+    .report-card {
+        border-radius: 1rem;
+    }
+
+    .report-card .btn-lg {
+        width: 100%;
+    }
+}

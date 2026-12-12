@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+@await Html.PartialAsync("_Design")
+@Html.Raw(Wusool.Web.Configuration.MvcPageRouting.PageHead(Context))
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] | Wusool</title>
+<link rel="stylesheet" href="/assets/wusool-dialogs.css" asp-append-version="true" data-wusool-dialogs>
+</head>
+<body><main>@RenderBody()</main></body>
+</html>

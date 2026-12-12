@@ -1,0 +1,153 @@
+/* Wusool AI assistant - global floating panel, orb and edge glow.
+   Colours come from the shared design file (wusool-design.css); the fallbacks match it. */
+#wusool-assistant{
+  --wa-emerald: var(--c-167b63, #167b63);
+  --wa-teal: #0b6f63;
+  --wa-teal-deep: #08534d;
+  --wa-mint: #5eead4;
+  --wa-mint-soft: #a7f3d0;
+  --wa-wash: #effbf7;
+  --wa-ink: #0f2e2a;
+  --wa-muted: #4b6661;
+  --wa-glass: rgb(255 255 255 / .74);
+  --wa-line: rgb(22 123 99 / .14);
+  --wa-ok: #10b981;
+  --wa-error: #c2410c;
+  --wa-level: 0;
+  --wa-font: var(--wu-font, "WU Inter", system-ui, "Segoe UI", Arial, sans-serif);
+  font-family: var(--wa-font);
+  color: var(--wa-ink);
+  line-height: 1.45;
+}#wusool-assistant *, #wusool-assistant *::before, #wusool-assistant *::after{box-sizing:border-box}#wusool-assistant :focus-visible{outline:3px solid var(--wa-emerald);outline-offset:3px;border-radius:12px}#wusool-assistant button{font:inherit;color:inherit;cursor:pointer}#wusool-assistant [hidden]{display:none !important}#wusool-assistant .wa-sr{position:absolute !important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- launcher orb ---------- */
+#wusool-assistant .wa-launcher{
+  position:fixed;z-index:2147482990;right:max(1.25rem, env(safe-area-inset-right));bottom:max(1.25rem, env(safe-area-inset-bottom));
+  width:68px;height:68px;border:0;border-radius:50%;padding:0;background:transparent;
+  filter:drop-shadow(0 12px 24px rgb(11 111 99 / .35));
+  transition:transform .25s ease;
+}#wusool-assistant .wa-launcher:hover{transform:translateY(-2px) scale(1.04)}#wusool-assistant .wa-launcher .wa-orb{width:100%;height:100%}#wusool-assistant .wa-launcher .wa-orb-logo{width:58%}#wusool-assistant .wa-launcher-badge{position:absolute;inset-inline-end:2px;top:2px;width:14px;height:14px;border-radius:50%;background:#ef4444;border:2px solid #fff;box-shadow:0 0 0 0 rgb(239 68 68 / .6);animation:wa-ping 1.6s infinite}#wusool-assistant .wa-launcher-hint{position:absolute;right:76px;bottom:16px;white-space:nowrap;background:var(--wa-glass);backdrop-filter:blur(12px);border:1px solid var(--wa-line);border-radius:999px;padding:.35rem .8rem;font-size:.8rem;font-weight:600;color:var(--wa-teal)}
+
+/* ---------- the orb (logo inside a glowing sphere) ---------- */
+#wusool-assistant .wa-orb{
+  position:relative;display:grid;place-items:center;border-radius:50%;
+  background:
+    radial-gradient(circle at 32% 26%, rgb(255 255 255 / .55), transparent 28%),
+    radial-gradient(circle at 50% 58%, #19b59a 0%, #0f8f7c 38%, #0b6f63 64%, #07524b 100%);
+  box-shadow:
+    inset 0 -10px 24px rgb(4 60 54 / .55),
+    inset 0 8px 20px rgb(167 243 208 / .55),
+    0 0 0 calc(6px + var(--wa-level) * 14px) rgb(94 234 212 / .16),
+    0 0 calc(30px + var(--wa-level) * 40px) rgb(20 184 166 / .55);
+  transform:scale(calc(1 + var(--wa-level) * .08));
+  transition:box-shadow .12s linear, transform .12s linear;
+}#wusool-assistant .wa-orb::before{ /* processing particles ring */
+  content:"";position:absolute;inset:-9px;border-radius:50%;opacity:0;
+  background:conic-gradient(from 0deg, transparent 0 8%, rgb(167 243 208 / .95) 10%, transparent 13% 30%, rgb(94 234 212 / .9) 33%, transparent 36% 55%, #fff 57%, transparent 60% 78%, rgb(94 234 212 / .9) 80%, transparent 83%);
+  -webkit-mask:radial-gradient(circle, transparent 62%, #000 64%, #000 70%, transparent 72%);
+          mask:radial-gradient(circle, transparent 62%, #000 64%, #000 70%, transparent 72%);
+  transition:opacity .3s;
+}#wusool-assistant .wa-orb::after{ /* glossy rim */
+  content:"";position:absolute;inset:0;border-radius:50%;
+  background:radial-gradient(circle at 70% 85%, rgb(94 234 212 / .5), transparent 40%);
+  pointer-events:none;
+}#wusool-assistant .wa-orb-logo{position:relative;z-index:1;width:56%;height:auto;filter:brightness(0) invert(1) drop-shadow(0 3px 6px rgb(4 60 54 / .45));user-select:none;pointer-events:none}#wusool-assistant .wa-orb-check{position:absolute;z-index:2;inset:0;display:grid;place-items:center;opacity:0;transform:scale(.6);transition:opacity .3s, transform .35s cubic-bezier(.2,1.4,.4,1)}#wusool-assistant .wa-orb-check svg{width:46%;height:46%}#wusool-assistant .wa-orb-progress{position:absolute;inset:-14px;width:calc(100% + 28px);height:calc(100% + 28px);opacity:0;transition:opacity .3s;transform:rotate(-90deg)}#wusool-assistant .wa-orb-progress circle{fill:none;stroke:var(--wa-mint);stroke-width:3;stroke-linecap:round;stroke-dasharray:60 240}
+
+/* ---------- panel ---------- */
+#wusool-assistant .wa-panel{
+  position:fixed;z-index:2147482991;right:max(1.25rem, env(safe-area-inset-right));top:max(1rem, env(safe-area-inset-top));
+  width:min(440px, calc(100vw - 2rem));height:min(800px, calc(100dvh - 2rem));
+  display:flex;flex-direction:column;overflow:hidden;border-radius:32px;
+  background:
+    linear-gradient(180deg, rgb(236 252 247 / .92) 0%, rgb(255 255 255 / .9) 46%, rgb(240 253 249 / .94) 100%);
+  backdrop-filter:blur(26px) saturate(1.35);-webkit-backdrop-filter:blur(26px) saturate(1.35);
+  border:1px solid rgb(255 255 255 / .9);
+  box-shadow:0 34px 80px rgb(13 59 43 / .2), 0 2px 0 #fff inset, 0 0 0 1px rgb(22 123 99 / .08);
+  transform-origin:bottom right;
+  animation:wa-enter .42s cubic-bezier(.2,.9,.25,1.1);
+}#wusool-assistant#wusool-assistant .wa-panel.wa-leaving{animation:wa-leave .22s ease-in forwards}#wusool-assistant .wa-head{position:relative;z-index:3;display:grid;grid-template-columns:52px 1fr 52px;align-items:start;padding:1.1rem 1.1rem 0}#wusool-assistant .wa-round{width:50px;height:50px;border-radius:50%;border:1px solid rgb(255 255 255 / .9);background:rgb(255 255 255 / .85);display:grid;place-items:center;box-shadow:0 6px 18px rgb(13 59 43 / .12)}#wusool-assistant .wa-round:hover{background:#fff}#wusool-assistant .wa-round svg{width:22px;height:22px}#wusool-assistant .wa-brand{display:grid;justify-items:center;gap:.35rem;padding-top:.2rem;text-align:center}#wusool-assistant .wa-brand img{height:30px;width:auto}#wusool-assistant .wa-title{margin:0;font-size:1.15rem;font-weight:800;letter-spacing:-.01em;display:flex;align-items:center;gap:.35rem}#wusool-assistant .wa-title svg{width:20px;height:20px;color:var(--wa-mint);filter:drop-shadow(0 0 4px rgb(94 234 212 / .6))}#wusool-assistant .wa-body{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+
+/* hero stage with ribbon waves */
+#wusool-assistant .wa-stage{position:relative;display:grid;justify-items:center;text-align:center;padding:.6rem 1.4rem 0;transition:padding .35s ease}#wusool-assistant .wa-waves{position:absolute;inset-inline:-2px;top:-6px;width:calc(100% + 4px);height:220px;pointer-events:none}#wusool-assistant .wa-waves path{fill:none;stroke-linecap:round}#wusool-assistant .wa-wave1{animation:wa-drift 9s ease-in-out infinite alternate}#wusool-assistant .wa-wave2{animation:wa-drift 12s ease-in-out infinite alternate-reverse}#wusool-assistant .wa-wave3{animation:wa-drift 15s ease-in-out infinite alternate}#wusool-assistant .wa-stage .wa-orb{width:156px;height:156px;margin-top:1.4rem;animation:wa-breathe 4.5s ease-in-out infinite}#wusool-assistant .wa-greet{margin:1.4rem 0 .45rem;font-size:1.55rem;font-weight:800;letter-spacing:-.02em;line-height:1.2}#wusool-assistant .wa-sub{margin:0;max-width:30ch;color:var(--wa-muted);font-size:1rem}
+
+/* conversation log */
+#wusool-assistant .wa-log{flex:1;min-height:0;overflow-y:auto;padding:.6rem 1.1rem .4rem;display:flex;flex-direction:column;gap:.6rem;scroll-behavior:smooth;overscroll-behavior:contain}#wusool-assistant .wa-msg{max-width:88%;padding:.6rem .9rem;border-radius:18px;font-size:.95rem;white-space:pre-wrap;overflow-wrap:anywhere}#wusool-assistant .wa-msg-user{align-self:flex-end;background:linear-gradient(135deg, var(--wa-emerald), var(--wa-teal));color:#fff;border-end-end-radius:6px}#wusool-assistant .wa-msg-ai{align-self:flex-start;background:rgb(255 255 255 / .9);border:1px solid var(--wa-line);border-end-start-radius:6px;box-shadow:0 4px 14px rgb(13 59 43 / .06)}#wusool-assistant .wa-msg-note{align-self:center;font-size:.78rem;color:var(--wa-muted);background:transparent;padding:.2rem .5rem}#wusool-assistant .wa-clear{align-self:center;border:0;background:transparent;color:var(--wa-teal);font-size:.8rem;font-weight:600;text-decoration:underline;padding:.2rem .4rem}
+
+/* compact mode once a conversation exists */
+#wusool-assistant .wa-log > *{flex:none;min-width:0}
+#wusool-assistant .wa-panel.wa-chat .wa-stage{grid-template-columns:auto 1fr;justify-items:start;align-items:center;text-align:start;gap:.8rem;padding:.4rem 1.2rem .5rem}#wusool-assistant .wa-panel.wa-chat .wa-stage .wa-orb{width:58px;height:58px;margin:0}#wusool-assistant .wa-panel.wa-chat .wa-waves{height:110px;top:-30px;opacity:.7}#wusool-assistant .wa-panel.wa-chat .wa-greet{margin:0;font-size:1.05rem}#wusool-assistant .wa-panel.wa-chat .wa-sub{font-size:.85rem}
+
+/* voice row */
+#wusool-assistant .wa-voice{display:grid;justify-items:center;gap:.55rem;padding:.6rem 1.2rem .4rem}#wusool-assistant .wa-status{min-height:1.3em;margin:0;font-size:.88rem;font-weight:600;color:var(--wa-teal);text-align:center;max-width:100%;overflow-wrap:anywhere}#wusool-assistant .wa-status.wa-err{color:var(--wa-error)}#wusool-assistant .wa-retry{border:1px solid rgb(194 65 12 / .3);background:#fff;color:var(--wa-error);border-radius:999px;padding:.2rem .8rem;font-size:.8rem;font-weight:700;margin-inline-start:.4rem}#wusool-assistant .wa-wave{display:flex;align-items:center;justify-content:center;gap:5px;height:44px;width:100%}#wusool-assistant .wa-wave i{display:block;width:5px;height:5px;border-radius:999px;background:linear-gradient(180deg, var(--wa-mint), var(--wa-emerald));opacity:.55;transform:scaleY(var(--h,1));transition:transform .08s linear, opacity .2s}#wusool-assistant .wa-wave i.wa-bar{height:40px;transform:scaleY(var(--h,.2));transform-origin:center;opacity:.9}#wusool-assistant .wa-panel[data-state="idle"] .wa-wave i.wa-bar{animation:wa-idle-wave 2.4s ease-in-out infinite;animation-delay:calc(var(--i) * -.11s)}#wusool-assistant .wa-mic{
+  position:relative;width:92px;height:92px;border-radius:50%;border:0;display:grid;place-items:center;color:#fff;
+  background:radial-gradient(circle at 35% 30%, #2fd1b4, #129c86 50%, #0b6f63 100%);
+  box-shadow:0 0 0 8px rgb(94 234 212 / .18), 0 0 0 16px rgb(94 234 212 / .08), 0 14px 30px rgb(11 111 99 / .4);
+  transition:transform .2s ease, box-shadow .2s ease;
+}#wusool-assistant .wa-mic:hover{transform:scale(1.04)}#wusool-assistant .wa-mic svg{width:38px;height:38px}#wusool-assistant .wa-mic[aria-pressed="true"]{box-shadow:0 0 0 calc(8px + var(--wa-level) * 14px) rgb(94 234 212 / .28), 0 0 0 calc(18px + var(--wa-level) * 22px) rgb(94 234 212 / .1), 0 14px 30px rgb(11 111 99 / .45)}#wusool-assistant .wa-mic-live{position:absolute;top:6px;inset-inline-end:8px;width:14px;height:14px;border-radius:50%;background:#ef4444;border:2px solid #fff}
+
+/* quick chips (2 x 2 as in the reference) */
+#wusool-assistant .wa-chips{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;padding:.9rem 1.2rem .4rem}#wusool-assistant .wa-chip{display:flex;align-items:center;gap:.65rem;min-height:58px;padding:.6rem .9rem;border-radius:22px;border:1px solid rgb(255 255 255 / .95);background:rgb(255 255 255 / .82);box-shadow:0 8px 20px rgb(13 59 43 / .08);font-weight:600;font-size:.92rem;text-align:start;transition:background .2s, transform .2s}#wusool-assistant .wa-chip:hover{background:#fff;transform:translateY(-1px)}#wusool-assistant .wa-chip svg{flex:none;width:26px;height:26px;color:var(--wa-emerald)}
+
+/* text alternative */
+#wusool-assistant .wa-compose{display:flex;align-items:center;gap:.5rem;margin:.5rem 1rem 1rem;padding:.35rem .35rem .35rem .9rem;border-radius:999px;background:rgb(255 255 255 / .9);border:1px solid var(--wa-line);box-shadow:0 6px 16px rgb(13 59 43 / .06)}#wusool-assistant[dir="rtl"] .wa-compose{padding:.35rem .9rem .35rem .35rem}#wusool-assistant .wa-compose input{flex:1;min-width:0;border:0;background:transparent;font:inherit;font-size:.95rem;color:var(--wa-ink);padding:.45rem 0}#wusool-assistant .wa-compose input:focus,#wusool-assistant .wa-compose input:focus-visible{outline:none !important;box-shadow:none !important}#wusool-assistant .wa-compose:focus-within{border-color:var(--wa-emerald);box-shadow:0 0 0 3px rgb(22 123 99 / .18)}#wusool-assistant .wa-icon-btn{flex:none;width:42px;height:42px;border-radius:50%;border:0;display:grid;place-items:center;background:transparent;color:var(--wa-teal)}#wusool-assistant .wa-icon-btn:hover{background:var(--wa-wash)}#wusool-assistant .wa-icon-btn svg{width:22px;height:22px}#wusool-assistant .wa-send{background:linear-gradient(135deg, var(--wa-emerald), var(--wa-teal));color:#fff}#wusool-assistant .wa-send:hover{background:var(--wa-teal)}#wusool-assistant .wa-send:disabled{opacity:.5;cursor:default}#wusool-assistant[dir="rtl"] .wa-send svg{transform:scaleX(-1)}
+
+/* settings sheet */
+#wusool-assistant .wa-settings{position:absolute;z-index:5;inset:auto .8rem 4.6rem;padding:1rem 1.1rem;border-radius:22px;background:#fff;border:1px solid var(--wa-line);box-shadow:0 18px 40px rgb(13 59 43 / .18);display:grid;gap:.8rem;font-size:.9rem}#wusool-assistant .wa-settings h3{margin:0;font-size:1rem}#wusool-assistant .wa-setting{display:flex;align-items:flex-start;justify-content:space-between;gap:.8rem}#wusool-assistant .wa-setting small{display:block;color:var(--wa-muted);font-size:.78rem}#wusool-assistant .wa-setting input[type="checkbox"]{width:22px;height:22px;accent-color:var(--wa-emerald);flex:none;margin-top:.1rem}#wusool-assistant .wa-setting select, #wusool-assistant .wa-key{font:inherit;font-size:.85rem;border:1px solid var(--wa-line);border-radius:10px;padding:.3rem .5rem;background:var(--wa-wash);color:var(--wa-ink);min-width:7.5rem;text-align:center}
+
+/* ---------- result cards ---------- */
+#wusool-assistant .wa-card{align-self:stretch;border-radius:20px;background:rgb(255 255 255 / .94);border:1px solid var(--wa-line);box-shadow:0 8px 20px rgb(13 59 43 / .07);padding:.75rem .85rem;display:grid;gap:.55rem;font-size:.9rem}#wusool-assistant .wa-card h4{margin:0;font-size:.95rem;font-weight:800;display:flex;align-items:center;gap:.45rem}#wusool-assistant .wa-card h4 svg{width:20px;height:20px;color:var(--wa-emerald);flex:none}#wusool-assistant .wa-row{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.65rem;padding:.5rem .3rem;border-top:1px solid var(--wa-line)}#wusool-assistant .wa-row:first-of-type{border-top:0}#wusool-assistant .wa-row-icon{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--wa-wash);color:var(--wa-emerald)}#wusool-assistant .wa-row-icon svg{width:20px;height:20px}#wusool-assistant .wa-row b{display:block;font-size:.92rem;line-height:1.3}#wusool-assistant .wa-row span{display:block;color:var(--wa-muted);font-size:.8rem}#wusool-assistant .wa-actions{display:flex;flex-wrap:wrap;gap:.4rem}#wusool-assistant .wa-btn{border:1px solid var(--wa-line);background:#fff;color:var(--wa-teal);border-radius:999px;padding:.35rem .8rem;font-size:.8rem;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:.3rem}#wusool-assistant .wa-btn:hover{background:var(--wa-wash)}#wusool-assistant .wa-btn-primary{background:linear-gradient(135deg, var(--wa-emerald), var(--wa-teal));border-color:transparent;color:#fff}#wusool-assistant .wa-btn-primary:hover{background:var(--wa-teal)}#wusool-assistant .wa-btn-danger{background:#b91c1c;border-color:transparent;color:#fff}#wusool-assistant .wa-btn-danger:hover{background:#991b1b}#wusool-assistant .wa-btn:disabled{opacity:.55;cursor:default}#wusool-assistant .wa-pill{display:inline-block;padding:.1rem .55rem;border-radius:999px;font-size:.72rem;font-weight:700;background:var(--wa-wash);color:var(--wa-teal)}#wusool-assistant .wa-pill-ok{background:#dcfce7;color:#166534}#wusool-assistant .wa-pill-wait{background:#fef9c3;color:#854d0e}#wusool-assistant .wa-pill-off{background:#f1f5f9;color:#475569}#wusool-assistant .wa-slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:.4rem}#wusool-assistant .wa-slot{border:1px solid var(--wa-line);background:var(--wa-wash);border-radius:12px;padding:.4rem 0;font-weight:700;font-size:.85rem;color:var(--wa-teal)}#wusool-assistant .wa-slot:hover{background:var(--wa-emerald);color:#fff}#wusool-assistant .wa-dl{display:grid;grid-template-columns:auto 1fr;gap:.3rem .8rem;margin:0}#wusool-assistant .wa-dl dt{color:var(--wa-muted);font-size:.82rem}#wusool-assistant .wa-dl dd{margin:0;font-weight:700}#wusool-assistant .wa-card-confirm{border-color:rgb(22 123 99 / .35);background:linear-gradient(180deg,#fff, var(--wa-wash))}#wusool-assistant .wa-card-danger{border-color:rgb(185 28 28 / .3)}#wusool-assistant .wa-result{display:flex;align-items:center;gap:.6rem}#wusool-assistant .wa-result-icon{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;flex:none;color:#fff;background:var(--wa-ok)}#wusool-assistant .wa-result-icon.wa-fail{background:var(--wa-error)}#wusool-assistant .wa-result-icon svg{width:20px;height:20px}#wusool-assistant .wa-qr{display:grid;justify-items:center;gap:.4rem;text-align:center}#wusool-assistant .wa-qr svg, #wusool-assistant .wa-qr img{width:190px;height:190px;background:#fff;padding:8px;border-radius:14px;border:1px solid var(--wa-line)}#wusool-assistant .wa-chipset{display:flex;flex-wrap:wrap;gap:.3rem}
+
+/* ---------- edge glow (Siri-like) ---------- */
+#wusool-assistant .wa-edge{position:fixed;inset:0;z-index:2147482989;pointer-events:none;opacity:0;transition:opacity .5s ease}#wusool-assistant .wa-edge::before{
+  content:"";position:absolute;inset:0;padding:5px;border-radius:0;
+  background:conic-gradient(from var(--wa-angle,0deg), #5eead4, #a7f3d0, #14b8a6, #34d399, #99f6e4, #0d9488, #5eead4);
+  -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+          mask:linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  filter:blur(6px);animation:wa-spin 6s linear infinite;
+}#wusool-assistant .wa-edge::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 40px rgb(45 212 191 / .35), inset 0 0 90px rgb(167 243 208 / .2)}#wusool-assistant .wa-edge.wa-on{opacity:1}
+@property --wa-angle{syntax:"<angle>";inherits:false;initial-value:0deg}
+
+/* ---------- states ---------- */
+#wusool-assistant .wa-panel[data-state="processing"] .wa-orb::before, #wusool-assistant .wa-launcher[data-state="processing"] .wa-orb::before{opacity:1;animation:wa-rotate 1.4s linear infinite}#wusool-assistant .wa-panel[data-state="processing"] .wa-orb{background:
+    radial-gradient(circle at 32% 26%, rgb(255 255 255 / .55), transparent 28%),
+    conic-gradient(from var(--wa-angle,0deg) at 50% 58%, #0b6f63, #19b59a, #34d399, #0f8f7c, #0b6f63);animation:wa-spin 3s linear infinite}#wusool-assistant .wa-panel[data-state="executing"] .wa-orb-progress{opacity:1;animation:wa-rotate 1s linear infinite}#wusool-assistant .wa-panel[data-state="success"] .wa-orb{background:radial-gradient(circle at 50% 50%, #34d399, #10b981 55%, #047857);box-shadow:0 0 0 12px rgb(16 185 129 / .18), 0 0 50px rgb(16 185 129 / .55)}#wusool-assistant .wa-panel[data-state="success"] .wa-orb-check{opacity:1;transform:scale(1)}#wusool-assistant .wa-panel[data-state="success"] .wa-orb-logo{opacity:0}#wusool-assistant .wa-panel[data-state="error"] .wa-orb{box-shadow:inset 0 -10px 24px rgb(4 60 54 / .55), 0 0 0 8px rgb(251 146 60 / .18), 0 0 34px rgb(251 146 60 / .35)}#wusool-assistant .wa-panel[data-state="listening"] .wa-stage .wa-orb, #wusool-assistant .wa-panel[data-state="speaking"] .wa-stage .wa-orb{animation:none}
+
+/* ---------- keyframes ---------- */
+@keyframes wa-enter{from{opacity:0;transform:translateY(24px) scale(.92)}to{opacity:1;transform:none}}
+@keyframes wa-leave{to{opacity:0;transform:translateY(16px) scale(.95)}}
+@keyframes wa-breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
+@keyframes wa-rotate{to{transform:rotate(1turn)}}
+@keyframes wa-spin{to{--wa-angle:360deg}}
+@keyframes wa-drift{from{transform:translateX(-14px)}to{transform:translateX(14px)}}
+@keyframes wa-idle-wave{0%,100%{transform:scaleY(.15)}50%{transform:scaleY(.42)}}
+@keyframes wa-ping{0%{box-shadow:0 0 0 0 rgb(239 68 68 / .6)}100%{box-shadow:0 0 0 10px rgb(239 68 68 / 0)}}
+
+/* ---------- responsive ---------- */
+@media (max-width: 640px){#wusool-assistant .wa-panel{inset-inline:0;top:auto;bottom:0;width:100%;height:min(92dvh, 760px);border-radius:28px 28px 0 0;transform-origin:bottom center}#wusool-assistant .wa-stage .wa-orb{width:124px;height:124px;margin-top:.6rem}#wusool-assistant .wa-greet{font-size:1.3rem;margin-top:1rem}#wusool-assistant .wa-chips{gap:.55rem}#wusool-assistant .wa-chip{min-height:52px;font-size:.84rem;padding:.5rem .7rem;border-radius:18px}#wusool-assistant .wa-mic{width:80px;height:80px}#wusool-assistant .wa-launcher{width:60px;height:60px}#wusool-assistant .wa-launcher-hint{display:none}
+}
+@media (max-height: 700px) and (min-width: 641px){#wusool-assistant .wa-stage .wa-orb{width:118px;height:118px;margin-top:.6rem}#wusool-assistant .wa-greet{margin-top:.8rem;font-size:1.35rem}#wusool-assistant .wa-mic{width:78px;height:78px}
+}
+
+/* ---------- accessibility preferences ---------- */
+@media (prefers-reduced-motion: reduce){#wusool-assistant *, #wusool-assistant *::before, #wusool-assistant *::after, #wusool-assistant .wa-edge::before{animation:none !important;transition:none !important}
+}html.a11y-motion #wusool-assistant *, html.a11y-motion #wusool-assistant *::before, html.a11y-motion #wusool-assistant *::after, html.a11y-motion .wa-edge::before{animation:none !important;transition:none !important}html.a11y-contrast #wusool-assistant{--wa-muted:#1f3532;--wa-line:rgb(15 46 42 / .55);--wa-teal:#064e46}html.a11y-contrast .wa-panel{background:#fff;backdrop-filter:none;border:2px solid #0f2e2a}html.a11y-contrast .wa-chip, html.a11y-contrast .wa-card, html.a11y-contrast .wa-msg-ai, html.a11y-contrast .wa-compose{background:#fff;border:2px solid #0f2e2a}html.a11y-focus #wusool-assistant :focus-visible{outline-width:4px;outline-color:#000;box-shadow:0 0 0 7px #fde047}
+@media (forced-colors: active){#wusool-assistant .wa-orb, #wusool-assistant .wa-mic, #wusool-assistant .wa-btn-primary, #wusool-assistant .wa-send{forced-color-adjust:none}}
+
+@media (max-height: 640px){#wusool-assistant .wa-wave{display:none}#wusool-assistant .wa-stage .wa-orb{width:96px;height:96px;margin-top:.2rem}#wusool-assistant .wa-greet{margin:.7rem 0 .3rem;font-size:1.2rem}#wusool-assistant .wa-sub{font-size:.88rem}#wusool-assistant .wa-mic{width:68px;height:68px}#wusool-assistant .wa-chips{padding-top:.4rem}}
+
+#wusool-assistant .wa-panel.wa-chat .wa-chips{display:none}
+#wusool-assistant .wa-panel.wa-chat .wa-voice{padding:.2rem 1.2rem .1rem;gap:.25rem}
+#wusool-assistant .wa-panel.wa-chat .wa-wave{height:26px}
+#wusool-assistant .wa-panel.wa-chat .wa-mic{width:64px;height:64px;box-shadow:0 0 0 6px rgb(94 234 212 / .18),0 10px 22px rgb(11 111 99 / .35)}
+#wusool-assistant .wa-panel.wa-chat .wa-mic svg{width:28px;height:28px}
+#wusool-assistant .wa-panel:not(.wa-chat) .wa-log{display:none}
+#wusool-assistant .wa-panel:not(.wa-chat) .wa-body{overflow-y:auto;overflow-x:hidden}
+#wusool-assistant .wa-panel.wa-chat .wa-waves{opacity:.35}
+/* Element the assistant is pointing at (lives on the page, outside the panel). */
+.wusool-assistant-pointer{outline:3px solid #167b63 !important;outline-offset:4px !important;border-radius:8px;box-shadow:0 0 0 8px rgb(22 123 99 / .18) !important;animation:wusool-pointer 1.1s ease-in-out 3}
+@keyframes wusool-pointer{50%{box-shadow:0 0 0 14px rgb(22 123 99 / .05)}}
+@media (prefers-reduced-motion:reduce){.wusool-assistant-pointer{animation:none}}
+
+/* v2: in RTL portals the sidebar sits on the right, so the launcher moves to the left and never covers sidebar controls */
+html[dir="rtl"] body:has(#organizationSidebar, #adminSidebar) #wusool-assistant .wa-launcher{right:auto;left:max(1.25rem, env(safe-area-inset-left))}
+html[dir="rtl"] body:has(#organizationSidebar, #adminSidebar) #wusool-assistant .wa-launcher-hint{right:auto;left:76px}

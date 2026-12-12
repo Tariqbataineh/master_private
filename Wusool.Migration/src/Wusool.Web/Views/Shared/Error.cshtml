@@ -1,0 +1,4 @@
+@{ ViewData["Title"] = "Request failed"; }
+<div class="wu-report-brand">@await Html.PartialAsync("_WusoolLogo", "full")</div>
+<h1>The request could not be completed.</h1>
+<p>Request reference: <code>@Context.TraceIdentifier</code></p>
