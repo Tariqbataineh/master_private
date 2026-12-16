@@ -249,12 +249,15 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--port", type=int, default=8794)
     args = parser.parse_args()
-    with SingleInstanceServer(("127.0.0.1", args.port), Handler) as server:
-        # Load the speech recogniser now so the first spoken request is fast, not 10+ seconds.
+    def warm_models():
         voice.warm_up()
         print("llm:", brain.warm_up(), flush=True)
-        print(f"Wusool assistant ({brain.MODEL}): http://127.0.0.1:{server.server_port} "
-              f"brain={brain.available()} stt={voice.stt_available()} ({voice.stt_engine()}) tts={voice.tts_available()}", flush=True)
+        print(f"Assistant models: brain={brain.available()} stt={voice.stt_available()} "
+              f"({voice.stt_engine()}) tts={voice.tts_available()}", flush=True)
+
+    with SingleInstanceServer(("127.0.0.1", args.port), Handler) as server:
+        print(f"Wusool assistant ({brain.MODEL}): http://127.0.0.1:{server.server_port}", flush=True)
+        threading.Thread(target=warm_models, name="assistant-warmup", daemon=True).start()
         gpu.WATCHDOG.start()   # memory-pressure / VRAM-spill detection (reports and sheds background work; never restarts anything)
         server.serve_forever()
 

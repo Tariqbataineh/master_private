@@ -104,6 +104,7 @@ def stable_prompt(language: str, role: str) -> str:
         "You are the Wusool assistant (مساعد وصول), the voice and text assistant of Wusool, a Jordanian "
         "platform for accessible visits to organizations and their branches.",
         "The time zone is Asia/Amman. Dates you pass to tools must be yyyy-MM-dd and times HH:mm (24h).",
+        "Resolve today, tomorrow, yesterday and their Arabic equivalents from the current Jordan date in the runtime context. A date discussed earlier is an appointment, never the reference date for these words.",
         ROLE_NOTES.get(role, ROLE_NOTES[""]),
         "Rules:",
         "- Understand English, Modern Standard Arabic and Jordanian Arabic (e.g. بدي، وين، شو، هسا، ورجيني، احجزلي، كبرلي).",
@@ -596,7 +597,10 @@ def plan(payload: dict, call=_call_default, classify=None) -> dict:
         return {"reply": "اختيار الموعد انتهى أو مش موجود. افحص المواعيد من جديد." if language == "ar" else "The slot selection expired or is missing. Check availability again.", "tool_calls": [], "model": MODEL}
     calendar = calendar_reply(said, language, now)
     if calendar is not None:
-        return {"reply": calendar, "tool_calls": [], "model": MODEL}
+        return {"reply": calendar, "tool_calls": [], "model": MODEL, "path": "rules"}
+    availability = dated_availability_question(said, offered, language, context, now)
+    if availability is not None:
+        return {**availability, "model": MODEL, "path": "rules"}
     explained = change_question(said, language) if "cancel_booking" in offered and context.get("role") == "User" else None
     if explained is not None:
         return {"reply": explained, "tool_calls": [], "model": MODEL, "path": "rules"}
@@ -764,8 +768,24 @@ def context_now(context):
 _DIGITS = str.maketrans("٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹", "01234567890123456789")
 _DATE_TOKEN = re.compile(r"(?<!\d)(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})(?!\d)|(?<!\d)(\d{1,2})[-/.](\d{1,2})[-/.](\d{4})(?!\d)")
 _TIME_TOKEN = re.compile(r"(?<!\d)(\d{1,2}):(\d{2})(?!\d)")
-_RELATIVE = re.compile(r"(?<!\w)(بعد بكرا|بعد بكره|بعد غد|اول امبارح|اول مبارح|امبارح|مبارح|البارح|امس|بكرا|بكره|غدا|اليوم|هاليوم|day after tomorrow|day before yesterday|tomorrow|yesterday|today)(?!\w)")
+_RELATIVE = re.compile(r"(?<!\w)(?:لل|ل|ع)?(بعد بكرا|بعد بكره|بعد غد|اول امبارح|اول مبارح|امبارح|مبارح|البارح|امس|بكرا|بكره|غدا|اليوم|هاليوم|day after tomorrow|day before yesterday|tomorrow|yesterday|today)(?!\w)")
 _RELATIVE_DAYS = {"بعد بكرا":2,"بعد بكره":2,"بعد غد":2,"اول امبارح":-2,"اول مبارح":-2,"امبارح":-1,"مبارح":-1,"البارح":-1,"امس":-1,"بكرا":1,"بكره":1,"غدا":1,"اليوم":0,"هاليوم":0,"day after tomorrow":2,"day before yesterday":-2,"tomorrow":1,"yesterday":-1,"today":0}
+
+
+def dated_availability_question(text, offered, language, context, now):
+    if "check_availability" not in offered:
+        return None
+    normalized = re.sub(r"^(?:طيب|تمام|طب|okay) ", "", router.normalize(text))
+    relative = _RELATIVE.search(normalized)
+    if not relative:
+        return None
+    request = " ".join((normalized[:relative.start()] + " " + normalized[relative.end():]).split())
+    if not re.fullmatch(r"(?:(?:ما في|في|متاح|مش متاح) (?:اي )?(?:موعد|مواعيد)|(?:any|are there any|is there an|no) (?:available )?(?:appointment|appointments|slots))", request):
+        return None
+    day = now.date() + datetime.timedelta(days=_RELATIVE_DAYS[relative.group(1)])
+    if day < now.date():
+        return {"reply": _passed_reply(language, now), "tool_calls": []}
+    return dialog.check_day(context.get("memory"), context.get("choice"), day, language, offered)
 
 
 # "Sunday instead of today": the day being left is not the one asked for.
@@ -781,7 +801,7 @@ def temporal_values(text, now):
         y, mo, d = m.groups()[:3] if m.group(1) else (m.group(6), m.group(5), m.group(4))
         days.add(datetime.date(int(y), int(mo), int(d)))
     for m in _RELATIVE.finditer(norm):
-        days.add(now.date() + datetime.timedelta(days=_RELATIVE_DAYS[m.group()]))
+        days.add(now.date() + datetime.timedelta(days=_RELATIVE_DAYS[m.group(1)]))
     weekdays = {"الاثنين":0,"الاثنان":0,"اثنين":0,"الثلاثاء":1,"ثلاثاء":1,"الاربعاء":2,"اربعاء":2,"الخميس":3,"خميس":3,"الجمعه":4,"جمعه":4,"السبت":5,"سبت":5,"الاحد":6,"monday":0,"tuesday":1,"wednesday":2,"thursday":3,"friday":4,"saturday":5,"sunday":6}
     mentioned = {weekdays[w] for w in norm.split() if w in weekdays}
     if len(mentioned)>1:
@@ -855,6 +875,8 @@ def calendar_reply(text, language, now):
     if t in {"كم الساعه", "كم الساعه هسا", "شو الساعه", "شو الوقت", "كم الساعه بالاردن", "شو الوقت بالاردن", "what time is it", "what time is it in jordan"}:
         return f"الساعة هسا {now:%H:%M} بتوقيت الأردن." if language == "ar" else f"It is {now:%H:%M} in Jordan."
     shifts = {"شو تاريخ اليوم": 0, "كم التاريخ اليوم": 0, "شو اليوم": 0, "اي يوم اليوم": 0, "شو تاريخ بكرا": 1, "بكرا اي يوم": 1, "شو تاريخ بعد بكرا": 2, "what is today s date": 0, "what day is it": 0, "what is tomorrow s date": 1}
+    if re.fullmatch(r"(?:(?:بكرا|بكره|غدا) (?:اي يوم|شو يوم)|(?:اي يوم|شو يوم|شو تاريخ) (?:بكرا|بكره|غدا)|what day is tomorrow)", t):
+        shifts[t] = 1
     explicit = re.fullmatch(r"(?:شو يوم|اي يوم|شو تاريخ|what day is)\s+(\d{4})[ /-](\d{1,2})[ /-](\d{1,2})", t)
     if explicit:
         try:
@@ -892,6 +914,8 @@ def past_booking(calls: list, language: str, now: datetime.datetime | None = Non
         if call["name"] not in ("check_availability", "create_booking", "reschedule_booking"):
             continue
         args = call["arguments"]
+        if call["name"] == "create_booking" and args.get("earliest") is True and not args.get("date") and not args.get("time"):
+            continue  # the booking service chooses and validates the actual date and time
         try:
             date_text = str(args.get("date", ""))
             if not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", date_text): raise ValueError("date format")
@@ -984,4 +1008,4 @@ def _plan_once(payload: dict, call) -> dict:
 
 
 def available() -> bool:
-    return llm.load() is not None
+    return llm.ready()

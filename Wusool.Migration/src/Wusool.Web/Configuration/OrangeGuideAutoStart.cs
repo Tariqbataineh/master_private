@@ -4,7 +4,7 @@ using System.Net.Sockets;
 namespace Wusool.Web.Configuration;
 
 /// <summary>
-/// Development convenience: starts the local Python guide (tools/orange-irbid-guide/server.py) together with Wusool,
+/// Starts the local Python guide (tools/orange-irbid-guide/server.py) together with Wusool,
 /// so nobody has to open a second terminal. If the guide is already listening it is left alone.
 /// Only the process started here is stopped again. Turn off with "OrangeGuide:AutoStart": false.
 /// </summary>
@@ -15,7 +15,7 @@ public sealed class OrangeGuideAutoStart(IConfiguration config, IHostEnvironment
  protected override async Task ExecuteAsync(CancellationToken ct)
  {
   await Task.Yield();
-  if (!env.IsDevelopment() || !config.GetValue<bool>("OrangeGuide:Enabled") || !config.GetValue("OrangeGuide:AutoStart", true)) return;
+  if (!config.GetValue<bool>("OrangeGuide:Enabled") || !config.GetValue("OrangeGuide:AutoStart", true)) return;
   if (!Uri.TryCreate(config["OrangeGuide:Endpoint"] ?? "http://127.0.0.1:8780", UriKind.Absolute, out var endpoint)
       || !endpoint.IsLoopback || endpoint.Scheme != "http") return;
 

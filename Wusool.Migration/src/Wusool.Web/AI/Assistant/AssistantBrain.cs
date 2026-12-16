@@ -80,7 +80,7 @@ public sealed partial class PythonAssistantBrain(HttpClient http, IConfiguration
         throw new ResourceFailure(503, "ASSISTANT_UNAVAILABLE", "The AI model is not available right now.");
     }
 
-    [System.Text.RegularExpressions.GeneratedRegex(@"^(?:pending|previous) booking (?:none|branch=[0-9a-fA-F-]{36}(?: service=[0-9a-fA-F-]{36})?(?: date=\d{4}-\d\d-\d\d)?(?: time=\d\d:\d\d)?(?: ask=ampm)?(?: assist=(?:yes|no))?)$")]
+    [System.Text.RegularExpressions.GeneratedRegex(@"^(?:pending booking earliest|(?:pending|previous) booking (?:none|branch=[0-9a-fA-F-]{36}(?: service=[0-9a-fA-F-]{36})?(?: date=\d{4}-\d\d-\d\d)?(?: time=\d\d:\d\d)?(?: ask=ampm)?(?: assist=(?:yes|no))?(?: earliest)?))$")]
     private static partial System.Text.RegularExpressions.Regex PendingLine();
 
     private static BrainStep ToStep(JsonElement root)
@@ -129,7 +129,7 @@ public sealed partial class PythonAssistantBrain(HttpClient http, IConfiguration
         if (response.StatusCode == System.Net.HttpStatusCode.GatewayTimeout)
             throw new ResourceFailure(504, "SPEECH_TIMEOUT", "Speech recognition is busy. Try again in a moment.");
         if (response.StatusCode == System.Net.HttpStatusCode.TooManyRequests)
-            throw new ResourceFailure(429, "ASSISTANT_BUSY", "The assistant is busy. Try again in a moment.");
+            throw new ResourceFailure(429, "SPEECH_BUSY", "Speech recognition is busy. Try again in a moment.");
         if (!response.IsSuccessStatusCode)
             throw new ResourceFailure(503, "SPEECH_UNAVAILABLE", "Speech recognition is not available. You can type instead.");
         using var document = JsonDocument.Parse(await response.Content.ReadAsStringAsync(ct));

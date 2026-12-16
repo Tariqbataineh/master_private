@@ -60,7 +60,7 @@
     WakeWordListening: { SUBMIT: "Understanding", WAKE: "Activating", MANUAL_START: "Activating", WAKE_DISABLE: "Idle", ERROR: "Error" },
     Activating: { SUBMIT: "Understanding", GREET: "Greeting", MIC_OPEN: "Listening", CANCEL: "Cancelled", STOP: "Cancelled", ERROR: "Error", TIMEOUT: "Recovering" },
     Greeting: { SUBMIT: "Understanding", SPEAK_START: "Greeting", SPEAK_END: "Greeting", GREETING_DONE: "Listening", BARGE_IN: "Interrupted", CANCEL: "Cancelled", STOP: "Cancelled", ERROR: "Error", TIMEOUT: "Recovering" },
-    Listening: { SUBMIT: "Understanding", SPEECH: "SpeechDetected", MIC_OPEN: "Listening", NO_SPEECH: "@empty", TIMEOUT: "@empty", CANCEL: "Cancelled", STOP: "Cancelled", ERROR: "Error" },
+    Listening: { SUBMIT: "Understanding", SPEECH: "SpeechDetected", MIC_OPEN: "Listening", ENDPOINT: "Transcribing", NO_SPEECH: "@empty", TIMEOUT: "@empty", CANCEL: "Cancelled", STOP: "Cancelled", ERROR: "Error" },
     SpeechDetected: { SUBMIT: "Understanding", ENDPOINT: "Transcribing", TIMEOUT: "Transcribing", CANCEL: "Cancelled", STOP: "Cancelled", ERROR: "Error" },
     Transcribing: { SUBMIT: "Understanding", TRANSCRIPT: "Understanding", TRANSCRIPT_EMPTY: "@empty", CANCEL: "Cancelled", STOP: "Cancelled", ERROR: "Error", TIMEOUT: "Recovering" },
     Understanding: { SUBMIT: "Understanding", BARGE_IN: "Interrupted", PLANNED: "Planning", RESPONSE_STREAM: "StreamingResponse", SPEAK_START: "Speaking", RESPONSE_DONE: "@next", CANCEL: "Cancelled", STOP: "Cancelled", ERROR: "Error", TIMEOUT: "Recovering" },

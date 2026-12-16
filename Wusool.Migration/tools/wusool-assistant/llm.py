@@ -131,6 +131,10 @@ def load():
         return _STATE["model"]
 
 
+def ready() -> bool:
+    return _STATE["model"] is not None
+
+
 def error() -> str | None:
     return _STATE["error"]
 

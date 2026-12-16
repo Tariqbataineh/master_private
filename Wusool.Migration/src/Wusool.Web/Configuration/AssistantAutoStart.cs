@@ -58,6 +58,9 @@ public sealed class AssistantAutoStart(
             RedirectStandardError = true
         };
         info.Environment["WUSOOL_ASSISTANT_PORT"] = endpoint.Port.ToString(System.Globalization.CultureInfo.InvariantCulture);
+        if (Uri.TryCreate(config["OmniVoice:Endpoint"] ?? OmniVoiceProxyHosting.DefaultEndpoint, UriKind.Absolute, out var voice)
+            && voice.IsLoopback && voice.Scheme == Uri.UriSchemeHttp)
+            info.Environment["WUSOOL_OMNIVOICE_PORT"] = voice.Port.ToString(System.Globalization.CultureInfo.InvariantCulture);
         info.Environment["PYTHONIOENCODING"] = "utf-8";
 
         try

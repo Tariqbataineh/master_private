@@ -151,3 +151,35 @@
 /* v2: in RTL portals the sidebar sits on the right, so the launcher moves to the left and never covers sidebar controls */
 html[dir="rtl"] body:has(#organizationSidebar, #adminSidebar) #wusool-assistant .wa-launcher{right:auto;left:max(1.25rem, env(safe-area-inset-left))}
 html[dir="rtl"] body:has(#organizationSidebar, #adminSidebar) #wusool-assistant .wa-launcher-hint{right:auto;left:76px}
+
+/* An open popup owns the screen: the floating button must not sit on its buttons. */
+body.modal-open .wa-launcher{visibility:hidden}
+
+/* Popups come first: the assistant button must not cover their actions. */
+body:has(.modal.show, .tv-modal) #wusool-assistant .wa-launcher{visibility:hidden}
+#wusool-assistant .wa-card {
+  min-width: 0;
+  padding: .9rem 1rem;
+  gap: .75rem;
+  text-align: start;
+}
+#wusool-assistant .wa-card h4 { line-height: 1.4; }
+#wusool-assistant .wa-card-confirm { border-inline-start: 3px solid var(--wa-emerald); }
+#wusool-assistant .wa-card-danger { border-inline-start-color: var(--wa-error); }
+#wusool-assistant .wa-facts {
+  grid-template-columns: minmax(4.5rem, max-content) minmax(0, 1fr);
+  gap: 0 .75rem;
+  align-items: start;
+  border-block: 1px solid var(--wa-line);
+}
+#wusool-assistant .wa-facts > * { padding-block: .45rem; }
+#wusool-assistant .wa-facts > :nth-child(n+3) { border-block-start: 1px solid var(--wa-line); }
+#wusool-assistant .wa-dl dd, #wusool-assistant .wa-row > div { min-width: 0; overflow-wrap: anywhere; }
+#wusool-assistant .wa-reference { font: 500 .76rem/1.5 ui-monospace, monospace; overflow-wrap: anywhere; }
+#wusool-assistant .wa-card-detail { margin: .2rem 0 0; color: var(--wa-muted); font-size: .82rem; }
+#wusool-assistant .wa-card .wa-btn, #wusool-assistant .wa-slot {
+  min-height: 42px;
+  justify-content: center;
+}
+#wusool-assistant .wa-card-confirm .wa-actions > :first-child { flex: 1; }
+#wusool-assistant .wa-card-confirm .wa-actions > :last-child { min-inline-size: 5.25rem; }

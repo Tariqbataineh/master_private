@@ -217,6 +217,7 @@ async def local_only(request: Request, call_next):
 
 class Req(BaseModel):
     text: str
+    language: str | None = None
 
 
 def clauses(sentence: str) -> list[str]:
@@ -297,12 +298,12 @@ def _diacritized(clause: str) -> str:
     return out
 
 
-def prepare(text: str):
+def prepare(text: str, language: str | None = None):
     """(language, units, diacritize_ms) for a text. Pure text work, no GPU."""
     from fusha_text import sentences
 
     began = time.perf_counter()
-    if ARABIC.search(text):
+    if language == "ar" or (language is None and ARABIC.search(text)):
         with prepare_lock:
             units = [_diacritized(c) for s in sentences(text) for c in clauses(s)]
         return "ar", units, (time.perf_counter() - began) * 1000
@@ -333,8 +334,10 @@ def synthesize(text: str, cancel: threading.Event | None = None, prepared=None):
     return audio * (0.95 / peak) if peak > 0.95 else audio
 
 
-def cache_path(text: str) -> Path:
-    key = hashlib.sha256(f"{VERSION}|{voice_hash}|{sorted(SETTINGS.items())}|{SEED}|{text}".encode("utf-8")).hexdigest()
+def cache_path(text: str, language: str | None = None) -> Path:
+    detected = "ar" if ARABIC.search(text) else "en"
+    key_text = text if language is None or language == detected else f"{language}|{text}"
+    key = hashlib.sha256(f"{VERSION}|{voice_hash}|{sorted(SETTINGS.items())}|{SEED}|{key_text}".encode("utf-8")).hexdigest()
     return CACHE / f"{key}.wav"
 
 
@@ -399,12 +402,12 @@ def prune_cache(keep: Path) -> None:
             pass
 
 
-def synthesize_to_file(text: str, out: Path, cancel: threading.Event | None = None) -> None:
+def synthesize_to_file(text: str, out: Path, cancel: threading.Event | None = None, language: str | None = None) -> None:
     import numpy as np
     import soundfile as sf
 
     tmp = out.with_suffix(".part.wav")
-    prepared = prepare(text)               # before waiting for the GPU: overlaps with the read that holds it
+    prepared = prepare(text, language)     # before waiting for the GPU: overlaps with the read that holds it
     if cancel is not None and cancel.is_set():
         raise Cancelled()
     if not generation_lock.acquire(timeout=QUEUE_WAIT_S):
@@ -463,12 +466,13 @@ async def speak(r: Req, request: Request):
     if model is None:
         raise HTTPException(503, "The voice is not ready. Check /health and the voice service log.")
     global active
-    out = cache_path(text)
+    language = r.language if r.language in ("ar", "en") else None
+    out = cache_path(text, language)
     measured = None
     if not out.is_file():
         active += 1
         cancel = Gone()
-        job = asyncio.ensure_future(asyncio.to_thread(synthesize_to_file, text, out, cancel))
+        job = asyncio.ensure_future(asyncio.to_thread(synthesize_to_file, text, out, cancel, language))
         try:
             # While the read runs, notice a client that has gone away (timeout, barge-in, page closed) and stop the work
             # at the next clause boundary instead of finishing a read nobody will hear.

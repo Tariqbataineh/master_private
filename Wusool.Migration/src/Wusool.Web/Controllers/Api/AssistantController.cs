@@ -116,7 +116,7 @@ public sealed partial class AssistantController(IAssistantBrain brain, Assistant
         // The language of the words actually said wins over the page language.
         var hasArabic = System.Text.RegularExpressions.Regex.IsMatch(text, @"[؀-ۿ]");
         var hasLatin = System.Text.RegularExpressions.Regex.IsMatch(text, "[A-Za-z]{3,}");
-        var arabic = hasArabic || (!hasLatin && input.Language == "ar");
+        var arabic = hasArabic && !hasLatin || (hasArabic == hasLatin && input.Language == "ar");
         var user = await WithProfileName(CurrentUser(arabic ? "ar" : "en", input.Location), ct);
         var offered = tools.For(user);
         var choice = tools.ReadChoice(user, input.Choice);
@@ -372,6 +372,11 @@ public sealed partial class AssistantController(IAssistantBrain brain, Assistant
         }
         catch (OperationCanceledException) when (ct.IsCancellationRequested) { return Abandoned(); }
         catch (OperationCanceledException) { Response.Headers["Retry-After"] = "2"; return Problem(504, "SPEECH_TIMEOUT", "Speech recognition is busy. Try again in a moment."); }
+        catch (ResourceFailure e) when (e.Code is "SPEECH_BUSY" or "SPEECH_TIMEOUT")
+        {
+            Response.Headers["Retry-After"] = "2";
+            return Problem(e.Status, e.Code, e.Message);
+        }
         catch (ResourceFailure e) { return Problem(e.Status, e.Code, e.Message); }
     }
 
@@ -585,7 +590,7 @@ public sealed partial class AssistantController(IAssistantBrain brain, Assistant
         return Ok(new { state = key.Length > 0 && Conversations.TryGetValue(key, out object? json) ? json as string : null });
     }
 
-    [AllowAnonymous, HttpPut("/api/assistant/conversation"), EnableRateLimiting("assistant-voice"), RequestSizeLimit(90_000)]
+    [AllowAnonymous, HttpPut("/api/assistant/conversation"), EnableRateLimiting("assistant-conversation"), RequestSizeLimit(90_000)]
     public IActionResult PutConversation(ConversationState input)
     {
         if (string.IsNullOrEmpty(input.Json) || input.Json.Length > 80_000) return Problem(400, "VALIDATION_ERROR", "Conversation state is too large.");

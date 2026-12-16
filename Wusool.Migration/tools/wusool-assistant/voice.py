@@ -22,7 +22,22 @@ import gpu
 import gpu_mutex
 
 ROOT = Path(__file__).resolve().parent
-FFMPEG = shutil.which("ffmpeg")
+
+
+def _ffmpeg_path() -> str | None:
+    executable = shutil.which(os.environ.get("WUSOOL_FFMPEG", "ffmpeg"))
+    if executable or os.name != "nt" or not os.environ.get("LOCALAPPDATA"):
+        return executable
+    # WinGet installs it per user. A website launched by an existing Windows process may inherit an older PATH.
+    winget = Path(os.environ["LOCALAPPDATA"]) / "Microsoft" / "WinGet"
+    link = winget / "Links" / "ffmpeg.exe"
+    if link.is_file():
+        return str(link)
+    return next((str(path) for path in sorted((winget / "Packages").glob("Gyan.FFmpeg_*/*/bin/ffmpeg.exe"), reverse=True)
+                 if path.is_file()), None)
+
+
+FFMPEG = _ffmpeg_path()
 SPEECH_WORKER = Semaphore(1)
 log = logging.getLogger(__name__)
 
@@ -303,6 +318,8 @@ def stream_feed(sid: str, chunk: bytes, language: str) -> dict:
             began = time.perf_counter()
             info: dict = {}
             text = _fw_transcribe_samples(model, piece, entry["lang"] or language, info, priority=gpu.WAKE)
+            if not text:
+                return {"text": " ".join(entry["texts"]), "pieces": entry["pieces"]}
             entry["lang"] = entry["lang"] or info.get("lang")
             entry["texts"].append(text)
             entry["done"] += cut

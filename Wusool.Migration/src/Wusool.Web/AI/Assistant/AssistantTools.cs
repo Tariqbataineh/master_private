@@ -194,8 +194,8 @@ public sealed class AssistantTools(IServiceProvider services, IDataProtectionPro
             Schema("""{"type":"object","properties":{"which":{"type":"string","enum":["upcoming","all","today"]}}}"""), ["User"]),
         new("check_availability", "Get the free appointment times of a branch service on a date.",
             Schema("""{"type":"object","properties":{"branch":@BRANCH,"service":{"type":"string","description":"Service name or id; omit when the branch has one service"},"date":{"type":"string","description":"yyyy-MM-dd"},"needs_assistant":{"type":"boolean"},"period":{"type":"string","enum":["morning","afternoon"]}},"required":["branch","date","needs_assistant"]}"""), ["User"]),
-        new("create_booking", "Book an appointment. The user confirms on a card before it is created.",
-            Schema("""{"type":"object","properties":{"branch":@BRANCH,"service":{"type":"string"},"date":{"type":"string","description":"yyyy-MM-dd"},"time":{"type":"string","description":"HH:mm"},"needs_assistant":{"type":"boolean"},"purpose":{"type":"string"}},"required":["branch","date","time","needs_assistant"]}"""), ["User"], Confirm: true),
+        new("create_booking", "Prepare an appointment for confirmation. If the user explicitly asks for the soonest appointment across days, set earliest=true and omit date and time.",
+            Schema("""{"type":"object","properties":{"branch":@BRANCH,"service":{"type":"string"},"date":{"type":"string","description":"yyyy-MM-dd"},"time":{"type":"string","description":"HH:mm"},"earliest":{"type":"boolean"},"needs_assistant":{"type":"boolean"},"purpose":{"type":"string"}},"required":["branch","needs_assistant"]}"""), ["User"], Confirm: true),
         new("cancel_booking", "Cancel one of the user's bookings. The user confirms on a card first.",
             Schema("""{"type":"object","properties":{"booking":@BOOKING,"reason":{"type":"string"}}}"""), ["User"], Confirm: true),
         new("reschedule_booking", "Show available times for a new date, or prepare a reschedule confirmation when the user chooses a time.",
@@ -784,8 +784,9 @@ public sealed class AssistantTools(IServiceProvider services, IDataProtectionPro
     private async Task<ToolOutcome> ProposeBooking(AssistantUser user, JsonObject args, CancellationToken ct)
     {
         var date = Text(args, "date"); var time = Text(args, "time");
-        if (!ValidDate(date) || !ValidTime(time)) return Fail("Give the date as yyyy-MM-dd and the time as HH:mm.", "invalid_time");
-        if (PassedAppointment(date!, time)) return PastAppointment();
+        var earliest = Bool(args, "earliest") == true && date is null && time is null;
+        if (!earliest && (!ValidDate(date) || !ValidTime(time))) return Fail("Give the date as yyyy-MM-dd and the time as HH:mm.", "invalid_time");
+        if (!earliest && PassedAppointment(date!, time)) return PastAppointment();
         var o = new ToolOutcome();
         var slot = await Slot(Text(args, "branch"), Text(args, "service"), o, ct);
         if (slot is null) return o;
@@ -793,15 +794,36 @@ public sealed class AssistantTools(IServiceProvider services, IDataProtectionPro
         var requestedAssistant = Bool(args, "needs_assistant");
         if (requestedAssistant is null) return Fail("Ask whether the visit needs staff assistance or not.", "assistance_required");
         var assistant = requestedAssistant.Value;
+        var bookings = Get<IBookings>();
+        if (earliest)
+        {
+            const int searchDays = 30;
+            var start = DateOnly.ParseExact(Today, "yyyy-MM-dd", CultureInfo.InvariantCulture);
+            for (var offset = 0; offset < searchDays; offset++)
+            {
+                date = start.AddDays(offset).ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
+                var available = JsonSerializer.SerializeToNode(await bookings.AvailabilityAsync(user.Id!, place.Id, s.Id, date, assistant, ct), Web)!;
+                time = (available["slots"] as JsonArray)?.Select(t => t?.GetValue<string>())
+                    .FirstOrDefault(t => ValidTime(t) && !PassedAppointment(date, t));
+                if (time is not null) break;
+                if (available["reason"]?.GetValue<string>() is "BRANCH_BOOKING_DISABLED" or "SERVICE_UNAVAILABLE" or "ENTITLEMENT_REQUIRED" or "HOURS_UNAVAILABLE")
+                    return With(o, new JsonObject { ["ok"] = false, ["reply"] = user.Arabic
+                        ? "الحجز الإلكتروني مش متاح لهالخدمة بهالفرع حاليًا." : "Online booking is unavailable for this service at this branch." });
+            }
+            if (time is null)
+                return With(o, new JsonObject { ["ok"] = false, ["reply"] = user.Arabic
+                    ? $"ما لقيت مواعيد متاحة خلال {searchDays} يوم. بدك تفحص خدمة أو فرع ثاني؟"
+                    : $"I found no available appointments in the next {searchDays} days. Try another service or branch?" });
+        }
         // Check against real availability before offering the confirmation.
-        var data = JsonSerializer.SerializeToNode(await Get<IBookings>().AvailabilityAsync(user.Id!, place.Id, s.Id, date!, assistant, ct), Web)!;
-        var times = (data["slots"] as JsonArray ?? []).Select(t => t?.ToString()).ToList();
-        if (!times.Contains(time))
+        var data = earliest ? null : JsonSerializer.SerializeToNode(await bookings.AvailabilityAsync(user.Id!, place.Id, s.Id, date!, assistant, ct), Web);
+        var times = (data?["slots"] as JsonArray ?? []).Select(t => t?.ToString()).ToList();
+        if (!earliest && !times.Contains(time))
         {
             o.Cards.Add(new JsonObject { ["type"] = "slots", ["branchId"] = place.Id, ["serviceId"] = s.Id, ["place"] = place.BranchName,
                 ["service"] = s.Name, ["date"] = date, ["assistant"] = assistant, ["slots"] = new JsonArray(times.Select(t => (JsonNode?)t).ToArray()) });
             return With(o, new JsonObject { ["ok"] = false, ["message"] = $"{time} is not free on {date}. Offer only free times shown; if empty explain the reason and ask for another day.",
-                ["reason"] = data["reason"]?.DeepClone(), ["free_times"] = new JsonArray(times.Take(16).Select(t => (JsonNode?)t).ToArray()) });
+                ["reason"] = data?["reason"]?.DeepClone(), ["free_times"] = new JsonArray(times.Take(16).Select(t => (JsonNode?)t).ToArray()) });
         }
         if (PassedAppointment(date!, time)) return PastAppointment();
         var purpose = (Text(args, "purpose") ?? s.Name).Trim();
@@ -810,6 +832,15 @@ public sealed class AssistantTools(IServiceProvider services, IDataProtectionPro
         var proposed = Confirmation(user, "create_booking", pending, user.Arabic ? "تأكيد الحجز" : "Confirm booking", danger: false,
             [(user.Arabic ? "الفرع" : "Branch", $"{place.OrganizationName} — {place.BranchName}"), (user.Arabic ? "الخدمة" : "Service", s.Name),
              (user.Arabic ? "الموعد" : "When", $"{DateOnly.ParseExact(date!, "yyyy-MM-dd", CultureInfo.InvariantCulture).ToString("dddd", CultureInfo.GetCultureInfo(user.Arabic ? "ar-JO" : "en-US"))} · {date} · {time} · Asia/Amman"), (user.Arabic ? "مرافق" : "Assistance", assistant ? (user.Arabic ? "نعم" : "Yes") : (user.Arabic ? "لا" : "No"))]);
+        if (earliest)
+        {
+            var weekday = DateOnly.ParseExact(date!, "yyyy-MM-dd", CultureInfo.InvariantCulture)
+                .ToString("dddd", CultureInfo.GetCultureInfo(user.Arabic ? "ar-JO" : "en-US"));
+            proposed.Result["reply"] = user.Arabic
+                ? $"أقرب موعد لـ{s.Name} في {place.BranchName} يوم {weekday} {date} الساعة {time}. أحجزلك؟ أكّد من البطاقة."
+                : $"The earliest appointment at {place.BranchName} is {weekday}, {date} at {time}. Shall I book it? Confirm on the card.";
+            proposed.Cards[0]["earliest"] = true;
+        }
         // The assistant remembers the request that produced this card, from ids the server itself just checked, so "go back",
         // "change only the time" and "the same service next week" point at it and never at a guess.
         proposed.Memory.Add($"previous booking branch={place.Id} service={s.Id} date={date} time={time} assist={(assistant ? "yes" : "no")}");
@@ -1165,8 +1196,8 @@ public sealed class AssistantTools(IServiceProvider services, IDataProtectionPro
                 }
                 cards.Add(BookingResult(created, ar ? "تم الحجز" : "Booking created"));
                 return (true, created.Status == "pending"
-                    ? (ar ? $"تم تسجيل حجزك برقم {created.Reference}، وهو بانتظار موافقة الفرع." : $"Your booking {created.Reference} was created and is waiting for the branch to approve it.")
-                    : (ar ? $"تم الحجز برقم {created.Reference} يوم {created.Date} الساعة {created.Time}." : $"Booked: {created.Reference} on {created.Date} at {created.Time}."), cards);
+                    ? (ar ? "تم إرسال طلب الحجز، وهو بانتظار موافقة الفرع." : "Your booking request is waiting for branch approval.")
+                    : (ar ? $"تم الحجز يوم {created.Date} الساعة {created.Time}." : $"Booked for {created.Date} at {created.Time}."), cards);
             }
             case "cancel_booking":
             {

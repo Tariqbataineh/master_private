@@ -29,8 +29,9 @@ public static class OmniVoiceProxyHosting
         var success = false;
         try
         {
+            var language = request.Language is "ar" or "en" ? request.Language : null;
             using var response = await clients.CreateClient(ClientName)
-                .PostAsJsonAsync("speak", new { text }, ct);
+                .PostAsJsonAsync("speak", new { text, language }, ct);
             if (!response.IsSuccessStatusCode)
             {
                 if (response.StatusCode == System.Net.HttpStatusCode.ServiceUnavailable)
@@ -71,5 +72,5 @@ public static class OmniVoiceProxyHosting
         }
     }
 
-    private sealed record VoiceRequest(string? Text);
+    private sealed record VoiceRequest(string? Text, string? Language);
 }

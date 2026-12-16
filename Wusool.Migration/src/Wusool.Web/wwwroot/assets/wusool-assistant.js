@@ -16,7 +16,16 @@
   const tr = (ar, en) => (isAr() ? ar : en);
   // What the assistant says inside a turn follows the language the person wrote or spoke, not the language of the page.
   let turnLanguage = null;
-  const replyIn = (ar, en) => ((turnLanguage || (isAr() ? "ar" : "en")) === "ar" ? ar : en);
+  const pageLanguage = () => isAr() ? "ar" : "en";
+  const inLanguage = (language, ar, en) => language === "ar" ? ar : en;
+  const replyIn = (ar, en) => inLanguage(turnLanguage || pageLanguage(), ar, en);
+  function languageOf(text, fallback = pageLanguage()) {
+    const words = text.match(/\p{Script=Arabic}+|[A-Za-z]+/gu) || [];
+    const arabic = words.filter(word => /\p{Script=Arabic}/u.test(word)).length;
+    return arabic * 2 === words.length
+      ? (words.length ? (/\p{Script=Arabic}/u.test(words[0]) ? "ar" : "en") : fallback)
+      : arabic * 2 > words.length ? "ar" : "en";
+  }
 
   // ------------------------------------------------------------------ small helpers
   const el = (tag, props = {}, ...kids) => {
@@ -28,7 +37,7 @@
       else if (k.startsWith("on")) n.addEventListener(k.slice(2), v);
       else n.setAttribute(k, v === true ? "" : v);
     }
-    for (const kid of kids.flat()) if (kid) n.append(kid);
+    for (const kid of kids.flat(Infinity)) if (kid != null && kid !== false) n.append(kid);
     return n;
   };
   const ICONS = {
@@ -75,13 +84,11 @@
   }
   const memory = { open: false, log: [], context: "", choice: null, listening: false, preference: {} };
   // Voice turn state machine (wusool-voice-fsm.js). It owns the life of a hands-free conversation: it ends it after
-  // repeated silence, an idle timeout or a stop (onSessionEnd), refuses a duplicate wake activation and a second
+  // a stop (onSessionEnd), refuses a duplicate wake activation and a second
   // greeting, and numbers every utterance. The page asks it before starting a wake activation or a greeting.
-  const vm = (() => { try { return window.WusoolVoiceFsm ? window.WusoolVoiceFsm.create({ onSessionEnd: (reason) => endConversation(reason), effects: { halt: (ctx) => haltOutput(ctx.type), Interrupted: () => resumeAfterBarge() } }) : null; } catch { return null; } })();
-  // The machine ended the conversation (silence, idle, stop): stop reopening the microphone and say so quietly.
-  function endConversation(reason) {
+  const vm = (() => { try { return window.WusoolVoiceFsm ? window.WusoolVoiceFsm.create({ maxEmptyListens: Infinity, sessionIdleMs: 0, onSessionEnd: endConversation, effects: { halt: (ctx) => haltOutput(ctx.type), Interrupted: () => resumeAfterBarge() } }) : null; } catch { return null; } })();
+  function endConversation() {
     setConversation(false);
-    if (reason === "silence" || reason === "idle") setStatus({ key: "sessionEnded" });
   }
   const vmSend = (type, turn) => { try { return vm ? vm.send(type, null, turn) : null; } catch { return null; } };
   try { if (vm && ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname)) window.WusoolVoiceDebug = { waterfall: () => JSON.parse(JSON.stringify(turnLog)), report: () => ({ state: vm.state, turn: vm.turnId, rejected: vm.rejected, timeline: vm.timeline(), history: vm.history.slice(-60), micOpen: vm.micOpen, audioPlaying: vm.audioPlaying, halts: vm.halts, handsFree: vm.handsFree }),
@@ -231,23 +238,27 @@
   let state = "idle";
   const current = { status: { key: "ready" } };
   const STATUS = {
-    ready: () => tr("اضغط المايك أو اكتب طلبك", "Press the microphone or type your request"),
-    listening: () => tr("عم بسمعك…", "Listening…"),
-    processing: () => tr("عم أفكر…", "Thinking…"),
-    speaking: () => tr("عم أحكي…", "Speaking…"),
-    executing: () => tr("عم أنفّذ…", "Working on it…"),
-    success: () => tr("تم", "Done"),
-    transcribing: () => tr("عم أفهم كلامك…", "Understanding your voice…"),
-    noSpeech: () => tr("ما سمعت صوت. جرّب مرة ثانية.", "I didn't hear anything. Try again."),
-    sessionEnded: () => tr("انتهت المحادثة. ناديني «يا وصول» أو اضغط المايك.", "Conversation ended. Say “Ya Wusool” or press the microphone."),
-    holding: () => tr("تمام، خذ وقتك. بسمعك…", "Take your time. I'm listening…"),
-    micDenied: () => tr("المايك مرفوض. فعّله من إعدادات المتصفح أو اكتب طلبك.", "Microphone access is blocked. Allow it in your browser settings or type instead."),
-    micMissing: () => tr("ما لقيت مايك على هالجهاز. اكتب طلبك.", "No microphone found. Type your request instead."),
-    sttDown: () => tr("التعرف على الصوت مش شغّال هسا. اكتب طلبك.", "Voice recognition isn't available right now. Type your request instead."),
-    voiceDown: () => tr("تعذّر تشغيل صوت مساعد وصول من خدمة بايثون.", "Couldn't play the Wusool assistant's voice from the Python service."),
-    audioBlocked: () => tr("المتصفح مانع تشغيل الصوت. اضغط إعادة المحاولة لتسمع مساعد وصول.", "The browser blocked audio. Press Retry to hear the Wusool assistant."),
-    wakeDown: () => tr("المتصفح ما قدر يشغّل التعرّف على نداء «يا وصول».", "The browser couldn't start recognizing “Ya Wusool”."),
-    failed: () => tr("صار خطأ. جرّب مرة ثانية.", "Something went wrong. Try again."),
+    ready: () => replyIn("اضغط المايك أو اكتب طلبك", "Press the microphone or type your request"),
+    listening: () => replyIn("عم بسمعك…", "Listening…"),
+    processing: () => replyIn("عم أفكر…", "Thinking…"),
+    speaking: () => replyIn("عم أحكي…", "Speaking…"),
+    executing: () => replyIn("عم أنفّذ…", "Working on it…"),
+    success: () => replyIn("تم", "Done"),
+    transcribing: () => replyIn("عم أفهم كلامك…", "Understanding your voice…"),
+    noSpeech: () => replyIn("ما سمعت صوت. جرّب مرة ثانية.", "I didn't hear anything. Try again."),
+    speechBusy: () => replyIn("تفريغ الصوت مشغول هسا. أعد محاولة تفريغ نفس التسجيل.", "Speech recognition is busy. Retry transcribing this recording."),
+    speechRetry: () => replyIn("لحظة، رح أعيد تفريغ نفس التسجيل.", "One moment, retrying this recording."),
+    recordingUnreadable: () => replyIn("تعذّرت قراءة التسجيل. جرّب تسجّل مرة ثانية.", "The recording couldn't be read. Try recording again."),
+    sessionEnded: () => replyIn("انتهت المحادثة. ناديني «يا وصول» أو اضغط المايك.", "Conversation ended. Say “Ya Wusool” or press the microphone."),
+    holding: () => replyIn("تمام، خذ وقتك. بسمعك…", "Take your time. I'm listening…"),
+    micDenied: () => replyIn("المايك مرفوض. فعّله من إعدادات المتصفح أو اكتب طلبك.", "Microphone access is blocked. Allow it in your browser settings or type instead."),
+    micMissing: () => replyIn("ما لقيت مايك على هالجهاز. اكتب طلبك.", "No microphone found. Type your request instead."),
+    sttDown: () => replyIn("التعرف على الصوت مش شغّال هسا. اكتب طلبك.", "Voice recognition isn't available right now. Type your request instead."),
+    voiceLoading: () => replyIn("الصوت عم يحمّل، لحظات…", "The voice is loading, one moment…"),
+    voiceDown: () =>tr("تعذّر تشغيل صوت مساعد وصول من خدمة بايثون.", "Couldn't play the Wusool assistant's voice from the Python service."),
+    audioBlocked: () => replyIn("المتصفح مانع تشغيل الصوت. اضغط إعادة المحاولة لتسمع مساعد وصول.", "The browser blocked audio. Press Retry to hear the Wusool assistant."),
+    wakeDown: () => replyIn("المتصفح ما قدر يشغّل التعرّف على نداء «يا وصول».", "The browser couldn't start recognizing “Ya Wusool”."),
+    failed: () => replyIn("صار خطأ. جرّب مرة ثانية.", "Something went wrong. Try again."),
   };
   // Voice reads are idempotent (the service caches by text and drops a read whose client left), but a retry must stay bounded:
   // 503 "busy" is retried up to 3 times after the Retry-After the service names; 504 "too slow" once (the proxy already waited);
@@ -263,6 +274,16 @@
     if (Date.now() < voiceBreaker.openUntil) throw new Error("circuit-open");
     const after = parseInt(r.headers.get("Retry-After") || "", 10);
     await new Promise((resolve) => setTimeout(resolve, Math.min(4000, (Number.isFinite(after) ? after * 1000 : 750) + 250 * attempt)));
+  }
+  // Allow one quick retry during startup so an unavailable voice cannot hold the conversation open.
+  async function voiceRequest(text, signal, mine, language) {
+    for (let tries = 0; ; tries++) {
+      const r = await fetch("/api/voice/speak", { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text, language }), signal });
+      if (tries >= 1 || mine !== speakSession || r.ok || r.headers.get("X-Voice-Failure") !== "unreachable") return r;
+      setStatus({ key: "voiceLoading" });
+      await new Promise((resolve) => setTimeout(resolve, 900));
+      signal.throwIfAborted();
+    }
   }
   function setStatus(s, error = false, retry = null) {
     current.status = s;
@@ -329,27 +350,37 @@
     return m;
   }
   const scroll = () => { log.scrollTop = log.scrollHeight; };
-  function addCards(cards, remember = true) {
+  function addCards(cards, remember = true, language = turnLanguage || pageLanguage()) {
     if (cards?.length) panel.classList.add("wa-chat");
-    for (const c of cards || []) { const n = renderCard(c); if (n) log.append(n); }
+    for (const c of cards || []) { const n = renderCard(c, language); if (n) log.append(n); }
     scroll();
-    if (remember && cards?.length) { memory.log.push({ role: "cards", cards: cards.filter((c) => c.type !== "confirm" && c.type !== "qr") }); persist(); }
+    if (remember && cards?.length) { memory.log.push({ role: "cards", language, cards: cards.filter((c) => c.type !== "confirm" && c.type !== "qr") }); persist(); }
   }
 
-  const T = (ar, en) => tr(ar, en);
+  let cardLanguage = null;
+  const T = (ar, en) => inLanguage(cardLanguage || turnLanguage || pageLanguage(), ar, en);
   const statusPill = (s) => {
     const map = { confirmed: ["wa-pill-ok", T("مؤكد", "Confirmed")], pending: ["wa-pill-wait", T("بالانتظار", "Pending")], cancelled: ["wa-pill-off", T("ملغي", "Cancelled")], completed: ["wa-pill-ok", T("مكتمل", "Completed")], waitlisted: ["wa-pill-wait", T("قائمة الانتظار", "Waitlisted")] };
     const [cls, label] = map[s] || ["", s || ""];
     return el("span", { class: `wa-pill ${cls}`, text: label });
   };
   const link = (url, label, primary = false) => safeUrl(url) ? el("a", { class: `wa-btn${primary ? " wa-btn-primary" : ""}`, href: url, text: label }) : null;
-  const nameOf = (o, en, ar) => (isAr() ? (o[ar] || o[en]) : (o[en + "En"] || o[en]));
+  const nameOf = (o, en, ar) => T(o[ar] || o[en], o[en + "En"] || o[en]);
 
   function row(icon, main, subText, trailing) {
     return el("div", { class: "wa-row" }, el("span", { class: "wa-row-icon" }, svg(icon)), el("div", {}, el("b", { dir: "auto", text: main }), subText ? el("span", { dir: "auto", text: subText }) : null), trailing || el("span"));
   }
 
-  function renderCard(c) {
+  function renderCard(c, language = turnLanguage || pageLanguage()) {
+    const previous = cardLanguage;
+    cardLanguage = language;
+    try {
+      const node = buildCard(c, language);
+      if (node) { node.lang = language; node.dir = language === "ar" ? "rtl" : "ltr"; }
+      return node;
+    } finally { cardLanguage = previous; }
+  }
+  function buildCard(c, language) {
     switch (c.type) {
       case "places": return card(T("الأماكن", "Places"), "pin", c.items.map((p) => {
         const km = p.distanceKm != null ? ` · ${p.distanceKm} ${T("كم", "km")}` : "";
@@ -373,19 +404,19 @@
         const slots = Array.isArray(c.slots) ? c.slots.slice(0, 12) : [];
         return card(`${c.place} · ${c.date}`, "calendar", slots.length ? [
           el("div", { class: "wa-slots" }, slots.map((t, i) => el("button", { class: "wa-slot", type: "button", text: t, disabled: !bound, onclick: () => {
-            if (!bound || bound !== memory.choice) { addMessage("note", T("هاي قائمة قديمة. افحص المواعيد من جديد.", "This list is stale. Check availability again."), false); return; }
-            void submit(T(`الخيار ${i+1}`, `option ${i+1}`));
+            if (!bound || bound !== memory.choice) { addMessage("note", inLanguage(language, "هاي قائمة قديمة. افحص المواعيد من جديد.", "This list is stale. Check availability again."), false); return; }
+            void submit(inLanguage(language, `الخيار ${i+1}`, `option ${i+1}`));
           } }))),
           c.slots.length > 12 ? el("p", { text: T("معروض أول 12 موعد. افتح صفحة الحجز للمواعيد الأخرى.", "First 12 slots shown. Open the booking page for more.") }) : null,
           c.slots.length > 12 && !c.rescheduleOf && /^[0-9a-f-]{36}$/i.test(c.branchId || "") ? link(`/user/html/plan-visit.html?placeId=${c.branchId}`, T("صفحة الحجز", "Booking page")) : null
         ] : [el("span", { text: T("ما في أوقات متاحة بهاليوم.", "No free times on this day.") })]);
       }
-      case "confirm": return confirmCard(c);
+      case "confirm": return confirmCard(c, language);
       case "history": return historyCard(c);
-      case "result": return el("div", { class: "wa-card" }, el("div", { class: "wa-result" },
+      case "result": return el("div", { class: "wa-card wa-card-result" }, el("div", { class: "wa-result" },
         el("span", { class: `wa-result-icon${c.ok ? "" : " wa-fail"}` }, svg(c.ok ? "check" : "warn")),
-        el("div", {}, el("b", { dir: "auto", text: c.title }), c.detail ? el("span", { dir: "auto", text: c.detail, style: "display:block;color:var(--wa-muted);font-size:.82rem" }) : null)),
-        c.booking ? bookingFacts(c.booking) : null, c.url ? el("div", { class: "wa-actions" }, link(c.url, T("فتح التفاصيل", "Open details"))) : null);
+        el("div", {}, el("h4", { dir: "auto", text: c.title }), c.detail && !c.booking ? el("p", { class: "wa-card-detail", dir: "auto", text: c.detail }) : null)),
+        c.booking ? bookingFacts(c.booking) : null, c.url ? el("div", { class: "wa-actions" }, link(c.url, T("فتح التفاصيل", "Open details"), true)) : null);
       case "qr": return qrCard(c);
       case "navigation": return card(T("الطريق للفرع", "Getting there"), "pin", [el("dl", { class: "wa-dl" },
         el("dt", { text: T("الفرع", "Branch") }), el("dd", { dir: "auto", text: `${c.organization} — ${c.name}` }),
@@ -414,12 +445,14 @@
     return el("div", { class: "wa-card" }, el("h4", {}, svg(icon), title), ...children);
   }
   function bookingFacts(b) {
-    return el("dl", { class: "wa-dl" }, el("dt", { text: T("المرجع", "Reference") }), el("dd", { text: b.reference }),
-      el("dt", { text: T("الفرع", "Branch") }), el("dd", { dir: "auto", text: b.place }), el("dt", { text: T("الموعد", "When") }), el("dd", { text: `${b.date} · ${b.time}` }),
-      el("dt", { text: T("الحالة", "Status") }), el("dd", {}, statusPill(b.status)));
+    return el("dl", { class: "wa-dl wa-facts" },
+      el("dt", { text: T("الفرع", "Branch") }), el("dd", { dir: "auto", text: nameOf(b, "place", "place") }),
+      el("dt", { text: T("الموعد", "When") }), el("dd", {}, el("bdi", { dir: "ltr", text: `${b.date} · ${b.time}` })),
+      el("dt", { text: T("الحالة", "Status") }), el("dd", {}, statusPill(b.status)),
+      el("dt", { text: T("رقم الحجز", "Reference") }), el("dd", {}, el("bdi", { class: "wa-reference", dir: "ltr", text: b.reference })));
   }
   function hoursCard(c) {
-    const days = isAr() ? ["الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"] : ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+    const days = T(["الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"], ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]);
     const hm = (m) => `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
     if (!c.hours?.configured || !c.hours.week) return card(c.place, "calendar", [el("span", { text: T("ما في ساعات دوام منشورة.", "No opening hours are published.") })]);
     return card(`${c.place} — ${T("ساعات الدوام", "Opening hours")}`, "calendar", [el("dl", { class: "wa-dl" }, c.hours.week.map((d) => [
@@ -429,12 +462,14 @@
   function qrCard(c) {
     const box = el("div", { class: "wa-qr" });
     const holder = el("div");
+    const description = T("رمز QR للزيارة", "Visit QR code");
+    const unavailable = T("تعذّر رسم الرمز. افتح الحجز لعرضه.", "Couldn't draw the code. Open the booking to see it.");
     const draw = () => {
       try {
         const q = window.qrcode(0, "M"); q.addData(c.payload); q.make();
         holder.innerHTML = q.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
-        holder.firstChild?.setAttribute("role", "img"); holder.firstChild?.setAttribute("aria-label", T("رمز QR للزيارة", "Visit QR code"));
-      } catch { holder.replaceChildren(el("span", { text: T("تعذّر رسم الرمز. افتح الحجز لعرضه.", "Couldn't draw the code. Open the booking to see it.") })); }
+        holder.firstChild?.setAttribute("role", "img"); holder.firstChild?.setAttribute("aria-label", description);
+      } catch { holder.replaceChildren(el("span", { text: unavailable })); }
     };
     if (typeof window.qrcode === "function") draw();
     else { const s = el("script", { src: "/assets/vendor/qrcode.js" }); s.onload = draw; s.onerror = draw; document.head.append(s); }
@@ -442,20 +477,21 @@
     box.append(el("b", { text: c.reference }), el("span", { dir: "auto", text: `${c.place} · ${c.date} · ${c.time}` }));
     return el("div", { class: "wa-card" }, el("h4", {}, svg("qr"), T("رمز الدخول", "QR pass")), box);
   }
-  function confirmCard(c) {
+  function confirmCard(c, cardLocale) {
     const yes = el("button", { class: `wa-btn ${c.danger ? "wa-btn-danger" : "wa-btn-primary"}`, type: "button", text: T("تأكيد", "Confirm") });
     const no = el("button", { class: "wa-btn", type: "button", text: T("إلغاء", "Cancel") });
     const wrap = el("div", { class: `wa-card wa-card-confirm${c.danger ? " wa-card-danger" : ""}`, role: "group", "aria-label": c.title },
       el("h4", {}, svg(c.danger ? "warn" : "check"), c.title),
-      el("dl", { class: "wa-dl" }, c.lines.map((l) => [el("dt", { text: l.label }), el("dd", { dir: "auto", text: l.value })])),
+      el("dl", { class: "wa-dl wa-facts" }, c.lines.flatMap(l => [el("dt", { text: l.label }), el("dd", {}, el("bdi", { dir: "auto", text: l.value }))])),
       el("div", { class: "wa-actions" }, yes, no));
-    const cancel = (viaVoice = false) => {
+    const cancel = (viaVoice = false, language = cardLocale) => {
       if (voiceBooking?.token === c.token) voiceBooking = null;
-      wrap.replaceWith(el("div", { class: "wa-msg wa-msg-note", text: T("تم إلغاء العملية. ما تغيّر إشي.", "Cancelled. Nothing was changed.") }));
-      if (viaVoice) return speakVoiceReply("تمام، ألغيت طلب الحجز.", false);
-      say(T("تمام، ما غيّرت إشي.", "OK, nothing was changed."), false);
+      const reply = inLanguage(language, "تم إلغاء الطلب.", "Request cancelled.");
+      wrap.replaceWith(el("div", { class: "wa-msg wa-msg-note", dir: "auto", text: reply }));
+      if (viaVoice) return speakVoiceReply(reply, true, language);
+      say(reply, false);
     };
-    const confirm = async (viaVoice = false, language = isAr() ? "ar" : "en") => {
+    const confirm = async (viaVoice = false, language = cardLocale) => {
       if (yes.disabled) return;
       yes.disabled = no.disabled = true;
       setState("executing"); setStatus({ key: "executing" });
@@ -466,18 +502,20 @@
         const data = await r.json();
         memory.choice = data.choice || null;
         if (voiceBooking?.token === c.token) voiceBooking = null;
-        wrap.replaceWith(...(data.cards || []).map(renderCard).filter(Boolean));
+        wrap.replaceWith(...(data.cards || []).map(card => renderCard(card, language)).filter(Boolean));
         addMessage("ai", data.reply);
         if (data.ok) { flashSuccess(); } else { setState("error"); setStatus(data.reply, true); setTimeout(() => setState("idle"), 2500); }
-        if (viaVoice) await speakVoiceReply(data.reply, false);
-        else speak(data.reply);
+        if (viaVoice) await speakVoiceReply(data.reply, true, language);
+        else speak(data.reply, false, undefined, language);
       } catch (e) {
         yes.disabled = no.disabled = false;
         setState("error"); setStatus(e.auth ? T("سجّل دخولك لتكمل.", "Sign in to continue.") : STATUS.failed(), true, () => yes.click());
-        if (viaVoice) await speakVoiceReply(e.auth ? "سجّل دخولك عشان تكمّل الحجز." : "ما قدرت أتأكد من نتيجة الحجز. راجع حجوزاتك قبل ما تحاول مرة ثانية.", false);
+        if (viaVoice) await speakVoiceReply(e.auth
+          ? inLanguage(language, "سجّل دخولك عشان تكمّل.", "Sign in to continue.")
+          : inLanguage(language, "ما قدرت أتأكد من نتيجة العملية. راجع حجوزاتك.", "I couldn't verify the result. Check your bookings."), true, language);
       }
     };
-    if (voiceBooking?.token === c.token) Object.assign(voiceBooking, { confirm, cancel });
+    if (voiceBooking && voiceBooking.token === c.token) Object.assign(voiceBooking, { confirm, cancel });
     yes.addEventListener("click", () => { void confirm(); });
     no.addEventListener("click", () => { void cancel(); });
     return wrap;
@@ -681,7 +719,7 @@
     console.info("[Wusool voice] halt", reason);
   }
   // After a barge-in the person is already talking: open the capture at once, reusing the stream the detector holds.
-  function resumeAfterBarge() { stopBargeMic(true); if (memory.listening) void startListening(spokenLanguage === "en" ? "en" : "ar"); }
+  function resumeAfterBarge() { stopBargeMic(true); if (memory.listening) void startListening(); }
   // May the page open the microphone by itself (after a reply, a greeting, a hold)? The machine decides.
   const canResume = () => memory.listening && !panel.hidden && !document.hidden && !starting && (vm ? (vm.mayOpenMic() && !vm.micOpen) : !busy);
   async function submit(text, viaVoice = false) {
@@ -694,9 +732,9 @@
       if (recorder && recorder.state !== "inactive") stopListening(true);
       heldText = ""; holds = 0; voiceBooking = null;
       input.value = ""; setState("idle"); setStatus({key:"ready"});
-      const spokenStop = canonicalV3(text).replace(/^(?:يا وصول|hey wusool) /, "").replace(/ (?:لو سمحت|please)$/, "");
+      const spokenStop = stopCommandText(text);
       if (/^(?:طفي المايك|اطفئ المايك|turn off microphone)$/.test(spokenStop)) { prefs.wake=false; prefs.wakeOff=true; wakeBox.checked=false; savePrefs(); }
-      else if (viaVoice && /^(?:خلص شكرا|انهي المحادثه|انه المحادثه|end conversation)$/.test(spokenStop)) {
+      else if (viaVoice && END_CONVERSATION.test(spokenStop)) {
         // A natural ending: a short goodbye (spoken and written), then the wake word listens again. "Stop" stays silent.
         const bye = /[\u0600-\u06FF]/.test(text) ? "على راحتك، ناديني متى ما بدك." : "Okay, call me whenever you need me.";
         addMessage("ai", bye); void speak(bye, true);
@@ -716,31 +754,24 @@
     let requestText = offeredBooking && acceptsNearest && nearest && /^[\da-f-]{36}$/i.test(nearest.id)
       ? `${text}\n[Wusool selected nearby branch: ${nearest.id}]`
       : text;
-    const language = /[\u0600-\u06FF]/.test(text) ? "ar" : /[A-Za-z]/.test(text) ? "en" : isAr() ? "ar" : "en";
+    const language = languageOf(text, turnLanguage || pageLanguage());
     turnLanguage = language;
     if (viaVoice) {
       const command = text.replace(/[\u064B-\u065F\u0670]/g, "").replace(/[.!؟?،]+$/g, "").trim();
-      if (/^(?:وقف|خلص شكرا|[اأ]نه المحادثة|stop|end conversation)$/i.test(command)) {
-        voiceBooking = null;
-        setConversation(false);
-        setState("idle"); setStatus({ key: "ready" });
-        maybeResumeWake();
-        return;
-      }
       // "Wait a moment": say nothing, keep listening, and be patient with the silence that follows.
       if (HOLD_COMMAND.test(command)) {
         patientUntil = performance.now() + 40000;
         vmSend("RESPONSE_DONE");
         setState("idle"); setStatus({ key: "holding" });
-        await startListening(language);
+        await startListening();
         return;
       }
       // "Say that again": the last answer is read again, exactly as it was written. Nothing is asked of the model.
       if (REPEAT_COMMAND.test(command)) {
         const last = memory.log.findLast(message => message.role === "ai" && message.text)?.text;
-        if (!last) { vmSend("RESPONSE_DONE"); setState("idle"); setStatus({ key: "holding" }); await startListening(language); return; }
+        if (!last) { vmSend("RESPONSE_DONE"); setState("idle"); setStatus({ key: "holding" }); await startListening(); return; }
         addMessage("user", text);
-        const again = async () => { if (canResume()) await startListening(language); };
+        const again = async () => { if (canResume()) await startListening(); };
         await speak(last, true, again);
         return;
       }
@@ -751,7 +782,7 @@
           return;
         }
         if (/^(?:الغي الحجز|ألغي الحجز|إلغي الحجز|إلغاء|الغاء|cancel|cancel booking)$/i.test(command)) {
-          await voiceBooking.cancel(true);
+          await voiceBooking.cancel(true, language);
           return;
         }
         voiceBooking = null;
@@ -791,7 +822,7 @@
           if (mine !== turnSeq || own.signal.aborted || panel.hidden) return;
           markPlanned();
           tlMark("firstSentence", tl);
-          live ||= startStreamSpeech(viaVoice, tl); activeLive = live;
+          live ||= startStreamSpeech(viaVoice, tl, language); activeLive = live;
           if (!live) return;
           // The text of a sentence appears when its audio starts, so the page never runs ahead of the voice.
           live.push(sentence, () => {
@@ -811,10 +842,9 @@
       let reply = data.reply;
       if (booking) {
         voiceBooking = { token: booking.token };
-        const details = booking.lines.map(line => `${line.label}: ${line.value}`).join("، ");
-        reply = language === "ar"
-          ? `${booking.title}. ${details}. إذا التفاصيل صحيحة، احكي أكد الحجز. وإذا بدك تلغي، احكي ألغي الحجز.`
-          : `${booking.title}. ${details}. Say confirm booking to confirm, or cancel booking to cancel.`;
+        reply = booking.earliest ? `${data.reply} ${inLanguage(language, "أو احكي «أكّد الحجز».", "Or say “confirm booking”.")}` : language === "ar"
+          ? "راجع تفاصيل الموعد بالبطاقة. احكي «أكّد الحجز» أو «ألغي الحجز»."
+          : "Review the appointment card. Say “confirm booking” or “cancel booking”.";
       }
       // For spoken replies, align the cards/text with actual playback, with a bounded fallback.
       // Never delay navigation or other client actions, and never hide a failed audio reply.
@@ -831,7 +861,7 @@
       const shouldSpeak = !!reply && (viaVoice || prefs.speak) && !(data.actions || []).some(a => a.type === "readPage");
       let earlySpeech = null;
       const afterSpeech = viaVoice ? async () => {
-        if (data.mode !== "limited" && (!data.awaitingConfirmation || !!booking) && canResume()) await startListening(language);
+        if (data.mode !== "limited" && (!data.awaitingConfirmation || !!booking) && canResume()) await startListening();
         if (state !== "listening") maybeResumeWake();
       } : undefined;
       // What was spoken while the model wrote must be exactly the reply that passed every check. If not, say the checked reply instead.
@@ -846,13 +876,13 @@
         live.setOnFail(showFinal);
         live.close();
       } else if (shouldSpeak && !hasActions) {
-        earlySpeech = speak(reply, viaVoice, afterSpeech);
+        earlySpeech = speak(reply, viaVoice, afterSpeech, language);
         await Promise.race([earlySpeech, new Promise(resolve => setTimeout(resolve, 1200))]);
       }
       if (mine !== turnSeq) return;
       if (own.signal.aborted || panel.hidden) { voiceBooking = null; stopSpeaking(); return; }
       if (live) { memory.log.push({ role: "ai", text: reply }); persist(); } else addMessage("ai", reply);
-      addCards(data.cards);
+      addCards(data.cards, true, language);
       for (const a of data.actions || []) runAction(a);
       if (state !== "speaking") {
         if (data.awaitingConfirmation) { setState("idle"); setStatus({ key: "ready" }); }
@@ -863,7 +893,7 @@
       // The server turn has finished: do not keep the mic/send button locked during playback.
       if (!earlySpeech && shouldSpeak) {
         if (viaVoice) void speakVoiceReply(reply, data.mode !== "limited" && (!data.awaitingConfirmation || !!booking), language);
-        else void speak(reply);
+        else void speak(reply, false, undefined, language);
       }
     } catch (e) {
       if (live) { live.cancel(); liveMsg?.remove(); live = liveMsg = null; }
@@ -889,9 +919,9 @@
 
   async function speakVoiceReply(text, listenAgain = true, language = "auto") {
     const played = await speak(text, true, async () => {
-      if (listenAgain && canResume()) await startListening(language);
+      if (listenAgain && canResume()) await startListening();
       if (state !== "listening") maybeResumeWake();
-    });
+    }, language === "auto" ? languageOf(text) : language);
     if (!played && memory.listening && !panel.hidden && !document.hidden) maybeResumeWake(); else if (!played) scheduleWake(600);
   }
 
@@ -955,9 +985,9 @@
       el.play().catch(done);
     });
   }
-  async function speak(text, force = false, onEnded) {
+  async function speak(text, force = false, onEnded, language = languageOf(text || "")) {
     if (!text || (!prefs.speak && !force)) return;
-    spokenLanguage = /[\u0600-\u06FF]/.test(text) ? "ar" : "en";
+    spokenLanguage = language;
     const mine = ++speakSession;
     stopSpeaking(true);
     const parts = splitSentences(text);
@@ -976,11 +1006,7 @@
     const fetchPart = async (part) => {
       for (let attempt = 0; attempt < 6 && mine === speakSession; attempt++) {
         if (Date.now() < voiceBreaker.openUntil) throw new Error("circuit-open");
-        const r = await fetch("/api/voice/speak", {
-          method: "POST", credentials: "same-origin",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ text: part }), signal: speechAbort.signal,
-        });
+        const r = await voiceRequest(part, speechAbort.signal, mine, language);
         if (r.ok) { voiceBreaker.fails = 0; return r.blob(); }
         await voiceRetryDelay(r, attempt);
       }
@@ -1043,7 +1069,7 @@
 
   // Speech that starts with the first sentence and takes the others as they arrive: the voice is made for
   // sentence n+1 while sentence n plays. push() adds a sentence, close() says no more are coming.
-  function startStreamSpeech(force, tl) {
+  function startStreamSpeech(force, tl, language) {
     if (!prefs.speak && !force) return null;
     const mine = ++speakSession;
     stopSpeaking(true);
@@ -1059,13 +1085,13 @@
         if (Date.now() < voiceBreaker.openUntil) throw new Error("circuit-open");
         const seg = segs[parts.indexOf(part)];
         if (seg && seg.requestedAt == null) seg.requestedAt = tlNow(tl);
-        const r = await fetch("/api/voice/speak", { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text: part }), signal: abort.signal });
+        const r = await voiceRequest(part, abort.signal, mine, language);
         if (r.ok) { voiceBreaker.fails = 0; const blob = await r.blob(); if (seg) seg.readyAt = tlNow(tl); return blob; }
         await voiceRetryDelay(r, attempt);
       }
     };
     const clip = (k) => { if (!clips[k]) { clips[k] = fetchClip(parts[k]); clips[k].catch(() => {}); } return clips[k]; };
-    spokenLanguage = "ar";
+    spokenLanguage = language;
     (async () => {
       try {
         for (let i = 0; ; i++) {
@@ -1108,7 +1134,6 @@
         parts.push(sentence); starts.push(onStart);
         const seg = { seq: parts.length - 1, text: sentence, pushedAt: tlNow(tl), requestedAt: null, readyAt: null, startAt: null, endAt: null, cancelled: false };
         segs.push(seg); tl?.segments.push(seg);
-        if (/[\u0600-\u06FF]/.test(sentence)) spokenLanguage = "ar"; else if (parts.length === 1) spokenLanguage = "en";
         if (parts.length - 1 <= current + 1) clip(parts.length - 1);
         wakeUp?.();
       },
@@ -1140,7 +1165,7 @@
 
   // ------------------------------------------------------------------ listening (MediaRecorder + volume meter, silence ends the turn)
   let stream = null, recorder = null, chunks = [], micCtx = null, micRaf = 0, heardVoice = false, quietSince = 0, startedAt = 0;
-  const NOISE_FLOOR = 0.012, NOISE_CEILING = 0.045, MAX_MS = 20000;
+  const NOISE_FLOOR = 0.004, NOISE_CEILING = 0.03, MAX_MS = 20000;
   // Speech has to stand out from the quietest level heard so far (fan, street), within fixed limits.
   const speechThreshold = (quietest) => Math.min(NOISE_CEILING, Math.max(NOISE_FLOOR, quietest * 2.2));
   // Wait for the speaker to finish: a short burst of speech gets a longer pause before it counts as finished.
@@ -1150,7 +1175,8 @@
   const looksUnfinished = (t) => { const x = t.replace(/[\u064B-\u065F]/g, "").trim(); return /[،,]$|\.\.\.$/.test(x) || TRAILING.test(x); };
 
   let starting = false;
-  async function startListening(language = "auto") {
+  async function startListening() {
+    const language = "auto";
     if (state === "listening") { stopListening(false); return; }
     if (starting || document.hidden || (vm ? !(vm.mayOpenMic() || vm.state === "Listening") : busy)) return; // opening the microphone takes a moment: never start two recordings at once
     stopSpeaking();
@@ -1188,18 +1214,19 @@
       void micCtx.resume().catch(() => {});
       const src = micCtx.createMediaStreamSource(stream);
       const analyser = micCtx.createAnalyser(); analyser.fftSize = 512; src.connect(analyser);
-      const data = new Uint8Array(analyser.fftSize);
+      const data = new Float32Array(analyser.fftSize);
       let quietest = Infinity;
       const tick = () => {
-        analyser.getByteTimeDomainData(data);
-        let sum = 0; for (const v of data) sum += ((v - 128) / 128) ** 2;
+        analyser.getFloatTimeDomainData(data);
+        let sum = 0; for (const v of data) sum += v * v;
         const level = Math.sqrt(sum / data.length);
         setLevel(Math.min(1, level * 4));
         const now = performance.now();
         if (level > 0.001) quietest = Math.min(quietest, level); // exact silence means the meter has not started yet
         if (level > speechThreshold(Number.isFinite(quietest) ? quietest : 0)) { if (!heardVoice) vmSend("SPEECH"); heardVoice = true; firstVoice ||= now; quietSince = 0; } else if (heardVoice && !quietSince) quietSince = now;
         if (heardVoice && quietSince && now - quietSince > quietNeeded(quietSince - firstVoice)) return stopListening(false);
-        if (!heardVoice && now - startedAt > (heldText ? 3500 : now < patientUntil ? 25000 : 12000)) return stopListening(true, true);
+        // The meter only decides when to stop. Whisper decides whether the recording contains words.
+        if (!heardVoice && now - startedAt > (heldText ? 3500 : now < patientUntil ? 25000 : 7500)) return stopListening(false);
         if (now - startedAt > MAX_MS) return stopListening(false);
         micRaf = requestAnimationFrame(tick);
       };
@@ -1221,57 +1248,92 @@
     if (recorder && recorder.state !== "inactive") recorder.stop(); else releaseMic();
   }
   let discardRecording = false;
-  // Incremental recognition: while the person is still talking, the recording goes to the server in pieces about every
-  // 1.5 s, so only the part after the last pause is left to recognise when they stop. Any failure drops back to sending
-  // the whole recording, exactly as before.
+  // Recognise completed phrases during longer turns. Keep the complete recording as a fallback.
   let inc = null;
   function startIncremental(own, mime, language) {
     const raw = (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2) + Date.now()).replace(/[^A-Za-z0-9_-]/g, "");
-    const s = { sid: raw.slice(0, 40).padEnd(8, "0"), own, mime, language, sent: 0, pieces: 0, chain: Promise.resolve(), dead: false, timer: 0 };
-    s.timer = setInterval(() => flushIncremental(s), 1500);
+    const s = { sid: raw.slice(0, 40).padEnd(8, "0"), own, mime, language, sent: 0, committed: false, pending: null, abort: new AbortController(), dead: false, timer: 0 };
+    s.timer = setInterval(() => flushIncremental(s), 1000);
     return s;
   }
   function flushIncremental(s) {
-    if (s.dead || s.own.length <= s.sent) return;
+    if (s.dead || s.pending || !heardVoice || performance.now() - startedAt < 1900 || s.own.length <= s.sent) return;
     const part = new Blob(s.own.slice(s.sent), { type: s.mime }); s.sent = s.own.length;
-    s.chain = s.chain.then(async () => {
-      if (s.dead) return;
+    s.pending = (async () => {
       try {
-        const r = await api(`/api/assistant/transcribe/piece?lang=${s.language}&sid=${s.sid}`, { method: "POST", headers: { "Content-Type": s.mime.split(";")[0] }, body: part });
-        if (r.ok) s.pieces++; else s.dead = true;
+        const r = await api(`/api/assistant/transcribe/piece?lang=${s.language}&sid=${s.sid}`, { method: "POST", headers: { "Content-Type": s.mime.split(";")[0] }, body: part, signal: AbortSignal.any([s.abort.signal, AbortSignal.timeout(1400)]) });
+        if (r.ok) s.committed ||= Boolean((await r.json()).text?.trim());
+        else s.dead = true;
       } catch { s.dead = true; }
-    });
+      finally { s.pending = null; }
+    })();
   }
   async function finishRecording(mime, language) {
     releaseMic(); recorder = null;
     const incremental = inc; inc = null;
     if (incremental) clearInterval(incremental.timer);
     const blob = new Blob(chunks, { type: mime }); chunks = [];
-    if (discardRecording || !heardVoice || blob.size < 1500) {
+    if (discardRecording || blob.size === 0) {
+      incremental?.abort.abort();
+      if (!discardRecording) vmSend("TRANSCRIPT_EMPTY");
       const held = heldText; heldText = ""; holds = 0;
       if (held && !discardRecording) { await submit(held, true); return; } // the speaker stopped: answer what was said so far
       setState("idle"); setStatus(noSpeechStatus()); discardRecording = false; maybeResumeWake(); return; }
+    await transcribeRecording(blob, mime, language, incremental);
+  }
+  async function transcribeRecording(blob, mime, language, incremental = null) {
     setState("processing"); setStatus({ key: "transcribing" });
     try {
       const sttStartedAt = performance.now();
-      let r = null, usedPieces = 0;
+      const upload = () => api(`/api/assistant/transcribe?lang=${language}`, { method: "POST", headers: { "Content-Type": mime.split(";")[0] }, body: blob });
+      let r = null, usedIncremental = false;
       if (incremental && !incremental.dead) {
-        await incremental.chain;
-        if (!incremental.dead && incremental.pieces > 0) {
+        if (incremental.pending) {
+          // Never let speculative work delay the final transcript by a full request timeout.
+          let timer;
+          await Promise.race([incremental.pending, new Promise(resolve => { timer = setTimeout(resolve, 90); })]);
+          clearTimeout(timer);
+        }
+        if (!incremental.pending && !incremental.dead && incremental.committed) {
           try {
             r = await api(`/api/assistant/transcribe?lang=${language}&sid=${incremental.sid}&op=finish`, { method: "POST", headers: { "Content-Type": mime.split(";")[0] }, body: new Blob(incremental.own.slice(incremental.sent), { type: mime }) });
-            usedPieces = incremental.pieces;
-            if (!r.ok && r.status !== 422 && r.status !== 429) r = null; // anything else: send the whole recording
+            usedIncremental = r.ok;
+            if (!r.ok && r.status !== 429 && r.status !== 504) r = null;
           } catch { r = null; }
         }
       }
-      if (!r) r = await api(`/api/assistant/transcribe?lang=${language}`, { method: "POST", headers: { "Content-Type": mime.split(";")[0] }, body: blob });
+      if (!r) {
+        incremental?.abort.abort();
+        r = await upload();
+      }
+      if (r.status === 429 || r.status === 504) {
+        const retryAfter = Number(r.headers.get("Retry-After") ?? 2);
+        if (Number.isFinite(retryAfter) && retryAfter >= 0 && retryAfter <= 3) {
+          setStatus({ key: "speechRetry" });
+          await new Promise(resolve => setTimeout(resolve, Math.max(350, retryAfter * 1000)));
+          if (discardRecording || !memory.listening || panel.hidden || document.hidden) return;
+          // Finalizing a partial session may already have consumed it. Retry with the original recording.
+          r = await upload();
+          usedIncremental = false;
+        }
+      }
       lastStt = { ms: Math.round(performance.now() - sttStartedAt), at: performance.now() };
-      console.info("[Wusool latency] transcribe", { language, ms: lastStt.ms, status: r.status, pieces: usedPieces });
-      if (r.status === 422 || r.status === 429 || r.status === 504) {
-        setState("idle"); setStatus(noSpeechStatus());
-        if (r.status === 429 || r.status === 504) await new Promise((done) => setTimeout(done, 5000));
-        maybeResumeWake(); return;
+      console.info("[Wusool latency] transcribe", { language, ms: lastStt.ms, status: r.status, incremental: usedIncremental });
+      if (r.status === 429 || r.status === 504) {
+        vmSend("CANCEL");
+        vmSend("RESET");
+        setState("idle");
+        setStatus({ key: "speechBusy" }, true, () => {
+          if (state !== "idle" || !memory.listening || panel.hidden || document.hidden) return;
+          discardRecording = false;
+          void transcribeRecording(blob, mime, language);
+        });
+        return;
+      }
+      if (r.status === 422) {
+        vmSend("CANCEL");
+        vmSend("RESET");
+        setState("idle"); setStatus({ key: "recordingUnreadable" }, true); maybeResumeWake(); return;
       }
       if (!r.ok) throw new Error(String(r.status));
       const { text } = await r.json();
@@ -1280,7 +1342,7 @@
       vmSend(text ? "TRANSCRIPT" : "TRANSCRIPT_EMPTY");
       if (!text) { setState("idle"); setStatus(noSpeechStatus()); maybeResumeWake(); return; }
       const full = (heldText + " " + text).trim();
-      if (looksUnfinished(full) && holds < 2) { heldText = full; holds++; console.info("[Wusool latency] continuation requested", { holds }); await startListening(language); return; } // sounds unfinished: keep listening
+      if (looksUnfinished(full) && holds < 2) { heldText = full; holds++; console.info("[Wusool latency] continuation requested", { holds }); await startListening(); return; } // sounds unfinished: keep listening
       heldText = ""; holds = 0;
       const wakeHit = parseWake(full);
       if (wakeHit && !wakeHit.request) {
@@ -1295,8 +1357,8 @@
       heldText = ""; holds = 0;
       voiceBooking = null;
       setState("error"); setStatus({ key: "sttDown" }, true);
-      if (++voiceFailures >= 2) setConversation(false); // do not loop on a broken service
-      await speakVoiceReply("ما قدرت أسمع طلبك. جرّب تناديني مرة ثانية.", false);
+      vmSend("ERROR");
+      maybeResumeWake(Math.min(15000, 2000 * ++voiceFailures));
     }
   }
 
@@ -1411,22 +1473,22 @@
     try { r.abort(); } catch { /* already stopped */ }
   }
   // Conversation mode: once the user starts talking, the microphone reopens after every reply (and after silence)
-  // until they say stop, press the mic while nothing was said, or close the panel.
+  // until they say stop or explicitly close the panel or microphone.
   let resumeTimer = 0, voiceFailures = 0;
   function setConversation(on) {
     clearTimeout(resumeTimer);
     if (memory.listening === on) return;
     memory.listening = on; persist();
   }
-  const maybeResumeWake = () => {
+  const maybeResumeWake = (delay = 120) => {
     if (!memory.listening || panel.hidden || document.hidden) { scheduleWake(600); return; }
     clearTimeout(resumeTimer);
     resumeTimer = setTimeout(() => {
       if (!memory.listening || panel.hidden || document.hidden || state === "listening") return;
       if (busy || starting || speechFetch || wakeGreeting || state === "speaking" || state === "processing" || state === "executing") { maybeResumeWake(); return; }
-      // Resume in the language of the last spoken reply; manual mic still uses auto.
-      void startListening(spokenLanguage === "en" ? "en" : "ar");
-    }, 120);
+      if (vm?.state === "Error") vmSend("RESET");
+      void startListening();
+    }, delay);
   };
   // Browsers only allow the first microphone start after a user action: retry on the first click or key press.
   const wakeOnGesture = () => { wakeNeedsGesture = false; startWake(); };
@@ -1509,7 +1571,7 @@
   });
   window.addEventListener("pagehide", () => { setConversation(false); stopListening(true); stopSpeaking(); stopWake(); stopBarge(); visionAbort?.abort(); });
   document.addEventListener("visibilitychange", () => {
-    if (document.hidden) { setConversation(false); stopListening(true); stopWake(); stopBarge(); visionAbort?.abort(); }
+    if (document.hidden) { stopListening(true); stopWake(); stopBarge(); visionAbort?.abort(); }
     else { maybeResumeWake(); void checkNotifications(); }
   });
   new MutationObserver(labels).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
@@ -1531,7 +1593,10 @@
       // Live voice settings are device-local; stale server history must never override them.
       speakBox.checked = prefs.speak; wakeBox.checked = prefs.wake;
       for (const m of memory.log) {
-        if (m.role === "cards") for (const c of m.cards || []) { const n = renderCard(c); if (n) log.append(n); }
+        if (m.role === "cards") for (const c of m.cards || []) {
+          const language = ["ar", "en"].includes(m.language) ? m.language : languageOf(c.title || "", pageLanguage());
+          const n = renderCard(c, language); if (n) log.append(n);
+        }
         else addMessage(m.role === "user" ? "user" : "ai", String(m.text || "").slice(0, 1500), false);
       }
       // Set after drawing: old slot buttons stay disabled, while "the second one" still works. The server checks the owner and expiry.
@@ -1618,12 +1683,15 @@
   });
   async function localAnswer(reply, viaVoice, language, remember = true) {
     addMessage("ai", reply, remember); setState("idle"); setStatus({key:"ready"});
-    if (viaVoice) await speakVoiceReply(reply, true, language); else if (prefs.speak) void speak(reply);
+    if (viaVoice) await speakVoiceReply(reply, true, language); else if (prefs.speak) void speak(reply, false, undefined, language);
     return true;
   }
   const canonicalV3 = t => t.toLowerCase().replace(/[ً-ٰٟـ]/g, "").replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/[.!?؟،]/g," ").replace(/\s+/g," ").trim();
+  const stopCommandText = text => canonicalV3(text).replace(/^(?:يا وصول|hey wusool) /, "").replace(/ (?:لو سمحت|please)$/, "");
+  const END_CONVERSATION = /^(?:يعطيكم? العافيه|الله يعطيك العافيه|خلص شكرا|(?:ا?وقف|انهي|انه|سكر) المحادثه|(?:end|stop) (?:the )?conversation)$/;
   function isStopCommand(text) {
-    return /^(?:(?:يا وصول|hey wusool) )?(?:طفي المايك|اطفئ المايك|turn off microphone|وقف|توقف|وقفي|اسكت|وقف الكلام|توقف عن الكلام|وقف الحكي|وقف الصوت|خلص شكرا|انهي المحادثه|انه المحادثه|stop|stop speaking|end conversation)(?: لو سمحت| please)?$/.test(canonicalV3(text));
+    const command = stopCommandText(text);
+    return END_CONVERSATION.test(command) || /^(?:طفي المايك|اطفئ المايك|turn off microphone|وقف|توقف|وقفي|اسكت|وقف الكلام|توقف عن الكلام|وقف الحكي|وقف الصوت|stop|stop speaking)$/.test(command);
   }
   function scrollDirection(text) {
     const t = canonicalV3(text).replace(/^(?:(?:يا وصول|لو سمحت|اريد ان|اريد|بدي|ممكن|رجاء|please|can you|i want you to) )+/, "").replace(/ (?:لو سمحت|please)$/, "").replace(/ (?:مره ثانيه|مره كمان|كمان مره|again)$/, "");

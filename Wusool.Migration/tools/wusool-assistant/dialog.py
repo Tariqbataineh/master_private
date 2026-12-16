@@ -31,7 +31,7 @@ _SERVICE_LINE = re.compile(rf'^service "(?P<name>[^"\n]*)" id=(?P<id>{GUID}) at 
 _BRANCH_LINE = re.compile(rf'^branch "(?P<bname>[^"\n]*)" id=(?P<bid>{GUID}) services: (?P<list>.*)$')
 _SERVICE_ITEM = re.compile(rf'"(?P<name>[^"\n]*)" id=(?P<id>{GUID})')
 _BOOKING = re.compile(rf"^(?P<kind>pending|previous) booking (?:none|branch=(?P<b>{GUID})(?: service=(?P<s>{GUID}))?(?: date=(?P<d>\d{{4}}-\d\d-\d\d))?"
-                      r"(?: time=(?P<t>\d\d:\d\d))?(?: ask=(?P<ask>ampm))?(?: assist=(?P<a>yes|no))?)\s*$")
+                      r"(?: time=(?P<t>\d\d:\d\d))?(?: ask=(?P<ask>ampm))?(?: assist=(?P<a>yes|no))?(?: (?P<earliest>earliest))?)\s*$")
 _FOCUS = re.compile(rf'^focus branch "[^"\n]*" id=(?P<id>{GUID})\s*$')
 BLOCKING_CHOICES = {"slots", "draft", "proposal"}  # the existing follow-up logic owns the next plain words
 
@@ -40,6 +40,7 @@ def read(memory) -> dict:
     """What the site's memory lines say: services on screen (in order), the branches shown with them, the branch in focus,
     the pending booking and the previous one."""
     services, branches, grouped, focus, pending, previous = [], [], None, None, None, None
+    needs_branch = False
     for line in (memory if isinstance(memory, str) else "").splitlines():
         line = line.strip()
         if m := _BRANCH_LINE.match(line):
@@ -58,16 +59,22 @@ def read(memory) -> dict:
                 focus = m["id"]
             elif line.startswith("focus "):
                 focus = None
+            elif line == "pending booking earliest":
+                pending, needs_branch = None, True
             elif m := _BOOKING.match(line):
-                value = ({"branch": m["b"], "service": m["s"], "date": m["d"], "time": m["t"], "ask": m["ask"],
+                value = ({"branch": m["b"], "service": m["s"], "date": m["d"], "time": m["t"], "ask": m["ask"], "earliest": bool(m["earliest"]),
                                                                                                 "assist": None if m["a"] is None else m["a"] == "yes"} if m["b"] else None)
                 if m["kind"] == "pending":
                     pending = value
+                    needs_branch = False
                 else:
                     previous = value
     # A booking that points at a branch other than the one now in focus belongs to a conversation that moved on.
     if pending and focus and pending["branch"] != focus:
         pending = None
+    if needs_branch and focus:
+        shown = [service["id"] for service in services if service["bid"] == focus]
+        pending = {"branch": focus, "service": shown[0] if len(shown) == 1 else None, "earliest": True}
     return {"services": services, "branches": branches, "focus": focus, "pending": pending, "previous": previous}
 
 
@@ -76,7 +83,7 @@ def booking_line(kind: str, p) -> str:
         return f"{kind} booking none"
     return (f"{kind} booking branch={p['branch']}" + (f" service={p['service']}" if p.get("service") else "") + (f" date={p['date']}" if p.get("date") else "")
             + (f" time={p['time']}" if p.get("time") else "") + (" ask=ampm" if p.get("ask") else "")
-            + ("" if p.get("assist") is None else f" assist={'yes' if p['assist'] else 'no'}"))
+            + ("" if p.get("assist") is None else f" assist={'yes' if p['assist'] else 'no'}") + (" earliest" if p.get("earliest") else ""))
 
 
 def pending_line(p) -> str:
@@ -215,10 +222,16 @@ def _finish(pending, today, language, offered, services=()):
     if not pending.get("service"):
         asked = _which_service(pending, list(services), offered, language)
         return asked
-    if not pending.get("date"):
+    earliest = pending.get("earliest") and not pending.get("date") and not pending.get("time")
+    if not pending.get("date") and not earliest:
         return _say("تمام. لأي يوم بدك الموعد؟", "Okay. Which day do you want?", language)
     if pending.get("assist") is None:
         return _say("بدك تحجز مع مساعدة موظف بالفرع، ولا بدون مساعدة؟", "Do you need staff assistance for the visit, or not?", language)
+    if earliest:
+        if "create_booking" not in offered:
+            return None
+        return {"reply": "", "tool_calls": [{"name": "create_booking", "arguments": {
+            "branch": pending["branch"], "service": pending["service"], "needs_assistant": pending["assist"], "earliest": True}}]}
     if pending.get("ask") == "ampm":
         return _say("الساعة الصبح ولا المسا؟", "Is that morning or evening?", language)
     base = {"branch": pending["branch"], "service": pending["service"], "date": pending["date"], "needs_assistant": pending["assist"]}
@@ -379,6 +392,20 @@ def _command(t, state, today, offered, language):
     return None
 
 
+def check_day(memory, choice, day: datetime.date, language, offered):
+    """Check a calendar day without carrying over a time from the previous appointment."""
+    state = read(memory)
+    pending = state["pending"]
+    if not pending and isinstance(choice, dict) and choice.get("type") == "slots" and not choice.get("booking"):
+        if choice.get("branch") and choice.get("service"):
+            pending = {"branch": choice["branch"], "service": choice["service"], "assist": choice.get("assistant")}
+    if not pending:
+        return _say(f"لأي خدمة بدك أفحص المواعيد يوم {day:%Y-%m-%d}؟",
+                    f"Which service should I check for {day:%Y-%m-%d}?", language)
+    updated = {**pending, "date": day.isoformat(), "time": None, "ask": None, "earliest": False}
+    return _conclude(_finish(updated, day, language, offered, state["services"]), state["pending"], updated, state["previous"])
+
+
 def plan(said: str, memory, offered: set, language: str, now: datetime.datetime, choice=None):
     """A plan dict (reply or tool calls, plus "memory" lines to add), or None when this is not a spoken booking in progress."""
     if not said or not ({"check_availability", "create_booking"} & offered):
@@ -389,12 +416,30 @@ def plan(said: str, memory, offered: set, language: str, now: datetime.datetime,
     today = now.date()
     t = router.normalize(said)
 
+    assist, request = _split_assist(t)
+    if re.fullmatch(r"(?:(?:بدي )?(?:احجز(?:لي| لي)?|حجز) )?(?:ب?اقرب (?:وقت|موعد)(?: ممكن| متاح)?|اول موعد متاح)|"
+                    r"(?:book(?: me)? )?(?:(?:the )?(?:earliest|soonest)(?: available)? (?:appointment|time|slot)|as soon as possible)", request):
+        pending = state["pending"]
+        if not pending and isinstance(choice, dict) and choice.get("type") in {"slots", "draft"} and not choice.get("booking"):
+            pending = {"branch": choice.get("branch"), "service": choice.get("service"), "assist": choice.get("assistant")}
+        if not pending and state["focus"]:
+            services = [service for service in state["services"] if service["bid"] == state["focus"]]
+            pending = {"branch": state["focus"], "service": services[0]["id"] if len(services) == 1 else None}
+        if not pending or not pending.get("branch"):
+            return _say("لأي فرع بدك أفحص أقرب موعد؟", "Which branch should I check for the earliest appointment?", language,
+                        ["pending booking earliest"])
+        updated = {**pending, "date": None, "time": None, "ask": None, "earliest": True}
+        if assist is not None:
+            updated["assist"] = assist
+        return _conclude(_finish(updated, today, language, offered, state["services"]), state["pending"], updated, state["previous"])
+
     # -- explicit commands: they act even while a card is outstanding, because they say what they mean ----------------
     commanded = _command(t, state, today, offered, language)
     if commanded is not None:
         return commanded
     if isinstance(choice, dict) and choice.get("type") in BLOCKING_CHOICES:
-        return None  # the existing follow-up logic owns the next plain words ("tomorrow", "the second time")
+        if not (state["pending"] or {}).get("earliest"):
+            return None  # the existing follow-up logic owns the next plain words ("tomorrow", "the second time")
     pending = state["pending"]
 
     # -- a pending booking is being filled in -----------------------------------------------------------------------
@@ -402,7 +447,7 @@ def plan(said: str, memory, offered: set, language: str, now: datetime.datetime,
         said_assist, remainder = _split_assist(t)
         if said_assist is not None:
             pending = {**pending, "assist": said_assist}
-            if not remainder:
+            if not remainder or remainder in {"بدي", "بدنا", "اريد", "i want", "please"}:
                 return _conclude(_finish(pending, today, language, offered, state["services"]), state["pending"], pending, state["previous"])
             t = remainder
         if t in _STOP:
@@ -446,6 +491,7 @@ def plan(said: str, memory, offered: set, language: str, now: datetime.datetime,
                 updated = dict(pending)
                 if date:
                     updated["date"] = date.isoformat()
+                    updated["earliest"] = False
                 if clock:
                     _clock(updated, clock)
                 return _conclude(_finish(updated, today, language, offered, state["services"]), pending, updated, state["previous"])

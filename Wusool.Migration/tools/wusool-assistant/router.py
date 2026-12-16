@@ -351,6 +351,8 @@ def grounded_reply(messages: list, language: str, role: str | None = None):
         return None
     ar = language == "ar"
     if data.get("needs_confirmation") is True:
+        if isinstance(data.get("reply"), str) and data["reply"].strip():
+            return _say(data["reply"], data["reply"], language)
         return _say("راجع التفاصيل وأكّد من الزر.", "Review the details and press Confirm.", language)
     if data.get("needs_location") is True:
         return _say("شارك موقعك عشان أبحث عن الأقرب، أو حدّد المنطقة.", "Share your location to find the nearest branch, or tell me the area.", language)
