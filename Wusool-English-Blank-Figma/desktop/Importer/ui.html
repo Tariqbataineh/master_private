@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>Wusool SVG Import</title>
+<style>
+body{font:14px system-ui,sans-serif;margin:20px;color:#103a3a}
+input,button{display:block;margin:14px 0}
+button{background:#006f64;color:white;border:0;padding:10px 15px;border-radius:7px}
+output{display:block;white-space:pre-wrap}
+</style>
+<label for="files">Select one or more Wusool SVG mockups</label>
+<input type="file" id="files" accept=".svg,image/svg+xml" multiple>
+<button id="import" type="button">Import editable layers</button>
+<output id="status" aria-live="polite"></output>
+<script>
+const files = document.getElementById('files');
+const button = document.getElementById('import');
+const status = document.getElementById('status');
+const serialize = new XMLSerializer();
+function parse(source, fileName) {
+  const doc = new DOMParser().parseFromString(source, 'image/svg+xml');
+  const root = doc.documentElement;
+  if (root.localName !== 'svg' || doc.querySelector('parsererror')) throw new Error('Invalid SVG');
+  const xlink = 'http://www.w3.org/1999/xlink';
+  const width = Number(root.getAttribute('width'));
+  const height = Number(root.getAttribute('height'));
+  if (!(width > 0 && height > 0)) throw new Error('SVG is missing frame dimensions');
+  const defs = root.querySelector(':scope > defs');
+  const gradients = defs ? [...defs.children].filter(node=>node.localName.endsWith('Gradient')).map(node=>serialize.serializeToString(node)).join('') : '';
+  function layer(element) {
+    const tag = element.localName;
+    const name = element.id || tag;
+    const attrs = Object.fromEntries([...element.attributes].map(attr=>[attr.localName,attr.value]));
+    switch (tag) {
+      case 'g': return {tag,name,attrs,children:[...element.children].map(layer).filter(Boolean)};
+      case 'text': return {tag,name,attrs,value:element.textContent};
+      case 'rect': return {tag,name,attrs,source:attrs.fill?.startsWith('url(')?serialize.serializeToString(element):''};
+      case 'image': return {tag,name,attrs,data:element.getAttributeNS(xlink,'href') || element.getAttribute('href')};
+      case 'svg':
+      case 'path': return {tag,name,attrs,source:serialize.serializeToString(element)};
+      default: return null;
+    }
+  }
+  return {filename:fileName.replace(/\.svg$/i,''),width,height,gradients,layers:[...root.children].map(layer).filter(Boolean)};
+}
+button.onclick = async () => {
+  if (!files.files.length) { status.value='Choose the SVG files first.'; return; }
+  button.disabled=true;
+  for (const file of files.files) {
+    status.value='Importing '+file.name+'…';
+    try {
+      const page=parse(await file.text(),file.name);
+      await new Promise((resolve,reject)=>{
+        window.onmessage=event=>{
+          const message=event.data.pluginMessage;
+          if (message?.type==='complete') resolve();
+          if (message?.type==='error') reject(new Error(message.error));
+        };
+        parent.postMessage({pluginMessage:{type:'import',page}},'*');
+      });
+    } catch(error) {
+      status.value=file.name+': '+error.message;
+      button.disabled=false;
+      return;
+    }
+  }
+  status.value='Imported '+files.files.length+' screen(s).';
+  button.disabled=false;
+};
+</script></html>
